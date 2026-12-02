@@ -1,0 +1,8 @@
+dist
+test-results
+playwright-report
+public
+package-lock.json
+# O vault é conteúdo, escrito no Obsidian; os documentos são prosa
+src/content
+*.md
