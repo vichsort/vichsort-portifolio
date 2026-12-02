@@ -15,6 +15,7 @@ O que o visitante sente nos primeiros segundos, e o que impede divulgar o link. 
 - **`c1`** `[config]` **Contato e redes reais** em `core/config/profile.js` (placeholders, há um `TODO`).
 - **`a15`** `[docs]` **README do repositório.** Ainda é o do template do Vite, e quem recebe o link costuma abrir o GitHub. Deve dizer o que o site é e mostrar um print, a stack, como rodar e publicar; e apontar para ARCHITECTURE, DESIGN e GRAPH. Com o badge da CI (`a12`).
 - **`c8`** `[about]` `[home]` **Revisar os textos do Sobre gerados por IA** a partir do LinkedIn e dos projetos. É o texto em que o Vitor fala de si, e está na home: perfil (`s1_profile`), README (`readme_intro`, "O que me guia" e os 4 pilares, `readme_now_text`) e os 2 slides da home (`about.slide1`/`slide2`), nos 4 idiomas. Os dicionários não têm `source: auto-generated`, então a marca fica aqui.
+- **`a26`** `[deploy]` **Publicar: `develop` no `master`.** O Cloudflare Pages publica o `master`, que ainda é a página "em construção" (`7b70405`); tudo o que foi feito depois está só no `develop`. O merge acontece depois do `c1`, do `a15` e do `c8`, por PR para o `master` (a CI barra). O commit da página em construção existe só no `master` e sai no merge. Depois, conferir o site no ar.
 
 ## 2. Próximo
 
