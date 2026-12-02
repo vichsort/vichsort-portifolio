@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { buildGraph } from '../../../../core/content/graph.ts'
-import { createBuildQueries } from '../../../../core/content/render.ts'
-import { md, vault } from '../../../../core/content/__tests__/vault.ts'
+import { buildGraph } from '../graph.ts'
+import { createBuildQueries } from '../render.ts'
+import { md, vault } from './vault.ts'
 import { fromMonthIndex, graphStats, knowledgeGraph, monthIndex, projectSpans, techUsage, topTechs, yearDomain } from '../graphData.js'
 
 // Três projetos em períodos diferentes, uma pesquisa real que cita o alpha e uma provisória

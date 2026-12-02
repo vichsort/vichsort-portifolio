@@ -6,7 +6,7 @@ import { useElementSize } from '@vueuse/core'
 import { useContent } from '@/core/content/useContent'
 import { nodeRoute } from '@/core/content/routes'
 import { useNodeMenuHost } from '@/shared/composables/useNodeMenuHost'
-import { GRAPH_TYPES } from '../core/graphData'
+import { GRAPH_TYPES } from '@/core/content/graphData'
 import { forceLayout } from '../core/forceLayout'
 import ChartTooltip from './ChartTooltip.vue'
 

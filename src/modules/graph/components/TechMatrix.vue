@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useContent } from '@/core/content/useContent'
 import { nodeRoute } from '@/core/content/routes'
 import { useNodeMenuHost } from '@/shared/composables/useNodeMenuHost'
-import { projectSpans, techUsage } from '../core/graphData'
+import { projectSpans, techUsage } from '@/core/content/graphData'
 
 /**
  * Matriz tech x projeto: linhas são techs (da mais à menos usada), colunas

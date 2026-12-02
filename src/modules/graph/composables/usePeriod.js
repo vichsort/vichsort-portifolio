@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { fromMonthIndex } from '../core/graphData'
+import { fromMonthIndex } from '@/core/content/graphData'
 
 /** Formata índices de mês (ver graphData.monthIndex) no idioma ativo: "out. de 2025", "mai. 2025 – set. 2026". */
 export function usePeriod() {

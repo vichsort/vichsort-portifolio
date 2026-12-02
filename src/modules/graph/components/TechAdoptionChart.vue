@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useElementSize } from '@vueuse/core'
 import { useContent } from '@/core/content/useContent'
 import { useNodeMenuHost } from '@/shared/composables/useNodeMenuHost'
-import { techUsage, topTechs, yearDomain } from '../core/graphData'
+import { techUsage, topTechs, yearDomain } from '@/core/content/graphData'
 import { usePeriod } from '../composables/usePeriod'
 import ChartTooltip from './ChartTooltip.vue'
 
