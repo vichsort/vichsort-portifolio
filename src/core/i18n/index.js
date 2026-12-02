@@ -21,20 +21,24 @@ function deepMerge(target, source) {
   return target
 }
 
-// Dicionários globais e de cada módulo (nome do arquivo: <idioma>.json), baixados por idioma:
-// o build junta os de um idioma num arquivo só (manualChunks no vite.config.js)
-const localeFiles = {
-  ...import.meta.glob('./locales/*.json', { import: 'default' }),
-  ...import.meta.glob('@/modules/**/locales/*.json', { import: 'default' })
-}
-
 const loadersByLang = Object.fromEntries(LANGS.map((lang) => [lang, []]))
 
-for (const [path, loader] of Object.entries(localeFiles)) {
-  const lang = path.split('/').pop().replace('.json', '')
-  if (isLang(lang)) loadersByLang[lang].push(loader)
-  else if (import.meta.env?.DEV) console.warn(`[i18n] idioma desconhecido ignorado: ${path}`)
+/**
+ * Registra dicionários (nome do arquivo: <idioma>.json), baixados por idioma: o build junta
+ * os de um idioma num arquivo só (manualChunks no vite.config.js). Os globais entram aqui;
+ * os dos módulos, pelo main.js, antes do primeiro loadLocale: o core não conhece os módulos.
+ *
+ * @param {Record<string, () => Promise<object>>} files resultado de um import.meta.glob
+ */
+export function addLocaleFiles(files) {
+  for (const [path, loader] of Object.entries(files)) {
+    const lang = path.split('/').pop().replace('.json', '')
+    if (isLang(lang)) loadersByLang[lang].push(loader)
+    else if (import.meta.env?.DEV) console.warn(`[i18n] idioma desconhecido ignorado: ${path}`)
+  }
 }
+
+addLocaleFiles(import.meta.glob('./locales/*.json', { import: 'default' }))
 
 const stored = typeof localStorage !== 'undefined' ? localStorage.getItem('user-lang') : null
 const savedLang = isLang(stored) ? stored : DEFAULT_LANG

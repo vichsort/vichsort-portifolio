@@ -2,7 +2,9 @@ import '@/core/styles/index.css'
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from '@/router'
-import i18n, { loadLocale } from '@/core/i18n'
+import i18n, { addLocaleFiles, loadLocale } from '@/core/i18n'
+
+addLocaleFiles(import.meta.glob('./modules/**/locales/*.json', { import: 'default' }))
 
 const app = createApp(App)
 
