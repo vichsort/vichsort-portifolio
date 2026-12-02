@@ -9,7 +9,7 @@ import { allPhotos } from '@/core/content/photos'
 
 import ProfileSummarySection from '../components/ProfileSummarySection.vue'
 import CoreStackSection from '../components/CoreStackSection.vue'
-import GraphPreviewSection from '@/modules/graph/components/GraphPreviewSection.vue'
+import { GraphPreviewSection } from '@/modules/graph'
 import DescriptionSection from '../components/DescriptionSection.vue'
 import TimelineSection from '../components/TimelineSection.vue'
 import GallerySection from '../components/GallerySection.vue'
