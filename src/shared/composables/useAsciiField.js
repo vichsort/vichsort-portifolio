@@ -34,7 +34,8 @@ export function useAsciiField(canvasRef, { createLayers, tokens, options = {} })
 
   const syncLoop = () => {
     if (!field) return
-    motion.value && active.value ? field.start() : field.stop()
+    if (motion.value && active.value) field.start()
+    else field.stop()
   }
 
   onMounted(() => {

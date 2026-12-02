@@ -1,6 +1,6 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
-import { Terminal, Sparkles, CheckCircle2, Zap, SlidersHorizontal } from 'lucide-vue-next'
+import { Sparkles, CheckCircle2, Zap, SlidersHorizontal } from 'lucide-vue-next'
 
 const { t } = useI18n()
 

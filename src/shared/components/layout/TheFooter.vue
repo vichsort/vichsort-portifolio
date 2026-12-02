@@ -127,7 +127,7 @@ function backToTop() {
     </div>
 
     <div class="footer-bar">
-      <p class="footer-copy">{{ t('footer.rights', { year }) }}</p>
+      <p class="footer-copy">{{ t('footer.rights', { year, brand: 'NEAT' }) }}</p>
       <button ref="backToTopButton" type="button" class="back-to-top" @click="backToTop">
         <span>{{ t('footer.back_to_top') }}</span>
         <ArrowUp :size="15" />

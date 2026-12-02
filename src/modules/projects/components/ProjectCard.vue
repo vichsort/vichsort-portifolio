@@ -3,6 +3,7 @@ import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue'
 import NeatLogo from '@/shared/components/ui/NeatLogo.vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { getSocial } from '@/core/config/profile'
 import { formatDateRange } from '../composables/useProjects'
 import { Github, ExternalLink, ArrowRight, Calendar } from 'lucide-vue-next'
 
@@ -12,6 +13,7 @@ const props = defineProps({
 })
 
 const { t } = useI18n()
+const githubLabel = getSocial('github').label
 
 const projectId = computed(() => String(props.project?.id || '').trim())
 const projectName = computed(() => String(props.project?.title || props.project?.name || '').trim())
@@ -101,7 +103,7 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '')
             rel="noopener noreferrer"
             class="icon-btn"
             :aria-label="t('projects_section.card.github')"
-            title="GitHub"
+            :title="githubLabel"
           >
             <Github :size="18" />
           </a>

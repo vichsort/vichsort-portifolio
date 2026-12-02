@@ -15,7 +15,7 @@ const props = defineProps({
 
 const route = useRoute()
 const { t, locale } = useI18n()
-const { loadProject, getAdjacentProjects, formatDateRange, isLoading, error } = useProjects()
+const { loadProject, getAdjacentProjects, formatDateRange, isLoading } = useProjects()
 
 const project = ref(null)
 const prevProject = ref(null)

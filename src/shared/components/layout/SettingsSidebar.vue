@@ -35,6 +35,7 @@ onKeyStroke('Escape', (e) => {
 })
 
 const { t } = useI18n()
+const year = new Date().getFullYear()
 const router = useRouter()
 
 const openTerminal = () => {
@@ -53,7 +54,7 @@ const openTerminal = () => {
       >
         <aside class="sidebar-panel">
           <header class="sidebar-header">
-            <h3 class="sidebar-title">Configs</h3>
+            <h3 class="sidebar-title">{{ t('settings.title') }}</h3>
 
             <button
               class="close-btn"
@@ -159,7 +160,10 @@ const openTerminal = () => {
           </div>
 
           <footer class="sidebar-footer">
-            <p class="copyright">© 2026 <a>NEAT</a> by Vitor.</p>
+            <i18n-t keypath="footer.rights" tag="p" class="copyright">
+              <template #year>{{ year }}</template>
+              <template #brand><a>NEAT</a></template>
+            </i18n-t>
           </footer>
         </aside>
       </div>

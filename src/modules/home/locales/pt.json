@@ -20,6 +20,8 @@
     "action": "Explorar"
   },
   "tech_stack": {
-    "label": "Essa é a minha"
+    "label": "Essa é a minha",
+    "title": "TECH",
+    "title_highlight": "STACK"
   }
 }

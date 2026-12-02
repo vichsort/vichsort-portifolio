@@ -20,8 +20,9 @@ const { isHeroActive } = useHeroPresence()
 const isMobileNavOpen = ref(false)
 
 const mobileItems = [...NAV_ITEMS, ...NAV_MORE_ITEMS]
-const githubUrl = getSocial('github').url
-const linkedinUrl = getSocial('linkedin').url
+const github = getSocial('github')
+const linkedin = getSocial('linkedin')
+const year = new Date().getFullYear()
 
 const toggleMobileNav = () => {
   isMobileNavOpen.value = !isMobileNavOpen.value
@@ -112,21 +113,21 @@ onKeyStroke('Escape', (e) => {
 
         <div class="social-links desktop-only">
           <a
-            :href="githubUrl"
+            :href="github.url"
             target="_blank"
             rel="noopener noreferrer"
             class="icon-btn social-btn"
-            aria-label="GitHub"
+            :aria-label="github.label"
           >
             <Github :size="17" />
           </a>
 
           <a
-            :href="linkedinUrl"
+            :href="linkedin.url"
             target="_blank"
             rel="noopener noreferrer"
             class="icon-btn social-btn"
-            aria-label="LinkedIn"
+            :aria-label="linkedin.label"
           >
             <Linkedin :size="17" />
           </a>
@@ -223,29 +224,29 @@ onKeyStroke('Escape', (e) => {
           <div class="mobile-footer">
             <div class="mobile-socials">
               <a
-                :href="githubUrl"
+                :href="github.url"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="mobile-social-link"
-                aria-label="GitHub"
+                :aria-label="github.label"
               >
                 <Github :size="18" />
-                <span>GitHub</span>
+                <span>{{ github.label }}</span>
               </a>
 
               <a
-                :href="linkedinUrl"
+                :href="linkedin.url"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="mobile-social-link"
-                aria-label="LinkedIn"
+                :aria-label="linkedin.label"
               >
                 <Linkedin :size="18" />
-                <span>LinkedIn</span>
+                <span>{{ linkedin.label }}</span>
               </a>
             </div>
 
-            <p class="mobile-copyright">© 2026 NEAT by Vitor.</p>
+            <p class="mobile-copyright">{{ t('footer.rights', { year, brand: 'NEAT' }) }}</p>
           </div>
         </div>
       </div>

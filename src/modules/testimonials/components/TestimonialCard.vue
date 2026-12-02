@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import { Quote } from 'lucide-vue-next'
 
-const props = defineProps({
+defineProps({
   testimonial: { type: Object, required: true }
 })
 

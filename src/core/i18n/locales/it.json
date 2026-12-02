@@ -36,7 +36,8 @@
     "terminal": {
       "label": "Terminale",
       "open": "Apri terminale"
-    }
+    },
+    "title": "Configs"
   },
   "common": {
     "explore": "Esplora",
@@ -75,7 +76,7 @@
     "copy_email": "Copia e-mail",
     "copied": "Copiato!",
     "back_to_top": "Torna su",
-    "rights": "© {year} NEAT by Vitor.",
+    "rights": "© {year} {brand} by Vitor.",
     "terminal": "Terminale"
   },
   "languages": {

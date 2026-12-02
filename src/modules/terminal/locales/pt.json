@@ -249,7 +249,8 @@
       },
       "rm": {
         "restored": "Sistema restaurado a partir do backup. Brincadeira: o VFS é só leitura, nada foi apagado. 😉",
-        "panic": "kernel panic: não foi possível montar a raiz"
+        "panic": "kernel panic: não foi possível montar a raiz",
+        "removed": "removido '{path}'"
       },
       "gui": {
         "already": "gui: você já está na interface gráfica; o terminal está dentro dela."

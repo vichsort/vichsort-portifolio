@@ -22,7 +22,7 @@ const PATHS = [
 <template>
   <div class="glitch-overlay" aria-hidden="true">
     <p v-for="(path, i) in PATHS" :key="path" class="line" :style="{ animationDelay: `${i * 180}ms` }">
-      removed '{{ path }}'
+      {{ t('terminal.output.rm.removed', { path }) }}
     </p>
     <p class="line panic" :style="{ animationDelay: `${PATHS.length * 180 + 200}ms` }">
       {{ t('terminal.output.rm.panic') }}

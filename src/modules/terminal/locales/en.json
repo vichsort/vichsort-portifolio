@@ -249,7 +249,8 @@
       },
       "rm": {
         "restored": "System restored from backup. Just kidding: the VFS is read-only, nothing was deleted. 😉",
-        "panic": "kernel panic: unable to mount root"
+        "panic": "kernel panic: unable to mount root",
+        "removed": "removed '{path}'"
       },
       "gui": {
         "already": "gui: you're already in the graphical interface; the terminal lives inside it."

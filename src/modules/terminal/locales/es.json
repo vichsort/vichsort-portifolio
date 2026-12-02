@@ -249,7 +249,8 @@
       },
       "rm": {
         "restored": "Sistema restaurado desde la copia de seguridad. Es broma: el VFS es de solo lectura, no se borró nada. 😉",
-        "panic": "kernel panic: no se puede montar la raíz"
+        "panic": "kernel panic: no se puede montar la raíz",
+        "removed": "eliminado '{path}'"
       },
       "gui": {
         "already": "gui: ya estás en la interfaz gráfica; el terminal está dentro de ella."

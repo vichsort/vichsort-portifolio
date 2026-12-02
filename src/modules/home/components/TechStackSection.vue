@@ -18,7 +18,7 @@ const techIds = computed(() => collection('home-stack').flatMap(({ items }) => i
       <div class="stack-introduction">
         <span class="small-label">{{ t('tech_stack.label') }}</span>
         <h2 class="main-title">
-          TECH <span class="highlight">STACK</span>
+          {{ t('tech_stack.title') }} <span class="highlight">{{ t('tech_stack.title_highlight') }}</span>
         </h2>
       </div>
 

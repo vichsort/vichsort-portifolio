@@ -58,7 +58,7 @@ const scrollToBottom = () => {
   })
 }
 
-const handleScreenClick = (event) => {
+const handleScreenClick = () => {
   // Clicar para selecionar texto não pode devolver o foco ao prompt
   const selection = window.getSelection()
   if (selection && selection.toString().length > 0) {

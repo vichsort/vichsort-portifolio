@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "vite build && node scripts/meta.mjs",
     "preview": "vite preview",
-    "check": "npm run check:content && npm run lint:css && npm run typecheck && npm run test && npm run build && npm run check:dist && npm run test:e2e",
+    "check": "npm run check:content && npm run lint && npm run lint:css && npm run typecheck && npm run test && npm run build && npm run check:dist && npm run test:e2e",
     "check:content": "node scripts/content.mjs check",
     "check:dist": "node scripts/dist.mjs",
     "content:index": "node scripts/content.mjs index",
@@ -20,6 +20,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "lint": "eslint . --max-warnings 0",
     "lint:css": "stylelint \"src/**/*.{css,vue}\""
   },
   "dependencies": {
@@ -33,16 +34,28 @@
     "vue-router": "^4.6.4"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@intlify/eslint-plugin-vue-i18n": "^4.5.1",
     "@intlify/unplugin-vue-i18n": "^11.0.3",
     "@playwright/test": "^1.63.0",
     "@types/markdown-it": "^14.2.0",
     "@types/node": "^26.6.4",
     "@vitejs/plugin-vue": "^6.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-boundaries": "^7.4.5",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "jsonc-eslint-parser": "^3.3.2",
     "postcss-html": "^2.0.1",
     "stylelint": "^18.2.0",
     "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
     "vite": "^7.2.4",
     "vitest": "^5.0.3",
-    "vue-tsc": "^3.3.12"
+    "vue-eslint-parser": "^10.5.1",
+    "vue-tsc": "^3.3.12",
+    "yaml-eslint-parser": "^2.1.0"
   }
 }

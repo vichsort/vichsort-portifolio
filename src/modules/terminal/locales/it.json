@@ -249,7 +249,8 @@
       },
       "rm": {
         "restored": "Sistema ripristinato dal backup. Scherzo: il VFS è in sola lettura, non è stato cancellato nulla. 😉",
-        "panic": "kernel panic: impossibile montare la radice"
+        "panic": "kernel panic: impossibile montare la radice",
+        "removed": "rimosso '{path}'"
       },
       "gui": {
         "already": "gui: sei già nell'interfaccia grafica; il terminale è al suo interno."
