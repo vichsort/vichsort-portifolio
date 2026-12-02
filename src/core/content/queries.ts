@@ -1,9 +1,15 @@
-import type { ContentNode, GraphStructure, NodeText, NodeType } from './types.ts'
+import type {
+  ContentNode,
+  GraphStructure,
+  NodeText,
+  NodeType,
+} from './types.ts';
 
-const startDate = (node: ContentNode) => String([node.data.date].flat()[0] ?? '')
+const startDate = (node: ContentNode) =>
+  String([node.data.date].flat()[0] ?? '');
 
 /** Nós agrupados pelo tipo (resultado de backlinks e outlinks). */
-export type NodesByType = Partial<Record<NodeType, ContentNode[]>>
+export type NodesByType = Partial<Record<NodeType, ContentNode[]>>;
 
 /**
  * De onde vêm os textos dos nós. No build (render.ts), do vault inteiro; no site
@@ -11,13 +17,13 @@ export type NodesByType = Partial<Record<NodeType, ContentNode[]>>
  */
 export interface TextSource {
   /** Idioma em que o texto do nó será mostrado: o pedido ou o primeiro da cadeia de fallback. */
-  textLang(id: string, lang: string): string | null
+  textLang(id: string, lang: string): string | null;
   /** Campos do texto (sem o corpo), já no idioma de textLang. */
-  text(id: string, lang: string): Partial<NodeText>
+  text(id: string, lang: string): Partial<NodeText>;
   /** Corpo renderizado em HTML, com os wikilinks resolvidos no idioma pedido. */
-  html(id: string, lang: string): string
+  html(id: string, lang: string): string;
   /** Corpo em Markdown com os wikilinks trocados pelo nome do nó e sem embeds (terminal). */
-  plain(id: string, lang: string): string
+  plain(id: string, lang: string): string;
 }
 
 /**
@@ -25,44 +31,48 @@ export interface TextSource {
  * O composable useContent envolve estas funções com o idioma ativo.
  */
 export function createQueries(graph: GraphStructure, texts: TextSource) {
-  const node = (id: string | null | undefined): ContentNode | null => (id ? graph.nodes.get(id) || null : null)
+  const node = (id: string | null | undefined): ContentNode | null =>
+    id ? graph.nodes.get(id) || null : null;
 
   // Os ids que vêm de ligações já resolvidas sempre existem no grafo
-  const existing = (id: string): ContentNode => graph.nodes.get(id)!
+  const existing = (id: string): ContentNode => graph.nodes.get(id)!;
 
-  const { textLang, text, html, plain } = texts
+  const { textLang, text, html, plain } = texts;
 
   /** Idioma substituto quando o nó não tem texto no idioma pedido; null se não precisou. */
   const fallback = (id: string, lang: string): string | null => {
-    const used = textLang(id, lang)
-    return used && used !== lang ? used : null
-  }
+    const used = textLang(id, lang);
+    return used && used !== lang ? used : null;
+  };
 
   /** Nome de exibição: nome próprio da estrutura, ou nome/título traduzido. */
   const label = (id: string, lang: string): string => {
-    const n = node(id)
-    if (!n) return id
-    const t = text(id, lang)
-    return n.data.name || t.name || t.title || id
-  }
+    const n = node(id);
+    if (!n) return id;
+    const t = text(id, lang);
+    return n.data.name || t.name || t.title || id;
+  };
 
   /**
    * Nós de um tipo, em ordem de id; com { recent: true }, do mais recente
    * para o mais antigo pelo campo date (início do período), depois por id.
    */
-  const ofType = (type: NodeType, { recent = false }: { recent?: boolean } = {}): ContentNode[] => {
-    const list = [...graph.nodes.values()].filter((n) => n.type === type)
-    list.sort((a, b) => a.id.localeCompare(b.id))
-    if (recent) list.sort((a, b) => startDate(b).localeCompare(startDate(a)))
-    return list
-  }
+  const ofType = (
+    type: NodeType,
+    { recent = false }: { recent?: boolean } = {},
+  ): ContentNode[] => {
+    const list = [...graph.nodes.values()].filter((n) => n.type === type);
+    list.sort((a, b) => a.id.localeCompare(b.id));
+    if (recent) list.sort((a, b) => startDate(b).localeCompare(startDate(a)));
+    return list;
+  };
 
   /** Ids ligados por um campo (sempre lista, mesmo para ligação única). */
   const linked = (id: string, field: string): string[] => {
-    const value = node(id)?.links[field]
-    if (!value) return []
-    return Array.isArray(value) ? value : [value]
-  }
+    const value = node(id)?.links[field];
+    if (!value) return [];
+    return Array.isArray(value) ? value : [value];
+  };
 
   /**
    * Quem aponta para o nó, agrupado por tipo.
@@ -70,83 +80,105 @@ export function createQueries(graph: GraphStructure, texts: TextSource) {
    *
    * lang: considera wikilinks do corpo só do texto que será mostrado nesse idioma
    */
-  const backlinks = (id: string, { lang, includeCollections = false }: { lang?: string; includeCollections?: boolean } = {}): NodesByType => {
-    const grouped: NodesByType = {}
-    const seen = new Set<string>()
+  const backlinks = (
+    id: string,
+    {
+      lang,
+      includeCollections = false,
+    }: { lang?: string; includeCollections?: boolean } = {},
+  ): NodesByType => {
+    const grouped: NodesByType = {};
+    const seen = new Set<string>();
     for (const edge of graph.backlinks.get(id) || []) {
-      if (seen.has(edge.from)) continue
-      if (edge.lang && lang && edge.lang !== textLang(edge.from, lang)) continue
-      const source = existing(edge.from)
-      if (source.type === 'collection' && !includeCollections) continue
-      seen.add(edge.from)
-      ;(grouped[source.type] ||= []).push(source)
+      if (seen.has(edge.from)) continue;
+      if (edge.lang && lang && edge.lang !== textLang(edge.from, lang))
+        continue;
+      const source = existing(edge.from);
+      if (source.type === 'collection' && !includeCollections) continue;
+      seen.add(edge.from);
+      (grouped[source.type] ||= []).push(source);
     }
-    return grouped
-  }
+    return grouped;
+  };
 
   /**
    * Para onde o nó aponta (estrutura e corpo), agrupado por tipo do destino.
    * O inverso de backlinks, com a mesma regra de idioma para o corpo.
    */
-  const outlinks = (id: string, { lang }: { lang?: string } = {}): NodesByType => {
-    const grouped: NodesByType = {}
-    const seen = new Set<string>()
+  const outlinks = (
+    id: string,
+    { lang }: { lang?: string } = {},
+  ): NodesByType => {
+    const grouped: NodesByType = {};
+    const seen = new Set<string>();
     for (const edge of graph.edges) {
-      if (edge.from !== id || seen.has(edge.to)) continue
-      if (edge.lang && lang && edge.lang !== textLang(id, lang)) continue
-      const target = existing(edge.to)
-      seen.add(edge.to)
-      ;(grouped[target.type] ||= []).push(target)
+      if (edge.from !== id || seen.has(edge.to)) continue;
+      if (edge.lang && lang && edge.lang !== textLang(id, lang)) continue;
+      const target = existing(edge.to);
+      seen.add(edge.to);
+      (grouped[target.type] ||= []).push(target);
     }
-    return grouped
-  }
+    return grouped;
+  };
 
   /**
    * Techs relacionadas pelo campo techs, nos dois sentidos: o Vue lista o
    * JavaScript, e o JavaScript tem o Vue como relacionada. Citações no corpo não contam.
    */
   const relatedTechs = (id: string): ContentNode[] => {
-    const ids = new Set(linked(id, 'techs'))
+    const ids = new Set(linked(id, 'techs'));
     for (const edge of graph.backlinks.get(id) || []) {
-      if (edge.field === 'techs' && existing(edge.from).type === 'tech') ids.add(edge.from)
+      if (edge.field === 'techs' && existing(edge.from).type === 'tech')
+        ids.add(edge.from);
     }
-    ids.delete(id)
-    return [...ids].map(existing).filter((n) => n.type === 'tech')
-  }
+    ids.delete(id);
+    return [...ids].map(existing).filter((n) => n.type === 'tech');
+  };
 
   /** Nós que compartilham ligações de estrutura, do mais ao menos parecido. */
-  const related = (id: string): Array<{ node: ContentNode; shared: number }> => {
+  const related = (
+    id: string,
+  ): Array<{ node: ContentNode; shared: number }> => {
     const own = new Set(
       Object.values(node(id)?.links || {})
         .flat()
-        .filter((target): target is string => Boolean(target))
-    )
-    const scores = new Map<string, number>()
+        .filter((target): target is string => Boolean(target)),
+    );
+    const scores = new Map<string, number>();
     for (const target of own) {
       for (const edge of graph.backlinks.get(target) || []) {
-        if (edge.from === id || edge.lang || edge.field === 'items' || edge.field === 'group') continue
-        scores.set(edge.from, (scores.get(edge.from) || 0) + 1)
+        if (
+          edge.from === id ||
+          edge.lang ||
+          edge.field === 'items' ||
+          edge.field === 'group'
+        )
+          continue;
+        scores.set(edge.from, (scores.get(edge.from) || 0) + 1);
       }
     }
     return [...scores.entries()]
       .sort((a, b) => b[1] - a[1])
-      .map(([from, shared]) => ({ node: existing(from), shared }))
-  }
+      .map(([from, shared]) => ({ node: existing(from), shared }));
+  };
 
   /** Grupos de uma coleção, com os nós já resolvidos e na ordem declarada. */
-  const collection = (id: string): Array<{ group: ContentNode | null; items: ContentNode[] }> =>
+  const collection = (
+    id: string,
+  ): Array<{ group: ContentNode | null; items: ContentNode[] }> =>
     (node(id)?.groups || []).map(({ group, items }) => ({
       group: group ? existing(group) : null,
-      items: items.map(existing)
-    }))
+      items: items.map(existing),
+    }));
 
-  const asset = (id: string, file: string): string => node(id)?.assets[file] || ''
-  const icon = (id: string): string => asset(id, 'icon.svg')
+  const asset = (id: string, file: string): string =>
+    node(id)?.assets[file] || '';
+  const icon = (id: string): string => asset(id, 'icon.svg');
   const cover = (id: string): string => {
-    const assets = node(id)?.assets || {}
-    const file = Object.keys(assets).find((f) => f.startsWith('cover.'))
-    return file ? assets[file] : ''
-  }
+    const assets = node(id)?.assets || {};
+    const file = Object.keys(assets).find((f) => f.startsWith('cover.'));
+    return file ? assets[file] : '';
+  };
 
   // resolve: id de um alvo de wikilink (id ou alias, sem diferenciar maiúsculas), ou null
   const queries = {
@@ -167,10 +199,10 @@ export function createQueries(graph: GraphStructure, texts: TextSource) {
     icon,
     cover,
     html,
-    plain
-  }
-  return queries
+    plain,
+  };
+  return queries;
 }
 
 /** As consultas sobre o grafo (o objeto `content` e o que o useContent envolve). */
-export type Queries = ReturnType<typeof createQueries>
+export type Queries = ReturnType<typeof createQueries>;

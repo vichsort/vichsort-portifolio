@@ -1,15 +1,17 @@
 <script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useContent } from '@/core/content/useContent'
-import TechIcon from '@/shared/components/node/TechIcon.vue'
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useContent } from '@/core/content/useContent';
+import TechIcon from '@/shared/components/node/TechIcon.vue';
 
-const { t } = useI18n()
+const { t } = useI18n();
 
-const { collection } = useContent()
+const { collection } = useContent();
 
 // Os grupos organizam o vault; a home mostra a stack como uma grade única
-const techIds = computed(() => collection('home-stack').flatMap(({ items }) => items.map((tech) => tech.id)))
+const techIds = computed(() =>
+  collection('home-stack').flatMap(({ items }) => items.map((tech) => tech.id)),
+);
 </script>
 
 <template>
@@ -18,7 +20,8 @@ const techIds = computed(() => collection('home-stack').flatMap(({ items }) => i
       <div class="stack-introduction">
         <span class="small-label">{{ t('tech_stack.label') }}</span>
         <h2 class="main-title">
-          {{ t('tech_stack.title') }} <span class="highlight">{{ t('tech_stack.title_highlight') }}</span>
+          {{ t('tech_stack.title') }}
+          <span class="highlight">{{ t('tech_stack.title_highlight') }}</span>
         </h2>
       </div>
 

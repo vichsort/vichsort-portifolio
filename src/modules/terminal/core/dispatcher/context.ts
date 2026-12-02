@@ -1,7 +1,21 @@
-import type { CommandContext } from '../types.ts'
+import type { CommandContext } from '../types.ts';
 
-type ContextOptions = Pick<CommandContext, 'vfs' | 'registry' | 't' | 'globalState'> &
-  Partial<Pick<CommandContext, 'router' | 'user' | 'host' | 'clear' | 'spawn' | 'restart' | 'shellHistory'>>
+type ContextOptions = Pick<
+  CommandContext,
+  'vfs' | 'registry' | 't' | 'globalState'
+> &
+  Partial<
+    Pick<
+      CommandContext,
+      | 'router'
+      | 'user'
+      | 'host'
+      | 'clear'
+      | 'spawn'
+      | 'restart'
+      | 'shellHistory'
+    >
+  >;
 
 /**
  * Contexto de execução injetado em todo comando (o terceiro parâmetro do execute).
@@ -19,7 +33,7 @@ export function createCommandContext({
   clear = () => {},
   spawn = async () => ({ interrupted: false }),
   restart = () => {},
-  shellHistory = { list: () => [], clear: () => {} }
+  shellHistory = { list: () => [], clear: () => {} },
 }: ContextOptions): CommandContext {
   return {
     vfs,
@@ -34,10 +48,10 @@ export function createCommandContext({
     restart,
     shellHistory,
     get locale() {
-      return globalState.locale.value
+      return globalState.locale.value;
     },
     // stdin e isPiped: preenchidos pelo dispatchLine a cada comando
     stdin: null,
-    isPiped: false
-  }
+    isPiped: false,
+  };
 }

@@ -1,2 +1,2 @@
 // API pública do módulo: o que as páginas de outros módulos podem montar (a19)
-export { default as TestimonialsSection } from './components/TestimonialsSection.vue'
+export { default as TestimonialsSection } from './components/TestimonialsSection.vue';

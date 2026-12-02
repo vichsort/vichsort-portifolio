@@ -7,12 +7,13 @@
  * @returns {Record<string, string|number>}
  */
 export function readPalette(el, { colors = {}, numbers = {} } = {}) {
-  const style = getComputedStyle(el)
-  const read = name => style.getPropertyValue(name).trim()
-  const palette = {}
+  const style = getComputedStyle(el);
+  const read = (name) => style.getPropertyValue(name).trim();
+  const palette = {};
 
-  for (const [key, name] of Object.entries(colors)) palette[key] = read(name)
-  for (const [key, name] of Object.entries(numbers)) palette[key] = parseFloat(read(name)) || 0
+  for (const [key, name] of Object.entries(colors)) palette[key] = read(name);
+  for (const [key, name] of Object.entries(numbers))
+    palette[key] = parseFloat(read(name)) || 0;
 
-  return palette
+  return palette;
 }

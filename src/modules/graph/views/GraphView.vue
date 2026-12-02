@@ -1,38 +1,43 @@
 <script setup>
-import { vFitTitle } from '@/shared/directives/fitTitle'
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useContent } from '@/core/content/useContent'
-import { knowledgeGraph, graphStats } from '@/core/content/graphData'
-import KnowledgeGraph from '../components/KnowledgeGraph.vue'
-import TechAdoptionChart from '../components/TechAdoptionChart.vue'
-import TechMatrix from '../components/TechMatrix.vue'
+import { vFitTitle } from '@/shared/directives/fitTitle';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useContent } from '@/core/content/useContent';
+import { knowledgeGraph, graphStats } from '@/core/content/graphData';
+import KnowledgeGraph from '../components/KnowledgeGraph.vue';
+import TechAdoptionChart from '../components/TechAdoptionChart.vue';
+import TechMatrix from '../components/TechMatrix.vue';
 
-const { t } = useI18n()
-const { ofType, linked, node, outlinks } = useContent()
+const { t } = useI18n();
+const { ofType, linked, node, outlinks } = useContent();
 
-const graph = computed(() => knowledgeGraph({ ofType, linked, node, outlinks }))
-const stats = computed(() => graphStats({ ofType }, graph.value))
+const graph = computed(() =>
+  knowledgeGraph({ ofType, linked, node, outlinks }),
+);
+const stats = computed(() => graphStats({ ofType }, graph.value));
 
 const tiles = computed(() => [
   { key: 'projects', value: stats.value.projects },
   { key: 'techs', value: stats.value.techs },
   { key: 'researches', value: stats.value.researches },
-  { key: 'links', value: stats.value.links }
-])
+  { key: 'links', value: stats.value.links },
+]);
 </script>
 
 <template>
   <main class="graph-page">
     <div class="page-container">
-
       <header class="page-header">
         <h1 v-fit-title class="page-title">{{ t('graph.title') }}</h1>
         <p class="page-subtitle">{{ t('graph.subtitle') }}</p>
       </header>
 
       <ul class="stat-row">
-        <li v-for="tile in tiles" :key="tile.key" class="stat-tile surface-card">
+        <li
+          v-for="tile in tiles"
+          :key="tile.key"
+          class="stat-tile surface-card"
+        >
           <span class="stat-label">{{ t(`graph.stats.${tile.key}`) }}</span>
           <span class="stat-value">{{ tile.value }}</span>
         </li>
@@ -78,7 +83,6 @@ const tiles = computed(() => [
   flex-direction: column;
   gap: var(--spacing-xl);
 }
-
 
 .page-title {
   font-family: var(--font-heading);

@@ -5,13 +5,19 @@
     <link rel="icon" type="image/png" href="/images/neat-logo-dark.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#080711" />
-    <meta name="description" content="Portfolio of Vitor Mignoni: web and app development, data science and software architecture." />
+    <meta
+      name="description"
+      content="Portfolio of Vitor Mignoni: web and app development, data science and software architecture."
+    />
     <meta name="author" content="Vitor" />
 
     <!-- Prévia de link: padrão em inglês; no build, scripts/meta.mjs gera uma por rota -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Vitor /// Software Engineering" />
-    <meta property="og:description" content="Portfolio of Vitor Mignoni: web and app development, data science and software architecture." />
+    <meta
+      property="og:description"
+      content="Portfolio of Vitor Mignoni: web and app development, data science and software architecture."
+    />
     <meta property="og:image" content="/images/og-default.png" />
     <meta name="twitter:card" content="summary_large_image" />
 
@@ -21,13 +27,20 @@
          a tela de carregamento e o app já nascem no tema certo e com ou sem animação (n28) -->
     <script>
       try {
-        var mode = localStorage.getItem('user-theme-preference')
-        if (mode === 'auto') mode = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
-        if (mode === 'light' || mode === 'dark') document.documentElement.setAttribute('data-theme', mode)
+        var mode = localStorage.getItem('user-theme-preference');
+        if (mode === 'auto')
+          mode = matchMedia('(prefers-color-scheme: light)').matches
+            ? 'light'
+            : 'dark';
+        if (mode === 'light' || mode === 'dark')
+          document.documentElement.setAttribute('data-theme', mode);
         // A escolha feita no site vence o sistema; sem escolha, vale o sistema
-        var animations = localStorage.getItem('user-animations-enabled')
-        var motionOff = animations === null ? matchMedia('(prefers-reduced-motion: reduce)').matches : animations === 'false'
-        if (motionOff) document.documentElement.classList.add('motion-off')
+        var animations = localStorage.getItem('user-animations-enabled');
+        var motionOff =
+          animations === null
+            ? matchMedia('(prefers-reduced-motion: reduce)').matches
+            : animations === 'false';
+        if (motionOff) document.documentElement.classList.add('motion-off');
       } catch (e) {}
     </script>
 
@@ -66,19 +79,50 @@
       .boot-logo span {
         animation: boot-pulse 1.2s ease-in-out infinite;
       }
-      .boot-logo .p { background: #5d1de7; }
-      .boot-logo .b { background: #3a31d8; }
-      .boot-logo .k { background: var(--boot-ink); }
-      .boot-logo span:nth-child(2) { animation-delay: 0.1s; }
-      .boot-logo span:nth-child(3) { animation-delay: 0.2s; }
-      .boot-logo span:nth-child(4) { animation-delay: 0.3s; }
-      .boot-logo span:nth-child(6) { animation-delay: 0.5s; }
-      .boot-logo span:nth-child(7) { animation-delay: 0.6s; }
-      .boot-logo span:nth-child(8) { animation-delay: 0.7s; }
-      @keyframes boot-in { to { opacity: 1; } }
-      @keyframes boot-pulse { 50% { opacity: 0.35; } }
-      .motion-off .boot { animation: none; opacity: 1; }
-      .motion-off .boot-logo span { animation: none; }
+      .boot-logo .p {
+        background: #5d1de7;
+      }
+      .boot-logo .b {
+        background: #3a31d8;
+      }
+      .boot-logo .k {
+        background: var(--boot-ink);
+      }
+      .boot-logo span:nth-child(2) {
+        animation-delay: 0.1s;
+      }
+      .boot-logo span:nth-child(3) {
+        animation-delay: 0.2s;
+      }
+      .boot-logo span:nth-child(4) {
+        animation-delay: 0.3s;
+      }
+      .boot-logo span:nth-child(6) {
+        animation-delay: 0.5s;
+      }
+      .boot-logo span:nth-child(7) {
+        animation-delay: 0.6s;
+      }
+      .boot-logo span:nth-child(8) {
+        animation-delay: 0.7s;
+      }
+      @keyframes boot-in {
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes boot-pulse {
+        50% {
+          opacity: 0.35;
+        }
+      }
+      .motion-off .boot {
+        animation: none;
+        opacity: 1;
+      }
+      .motion-off .boot-logo span {
+        animation: none;
+      }
     </style>
   </head>
   <body>

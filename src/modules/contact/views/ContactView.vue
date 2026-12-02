@@ -1,40 +1,39 @@
 <script setup>
-import { vFitTitle } from '@/shared/directives/fitTitle'
-import { ref } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { Mail, Github, Linkedin, Send, Copy, Check } from 'lucide-vue-next'
-import { EMAIL, SOCIALS } from '@/core/config/profile'
+import { vFitTitle } from '@/shared/directives/fitTitle';
+import { ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { Mail, Github, Linkedin, Send, Copy, Check } from 'lucide-vue-next';
+import { EMAIL, SOCIALS } from '@/core/config/profile';
 
-const { t } = useI18n()
-const copied = ref(false)
-const email = EMAIL
+const { t } = useI18n();
+const copied = ref(false);
+const email = EMAIL;
 // No celular, o endereço quebra antes do @ (n19)
-const [emailUser, emailDomain] = email.split('@')
+const [emailUser, emailDomain] = email.split('@');
 
 const copyToClipboard = () => {
   if (navigator.clipboard) {
-    navigator.clipboard.writeText(email)
-    copied.value = true
+    navigator.clipboard.writeText(email);
+    copied.value = true;
     setTimeout(() => {
-      copied.value = false
-    }, 2000)
+      copied.value = false;
+    }, 2000);
   }
-}
+};
 
-const CHANNEL_ICONS = { github: Github, linkedin: Linkedin, telegram: Send }
+const CHANNEL_ICONS = { github: Github, linkedin: Linkedin, telegram: Send };
 
-const channels = SOCIALS.map(social => ({
+const channels = SOCIALS.map((social) => ({
   icon: CHANNEL_ICONS[social.id],
   labelKey: `contact_page.${social.id}_label`,
   handle: social.handle,
-  url: social.url
-}))
+  url: social.url,
+}));
 </script>
 
 <template>
   <main class="contact-page">
     <div class="page-container">
-
       <header class="page-header">
         <h1 v-fit-title class="page-title">{{ t('contact_page.title') }}</h1>
         <p class="page-subtitle">{{ t('contact_page.subtitle') }}</p>
@@ -47,12 +46,16 @@ const channels = SOCIALS.map(social => ({
           </div>
           <div class="email-info">
             <span class="email-label">{{ t('contact_page.email_label') }}</span>
-            <span class="email-address">{{ emailUser }}<wbr />@{{ emailDomain }}</span>
+            <span class="email-address"
+              >{{ emailUser }}<wbr />@{{ emailDomain }}</span
+            >
           </div>
 
           <button class="btn-copy" @click="copyToClipboard">
             <component :is="copied ? Check : Copy" :size="16" />
-            <span>{{ copied ? t('contact_page.copied') : t('contact_page.copy_email') }}</span>
+            <span>{{
+              copied ? t('contact_page.copied') : t('contact_page.copy_email')
+            }}</span>
           </button>
         </section>
 
@@ -90,7 +93,6 @@ const channels = SOCIALS.map(social => ({
   max-width: 800px;
   margin: 0 auto;
 }
-
 
 .page-header {
   margin-bottom: var(--spacing-2xl);

@@ -1,7 +1,7 @@
 <script setup>
-import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue'
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
+import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import {
   Briefcase,
   FolderGit2,
@@ -10,21 +10,21 @@ import {
   Calendar,
   Building2,
   ArrowUpRight,
-  Trophy
-} from 'lucide-vue-next'
+  Trophy,
+} from 'lucide-vue-next';
 
 const props = defineProps({
   event: {
     type: Object,
-    required: true
+    required: true,
   },
   compact: {
     type: Boolean,
-    default: false
-  }
-})
+    default: false,
+  },
+});
 
-const { t } = useI18n()
+const { t } = useI18n();
 
 const categoryConfig = computed(() => {
   switch (props.event.type) {
@@ -32,43 +32,43 @@ const categoryConfig = computed(() => {
       return {
         icon: Briefcase,
         labelKey: 'about_page.s5_timeline.category_work',
-        badgeClass: 'badge-work'
-      }
+        badgeClass: 'badge-work',
+      };
     case 'project':
       return {
         icon: FolderGit2,
         labelKey: 'about_page.s5_timeline.category_project',
-        badgeClass: 'badge-project'
-      }
+        badgeClass: 'badge-project',
+      };
     case 'research':
       return {
         icon: BookOpen,
         labelKey: 'about_page.s5_timeline.category_research',
-        badgeClass: 'badge-research'
-      }
+        badgeClass: 'badge-research',
+      };
     case 'education':
     default:
       return {
         icon: GraduationCap,
         labelKey: 'about_page.s5_timeline.category_education',
-        badgeClass: 'badge-education'
-      }
+        badgeClass: 'badge-education',
+      };
   }
-})
+});
 
 const hasLink = computed(() => {
-  return props.event.link_url && String(props.event.link_url).trim().length > 0
-})
+  return props.event.link_url && String(props.event.link_url).trim().length > 0;
+});
 
 const linkLabel = computed(() => {
   if (props.event.link_type === 'project') {
-    return t('about_page.s5_timeline.view_project')
+    return t('about_page.s5_timeline.view_project');
   }
   if (props.event.link_type === 'research') {
-    return t('about_page.s5_timeline.view_research')
+    return t('about_page.s5_timeline.view_research');
   }
-  return t('about_page.s5_timeline.view_project')
-})
+  return t('about_page.s5_timeline.view_project');
+});
 </script>
 
 <template>
@@ -109,20 +109,12 @@ const linkLabel = computed(() => {
 
     <div class="card-bottom">
       <div v-if="event.tags && event.tags.length > 0" class="tags-row">
-        <span
-          v-for="tag in event.tags"
-          :key="tag"
-          class="tag-item"
-        >
+        <span v-for="tag in event.tags" :key="tag" class="tag-item">
           {{ tag }}
         </span>
       </div>
 
-      <router-link
-        v-if="hasLink"
-        :to="event.link_url"
-        class="event-link"
-      >
+      <router-link v-if="hasLink" :to="event.link_url" class="event-link">
         <span>{{ linkLabel }}</span>
         <ArrowUpRight :size="14" />
       </router-link>
@@ -137,7 +129,10 @@ const linkLabel = computed(() => {
   flex-direction: column;
   gap: var(--spacing-md);
   border-radius: var(--radius-lg);
-  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .timeline-card:hover {

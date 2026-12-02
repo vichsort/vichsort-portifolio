@@ -1,11 +1,23 @@
-import { content } from '../../../../core/content/index.ts'
-import { projectView, type ProjectView } from '../../../../core/content/projects.ts'
+import { content } from '../../../../core/content/index.ts';
+import {
+  projectView,
+  type ProjectView,
+} from '../../../../core/content/projects.ts';
 
 // Campos do projeto expostos no info.json do VFS
-const INFO_FIELDS: Array<keyof ProjectView> = ['title', 'category', 'techs', 'date', 'image', 'github', 'live', 'summary']
+const INFO_FIELDS: Array<keyof ProjectView> = [
+  'title',
+  'category',
+  'techs',
+  'date',
+  'image',
+  'github',
+  'live',
+  'summary',
+];
 
 export function getProjectSlugs(): string[] {
-  return content.ofType('project').map((node) => node.id)
+  return content.ofType('project').map((node) => node.id);
 }
 
 /**
@@ -13,22 +25,30 @@ export function getProjectSlugs(): string[] {
  * trocados pelo nome do nó, no build). O corpo chega com requireBodies (useTerminal).
  */
 export function loadRawMarkdown(slug: string, locale = 'pt'): string | null {
-  const project = projectView(slug, locale)
-  if (!project) return null
+  const project = projectView(slug, locale);
+  if (!project) return null;
 
-  return [`# ${project.title}`, project.summary ? `> ${project.summary}` : '', content.plain(slug, locale).trim()]
+  return [
+    `# ${project.title}`,
+    project.summary ? `> ${project.summary}` : '',
+    content.plain(slug, locale).trim(),
+  ]
     .filter(Boolean)
-    .join('\n\n')
+    .join('\n\n');
 }
 
 /** info.json do projeto no VFS. */
 export function getProjectMetadataJson(slug: string, locale = 'pt'): string {
-  const project = projectView(slug, locale)
+  const project = projectView(slug, locale);
   if (!project) {
-    return JSON.stringify({ error: `Projeto '${slug}' não encontrado.` }, null, 2)
+    return JSON.stringify(
+      { error: `Projeto '${slug}' não encontrado.` },
+      null,
+      2,
+    );
   }
 
-  const info: Record<string, unknown> = { id: slug }
-  for (const field of INFO_FIELDS) info[field] = project[field]
-  return JSON.stringify(info, null, 2)
+  const info: Record<string, unknown> = { id: slug };
+  for (const field of INFO_FIELDS) info[field] = project[field];
+  return JSON.stringify(info, null, 2);
 }

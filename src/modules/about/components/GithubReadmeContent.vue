@@ -1,21 +1,26 @@
 <script setup>
-import { useI18n } from 'vue-i18n'
-import { Sparkles, CheckCircle2, Zap, SlidersHorizontal } from 'lucide-vue-next'
+import { useI18n } from 'vue-i18n';
+import {
+  Sparkles,
+  CheckCircle2,
+  Zap,
+  SlidersHorizontal,
+} from 'lucide-vue-next';
 
-const { t } = useI18n()
+const { t } = useI18n();
 
 const pillars = [
   { key: 'about_page.s3_readme.readme_pillar_1' },
   { key: 'about_page.s3_readme.readme_pillar_2' },
   { key: 'about_page.s3_readme.readme_pillar_3' },
-  { key: 'about_page.s3_readme.readme_pillar_4' }
-]
+  { key: 'about_page.s3_readme.readme_pillar_4' },
+];
 
 const specs = [
   { key: 'about_page.s3_readme.spec_os' },
   { key: 'about_page.s3_readme.spec_editor' },
-  { key: 'about_page.s3_readme.spec_focus' }
-]
+  { key: 'about_page.s3_readme.spec_focus' },
+];
 </script>
 
 <template>
@@ -38,11 +43,7 @@ const specs = [
       </h4>
 
       <div class="specs-grid">
-        <div
-          v-for="(spec, index) in specs"
-          :key="index"
-          class="spec-pill"
-        >
+        <div v-for="(spec, index) in specs" :key="index" class="spec-pill">
           <span class="spec-code">{{ t(spec.key) }}</span>
         </div>
       </div>
@@ -56,11 +57,7 @@ const specs = [
       </h4>
 
       <ul class="pillars-list">
-        <li
-          v-for="(pillar, index) in pillars"
-          :key="index"
-          class="pillar-item"
-        >
+        <li v-for="(pillar, index) in pillars" :key="index" class="pillar-item">
           <CheckCircle2 :size="15" class="bullet-icon" />
           <span class="pillar-text">{{ t(pillar.key) }}</span>
         </li>

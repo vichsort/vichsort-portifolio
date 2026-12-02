@@ -1,9 +1,16 @@
 <script setup>
-import { useI18n } from 'vue-i18n'
-import { LayoutGrid, List, RotateCcw, Sparkles, Link2, X } from 'lucide-vue-next'
-import { useListingView } from '@/shared/composables/useListingView'
-import BaseSearchInput from './BaseSearchInput.vue'
-import BaseSelect from './BaseSelect.vue'
+import { useI18n } from 'vue-i18n';
+import {
+  LayoutGrid,
+  List,
+  RotateCcw,
+  Sparkles,
+  Link2,
+  X,
+} from 'lucide-vue-next';
+import { useListingView } from '@/shared/composables/useListingView';
+import BaseSearchInput from './BaseSearchInput.vue';
+import BaseSelect from './BaseSelect.vue';
 
 /**
  * Barra das listagens: busca, filtros, contador, "limpar" e grade/lista.
@@ -19,18 +26,18 @@ defineProps({
   countText: { type: String, default: '' },
   clearLabel: { type: String, default: '' },
   hasActiveFilters: { type: Boolean, default: false },
-  refLabel: { type: String, default: '' }
-})
+  refLabel: { type: String, default: '' },
+});
 
-const emit = defineEmits(['update:search', 'select', 'clear', 'clearRef'])
+const emit = defineEmits(['update:search', 'select', 'clear', 'clearRef']);
 
-const { t } = useI18n()
-const { view } = useListingView()
+const { t } = useI18n();
+const { view } = useListingView();
 
 const VIEWS = [
   { id: 'grid', icon: LayoutGrid },
-  { id: 'list', icon: List }
-]
+  { id: 'list', icon: List },
+];
 </script>
 
 <template>
@@ -81,12 +88,21 @@ const VIEWS = [
       </div>
 
       <div class="meta-actions">
-        <button v-if="hasActiveFilters" type="button" class="clear-btn" @click="emit('clear')">
+        <button
+          v-if="hasActiveFilters"
+          type="button"
+          class="clear-btn"
+          @click="emit('clear')"
+        >
           <RotateCcw :size="14" aria-hidden="true" />
           <span>{{ clearLabel }}</span>
         </button>
 
-        <div class="view-toggle" role="radiogroup" :aria-label="t('common.view_label')">
+        <div
+          class="view-toggle"
+          role="radiogroup"
+          :aria-label="t('common.view_label')"
+        >
           <button
             v-for="option in VIEWS"
             :key="option.id"
@@ -175,7 +191,9 @@ const VIEWS = [
   background: transparent;
   color: inherit;
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .ref-chip-remove:hover {
@@ -214,7 +232,10 @@ const VIEWS = [
   font-size: var(--text-xs);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .clear-btn:hover {
@@ -243,7 +264,9 @@ const VIEWS = [
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .view-btn:hover {

@@ -1,12 +1,12 @@
 <script setup>
-import { watch } from 'vue'
-import { useScrollLock, onKeyStroke } from '@vueuse/core'
-import { useSettings } from '@/shared/composables/useSettings'
-import { useTheme } from '@/shared/composables/useTheme'
-import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
-import { X, Sun, Moon, Minus, Plus, SquareTerminal } from 'lucide-vue-next'
-import { LANGUAGES } from '@/core/i18n/languages'
+import { watch } from 'vue';
+import { useScrollLock, onKeyStroke } from '@vueuse/core';
+import { useSettings } from '@/shared/composables/useSettings';
+import { useTheme } from '@/shared/composables/useTheme';
+import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
+import { X, Sun, Moon, Minus, Plus, SquareTerminal } from 'lucide-vue-next';
+import { LANGUAGES } from '@/core/i18n/languages';
 
 const {
   isSidebarOpen,
@@ -16,32 +16,34 @@ const {
   areAnimationsEnabled,
   toggleAnimations,
   changeFontSize,
-  fontSizeLevel
-} = useSettings()
+  fontSizeLevel,
+} = useSettings();
 
-const { theme, toggleTheme } = useTheme()
+const { theme, toggleTheme } = useTheme();
 
 // Com a sidebar aberta, a página atrás não rola
-const isLocked = useScrollLock(typeof document !== 'undefined' ? document.body : null)
+const isLocked = useScrollLock(
+  typeof document !== 'undefined' ? document.body : null,
+);
 watch(isSidebarOpen, (open) => {
-  isLocked.value = open
-})
+  isLocked.value = open;
+});
 
 onKeyStroke('Escape', (e) => {
   if (isSidebarOpen.value) {
-    e.preventDefault()
-    closeSidebar()
+    e.preventDefault();
+    closeSidebar();
   }
-})
+});
 
-const { t } = useI18n()
-const year = new Date().getFullYear()
-const router = useRouter()
+const { t } = useI18n();
+const year = new Date().getFullYear();
+const router = useRouter();
 
 const openTerminal = () => {
-  closeSidebar()
-  router.push('/terminal')
-}
+  closeSidebar();
+  router.push('/terminal');
+};
 </script>
 
 <template>
@@ -68,7 +70,9 @@ const openTerminal = () => {
           <div class="sidebar-content">
             <!-- Appearance / Theme -->
             <div class="setting-group">
-              <label class="group-label">{{ t('settings.appearance.label') }}</label>
+              <label class="group-label">{{
+                t('settings.appearance.label')
+              }}</label>
               <button
                 class="theme-toggle-btn"
                 :class="theme"
@@ -79,7 +83,11 @@ const openTerminal = () => {
                   <Moon v-else :size="18" />
                 </div>
                 <span>
-                  {{ theme === 'dark' ? t('settings.appearance.dark') : t('settings.appearance.light') }}
+                  {{
+                    theme === 'dark'
+                      ? t('settings.appearance.dark')
+                      : t('settings.appearance.light')
+                  }}
                 </span>
               </button>
             </div>
@@ -107,10 +115,14 @@ const openTerminal = () => {
 
             <!-- Accessibility -->
             <div class="setting-group">
-              <label class="group-label">{{ t('settings.accessibility.label') }}</label>
+              <label class="group-label">{{
+                t('settings.accessibility.label')
+              }}</label>
 
               <div class="control-row">
-                <span class="control-label">{{ t('settings.accessibility.font_size') }}</span>
+                <span class="control-label">{{
+                  t('settings.accessibility.font_size')
+                }}</span>
                 <div class="stepper">
                   <button
                     :disabled="fontSizeLevel <= -1"
@@ -133,14 +145,20 @@ const openTerminal = () => {
               </div>
 
               <div class="control-row">
-                <span class="control-label">{{ t('settings.accessibility.animations') }}</span>
+                <span class="control-label">{{
+                  t('settings.accessibility.animations')
+                }}</span>
                 <button
                   class="toggle-btn"
                   :class="{ active: areAnimationsEnabled }"
                   :aria-pressed="areAnimationsEnabled"
                   @click="toggleAnimations"
                 >
-                  {{ areAnimationsEnabled ? t('settings.accessibility.on') : t('settings.accessibility.off') }}
+                  {{
+                    areAnimationsEnabled
+                      ? t('settings.accessibility.on')
+                      : t('settings.accessibility.off')
+                  }}
                 </button>
               </div>
             </div>
@@ -149,8 +167,14 @@ const openTerminal = () => {
 
             <!-- Terminal -->
             <div class="setting-group">
-              <label class="group-label">{{ t('settings.terminal.label') }}</label>
-              <button type="button" class="theme-toggle-btn" @click="openTerminal">
+              <label class="group-label">{{
+                t('settings.terminal.label')
+              }}</label>
+              <button
+                type="button"
+                class="theme-toggle-btn"
+                @click="openTerminal"
+              >
                 <div class="theme-icon">
                   <SquareTerminal :size="18" />
                 </div>

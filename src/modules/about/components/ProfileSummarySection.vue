@@ -1,22 +1,28 @@
 <script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { MapPin, GraduationCap, ArrowUpRight, Mail, Cake } from 'lucide-vue-next'
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import {
+  MapPin,
+  GraduationCap,
+  ArrowUpRight,
+  Mail,
+  Cake,
+} from 'lucide-vue-next';
 
-const { t } = useI18n()
+const { t } = useI18n();
 
 // Data de nascimento: 25/05/2008 (Mês 4 no JS Date pois é 0-indexed)
-const birthDate = new Date(2008, 4, 25)
+const birthDate = new Date(2008, 4, 25);
 
 const age = computed(() => {
-  const today = new Date()
-  let years = today.getFullYear() - birthDate.getFullYear()
-  const m = today.getMonth() - birthDate.getMonth()
+  const today = new Date();
+  let years = today.getFullYear() - birthDate.getFullYear();
+  const m = today.getMonth() - birthDate.getMonth();
   if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
-    years--
+    years--;
   }
-  return years
-})
+  return years;
+});
 </script>
 
 <template>
@@ -68,7 +74,11 @@ const age = computed(() => {
   border-radius: var(--radius-lg);
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at top right, var(--primary-subtle), var(--bg-surface-1) 75%);
+  background: radial-gradient(
+    circle at top right,
+    var(--primary-subtle),
+    var(--bg-surface-1) 75%
+  );
 }
 
 .profile-header {

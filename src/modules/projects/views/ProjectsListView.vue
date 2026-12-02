@@ -1,44 +1,72 @@
 <script setup>
-import { vFitTitle } from '@/shared/directives/fitTitle'
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { allProjects } from '@/core/content/projects'
-import { useListingFilters, yearsOf } from '@/shared/composables/useListingFilters'
-import { useRefFilter } from '@/shared/composables/useRefFilter'
-import { useListingView, listingItemStyle } from '@/shared/composables/useListingView'
-import ListingToolbar from '@/shared/components/ui/ListingToolbar.vue'
-import ListingEmpty from '@/shared/components/ui/ListingEmpty.vue'
-import ProjectCard from '../components/ProjectCard.vue'
+import { vFitTitle } from '@/shared/directives/fitTitle';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { allProjects } from '@/core/content/projects';
+import {
+  useListingFilters,
+  yearsOf,
+} from '@/shared/composables/useListingFilters';
+import { useRefFilter } from '@/shared/composables/useRefFilter';
+import {
+  useListingView,
+  listingItemStyle,
+} from '@/shared/composables/useListingView';
+import ListingToolbar from '@/shared/components/ui/ListingToolbar.vue';
+import ListingEmpty from '@/shared/components/ui/ListingEmpty.vue';
+import ProjectCard from '../components/ProjectCard.vue';
 
-const { t, locale } = useI18n()
-const { view } = useListingView()
+const { t, locale } = useI18n();
+const { view } = useListingView();
 
-const projects = computed(() => allProjects(locale.value))
+const projects = computed(() => allProjects(locale.value));
 
-const refFilter = useRefFilter()
+const refFilter = useRefFilter();
 
-const { searchQuery, selected, options, filtered, hasActiveFilters, clearFilters, resultsCount, totalCount } =
-  useListingFilters(projects, {
-    search: (p) => [p.title, p.summary, p.category, ...p.techs],
-    filters: {
-      category: { values: (p) => [p.category] },
-      tech: { values: (p) => p.techs },
-      year: { values: (p) => yearsOf(p.date), order: 'desc' }
-    },
-    predicates: [refFilter.matches]
-  })
+const {
+  searchQuery,
+  selected,
+  options,
+  filtered,
+  hasActiveFilters,
+  clearFilters,
+  resultsCount,
+  totalCount,
+} = useListingFilters(projects, {
+  search: (p) => [p.title, p.summary, p.category, ...p.techs],
+  filters: {
+    category: { values: (p) => [p.category] },
+    tech: { values: (p) => p.techs },
+    year: { values: (p) => yearsOf(p.date), order: 'desc' },
+  },
+  predicates: [refFilter.matches],
+});
 
 const toolbarFilters = computed(() => [
-  { key: 'category', label: t('projects_page.filter_category'), allLabel: t('projects_page.all_categories'), options: options.value.category },
-  { key: 'tech', label: t('projects_page.filter_tech'), allLabel: t('projects_page.all_techs'), options: options.value.tech },
-  { key: 'year', label: t('projects_page.filter_year'), allLabel: t('projects_page.all_years'), options: options.value.year }
-])
+  {
+    key: 'category',
+    label: t('projects_page.filter_category'),
+    allLabel: t('projects_page.all_categories'),
+    options: options.value.category,
+  },
+  {
+    key: 'tech',
+    label: t('projects_page.filter_tech'),
+    allLabel: t('projects_page.all_techs'),
+    options: options.value.tech,
+  },
+  {
+    key: 'year',
+    label: t('projects_page.filter_year'),
+    allLabel: t('projects_page.all_years'),
+    options: options.value.year,
+  },
+]);
 </script>
 
 <template>
   <main class="projects-page">
     <header class="page-header">
-
       <h1 v-fit-title class="page-title">{{ t('projects_page.title') }}</h1>
       <p class="page-subtitle">{{ t('projects_page.subtitle') }}</p>
 
@@ -47,7 +75,12 @@ const toolbarFilters = computed(() => [
         :search-placeholder="t('projects_page.search_placeholder')"
         :filters="toolbarFilters"
         :selected="selected"
-        :count-text="t('projects_page.showing_count', { count: resultsCount, total: totalCount })"
+        :count-text="
+          t('projects_page.showing_count', {
+            count: resultsCount,
+            total: totalCount,
+          })
+        "
         :clear-label="t('projects_page.clear_filters')"
         :has-active-filters="hasActiveFilters"
         :ref-label="refFilter.refLabel.value"
@@ -57,7 +90,11 @@ const toolbarFilters = computed(() => [
       />
     </header>
 
-    <div v-if="filtered.length" class="projects-results" :class="`view-${view}`">
+    <div
+      v-if="filtered.length"
+      class="projects-results"
+      :class="`view-${view}`"
+    >
       <ProjectCard
         v-for="project in filtered"
         :key="project.id"
@@ -89,7 +126,6 @@ const toolbarFilters = computed(() => [
 .page-header {
   margin-bottom: var(--spacing-xl);
 }
-
 
 .page-title {
   font-family: var(--font-heading);

@@ -1,22 +1,23 @@
 <script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useDraggableScroll } from '@/shared/composables/useDraggableScroll'
-import TestimonialCard from './TestimonialCard.vue'
-import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useDraggableScroll } from '@/shared/composables/useDraggableScroll';
+import TestimonialCard from './TestimonialCard.vue';
+import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
-const { t, tm } = useI18n()
-const { containerRef, isDragging, startDrag, stopDrag, moveDrag } = useDraggableScroll()
+const { t, tm } = useI18n();
+const { containerRef, isDragging, startDrag, stopDrag, moveDrag } =
+  useDraggableScroll();
 
-const testimonials = computed(() => tm('testimonials_section.list'))
-const scrollAmount = 400
+const testimonials = computed(() => tm('testimonials_section.list'));
+const scrollAmount = 400;
 
 const scrollLeft = () => {
-  containerRef.value?.scrollBy({ left: -scrollAmount, behavior: 'smooth' })
-}
+  containerRef.value?.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+};
 const scrollRight = () => {
-  containerRef.value?.scrollBy({ left: scrollAmount, behavior: 'smooth' })
-}
+  containerRef.value?.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+};
 </script>
 
 <template>

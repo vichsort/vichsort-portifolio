@@ -1,20 +1,20 @@
 <script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { allPhotos } from '@/core/content/photos'
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { allPhotos } from '@/core/content/photos';
 import {
   Camera,
   Calendar,
   MapPin,
   Sparkles,
   ArrowUpRight,
-  Image as ImageIcon
-} from 'lucide-vue-next'
+  Image as ImageIcon,
+} from 'lucide-vue-next';
 
-const { t, locale } = useI18n()
+const { t, locale } = useI18n();
 
 // As fotos mais recentes do grafo; a grade (bento) usa o formato de cada uma
-const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4))
+const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
 </script>
 
 <template>
@@ -26,7 +26,9 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4))
           <span>{{ t('about_page.s6_gallery.photo_badge') }}</span>
         </span>
         <h2 class="section-title">{{ t('about_page.s6_gallery.title') }}</h2>
-        <p class="section-subtitle">{{ t('about_page.s6_gallery.subtitle') }}</p>
+        <p class="section-subtitle">
+          {{ t('about_page.s6_gallery.subtitle') }}
+        </p>
       </div>
 
       <router-link to="/gallery" class="view-gallery-btn">
@@ -56,7 +58,11 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4))
           />
 
           <!-- Fallback visual quando a foto ainda não tem imagem -->
-          <div v-if="!item.image" class="placeholder-pattern" aria-hidden="true">
+          <div
+            v-if="!item.image"
+            class="placeholder-pattern"
+            aria-hidden="true"
+          >
             <ImageIcon :size="36" class="placeholder-icon" />
             <span class="placeholder-label">{{ item.category }}</span>
           </div>
@@ -67,7 +73,9 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4))
         <!-- Conteúdo Textual Sobreposto -->
         <div class="card-content">
           <div class="card-meta">
-            <span v-if="item.category" class="category-pill">{{ item.category }}</span>
+            <span v-if="item.category" class="category-pill">{{
+              item.category
+            }}</span>
             <span v-if="item.date" class="date-pill">
               <Calendar :size="11" />
               <span>{{ item.date }}</span>
@@ -176,7 +184,10 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4))
   overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-subtle);
-  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .bento-card:hover {
@@ -231,7 +242,11 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4))
   gap: 0.5rem;
   color: var(--text-muted);
   opacity: 0.35;
-  background: radial-gradient(circle at center, var(--primary-subtle), transparent 70%);
+  background: radial-gradient(
+    circle at center,
+    var(--primary-subtle),
+    transparent 70%
+  );
 }
 
 .placeholder-icon {

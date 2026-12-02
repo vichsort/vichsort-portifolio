@@ -1,13 +1,13 @@
 <script setup>
-import { useI18n } from 'vue-i18n'
-import { Languages } from 'lucide-vue-next'
+import { useI18n } from 'vue-i18n';
+import { Languages } from 'lucide-vue-next';
 
 // Idioma em que o texto está sendo mostrado no lugar do idioma ativo (ver useContent().fallback)
 defineProps({
-  lang: { type: String, default: null }
-})
+  lang: { type: String, default: null },
+});
 
-const { t } = useI18n()
+const { t } = useI18n();
 </script>
 
 <template>

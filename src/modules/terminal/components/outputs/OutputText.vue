@@ -2,13 +2,13 @@
 defineProps({
   content: {
     type: [String, Number],
-    default: ''
+    default: '',
   },
   isError: {
     type: Boolean,
-    default: false
-  }
-})
+    default: false,
+  },
+});
 </script>
 
 <template>
@@ -30,4 +30,3 @@ defineProps({
   color: var(--danger);
 }
 </style>
-

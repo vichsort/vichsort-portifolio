@@ -1,9 +1,9 @@
 <script setup>
-import { useI18n } from 'vue-i18n'
-import MacWindow from './MacWindow.vue'
-import GithubReadmeContent from './GithubReadmeContent.vue'
+import { useI18n } from 'vue-i18n';
+import MacWindow from './MacWindow.vue';
+import GithubReadmeContent from './GithubReadmeContent.vue';
 
-const { t } = useI18n()
+const { t } = useI18n();
 </script>
 
 <template>

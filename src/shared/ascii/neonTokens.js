@@ -8,9 +8,9 @@ export const NEON_TOKENS = {
     yellow: '--neon-yellow',
     orange: '--neon-orange',
     magenta: '--neon-magenta',
-    text: '--text-primary'
+    text: '--text-primary',
   },
   numbers: {
-    glow: '--hero-glow'
-  }
-}
+    glow: '--hero-glow',
+  },
+};

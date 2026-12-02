@@ -1,14 +1,14 @@
 <script setup>
-import { computed, ref, useTemplateRef } from 'vue'
-import { useRouter } from 'vue-router'
-import { useI18n } from 'vue-i18n'
-import { useElementSize } from '@vueuse/core'
-import { useContent } from '@/core/content/useContent'
-import { nodeRoute } from '@/core/content/routes'
-import { useNodeMenuHost } from '@/shared/composables/useNodeMenuHost'
-import { GRAPH_TYPES } from '@/core/content/graphData'
-import { forceLayout } from '../core/forceLayout'
-import ChartTooltip from './ChartTooltip.vue'
+import { computed, ref, useTemplateRef } from 'vue';
+import { useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
+import { useElementSize } from '@vueuse/core';
+import { useContent } from '@/core/content/useContent';
+import { nodeRoute } from '@/core/content/routes';
+import { useNodeMenuHost } from '@/shared/composables/useNodeMenuHost';
+import { GRAPH_TYPES } from '@/core/content/graphData';
+import { forceLayout } from '../core/forceLayout';
+import ChartTooltip from './ChartTooltip.vue';
 
 /**
  * Grafo de conhecimento: projetos, pesquisas e as techs que os ligam.
@@ -20,92 +20,122 @@ import ChartTooltip from './ChartTooltip.vue'
  * menu do nó (tech).
  */
 const props = defineProps({
-  graph: { type: Object, required: true }
-})
+  graph: { type: Object, required: true },
+});
 
-const { t } = useI18n()
-const router = useRouter()
-const { node, label } = useContent()
-const { toggle } = useNodeMenuHost()
+const { t } = useI18n();
+const router = useRouter();
+const { node, label } = useContent();
+const { toggle } = useNodeMenuHost();
 
-const container = useTemplateRef('container')
-const { width } = useElementSize(container)
-const narrow = computed(() => width.value < 640)
-const height = computed(() => (narrow.value ? 520 : 600))
+const container = useTemplateRef('container');
+const { width } = useElementSize(container);
+const narrow = computed(() => width.value < 640);
+const height = computed(() => (narrow.value ? 520 : 600));
 
 const radius = (n) => {
-  if (n.type === 'project') return 7
-  if (n.type === 'research') return 6
-  return Math.min(4 + Math.sqrt(n.degree) * 1.6, 11)
-}
+  if (n.type === 'project') return 7;
+  if (n.type === 'research') return 6;
+  return Math.min(4 + Math.sqrt(n.degree) * 1.6, 11);
+};
 
-const nodes = computed(() => props.graph.nodes.map((n) => ({ ...n, radius: radius(n), name: label(n.id) })))
+const nodes = computed(() =>
+  props.graph.nodes.map((n) => ({
+    ...n,
+    radius: radius(n),
+    name: label(n.id),
+  })),
+);
 
 const positions = computed(() =>
-  width.value ? forceLayout(nodes.value, props.graph.edges, { width: width.value, height: height.value, padding: 40 }) : new Map()
-)
+  width.value
+    ? forceLayout(nodes.value, props.graph.edges, {
+        width: width.value,
+        height: height.value,
+        padding: 40,
+      })
+    : new Map(),
+);
 
 const neighbors = computed(() => {
-  const map = new Map(nodes.value.map((n) => [n.id, new Set()]))
+  const map = new Map(nodes.value.map((n) => [n.id, new Set()]));
   for (const { source, target } of props.graph.edges) {
-    map.get(source)?.add(target)
-    map.get(target)?.add(source)
+    map.get(source)?.add(target);
+    map.get(target)?.add(source);
   }
-  return map
-})
+  return map;
+});
 
-const active = ref(null)
-const isLit = (id) => !active.value || id === active.value.id || neighbors.value.get(active.value.id).has(id)
+const active = ref(null);
+const isLit = (id) =>
+  !active.value ||
+  id === active.value.id ||
+  neighbors.value.get(active.value.id).has(id);
 // Em tela estreita não cabem rótulos fixos: só os do nó ativo e dos vizinhos
-const showLabel = (n) => (active.value ? isLit(n.id) : !narrow.value && n.type === 'project')
+const showLabel = (n) =>
+  active.value ? isLit(n.id) : !narrow.value && n.type === 'project';
 
 const placed = computed(() =>
   nodes.value
     .map((n) => ({ ...n, ...positions.value.get(n.id) }))
-    .filter((n) => n.x !== undefined)
-)
+    .filter((n) => n.x !== undefined),
+);
 
 const lines = computed(() =>
   props.graph.edges.map((e) => {
-    const a = positions.value.get(e.source)
-    const b = positions.value.get(e.target)
-    const lit = active.value && (e.source === active.value.id || e.target === active.value.id)
-    return { key: `${e.source}→${e.target}`, x1: a?.x, y1: a?.y, x2: b?.x, y2: b?.y, lit }
-  })
-)
+    const a = positions.value.get(e.source);
+    const b = positions.value.get(e.target);
+    const lit =
+      active.value &&
+      (e.source === active.value.id || e.target === active.value.id);
+    return {
+      key: `${e.source}→${e.target}`,
+      x1: a?.x,
+      y1: a?.y,
+      x2: b?.x,
+      y2: b?.y,
+      lit,
+    };
+  }),
+);
 
 const tip = computed(() => {
-  if (!active.value) return null
-  const p = positions.value.get(active.value.id)
-  return { x: p.x + active.value.radius, y: p.y, flip: p.x > width.value * 0.6 }
-})
+  if (!active.value) return null;
+  const p = positions.value.get(active.value.id);
+  return {
+    x: p.x + active.value.radius,
+    y: p.y,
+    flip: p.x > width.value * 0.6,
+  };
+});
 
 // No toque não há hover: o primeiro toque seleciona (mostra nome e ligações), o segundo abre
-let pointerType = 'mouse'
-let selectedByTouch = null
+let pointerType = 'mouse';
+let selectedByTouch = null;
 
 const setPointer = (event) => {
-  pointerType = event.pointerType
-}
+  pointerType = event.pointerType;
+};
 
 const leave = () => {
-  if (pointerType !== 'touch') active.value = null
-}
+  if (pointerType !== 'touch') active.value = null;
+};
 
 function open(n, event) {
   if (pointerType === 'touch' && selectedByTouch !== n.id) {
-    selectedByTouch = n.id
-    active.value = n
-    return
+    selectedByTouch = n.id;
+    active.value = n;
+    return;
   }
-  selectedByTouch = null
-  const route = nodeRoute(node(n.id))
-  if (route) router.push(route)
-  else toggle(n.id, event.currentTarget)
+  selectedByTouch = null;
+  const route = nodeRoute(node(n.id));
+  if (route) router.push(route);
+  else toggle(n.id, event.currentTarget);
 }
 
 /** Losango com o mesmo "raio" visual de um círculo. */
-const diamond = (r) => `0,${-r * 1.25} ${r * 1.25},0 0,${r * 1.25} ${-r * 1.25},0`
+const diamond = (r) =>
+  `0,${-r * 1.25} ${r * 1.25},0 0,${r * 1.25} ${-r * 1.25},0`;
 </script>
 
 <template>
@@ -114,7 +144,15 @@ const diamond = (r) => `0,${-r * 1.25} ${r * 1.25},0 0,${r * 1.25} ${-r * 1.25},
       <li v-for="type in GRAPH_TYPES" :key="type">
         <svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true">
           <circle v-if="type === 'project'" r="5.5" :class="`fill-${type}`" />
-          <rect v-else-if="type === 'tech'" x="-5" y="-5" width="10" height="10" rx="2" :class="`fill-${type}`" />
+          <rect
+            v-else-if="type === 'tech'"
+            x="-5"
+            y="-5"
+            width="10"
+            height="10"
+            rx="2"
+            :class="`fill-${type}`"
+          />
           <polygon v-else :points="diamond(4.8)" :class="`fill-${type}`" />
         </svg>
         {{ t(`graph.network.legend.${type}`) }}
@@ -161,7 +199,11 @@ const diamond = (r) => `0,${-r * 1.25} ${r * 1.25},0 0,${r * 1.25} ${-r * 1.25},
           @keydown.enter.prevent="open(n, $event)"
         >
           <circle class="hit" :r="Math.max(12, n.radius + 6)" />
-          <circle v-if="n.type === 'project'" :r="n.radius" :class="`mark fill-${n.type}`" />
+          <circle
+            v-if="n.type === 'project'"
+            :r="n.radius"
+            :class="`mark fill-${n.type}`"
+          />
           <rect
             v-else-if="n.type === 'tech'"
             :x="-n.radius"
@@ -171,7 +213,11 @@ const diamond = (r) => `0,${-r * 1.25} ${r * 1.25},0 0,${r * 1.25} ${-r * 1.25},
             rx="2"
             :class="`mark fill-${n.type}`"
           />
-          <polygon v-else :points="diamond(n.radius)" :class="`mark fill-${n.type}`" />
+          <polygon
+            v-else
+            :points="diamond(n.radius)"
+            :class="`mark fill-${n.type}`"
+          />
           <text
             v-if="showLabel(n)"
             class="node-label"
@@ -185,8 +231,12 @@ const diamond = (r) => `0,${-r * 1.25} ${r * 1.25},0 0,${r * 1.25} ${-r * 1.25},
       </svg>
 
       <ChartTooltip v-if="tip" :x="tip.x" :y="tip.y" :flip="tip.flip">
-        <p class="tip-value">{{ t('graph.network.links', neighbors.get(active.id).size) }}</p>
-        <p>{{ active.name }} · {{ t(`graph.network.legend.${active.type}`) }}</p>
+        <p class="tip-value">
+          {{ t('graph.network.links', neighbors.get(active.id).size) }}
+        </p>
+        <p>
+          {{ active.name }} · {{ t(`graph.network.legend.${active.type}`) }}
+        </p>
       </ChartTooltip>
     </div>
   </div>

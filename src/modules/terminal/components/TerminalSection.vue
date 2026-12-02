@@ -1,12 +1,12 @@
 <script setup>
-import { ref } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
-import { useMediaQuery } from '@vueuse/core'
-import TerminalWindow from './TerminalWindow.vue'
-import TerminalMobileDemo from './TerminalMobileDemo.vue'
-import { useTerminal } from '../composables/useTerminal'
-import { navigateWithTransition } from '@/shared/composables/useViewTransition'
+import { ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
+import { useMediaQuery } from '@vueuse/core';
+import TerminalWindow from './TerminalWindow.vue';
+import TerminalMobileDemo from './TerminalMobileDemo.vue';
+import { useTerminal } from '../composables/useTerminal';
+import { navigateWithTransition } from '@/shared/composables/useViewTransition';
 
 /**
  * Seção do terminal no fim da home (âncora #terminal): a mesma sessão da
@@ -15,14 +15,15 @@ import { navigateWithTransition } from '@/shared/composables/useViewTransition'
  * verde abre a página do terminal com a janela crescendo até a tela cheia.
  * No celular, o vídeo de demonstração no lugar da janela (t13).
  */
-const { t } = useI18n()
-const router = useRouter()
-const { reset } = useTerminal()
+const { t } = useI18n();
+const router = useRouter();
+const { reset } = useTerminal();
 
-const collapsed = ref(false)
-const isMobile = useMediaQuery('(max-width: 768px)')
+const collapsed = ref(false);
+const isMobile = useMediaQuery('(max-width: 768px)');
 
-const open = () => navigateWithTransition(router, '/terminal', { waitFor: 'terminal-page' })
+const open = () =>
+  navigateWithTransition(router, '/terminal', { waitFor: 'terminal-page' });
 </script>
 
 <template>
@@ -31,7 +32,9 @@ const open = () => navigateWithTransition(router, '/terminal', { waitFor: 'termi
       <div class="section-introduction">
         <span class="small-label">{{ t('terminal.section.label') }}</span>
         <h2 class="main-title">VSH<span class="highlight">.</span></h2>
-        <p v-if="!isMobile" class="section-hint">{{ t('terminal.section.hint') }}</p>
+        <p v-if="!isMobile" class="section-hint">
+          {{ t('terminal.section.hint') }}
+        </p>
       </div>
 
       <TerminalMobileDemo v-if="isMobile" />
@@ -40,7 +43,9 @@ const open = () => navigateWithTransition(router, '/terminal', { waitFor: 'termi
         <TerminalWindow
           :autofocus="false"
           :close-label="t('terminal.window.end_session')"
-          :minimize-label="t(collapsed ? 'terminal.window.expand' : 'terminal.window.collapse')"
+          :minimize-label="
+            t(collapsed ? 'terminal.window.expand' : 'terminal.window.collapse')
+          "
           :maximize-label="t('terminal.window.open')"
           @close="reset"
           @minimize="collapsed = !collapsed"

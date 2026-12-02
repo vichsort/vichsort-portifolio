@@ -1,12 +1,12 @@
 <script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
-import { useFullscreen, useMediaQuery } from '@vueuse/core'
-import TerminalWindow from '../components/TerminalWindow.vue'
-import TerminalMobileDemo from '../components/TerminalMobileDemo.vue'
-import { useTerminal } from '../composables/useTerminal'
-import { navigateWithTransition } from '@/shared/composables/useViewTransition'
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
+import { useFullscreen, useMediaQuery } from '@vueuse/core';
+import TerminalWindow from '../components/TerminalWindow.vue';
+import TerminalMobileDemo from '../components/TerminalMobileDemo.vue';
+import { useTerminal } from '../composables/useTerminal';
+import { navigateWithTransition } from '@/shared/composables/useViewTransition';
 
 /**
  * /terminal: só a janela, ocupando a tela (rota com meta.bare, sem navbar nem footer).
@@ -15,25 +15,40 @@ import { navigateWithTransition } from '@/shared/composables/useViewTransition'
  * Tema e idioma mudam pelos comandos theme e lang.
  * No celular, o vídeo de demonstração e o caminho de volta ao site (t13).
  */
-const { t } = useI18n()
-const router = useRouter()
-const { reset } = useTerminal()
-const { isFullscreen, toggle: toggleFullscreen } = useFullscreen()
-const isMobile = useMediaQuery('(max-width: 768px)')
+const { t } = useI18n();
+const router = useRouter();
+const { reset } = useTerminal();
+const { isFullscreen, toggle: toggleFullscreen } = useFullscreen();
+const isMobile = useMediaQuery('(max-width: 768px)');
 
 // A janela "encolhe" de volta para o lugar dela na home
-const backToHome = () => navigateWithTransition(router, { path: '/', hash: '#terminal' }, { waitFor: 'terminal', center: true })
+const backToHome = () =>
+  navigateWithTransition(
+    router,
+    { path: '/', hash: '#terminal' },
+    { waitFor: 'terminal', center: true },
+  );
 
 const endSession = () => {
-  reset()
-  backToHome()
-}
+  reset();
+  backToHome();
+};
 
-const maximizeLabel = computed(() => t(isFullscreen.value ? 'terminal.window.exit_fullscreen' : 'terminal.window.fullscreen'))
+const maximizeLabel = computed(() =>
+  t(
+    isFullscreen.value
+      ? 'terminal.window.exit_fullscreen'
+      : 'terminal.window.fullscreen',
+  ),
+);
 </script>
 
 <template>
-  <main id="terminal-page" class="terminal-page" :class="{ 'is-mobile': isMobile }">
+  <main
+    id="terminal-page"
+    class="terminal-page"
+    :class="{ 'is-mobile': isMobile }"
+  >
     <TerminalMobileDemo v-if="isMobile" show-back @back="backToHome" />
     <TerminalWindow
       v-else

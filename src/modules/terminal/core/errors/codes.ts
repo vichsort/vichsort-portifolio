@@ -9,24 +9,25 @@ export const TerminalError = {
   MISSING_ARG: 'missing_arg',
   EXECUTION_FAILED: 'execution_failed',
   SYNTAX_ERROR: 'syntax_error',
-  READ_ONLY: 'read_only'
-} as const
+  READ_ONLY: 'read_only',
+} as const;
 
-export type TerminalErrorCode = (typeof TerminalError)[keyof typeof TerminalError]
+export type TerminalErrorCode =
+  (typeof TerminalError)[keyof typeof TerminalError];
 
 /**
  * Erro esperado de um comando (arquivo inexistente, argumento faltando...).
  * O dispatcher o transforma na mensagem traduzida, com o nome do comando.
  */
 export class CommandError extends Error {
-  code: TerminalErrorCode
-  params: Record<string, unknown>
+  code: TerminalErrorCode;
+  params: Record<string, unknown>;
 
   /** params: os da mensagem ({ path }, { arg }...). */
   constructor(code: TerminalErrorCode, params: Record<string, unknown> = {}) {
-    super(code)
-    this.name = 'CommandError'
-    this.code = code
-    this.params = params
+    super(code);
+    this.name = 'CommandError';
+    this.code = code;
+    this.params = params;
   }
 }

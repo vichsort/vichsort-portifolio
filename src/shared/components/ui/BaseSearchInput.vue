@@ -1,48 +1,50 @@
 <script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { Search, X } from 'lucide-vue-next'
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { Search, X } from 'lucide-vue-next';
 
 const props = defineProps({
   modelValue: {
     type: String,
-    default: ''
+    default: '',
   },
   // Sem placeholder, usa o rótulo da busca no idioma ativo
   placeholder: {
     type: String,
-    default: ''
+    default: '',
   },
   clearable: {
     type: Boolean,
-    default: true
+    default: true,
   },
   disabled: {
     type: Boolean,
-    default: false
-  }
-})
+    default: false,
+  },
+});
 
-const emit = defineEmits(['update:modelValue', 'clear'])
+const emit = defineEmits(['update:modelValue', 'clear']);
 
-const { t } = useI18n()
+const { t } = useI18n();
 
-const hasValue = computed(() => Boolean(props.modelValue && props.modelValue.trim().length > 0))
+const hasValue = computed(() =>
+  Boolean(props.modelValue && props.modelValue.trim().length > 0),
+);
 
 const handleInput = (event) => {
-  emit('update:modelValue', event.target.value)
-}
+  emit('update:modelValue', event.target.value);
+};
 
 const clearInput = () => {
-  emit('update:modelValue', '')
-  emit('clear')
-}
+  emit('update:modelValue', '');
+  emit('clear');
+};
 
 const handleKeydown = (event) => {
   if (event.key === 'Escape' && hasValue.value) {
-    clearInput()
+    clearInput();
   }
-}
+};
 </script>
 
 <template>

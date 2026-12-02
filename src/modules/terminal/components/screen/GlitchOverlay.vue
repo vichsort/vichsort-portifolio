@@ -1,11 +1,11 @@
 <script setup>
-import { useI18n } from 'vue-i18n'
+import { useI18n } from 'vue-i18n';
 
 /**
  * O que aparece durante o `rm -rf /`: linhas de remoção surgindo uma a uma
  * e o kernel panic no fim. Só visual; o tremor da tela fica no TerminalWindow.
  */
-const { t } = useI18n()
+const { t } = useI18n();
 
 const PATHS = [
   '/home/vitor/projects',
@@ -15,16 +15,24 @@ const PATHS = [
   '/usr/bin/vsh',
   '/usr/lib/vue',
   '/var/log/commits',
-  '/boot/vichos'
-]
+  '/boot/vichos',
+];
 </script>
 
 <template>
   <div class="glitch-overlay" aria-hidden="true">
-    <p v-for="(path, i) in PATHS" :key="path" class="line" :style="{ animationDelay: `${i * 180}ms` }">
+    <p
+      v-for="(path, i) in PATHS"
+      :key="path"
+      class="line"
+      :style="{ animationDelay: `${i * 180}ms` }"
+    >
       {{ t('terminal.output.rm.removed', { path }) }}
     </p>
-    <p class="line panic" :style="{ animationDelay: `${PATHS.length * 180 + 200}ms` }">
+    <p
+      class="line panic"
+      :style="{ animationDelay: `${PATHS.length * 180 + 200}ms` }"
+    >
       {{ t('terminal.output.rm.panic') }}
     </p>
   </div>

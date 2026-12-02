@@ -1,5 +1,5 @@
-import cowTemplate from '@/modules/terminal/ascii/cowsay.txt?raw'
-import type { Command } from '../../types.ts'
+import cowTemplate from '@/modules/terminal/ascii/cowsay.txt?raw';
+import type { Command } from '../../types.ts';
 
 /**
  * Quebra o texto em linhas de comprimento máximo com quebra por palavras.
@@ -8,26 +8,26 @@ import type { Command } from '../../types.ts'
  * @param maxLen - Comprimento máximo da linha.
  */
 function wrapText(text: string, maxLen = 40): string[] {
-  const words = text.trim().split(/\s+/)
-  const lines: string[] = []
-  let current = ''
+  const words = text.trim().split(/\s+/);
+  const lines: string[] = [];
+  let current = '';
 
   for (const w of words) {
     if (!current) {
-      current = w
+      current = w;
     } else if ((current + ' ' + w).length <= maxLen) {
-      current += ' ' + w
+      current += ' ' + w;
     } else {
-      lines.push(current)
-      current = w
+      lines.push(current);
+      current = w;
     }
   }
 
   if (current) {
-    lines.push(current)
+    lines.push(current);
   }
 
-  return lines.length ? lines : ['Moo!']
+  return lines.length ? lines : ['Moo!'];
 }
 
 /**
@@ -37,31 +37,33 @@ function wrapText(text: string, maxLen = 40): string[] {
  * @returns Arte ASCII completa com balão formatado.
  */
 export function formatCowsay(message: string): string {
-  const lines = wrapText(message || 'vsh: exploring Vitor\'s engineering portfolio!')
-  const maxLen = Math.max(...lines.map((l) => l.length))
-  const topBorder = ' ' + '_'.repeat(maxLen + 2)
-  const bottomBorder = ' ' + '-'.repeat(maxLen + 2)
+  const lines = wrapText(
+    message || "vsh: exploring Vitor's engineering portfolio!",
+  );
+  const maxLen = Math.max(...lines.map((l) => l.length));
+  const topBorder = ' ' + '_'.repeat(maxLen + 2);
+  const bottomBorder = ' ' + '-'.repeat(maxLen + 2);
 
-  const bubble = []
+  const bubble = [];
 
   if (lines.length === 1) {
-    bubble.push(`< ${lines[0]} >`)
+    bubble.push(`< ${lines[0]} >`);
   } else {
     for (let i = 0; i < lines.length; i++) {
-      const line = lines[i].padEnd(maxLen)
+      const line = lines[i].padEnd(maxLen);
       if (i === 0) {
-        bubble.push(`/ ${line} \\`)
+        bubble.push(`/ ${line} \\`);
       } else if (i === lines.length - 1) {
-        bubble.push(`\\ ${line} /`)
+        bubble.push(`\\ ${line} /`);
       } else {
-        bubble.push(`| ${line} |`)
+        bubble.push(`| ${line} |`);
       }
     }
   }
 
-  const cowBody = (cowTemplate || '').trimEnd()
+  const cowBody = (cowTemplate || '').trimEnd();
 
-  return [topBorder, ...bubble, bottomBorder, cowBody].join('\n')
+  return [topBorder, ...bubble, bottomBorder, cowBody].join('\n');
 }
 
 /** A vaca vem de ascii/cowsay.txt. */
@@ -69,6 +71,6 @@ export const cowsayCommand: Command = {
   name: 'cowsay',
   aliases: ['cow'],
   async execute(args) {
-    return { type: 'text', payload: formatCowsay(args.join(' ')) }
-  }
-}
+    return { type: 'text', payload: formatCowsay(args.join(' ')) };
+  },
+};

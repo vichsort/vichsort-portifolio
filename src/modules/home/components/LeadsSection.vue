@@ -1,39 +1,80 @@
 <script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { ArrowUpRight } from 'lucide-vue-next'
-import { useContent } from '@/core/content/useContent'
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { ArrowUpRight } from 'lucide-vue-next';
+import { useContent } from '@/core/content/useContent';
 
-const { t } = useI18n()
-const { ofType, text } = useContent()
+const { t } = useI18n();
+const { ofType, text } = useContent();
 
-const projects = ofType('project')
-const researches = ofType('research')
+const projects = ofType('project');
+const researches = ofType('research');
 
 // Ano mais antigo entre projetos e pesquisas: date é 'AAAA', 'AAAA-MM' ou [início, fim]
 const firstYear = Math.min(
-  ...[...projects, ...researches].flatMap(({ data }) => [data.date].flat()).map((d) => parseInt(String(d), 10)).filter(Boolean)
-)
-const yearsCoding = Number.isFinite(firstYear) ? new Date().getFullYear() - firstYear : 0
+  ...[...projects, ...researches]
+    .flatMap(({ data }) => [data.date].flat())
+    .map((d) => parseInt(String(d), 10))
+    .filter(Boolean),
+);
+const yearsCoding = Number.isFinite(firstYear)
+  ? new Date().getFullYear() - firstYear
+  : 0;
 
 // Prêmio fica no texto (award); pt e en têm os mesmos campos, e es/it caem no inglês
-const awards = researches.filter(({ id }) => text(id).award).length
+const awards = researches.filter(({ id }) => text(id).award).length;
 
 // Larguras na grade de 10 colunas, pelo número de cards visíveis
-const LAYOUTS = { 4: ['span-7', 'span-3', 'span-5', 'span-5'], 3: ['span-4', 'span-3', 'span-3'], 2: ['span-5', 'span-5'], 1: ['span-10'] }
+const LAYOUTS = {
+  4: ['span-7', 'span-3', 'span-5', 'span-5'],
+  3: ['span-4', 'span-3', 'span-3'],
+  2: ['span-5', 'span-5'],
+  1: ['span-10'],
+};
 
 const STATS = [
-  { id: 'projects', value: projects.length, unit: '', labelKey: 'leads.stats.projects', route: '/projects', glowClass: 'glow-primary' },
-  { id: 'experience', value: yearsCoding, unit: '+', labelKey: 'leads.stats.experience', route: '/overview', glowClass: 'glow-accent' },
-  { id: 'researches', value: awards, unit: '', labelKey: 'leads.stats.researches', route: '/researches', glowClass: 'glow-surface' },
-  { id: 'certs', value: ofType('certification').length, unit: '', labelKey: 'leads.stats.certs', route: '/certifications', glowClass: 'glow-accent' }
-]
+  {
+    id: 'projects',
+    value: projects.length,
+    unit: '',
+    labelKey: 'leads.stats.projects',
+    route: '/projects',
+    glowClass: 'glow-primary',
+  },
+  {
+    id: 'experience',
+    value: yearsCoding,
+    unit: '+',
+    labelKey: 'leads.stats.experience',
+    route: '/overview',
+    glowClass: 'glow-accent',
+  },
+  {
+    id: 'researches',
+    value: awards,
+    unit: '',
+    labelKey: 'leads.stats.researches',
+    route: '/researches',
+    glowClass: 'glow-surface',
+  },
+  {
+    id: 'certs',
+    value: ofType('certification').length,
+    unit: '',
+    labelKey: 'leads.stats.certs',
+    route: '/certifications',
+    glowClass: 'glow-accent',
+  },
+];
 
 // Card com zero fica de fora (sem certificações, por exemplo, não aparece "0 Certificações")
 const statsCards = computed(() => {
-  const visible = STATS.filter((card) => card.value > 0)
-  return visible.map((card, i) => ({ ...card, gridClass: LAYOUTS[visible.length][i] }))
-})
+  const visible = STATS.filter((card) => card.value > 0);
+  return visible.map((card, i) => ({
+    ...card,
+    gridClass: LAYOUTS[visible.length][i],
+  }));
+});
 </script>
 
 <template>
@@ -49,7 +90,8 @@ const statsCards = computed(() => {
         <div class="card-inner">
           <div class="stat-header">
             <span class="stat-value">
-              {{ card.value }}<span v-if="card.unit" class="stat-unit">{{ card.unit }}</span>
+              {{ card.value
+              }}<span v-if="card.unit" class="stat-unit">{{ card.unit }}</span>
             </span>
 
             <span class="arrow-wrapper">
@@ -84,11 +126,21 @@ const statsCards = computed(() => {
   margin: 0 auto;
 }
 
-.span-7 { grid-column: span 7; }
-.span-4 { grid-column: span 4; }
-.span-3 { grid-column: span 3; }
-.span-5 { grid-column: span 5; }
-.span-10 { grid-column: span 10; }
+.span-7 {
+  grid-column: span 7;
+}
+.span-4 {
+  grid-column: span 4;
+}
+.span-3 {
+  grid-column: span 3;
+}
+.span-5 {
+  grid-column: span 5;
+}
+.span-10 {
+  grid-column: span 10;
+}
 
 .stat-card {
   padding: var(--spacing-lg);
@@ -101,11 +153,19 @@ const statsCards = computed(() => {
 }
 
 .glow-primary {
-  background: radial-gradient(circle at top right, var(--primary-subtle), var(--bg-surface-1) 70%);
+  background: radial-gradient(
+    circle at top right,
+    var(--primary-subtle),
+    var(--bg-surface-1) 70%
+  );
 }
 
 .glow-accent {
-  background: radial-gradient(circle at top right, var(--accent-subtle), var(--bg-surface-1) 70%);
+  background: radial-gradient(
+    circle at top right,
+    var(--accent-subtle),
+    var(--bg-surface-1) 70%
+  );
 }
 
 .glow-surface {
@@ -197,7 +257,11 @@ const statsCards = computed(() => {
   right: -20px;
   width: 120px;
   height: 120px;
-  background-image: radial-gradient(circle, var(--border-medium) 1.5px, transparent 2px);
+  background-image: radial-gradient(
+    circle,
+    var(--border-medium) 1.5px,
+    transparent 2px
+  );
   background-size: 12px 12px;
   opacity: 0.4;
   pointer-events: none;

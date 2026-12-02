@@ -10,56 +10,63 @@
  * - enums: valores aceitos por campo
  */
 
-import { LANGS, REQUIRED_LANGS } from '../i18n/languages.js'
-import type { NodeType, TypeDef } from './types.ts'
+import { LANGS, REQUIRED_LANGS } from '../i18n/languages.js';
+import type { NodeType, TypeDef } from './types.ts';
 
-export { LANGS, REQUIRED_LANGS }
+export { LANGS, REQUIRED_LANGS };
 
-const CONCEPT_LINKS: Record<string, NodeType> = { techs: 'tech', topics: 'topic' }
-const CONTENT_LINKS: Record<string, NodeType> = { techs: 'tech', topics: 'topic', roles: 'role' }
+const CONCEPT_LINKS: Record<string, NodeType> = {
+  techs: 'tech',
+  topics: 'topic',
+};
+const CONTENT_LINKS: Record<string, NodeType> = {
+  techs: 'tech',
+  topics: 'topic',
+  roles: 'role',
+};
 
 export const TYPES: Record<NodeType, TypeDef> = {
   tech: {
     folder: 'techs',
     required: ['name'],
-    links: CONCEPT_LINKS
+    links: CONCEPT_LINKS,
   },
   topic: {
     folder: 'topics',
     requiredText: ['name'],
-    links: CONCEPT_LINKS
+    links: CONCEPT_LINKS,
   },
   role: {
     folder: 'roles',
     requiredText: ['name'],
-    links: CONCEPT_LINKS
+    links: CONCEPT_LINKS,
   },
   category: {
     folder: 'categories',
-    requiredText: ['name']
+    requiredText: ['name'],
   },
   group: {
     folder: 'groups',
-    requiredText: ['name']
+    requiredText: ['name'],
   },
   project: {
     folder: 'projects',
     required: ['category', 'date'],
     requiredText: ['title', 'summary'],
     links: CONTENT_LINKS,
-    single: { category: 'category' }
+    single: { category: 'category' },
   },
   certification: {
     folder: 'certifications',
     required: ['issuer', 'date'],
     requiredText: ['name'],
-    links: CONTENT_LINKS
+    links: CONTENT_LINKS,
   },
   research: {
     folder: 'researches',
     required: ['date'],
     requiredText: ['title'],
-    links: CONTENT_LINKS
+    links: CONTENT_LINKS,
   },
   timeline: {
     folder: 'timeline',
@@ -67,7 +74,7 @@ export const TYPES: Record<NodeType, TypeDef> = {
     requiredText: ['title'],
     links: CONTENT_LINKS,
     single: { link: '*' },
-    enums: { kind: ['education', 'work', 'research', 'project'] }
+    enums: { kind: ['education', 'work', 'research', 'project'] },
   },
   photo: {
     folder: 'gallery',
@@ -76,22 +83,29 @@ export const TYPES: Record<NodeType, TypeDef> = {
     links: CONTENT_LINKS,
     single: { link: '*' },
     // Formato na grade do Sobre (bento); a página da galeria usa o tamanho escolhido
-    enums: { format: ['portrait', 'landscape', 'square'] }
+    enums: { format: ['portrait', 'landscape', 'square'] },
   },
   collection: {
     folder: 'collections',
-    required: ['items']
-  }
-}
+    required: ['items'],
+  },
+};
 
 // Origem do conteúdo de um nó (campo `source`, opcional em qualquer tipo).
 // placeholder: texto provisório; auto-generated: gerado por IA a partir do GitHub.
-export const SOURCES: string[] = ['placeholder', 'auto-generated']
+export const SOURCES: string[] = ['placeholder', 'auto-generated'];
 
 export const TYPE_BY_FOLDER: Record<string, NodeType> = Object.fromEntries(
-  Object.entries(TYPES).map(([type, def]) => [def.folder, type as NodeType])
-)
+  Object.entries(TYPES).map(([type, def]) => [def.folder, type as NodeType]),
+);
 
 // Todo campo que, em qualquer tipo, carrega ligações. Usado para acusar
 // ligações em tipos que não as aceitam.
-export const LINK_FIELDS: string[] = ['techs', 'topics', 'roles', 'category', 'link', 'items']
+export const LINK_FIELDS: string[] = [
+  'techs',
+  'topics',
+  'roles',
+  'category',
+  'link',
+  'items',
+];

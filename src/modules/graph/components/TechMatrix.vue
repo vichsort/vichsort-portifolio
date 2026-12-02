@@ -1,10 +1,10 @@
 <script setup>
-import { computed, ref } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useContent } from '@/core/content/useContent'
-import { nodeRoute } from '@/core/content/routes'
-import { useNodeMenuHost } from '@/shared/composables/useNodeMenuHost'
-import { projectSpans, techUsage } from '@/core/content/graphData'
+import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useContent } from '@/core/content/useContent';
+import { nodeRoute } from '@/core/content/routes';
+import { useNodeMenuHost } from '@/shared/composables/useNodeMenuHost';
+import { projectSpans, techUsage } from '@/core/content/graphData';
 
 /**
  * Matriz tech x projeto: linhas são techs (da mais à menos usada), colunas
@@ -12,29 +12,44 @@ import { projectSpans, techUsage } from '@/core/content/graphData'
  * já é a própria versão acessível. Hover e foco destacam linha e coluna, e a
  * leitura aparece acima da matriz.
  */
-const { t } = useI18n()
-const { ofType, linked, node, label } = useContent()
-const { toggle } = useNodeMenuHost()
+const { t } = useI18n();
+const { ofType, linked, node, label } = useContent();
+const { toggle } = useNodeMenuHost();
 
-const queries = { ofType, linked, node }
+const queries = { ofType, linked, node };
 
 const projects = computed(() =>
-  projectSpans(queries).map((p) => ({ id: p.id, name: label(p.id), to: nodeRoute(node(p.id)), techs: new Set(p.techs) }))
-)
+  projectSpans(queries).map((p) => ({
+    id: p.id,
+    name: label(p.id),
+    to: nodeRoute(node(p.id)),
+    techs: new Set(p.techs),
+  })),
+);
 
 const techs = computed(() =>
   [...techUsage(queries)]
-    .sort((a, b) => b.projects.length - a.projects.length || a.id.localeCompare(b.id))
-    .map((tech) => ({ id: tech.id, name: label(tech.id), count: tech.projects.length }))
-)
+    .sort(
+      (a, b) =>
+        b.projects.length - a.projects.length || a.id.localeCompare(b.id),
+    )
+    .map((tech) => ({
+      id: tech.id,
+      name: label(tech.id),
+      count: tech.projects.length,
+    })),
+);
 
-const hover = ref(null)
+const hover = ref(null);
 
 const readout = computed(() => {
-  if (!hover.value) return t('graph.matrix.hint')
-  const { tech, project } = hover.value
-  return t(project.techs.has(tech.id) ? 'graph.matrix.uses' : 'graph.matrix.not_uses', { project: project.name, tech: tech.name })
-})
+  if (!hover.value) return t('graph.matrix.hint');
+  const { tech, project } = hover.value;
+  return t(
+    project.techs.has(tech.id) ? 'graph.matrix.uses' : 'graph.matrix.not_uses',
+    { project: project.name, tech: tech.name },
+  );
+});
 </script>
 
 <template>
@@ -55,14 +70,24 @@ const readout = computed(() => {
               class="col-head"
               :class="{ 'is-active': hover?.project.id === project.id }"
             >
-              <router-link :to="project.to" class="col-link">{{ project.name }}</router-link>
+              <router-link :to="project.to" class="col-link">{{
+                project.name
+              }}</router-link>
             </th>
           </tr>
         </thead>
         <tbody>
-          <tr v-for="tech in techs" :key="tech.id" :class="{ 'is-active': hover?.tech.id === tech.id }">
+          <tr
+            v-for="tech in techs"
+            :key="tech.id"
+            :class="{ 'is-active': hover?.tech.id === tech.id }"
+          >
             <th scope="row" class="row-head">
-              <button type="button" class="row-button" @click="toggle(tech.id, $event.currentTarget)">
+              <button
+                type="button"
+                class="row-button"
+                @click="toggle(tech.id, $event.currentTarget)"
+              >
                 <span class="row-name">{{ tech.name }}</span>
                 <span class="row-count">{{ tech.count }}</span>
               </button>
@@ -76,7 +101,11 @@ const readout = computed(() => {
             >
               <span v-if="project.techs.has(tech.id)" class="mark" />
               <span class="sr-only">
-                {{ project.techs.has(tech.id) ? t('graph.matrix.yes') : t('graph.matrix.no') }}
+                {{
+                  project.techs.has(tech.id)
+                    ? t('graph.matrix.yes')
+                    : t('graph.matrix.no')
+                }}
               </span>
             </td>
           </tr>

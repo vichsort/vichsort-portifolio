@@ -1,19 +1,25 @@
 <script setup>
-import { computed } from 'vue'
-import { Image as ImageIcon } from 'lucide-vue-next'
-import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue'
+import { computed } from 'vue';
+import { Image as ImageIcon } from 'lucide-vue-next';
+import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue';
 
 const props = defineProps({
   photo: { type: Object, required: true },
   // 'md' | 'lg' | 'xl': 3, 2 ou 1 foto por linha
-  size: { type: String, default: 'md' }
-})
+  size: { type: String, default: 'md' },
+});
 
-const meta = computed(() => [props.photo.date, props.photo.location].filter(Boolean).join(' · '))
+const meta = computed(() =>
+  [props.photo.date, props.photo.location].filter(Boolean).join(' · '),
+);
 </script>
 
 <template>
-  <router-link :to="`/gallery/${photo.id}`" class="polaroid" :class="`size-${size}`">
+  <router-link
+    :to="`/gallery/${photo.id}`"
+    class="polaroid"
+    :class="`size-${size}`"
+  >
     <div class="photo-frame">
       <img
         v-if="photo.image"
@@ -50,7 +56,10 @@ const meta = computed(() => [props.photo.date, props.photo.location].filter(Bool
   box-shadow: var(--shadow-card);
   color: inherit;
   text-decoration: none;
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
 }
 
 /* Inclinação leve ao passar o mouse, alternando o lado como fotos soltas numa mesa */

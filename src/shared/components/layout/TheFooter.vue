@@ -1,94 +1,129 @@
 <script setup>
-import { computed, ref } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useClipboard } from '@vueuse/core'
-import { ArrowUp, Check, Copy, Github, Linkedin, Mail, Send, SquareTerminal } from 'lucide-vue-next'
-import { EMAIL, SOCIALS } from '@/core/config/profile'
-import { NAV_ITEMS } from '@/core/config/pages'
-import NeatWordmark from '@/shared/components/ui/NeatWordmark.vue'
-import { useTheme } from '@/shared/composables/useTheme'
-import { useAsciiField } from '@/shared/composables/useAsciiField'
-import { NEON_TOKENS } from '@/shared/ascii/neonTokens'
-import { createFloorLayer } from '@/shared/ascii/layers/floorLayer'
-import { createCometsLayer, createStarsLayer } from '@/shared/ascii/layers/satellitesLayer'
+import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useClipboard } from '@vueuse/core';
+import {
+  ArrowUp,
+  Check,
+  Copy,
+  Github,
+  Linkedin,
+  Mail,
+  Send,
+  SquareTerminal,
+} from 'lucide-vue-next';
+import { EMAIL, SOCIALS } from '@/core/config/profile';
+import { NAV_ITEMS } from '@/core/config/pages';
+import NeatWordmark from '@/shared/components/ui/NeatWordmark.vue';
+import { useTheme } from '@/shared/composables/useTheme';
+import { useAsciiField } from '@/shared/composables/useAsciiField';
+import { NEON_TOKENS } from '@/shared/ascii/neonTokens';
+import { createFloorLayer } from '@/shared/ascii/layers/floorLayer';
+import {
+  createCometsLayer,
+  createStarsLayer,
+} from '@/shared/ascii/layers/satellitesLayer';
 
 // Altura reservada para a estrada; o piso do canvas usa exatamente esse espaço
-const ROAD_HEIGHT = 140
+const ROAD_HEIGHT = 140;
 // Tempo para o cometa do "voltar ao topo" aparecer antes da página começar a rolar
-const LAUNCH_LEAD_MS = 350
+const LAUNCH_LEAD_MS = 350;
 
-const SOCIAL_ICONS = { github: Github, linkedin: Linkedin, telegram: Send }
+const SOCIAL_ICONS = { github: Github, linkedin: Linkedin, telegram: Send };
 
-const { t } = useI18n()
-const { theme } = useTheme()
-const { copy, copied } = useClipboard({ source: EMAIL, copiedDuring: 2000 })
-const year = new Date().getFullYear()
+const { t } = useI18n();
+const { theme } = useTheme();
+const { copy, copied } = useClipboard({ source: EMAIL, copiedDuring: 2000 });
+const year = new Date().getFullYear();
 
 const logoSrc = computed(() => {
   return theme.value === 'light'
     ? '/images/neat-logo-light.png'
-    : '/images/neat-logo-dark.png'
-})
+    : '/images/neat-logo-dark.png';
+});
 
-let comets = null
-const sceneCanvas = ref(null)
+let comets = null;
+const sceneCanvas = ref(null);
 const { motion } = useAsciiField(sceneCanvas, {
   tokens: NEON_TOKENS,
   createLayers: () => {
-    comets = createCometsLayer({ max: 3, chance: 0.05, skyRatio: 0.55 })
+    comets = createCometsLayer({ max: 3, chance: 0.05, skyRatio: 0.55 });
     return [
       createFloorLayer({ depthPx: ROAD_HEIGHT }),
       createStarsLayer({ density: 1 / 320 }),
-      comets
-    ]
-  }
-})
+      comets,
+    ];
+  },
+});
 
-const backToTopButton = ref(null)
+const backToTopButton = ref(null);
 
 function backToTop() {
   if (!motion.value) {
-    window.scrollTo({ top: 0, behavior: 'auto' })
-    return
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    return;
   }
 
   // Dispara um cometa subindo a partir do botão e só então rola a página
-  const scene = sceneCanvas.value?.parentElement
-  const button = backToTopButton.value
+  const scene = sceneCanvas.value?.parentElement;
+  const button = backToTopButton.value;
   if (scene && button) {
-    const sceneRect = scene.getBoundingClientRect()
-    const buttonRect = button.getBoundingClientRect()
-    comets?.launch(buttonRect.left + buttonRect.width / 2 - sceneRect.left, buttonRect.top - sceneRect.top)
+    const sceneRect = scene.getBoundingClientRect();
+    const buttonRect = button.getBoundingClientRect();
+    comets?.launch(
+      buttonRect.left + buttonRect.width / 2 - sceneRect.left,
+      buttonRect.top - sceneRect.top,
+    );
   }
-  setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), LAUNCH_LEAD_MS)
+  setTimeout(
+    () => window.scrollTo({ top: 0, behavior: 'smooth' }),
+    LAUNCH_LEAD_MS,
+  );
 }
 </script>
 
 <template>
   <footer class="site-footer">
     <div class="footer-scene">
-      <canvas ref="sceneCanvas" class="footer-field" aria-hidden="true"></canvas>
+      <canvas
+        ref="sceneCanvas"
+        class="footer-field"
+        aria-hidden="true"
+      ></canvas>
 
       <div class="footer-columns">
         <section class="footer-brand">
-          <img :src="logoSrc" :alt="t('common.logo_alt')" class="footer-logo" data-ascii-safe />
+          <img
+            :src="logoSrc"
+            :alt="t('common.logo_alt')"
+            class="footer-logo"
+            data-ascii-safe
+          />
           <router-link to="/" class="footer-name" data-ascii-safe>
             <NeatWordmark />
           </router-link>
-          <p class="footer-tagline" data-ascii-safe>{{ t('footer.tagline') }}</p>
+          <p class="footer-tagline" data-ascii-safe>
+            {{ t('footer.tagline') }}
+          </p>
         </section>
 
         <nav class="footer-col" :aria-label="t('footer.navigation')">
-          <h2 class="footer-heading" data-ascii-safe>{{ t('footer.navigation') }}</h2>
+          <h2 class="footer-heading" data-ascii-safe>
+            {{ t('footer.navigation') }}
+          </h2>
           <ul class="footer-list">
             <li v-for="item in NAV_ITEMS" :key="item.path" data-ascii-safe>
-              <router-link :to="item.path" class="footer-link">{{ t(item.labelKey) }}</router-link>
+              <router-link :to="item.path" class="footer-link">{{
+                t(item.labelKey)
+              }}</router-link>
             </li>
           </ul>
         </nav>
 
         <section class="footer-col">
-          <h2 class="footer-heading" data-ascii-safe>{{ t('footer.contact') }}</h2>
+          <h2 class="footer-heading" data-ascii-safe>
+            {{ t('footer.contact') }}
+          </h2>
           <ul class="footer-list">
             <li class="footer-email" data-ascii-safe>
               <a :href="`mailto:${EMAIL}`" class="footer-link">
@@ -98,7 +133,9 @@ function backToTop() {
               <button
                 type="button"
                 class="copy-btn"
-                :aria-label="copied ? t('footer.copied') : t('footer.copy_email')"
+                :aria-label="
+                  copied ? t('footer.copied') : t('footer.copy_email')
+                "
                 :title="copied ? t('footer.copied') : t('footer.copy_email')"
                 @click="copy()"
               >
@@ -106,7 +143,12 @@ function backToTop() {
               </button>
             </li>
             <li v-for="social in SOCIALS" :key="social.id" data-ascii-safe>
-              <a :href="social.url" target="_blank" rel="noopener noreferrer" class="footer-link">
+              <a
+                :href="social.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-link"
+              >
                 <component :is="SOCIAL_ICONS[social.id]" :size="15" />
                 <span>{{ social.label }}</span>
                 <span class="external-mark" aria-hidden="true">↗</span>
@@ -114,7 +156,10 @@ function backToTop() {
             </li>
             <!-- n25: o terminal é outra forma de ver o site, não um canal de contato; fica separado -->
             <li class="footer-item-apart" data-ascii-safe>
-              <router-link to="/terminal" class="footer-link footer-link-terminal">
+              <router-link
+                to="/terminal"
+                class="footer-link footer-link-terminal"
+              >
                 <SquareTerminal :size="15" />
                 <span>{{ t('footer.terminal') }}</span>
               </router-link>
@@ -123,12 +168,23 @@ function backToTop() {
         </section>
       </div>
 
-      <div class="footer-road" :style="{ height: `${ROAD_HEIGHT}px` }" aria-hidden="true"></div>
+      <div
+        class="footer-road"
+        :style="{ height: `${ROAD_HEIGHT}px` }"
+        aria-hidden="true"
+      ></div>
     </div>
 
     <div class="footer-bar">
-      <p class="footer-copy">{{ t('footer.rights', { year, brand: 'NEAT' }) }}</p>
-      <button ref="backToTopButton" type="button" class="back-to-top" @click="backToTop">
+      <p class="footer-copy">
+        {{ t('footer.rights', { year, brand: 'NEAT' }) }}
+      </p>
+      <button
+        ref="backToTopButton"
+        type="button"
+        class="back-to-top"
+        @click="backToTop"
+      >
         <span>{{ t('footer.back_to_top') }}</span>
         <ArrowUp :size="15" />
       </button>
@@ -140,7 +196,11 @@ function backToTop() {
 /* Degradê inverso ao do hero: a página começa e termina no roxo */
 .site-footer {
   position: relative;
-  background: linear-gradient(180deg, var(--bg-canvas) 0%, var(--hero-bg-top) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--bg-canvas) 0%,
+    var(--hero-bg-top) 100%
+  );
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -272,7 +332,9 @@ function backToTop() {
   padding: 0.3rem;
   border-radius: var(--radius-sm);
   color: var(--text-muted);
-  transition: color var(--transition-fast), background-color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .copy-btn:hover {
@@ -306,7 +368,10 @@ function backToTop() {
   font-size: var(--text-xs);
   font-weight: 600;
   color: var(--text-secondary);
-  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .back-to-top:hover {

@@ -1,30 +1,37 @@
 <script setup>
-import { vContentLinks } from '@/shared/directives/contentLinks'
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, MapPin, Image as ImageIcon } from 'lucide-vue-next'
-import { allPhotos } from '@/core/content/photos'
-import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue'
+import { vContentLinks } from '@/shared/directives/contentLinks';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Calendar,
+  MapPin,
+  Image as ImageIcon,
+} from 'lucide-vue-next';
+import { allPhotos } from '@/core/content/photos';
+import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue';
 
 const props = defineProps({
-  id: { type: String, required: true }
-})
+  id: { type: String, required: true },
+});
 
-const { t, locale } = useI18n()
+const { t, locale } = useI18n();
 
-const photos = computed(() => allPhotos(locale.value))
-const index = computed(() => photos.value.findIndex((p) => p.id === props.id))
-const photo = computed(() => photos.value[index.value] || null)
+const photos = computed(() => allPhotos(locale.value));
+const index = computed(() => photos.value.findIndex((p) => p.id === props.id));
+const photo = computed(() => photos.value[index.value] || null);
 
 // Anterior e próxima na ordem da galeria (mais recente primeiro), dando a volta nas pontas
 const adjacent = computed(() => {
-  const list = photos.value
-  if (index.value === -1 || list.length < 2) return { prev: null, next: null }
+  const list = photos.value;
+  if (index.value === -1 || list.length < 2) return { prev: null, next: null };
   return {
     prev: list[(index.value - 1 + list.length) % list.length],
-    next: list[(index.value + 1) % list.length]
-  }
-})
+    next: list[(index.value + 1) % list.length],
+  };
+});
 </script>
 
 <template>
@@ -38,7 +45,12 @@ const adjacent = computed(() => {
       <article v-if="photo" class="photo-article">
         <figure class="detail-polaroid">
           <div class="photo-frame" :class="{ empty: !photo.image }">
-            <img v-if="photo.image" :src="photo.image" :alt="photo.title" class="photo-img" />
+            <img
+              v-if="photo.image"
+              :src="photo.image"
+              :alt="photo.title"
+              class="photo-img"
+            />
             <div v-else class="photo-placeholder" aria-hidden="true">
               <ImageIcon :size="56" />
               <span v-if="photo.category">{{ photo.category }}</span>
@@ -60,33 +72,56 @@ const adjacent = computed(() => {
               </span>
             </div>
 
-            <p v-if="photo.caption" class="photo-caption">{{ photo.caption }}</p>
+            <p v-if="photo.caption" class="photo-caption">
+              {{ photo.caption }}
+            </p>
           </figcaption>
         </figure>
 
-        <section v-if="photo.html" v-content-links class="markdown-content" v-html="photo.html"></section>
+        <section
+          v-if="photo.html"
+          v-content-links
+          class="markdown-content"
+          v-html="photo.html"
+        ></section>
 
         <footer v-if="photo.tags.length || photo.related" class="photo-links">
           <div v-if="photo.tags.length" class="tags-row">
-            <span v-for="tag in photo.tags" :key="tag" class="badge">{{ tag }}</span>
+            <span v-for="tag in photo.tags" :key="tag" class="badge">{{
+              tag
+            }}</span>
           </div>
 
-          <router-link v-if="photo.related" :to="photo.related.to" class="related-link surface-card interactive">
+          <router-link
+            v-if="photo.related"
+            :to="photo.related.to"
+            class="related-link surface-card interactive"
+          >
             <span class="related-label">{{ t('gallery_page.related') }}</span>
             <span class="related-title">{{ photo.related.title }}</span>
             <ArrowUpRight :size="18" class="related-icon" />
           </router-link>
         </footer>
 
-        <nav v-if="adjacent.prev" class="photo-pagination" :aria-label="t('gallery_page.title')">
-          <router-link :to="`/gallery/${adjacent.prev.id}`" class="pagination-card surface-card interactive">
+        <nav
+          v-if="adjacent.prev"
+          class="photo-pagination"
+          :aria-label="t('gallery_page.title')"
+        >
+          <router-link
+            :to="`/gallery/${adjacent.prev.id}`"
+            class="pagination-card surface-card interactive"
+          >
             <span class="pagination-label">
               <ArrowLeft :size="14" />
               {{ t('gallery_page.prev') }}
             </span>
             <span class="pagination-title">{{ adjacent.prev.title }}</span>
           </router-link>
-          <router-link :to="`/gallery/${adjacent.next.id}`" class="pagination-card next surface-card interactive">
+          <router-link
+            :to="`/gallery/${adjacent.next.id}`"
+            class="pagination-card next surface-card interactive"
+          >
             <span class="pagination-label">
               {{ t('gallery_page.next') }}
               <ArrowRight :size="14" />
@@ -98,7 +133,9 @@ const adjacent = computed(() => {
 
       <div v-else class="not-found-state surface-card">
         <h2>{{ t('gallery_page.not_found') }}</h2>
-        <router-link to="/gallery" class="back-link">{{ t('gallery_page.back_to_gallery') }}</router-link>
+        <router-link to="/gallery" class="back-link">{{
+          t('gallery_page.back_to_gallery')
+        }}</router-link>
       </div>
     </div>
   </main>

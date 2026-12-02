@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed } from 'vue';
 
 /**
  * Markdown no terminal (cat *.md), no estilo do glow: renderizado e legível,
@@ -12,17 +12,22 @@ const props = defineProps({
   // Já renderizado pelo useTerminal (renderMarkdownOutputs)
   html: {
     type: String,
-    default: ''
+    default: '',
   },
   filename: {
     type: String,
-    default: ''
-  }
-})
+    default: '',
+  },
+});
 
-const EXTERNAL_LINK = /<a href="(https?:\/\/[^"]+)"/g
+const EXTERNAL_LINK = /<a href="(https?:\/\/[^"]+)"/g;
 
-const renderedHtml = computed(() => props.html.replace(EXTERNAL_LINK, '<a href="$1" target="_blank" rel="noopener noreferrer"'))
+const renderedHtml = computed(() =>
+  props.html.replace(
+    EXTERNAL_LINK,
+    '<a href="$1" target="_blank" rel="noopener noreferrer"',
+  ),
+);
 </script>
 
 <template>

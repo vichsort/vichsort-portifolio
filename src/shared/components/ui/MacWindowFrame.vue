@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref } from 'vue';
 
 /**
  * Moldura de janela do macOS: barra de título com os três botões e o conteúdo
@@ -15,16 +15,16 @@ defineProps({
   minimizeLabel: { type: String, required: true },
   maximizeLabel: { type: String, required: true },
   // aria-pressed do botão verde, quando ele alterna um estado (ex.: maximizado)
-  maximizePressed: { type: Boolean, default: undefined }
-})
+  maximizePressed: { type: Boolean, default: undefined },
+});
 
-const emit = defineEmits(['close', 'minimize', 'maximize', 'titlebar-click'])
+const emit = defineEmits(['close', 'minimize', 'maximize', 'titlebar-click']);
 
-const maximizeButton = ref(null)
+const maximizeButton = ref(null);
 
 defineExpose({
-  focusMaximize: () => maximizeButton.value?.focus()
-})
+  focusMaximize: () => maximizeButton.value?.focus(),
+});
 </script>
 
 <template>
@@ -77,7 +77,9 @@ defineExpose({
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-surface-1);
   width: 100%;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .mac-titlebar {
@@ -107,7 +109,9 @@ defineExpose({
   border-radius: 50%;
   display: inline-block;
   cursor: pointer;
-  transition: transform var(--transition-fast), filter var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    filter var(--transition-fast);
 }
 
 .control-dot:hover {

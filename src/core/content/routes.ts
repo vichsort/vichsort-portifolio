@@ -7,30 +7,32 @@
  *
  * JavaScript puro, sem depender do grafo carregado: recebe o nó já resolvido.
  */
-import type { NodeType } from './types.ts'
+import type { NodeType } from './types.ts';
 
 const ROUTES: Partial<Record<NodeType, (id: string) => string>> = {
   project: (id) => `/projects/${id}`,
   photo: (id) => `/gallery/${id}`,
   research: (id) => `/researches#${id}`,
   certification: (id) => `/certifications#${id}`,
-  timeline: (id) => `/overview#${id}`
-}
+  timeline: (id) => `/overview#${id}`,
+};
 
 /** Listagens que aceitam o filtro ?ref=<id> (ver shared/composables/useRefFilter.js). */
 const LISTINGS: Partial<Record<NodeType, string>> = {
   project: '/projects',
   research: '/researches',
-  certification: '/certifications'
-}
+  certification: '/certifications',
+};
 
 /**
  * Caminho da página do nó, ou null se o tipo não tem página.
  *
  */
-export function nodeRoute(node: { id: string; type: NodeType } | null | undefined): string | null {
-  const route = node ? ROUTES[node.type] : undefined
-  return node && route ? route(node.id) : null
+export function nodeRoute(
+  node: { id: string; type: NodeType } | null | undefined,
+): string | null {
+  const route = node ? ROUTES[node.type] : undefined;
+  return node && route ? route(node.id) : null;
 }
 
 /**
@@ -39,6 +41,6 @@ export function nodeRoute(node: { id: string; type: NodeType } | null | undefine
  *
  */
 export function listingRoute(type: NodeType, refId: string): string | null {
-  const path = LISTINGS[type]
-  return path ? `${path}?ref=${encodeURIComponent(refId)}` : null
+  const path = LISTINGS[type];
+  return path ? `${path}?ref=${encodeURIComponent(refId)}` : null;
 }

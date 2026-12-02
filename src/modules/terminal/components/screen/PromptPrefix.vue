@@ -5,8 +5,8 @@
 defineProps({
   user: { type: String, required: true },
   host: { type: String, required: true },
-  cwd: { type: String, required: true }
-})
+  cwd: { type: String, required: true },
+});
 </script>
 
 <template>

@@ -1,41 +1,47 @@
 <script setup>
-import { vFitTitle } from '@/shared/directives/fitTitle'
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useLocalStorage } from '@vueuse/core'
-import { Grid3x3, Grid2x2, RectangleHorizontal } from 'lucide-vue-next'
-import { allPhotos } from '@/core/content/photos'
-import GalleryCard from '../components/GalleryCard.vue'
+import { vFitTitle } from '@/shared/directives/fitTitle';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useLocalStorage } from '@vueuse/core';
+import { Grid3x3, Grid2x2, RectangleHorizontal } from 'lucide-vue-next';
+import { allPhotos } from '@/core/content/photos';
+import GalleryCard from '../components/GalleryCard.vue';
 
-const { t, locale } = useI18n()
+const { t, locale } = useI18n();
 
 // Tamanho → fotos por linha: médio 3, grande 2, extra grande 1
 const SIZES = [
   { id: 'md', icon: Grid3x3 },
   { id: 'lg', icon: Grid2x2 },
-  { id: 'xl', icon: RectangleHorizontal }
-]
+  { id: 'xl', icon: RectangleHorizontal },
+];
 
-const storedSize = useLocalStorage('gallery-size', 'md')
+const storedSize = useLocalStorage('gallery-size', 'md');
 const size = computed({
-  get: () => (SIZES.some((s) => s.id === storedSize.value) ? storedSize.value : 'md'),
-  set: (value) => (storedSize.value = value)
-})
+  get: () =>
+    SIZES.some((s) => s.id === storedSize.value) ? storedSize.value : 'md',
+  set: (value) => (storedSize.value = value),
+});
 
-const photos = computed(() => allPhotos(locale.value))
+const photos = computed(() => allPhotos(locale.value));
 </script>
 
 <template>
   <main class="gallery-page">
     <header class="page-header">
-
       <h1 v-fit-title class="page-title">{{ t('gallery_page.title') }}</h1>
       <p class="page-subtitle">{{ t('gallery_page.subtitle') }}</p>
 
       <div class="toolbar">
-        <span class="count">{{ t('gallery_page.count', { count: photos.length }) }}</span>
+        <span class="count">{{
+          t('gallery_page.count', { count: photos.length })
+        }}</span>
 
-        <div class="size-toggle" role="radiogroup" :aria-label="t('gallery_page.size_label')">
+        <div
+          class="size-toggle"
+          role="radiogroup"
+          :aria-label="t('gallery_page.size_label')"
+        >
           <button
             v-for="option in SIZES"
             :key="option.id"
@@ -48,14 +54,21 @@ const photos = computed(() => allPhotos(locale.value))
             @click="size = option.id"
           >
             <component :is="option.icon" :size="16" aria-hidden="true" />
-            <span class="size-label">{{ t(`gallery_page.sizes.${option.id}`) }}</span>
+            <span class="size-label">{{
+              t(`gallery_page.sizes.${option.id}`)
+            }}</span>
           </button>
         </div>
       </div>
     </header>
 
     <div v-if="photos.length" class="gallery-grid" :class="`size-${size}`">
-      <GalleryCard v-for="photo in photos" :key="photo.id" :photo="photo" :size="size" />
+      <GalleryCard
+        v-for="photo in photos"
+        :key="photo.id"
+        :photo="photo"
+        :size="size"
+      />
     </div>
 
     <p v-else class="empty-state surface-card">{{ t('gallery_page.empty') }}</p>
@@ -73,7 +86,6 @@ const photos = computed(() => allPhotos(locale.value))
 .page-header {
   margin-bottom: var(--spacing-xl);
 }
-
 
 .page-title {
   font-family: var(--font-heading);
@@ -125,7 +137,9 @@ const photos = computed(() => allPhotos(locale.value))
   font-size: var(--text-xs);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .size-btn:hover {

@@ -1,5 +1,5 @@
-import { useI18n } from 'vue-i18n'
-import { content } from './index.ts'
+import { useI18n } from 'vue-i18n';
+import { content } from './index.ts';
 
 /**
  * Acesso ao grafo de conteúdo no idioma ativo.
@@ -8,8 +8,8 @@ import { content } from './index.ts'
  * usadas dentro de computed ou do template.
  */
 export function useContent() {
-  const { locale } = useI18n()
-  const lang = () => locale.value
+  const { locale } = useI18n();
+  const lang = () => locale.value;
 
   return {
     node: content.node,
@@ -25,7 +25,8 @@ export function useContent() {
     fallback: (id: string) => content.fallback(id, lang()),
     label: (id: string) => content.label(id, lang()),
     html: (id: string) => content.html(id, lang()),
-    backlinks: (id: string, options: { includeCollections?: boolean } = {}) => content.backlinks(id, { lang: lang(), ...options }),
-    outlinks: (id: string) => content.outlinks(id, { lang: lang() })
-  }
+    backlinks: (id: string, options: { includeCollections?: boolean } = {}) =>
+      content.backlinks(id, { lang: lang(), ...options }),
+    outlinks: (id: string) => content.outlinks(id, { lang: lang() }),
+  };
 }

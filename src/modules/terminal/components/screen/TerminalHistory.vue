@@ -1,25 +1,21 @@
 <script setup>
-import OutputText from '../outputs/OutputText.vue'
-import OutputMarkdown from '../outputs/OutputMarkdown.vue'
-import OutputBanner from '../outputs/OutputBanner.vue'
-import OutputNeofetch from '../outputs/OutputNeofetch.vue'
-import PromptPrefix from './PromptPrefix.vue'
+import OutputText from '../outputs/OutputText.vue';
+import OutputMarkdown from '../outputs/OutputMarkdown.vue';
+import OutputBanner from '../outputs/OutputBanner.vue';
+import OutputNeofetch from '../outputs/OutputNeofetch.vue';
+import PromptPrefix from './PromptPrefix.vue';
 
 defineProps({
   history: {
     type: Array,
-    default: () => []
-  }
-})
+    default: () => [],
+  },
+});
 </script>
 
 <template>
   <div class="terminal-history" aria-live="polite">
-    <div
-      v-for="entry in history"
-      :key="entry.id"
-      class="history-entry"
-    >
+    <div v-for="entry in history" :key="entry.id" class="history-entry">
       <div v-if="entry.command !== null" class="history-command-line">
         <PromptPrefix :user="entry.user" :host="entry.host" :cwd="entry.cwd" />
         <span class="history-command-text">{{ entry.command }}</span>
@@ -87,4 +83,3 @@ defineProps({
   overflow-x: auto;
 }
 </style>
-

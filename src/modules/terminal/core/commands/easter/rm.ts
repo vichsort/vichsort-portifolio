@@ -1,9 +1,9 @@
-import { TerminalError, CommandError } from '../../errors/codes.ts'
-import type { Command } from '../../types.ts'
+import { TerminalError, CommandError } from '../../errors/codes.ts';
+import type { Command } from '../../types.ts';
 
-const GLITCH_MS = 2200
+const GLITCH_MS = 2200;
 
-const isRoot = (path: string) => path === '/' || path === '/*'
+const isRoot = (path: string) => path === '/' || path === '/*';
 
 /**
  * O VFS é só leitura: qualquer remoção falha. A exceção é o clássico
@@ -13,17 +13,19 @@ const isRoot = (path: string) => path === '/' || path === '/*'
 export const rmCommand: Command = {
   name: 'rm',
   async execute(args, flags, { spawn, restart, t, globalState }) {
-    if (!args.length) throw new CommandError(TerminalError.MISSING_ARG, { arg: 'file' })
+    if (!args.length)
+      throw new CommandError(TerminalError.MISSING_ARG, { arg: 'file' });
 
-    const recursive = flags.r || flags.R || flags.recursive
-    const force = flags.f || flags.force
+    const recursive = flags.r || flags.R || flags.recursive;
+    const force = flags.f || flags.force;
 
     if (recursive && force && args.some(isRoot)) {
-      if (globalState.motionAllowed?.value) await spawn('glitch', { duration: GLITCH_MS })
-      restart()
-      return { type: 'text', payload: t('terminal.output.rm.restored') }
+      if (globalState.motionAllowed?.value)
+        await spawn('glitch', { duration: GLITCH_MS });
+      restart();
+      return { type: 'text', payload: t('terminal.output.rm.restored') };
     }
 
-    throw new CommandError(TerminalError.READ_ONLY, { path: args[0] })
-  }
-}
+    throw new CommandError(TerminalError.READ_ONLY, { path: args[0] });
+  },
+};

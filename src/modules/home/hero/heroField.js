@@ -1,5 +1,9 @@
-import { createFloorLayer } from '@/shared/ascii/layers/floorLayer'
-import { createCometsLayer, createStarsLayer, createWanderersLayer } from '@/shared/ascii/layers/satellitesLayer'
+import { createFloorLayer } from '@/shared/ascii/layers/floorLayer';
+import {
+  createCometsLayer,
+  createStarsLayer,
+  createWanderersLayer,
+} from '@/shared/ascii/layers/satellitesLayer';
 
 /**
  * Camadas do fundo do hero, do fundo para a frente.
@@ -10,6 +14,6 @@ export function createHeroLayers() {
     createFloorLayer(),
     createStarsLayer(),
     createWanderersLayer(),
-    createCometsLayer()
-  ]
+    createCometsLayer(),
+  ];
 }

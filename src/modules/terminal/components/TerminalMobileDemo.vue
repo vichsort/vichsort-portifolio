@@ -1,8 +1,8 @@
 <script setup>
-import { computed, onMounted, ref, useTemplateRef } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useSettings } from '@/shared/composables/useSettings'
-import { Link, Share2, ArrowLeft, Check } from 'lucide-vue-next'
+import { computed, onMounted, ref, useTemplateRef } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useSettings } from '@/shared/composables/useSettings';
+import { Link, Share2, ArrowLeft, Check } from 'lucide-vue-next';
 
 /**
  * O terminal no celular (≤ 768px, t13): no lugar do shell, que pede teclado
@@ -14,44 +14,46 @@ import { Link, Share2, ArrowLeft, Check } from 'lucide-vue-next'
  */
 const props = defineProps({
   // Na página /terminal (sem navbar) aparece o "Voltar ao site"
-  showBack: { type: Boolean, default: false }
-})
+  showBack: { type: Boolean, default: false },
+});
 
-const emit = defineEmits(['back'])
+const emit = defineEmits(['back']);
 
-const { t } = useI18n()
-const { isMotionAllowed } = useSettings()
+const { t } = useI18n();
+const { isMotionAllowed } = useSettings();
 
-const base = import.meta.env.BASE_URL
-const canShare = typeof navigator !== 'undefined' && !!navigator.share
-const copied = ref(false)
+const base = import.meta.env.BASE_URL;
+const canShare = typeof navigator !== 'undefined' && !!navigator.share;
+const copied = ref(false);
 
 // O Vue põe o muted como propriedade, não como atributo: alguns navegadores móveis
 // só deixam o autoplay rodar com o vídeo mudo de fato, então garante e dá o play
-const video = useTemplateRef('video')
+const video = useTemplateRef('video');
 onMounted(() => {
-  if (!video.value) return
-  video.value.muted = true
-  if (isMotionAllowed.value) video.value.play().catch(() => {})
-})
+  if (!video.value) return;
+  video.value.muted = true;
+  if (isMotionAllowed.value) video.value.play().catch(() => {});
+});
 
-const terminalUrl = computed(() => new URL(`${base}terminal`, window.location.origin).href)
+const terminalUrl = computed(
+  () => new URL(`${base}terminal`, window.location.origin).href,
+);
 // O endereço aparece no texto: mesmo sem copiar, dá para ler e digitar no computador
-const shownUrl = computed(() => terminalUrl.value.replace(/^https?:\/\//, ''))
+const shownUrl = computed(() => terminalUrl.value.replace(/^https?:\/\//, ''));
 
 async function share() {
   if (canShare) {
     try {
-      await navigator.share({ title: 'VSH', url: terminalUrl.value })
+      await navigator.share({ title: 'VSH', url: terminalUrl.value });
     } catch {
       // Cancelado pelo usuário: nada a fazer
     }
-    return
+    return;
   }
   try {
-    await navigator.clipboard.writeText(terminalUrl.value)
-    copied.value = true
-    setTimeout(() => (copied.value = false), 2000)
+    await navigator.clipboard.writeText(terminalUrl.value);
+    copied.value = true;
+    setTimeout(() => (copied.value = false), 2000);
   } catch {
     // Sem permissão de área de transferência: o endereço continua visível no texto
   }
@@ -86,9 +88,22 @@ async function share() {
         <Check v-if="copied" :size="16" />
         <Share2 v-else-if="canShare" :size="16" />
         <Link v-else :size="16" />
-        <span>{{ t(copied ? 'terminal.mobile.copied' : canShare ? 'terminal.mobile.share' : 'terminal.mobile.copy') }}</span>
+        <span>{{
+          t(
+            copied
+              ? 'terminal.mobile.copied'
+              : canShare
+                ? 'terminal.mobile.share'
+                : 'terminal.mobile.copy',
+          )
+        }}</span>
       </button>
-      <button v-if="props.showBack" type="button" class="action-secondary" @click="emit('back')">
+      <button
+        v-if="props.showBack"
+        type="button"
+        class="action-secondary"
+        @click="emit('back')"
+      >
         <ArrowLeft :size="16" />
         <span>{{ t('terminal.mobile.back') }}</span>
       </button>

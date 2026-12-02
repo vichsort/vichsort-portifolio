@@ -1,83 +1,91 @@
 <script setup>
-import { ref, watch, nextTick } from 'vue'
-import TerminalHistory from './TerminalHistory.vue'
-import TerminalPrompt from './TerminalPrompt.vue'
-import OutputBanner from '../outputs/OutputBanner.vue'
+import { ref, watch, nextTick } from 'vue';
+import TerminalHistory from './TerminalHistory.vue';
+import TerminalPrompt from './TerminalPrompt.vue';
+import OutputBanner from '../outputs/OutputBanner.vue';
 
 const props = defineProps({
   history: {
     type: Array,
-    default: () => []
+    default: () => [],
   },
   cwd: {
     type: String,
-    required: true
+    required: true,
   },
   user: {
     type: String,
-    required: true
+    required: true,
   },
   host: {
     type: String,
-    required: true
+    required: true,
   },
   modelValue: {
     type: String,
-    default: ''
+    default: '',
   },
   disabled: {
     type: Boolean,
-    default: false
+    default: false,
   },
   welcomeMessage: {
     type: String,
-    default: ''
+    default: '',
   },
   // Banner ASCII do topo (sorteado pela sessão)
   banner: {
     type: String,
-    default: ''
+    default: '',
   },
   // Foca o prompt ao montar; desligado na janela da home, para não rolar a página até ela
   autofocus: {
     type: Boolean,
-    default: true
-  }
-})
+    default: true,
+  },
+});
 
-const emit = defineEmits(['submit', 'update:modelValue', 'history-prev', 'history-next', 'complete', 'interrupt', 'clear-screen'])
+const emit = defineEmits([
+  'submit',
+  'update:modelValue',
+  'history-prev',
+  'history-next',
+  'complete',
+  'interrupt',
+  'clear-screen',
+]);
 
-const screenRef = ref(null)
-const promptRef = ref(null)
+const screenRef = ref(null);
+const promptRef = ref(null);
 
 const scrollToBottom = () => {
   nextTick(() => {
     if (screenRef.value) {
-      screenRef.value.scrollTop = screenRef.value.scrollHeight
+      screenRef.value.scrollTop = screenRef.value.scrollHeight;
     }
-  })
-}
+  });
+};
 
 const handleScreenClick = () => {
   // Clicar para selecionar texto não pode devolver o foco ao prompt
-  const selection = window.getSelection()
+  const selection = window.getSelection();
   if (selection && selection.toString().length > 0) {
-    return
+    return;
   }
-  promptRef.value?.focus()
-}
+  promptRef.value?.focus();
+};
 
 watch(
   () => props.history.length,
   () => {
-    scrollToBottom()
-  }
-)
+    scrollToBottom();
+  },
+);
 
 defineExpose({
   focus: () => promptRef.value?.focus(),
-  scrollToBottom
-})
+  scrollToBottom,
+});
 </script>
 
 <template>
@@ -142,4 +150,3 @@ defineExpose({
   line-height: 1.6;
 }
 </style>
-

@@ -1,49 +1,65 @@
 <script setup>
-import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue'
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { BookOpen, Award, Calendar, ExternalLink, Building2, Users } from 'lucide-vue-next'
+import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import {
+  BookOpen,
+  Award,
+  Calendar,
+  ExternalLink,
+  Building2,
+  Users,
+} from 'lucide-vue-next';
 
 const props = defineProps({
   research: {
     type: Object,
-    required: true
+    required: true,
   },
   // Na grade (duas colunas): menos espaço e resumo encurtado
   compact: {
     type: Boolean,
-    default: false
-  }
-})
+    default: false,
+  },
+});
 
-const emit = defineEmits(['selectTag', 'selectCategory'])
+const emit = defineEmits(['selectTag', 'selectCategory']);
 
-const { t } = useI18n()
+const { t } = useI18n();
 
-const resolve = (val) => (val === undefined || val === null ? '' : String(val).trim())
+const resolve = (val) =>
+  val === undefined || val === null ? '' : String(val).trim();
 
-const title = computed(() => resolve(props.research.title))
-const category = computed(() => resolve(props.research.category))
-const award = computed(() => resolve(props.research.award))
-const year = computed(() => resolve(props.research.year || props.research.date))
-const description = computed(() => resolve(props.research.description))
-const institution = computed(() => resolve(props.research.institution))
-const authors = computed(() => resolve(props.research.authors))
-const paperUrl = computed(() => resolve(props.research.paper_url))
+const title = computed(() => resolve(props.research.title));
+const category = computed(() => resolve(props.research.category));
+const award = computed(() => resolve(props.research.award));
+const year = computed(() =>
+  resolve(props.research.year || props.research.date),
+);
+const description = computed(() => resolve(props.research.description));
+const institution = computed(() => resolve(props.research.institution));
+const authors = computed(() => resolve(props.research.authors));
+const paperUrl = computed(() => resolve(props.research.paper_url));
 const tags = computed(() => {
-  const raw = props.research.tags
+  const raw = props.research.tags;
   if (Array.isArray(raw)) {
-    return raw.map((t) => resolve(t)).filter(Boolean)
+    return raw.map((t) => resolve(t)).filter(Boolean);
   }
   if (typeof raw === 'string' && raw.trim().length > 0) {
-    return raw.split(',').map((t) => t.trim()).filter(Boolean)
+    return raw
+      .split(',')
+      .map((t) => t.trim())
+      .filter(Boolean);
   }
-  return []
-})
+  return [];
+});
 </script>
 
 <template>
-  <article class="research-card surface-card interactive" :class="{ 'is-compact': compact }">
+  <article
+    class="research-card surface-card interactive"
+    :class="{ 'is-compact': compact }"
+  >
     <div class="card-header">
       <div class="meta-row">
         <button
@@ -72,11 +88,19 @@ const tags = computed(() => {
     <UntranslatedNote :lang="research.fallback" />
 
     <div v-if="institution || authors" class="institutional-meta">
-      <span v-if="institution" class="meta-item" :title="t('researches_page.institution_label')">
+      <span
+        v-if="institution"
+        class="meta-item"
+        :title="t('researches_page.institution_label')"
+      >
         <Building2 :size="13" class="meta-icon" />
         <span>{{ institution }}</span>
       </span>
-      <span v-if="authors" class="meta-item" :title="t('researches_page.authors_label')">
+      <span
+        v-if="authors"
+        class="meta-item"
+        :title="t('researches_page.authors_label')"
+      >
         <Users :size="13" class="meta-icon" />
         <span>{{ authors }}</span>
       </span>
@@ -118,7 +142,10 @@ const tags = computed(() => {
   flex-direction: column;
   gap: var(--spacing-md);
   border-radius: var(--radius-lg);
-  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .research-card:hover {
@@ -147,7 +174,9 @@ const tags = computed(() => {
   border: 1px solid var(--primary-border);
   color: var(--primary);
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .category-badge:hover {

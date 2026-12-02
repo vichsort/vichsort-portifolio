@@ -1,8 +1,8 @@
-import { computed } from 'vue'
-import { useFloating, autoUpdate, offset, flip, shift } from '@floating-ui/vue'
+import { computed } from 'vue';
+import { useFloating, autoUpdate, offset, flip, shift } from '@floating-ui/vue';
 
 // Distância mínima das bordas da tela
-const VIEWPORT_PADDING = 8
+const VIEWPORT_PADDING = 8;
 
 /**
  * Posição de um painel do menu ancorado num elemento, com @floating-ui.
@@ -18,17 +18,29 @@ const VIEWPORT_PADDING = 8
  * @returns {{ floatingStyles: import('vue').Ref<object>, side: import('vue').ComputedRef<string> }}
  *   side: lado escolhido no fim ('top', 'bottom', 'left', 'right'), para a animação
  */
-export function useMenuPosition(reference, floating, { placement, offset: distance = 8, open }) {
-  const { floatingStyles, placement: finalPlacement } = useFloating(reference, floating, {
-    placement,
-    open,
-    strategy: 'fixed',
-    transform: false,
-    middleware: [offset(distance), flip({ padding: VIEWPORT_PADDING }), shift({ padding: VIEWPORT_PADDING })],
-    whileElementsMounted: autoUpdate
-  })
+export function useMenuPosition(
+  reference,
+  floating,
+  { placement, offset: distance = 8, open },
+) {
+  const { floatingStyles, placement: finalPlacement } = useFloating(
+    reference,
+    floating,
+    {
+      placement,
+      open,
+      strategy: 'fixed',
+      transform: false,
+      middleware: [
+        offset(distance),
+        flip({ padding: VIEWPORT_PADDING }),
+        shift({ padding: VIEWPORT_PADDING }),
+      ],
+      whileElementsMounted: autoUpdate,
+    },
+  );
 
-  const side = computed(() => finalPlacement.value.split('-')[0])
+  const side = computed(() => finalPlacement.value.split('-')[0]);
 
-  return { floatingStyles, side }
+  return { floatingStyles, side };
 }

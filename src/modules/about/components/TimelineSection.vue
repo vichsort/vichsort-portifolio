@@ -1,10 +1,17 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useIntersectionObserver } from '@vueuse/core'
-import { useSettings } from '@/shared/composables/useSettings'
-import TimelineItemCard from './TimelineItemCard.vue'
-import { ArrowUpDown, ListFilter, Briefcase, FolderGit2, BookOpen, GraduationCap } from 'lucide-vue-next'
+import { computed, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useIntersectionObserver } from '@vueuse/core';
+import { useSettings } from '@/shared/composables/useSettings';
+import TimelineItemCard from './TimelineItemCard.vue';
+import {
+  ArrowUpDown,
+  ListFilter,
+  Briefcase,
+  FolderGit2,
+  BookOpen,
+  GraduationCap,
+} from 'lucide-vue-next';
 
 /**
  * Linha do tempo do Sobre (n23), na linguagem da AboutSection da home: à esquerda,
@@ -16,60 +23,85 @@ const props = defineProps({
   eventsByYear: { type: Array, required: true },
   categories: { type: Array, default: () => [] },
   selectedCategory: { type: String, default: 'ALL' },
-  sortOrder: { type: String, default: 'desc' }
-})
+  sortOrder: { type: String, default: 'desc' },
+});
 
-const emit = defineEmits(['selectCategory', 'toggleSort'])
+const emit = defineEmits(['selectCategory', 'toggleSort']);
 
-const { t } = useI18n()
-const { isMotionAllowed } = useSettings()
+const { t } = useI18n();
+const { isMotionAllowed } = useSettings();
 
 const CATEGORY_TABS = {
-  project: { labelKey: 'about_page.s5_timeline.category_project', icon: FolderGit2 },
-  research: { labelKey: 'about_page.s5_timeline.category_research', icon: BookOpen },
+  project: {
+    labelKey: 'about_page.s5_timeline.category_project',
+    icon: FolderGit2,
+  },
+  research: {
+    labelKey: 'about_page.s5_timeline.category_research',
+    icon: BookOpen,
+  },
   work: { labelKey: 'about_page.s5_timeline.category_work', icon: Briefcase },
-  education: { labelKey: 'about_page.s5_timeline.category_education', icon: GraduationCap }
-}
+  education: {
+    labelKey: 'about_page.s5_timeline.category_education',
+    icon: GraduationCap,
+  },
+};
 
 const tabs = computed(() => [
-  { id: 'ALL', labelKey: 'about_page.s5_timeline.all_events', icon: ListFilter },
-  ...props.categories.map((id) => ({ id, ...CATEGORY_TABS[id] }))
-])
+  {
+    id: 'ALL',
+    labelKey: 'about_page.s5_timeline.all_events',
+    icon: ListFilter,
+  },
+  ...props.categories.map((id) => ({ id, ...CATEGORY_TABS[id] })),
+]);
 
 const sortLabel = computed(() =>
-  t(props.sortOrder === 'asc' ? 'about_page.s5_timeline.sort_oldest' : 'about_page.s5_timeline.sort_newest')
-)
+  t(
+    props.sortOrder === 'asc'
+      ? 'about_page.s5_timeline.sort_oldest'
+      : 'about_page.s5_timeline.sort_newest',
+  ),
+);
 
 // Ano ativo: o grupo que cruza a faixa do meio da tela
-const groupEls = ref([])
-const activeYear = ref(null)
+const groupEls = ref([]);
+const activeYear = ref(null);
 
 useIntersectionObserver(
   groupEls,
   (entries) => {
-    const visible = entries.filter((entry) => entry.isIntersecting)
-    if (visible.length) activeYear.value = visible[0].target.dataset.year
+    const visible = entries.filter((entry) => entry.isIntersecting);
+    if (visible.length) activeYear.value = visible[0].target.dataset.year;
   },
-  { rootMargin: '-45% 0px -50% 0px' }
-)
+  { rootMargin: '-45% 0px -50% 0px' },
+);
 
 // Filtro ou ordem novos: o primeiro ano da lista volta a ser o ativo
 watch(
   () => props.eventsByYear.map((g) => g.year).join(),
   () => (activeYear.value = props.eventsByYear[0]?.year ?? null),
-  { immediate: true }
-)
+  { immediate: true },
+);
 
-const activeIndex = computed(() => Math.max(0, props.eventsByYear.findIndex((g) => g.year === activeYear.value)))
+const activeIndex = computed(() =>
+  Math.max(
+    0,
+    props.eventsByYear.findIndex((g) => g.year === activeYear.value),
+  ),
+);
 const progress = computed(() => {
-  const steps = props.eventsByYear.length - 1
-  return steps > 0 ? activeIndex.value / steps : 1
-})
+  const steps = props.eventsByYear.length - 1;
+  return steps > 0 ? activeIndex.value / steps : 1;
+});
 
 const goToYear = (year) => {
-  const el = groupEls.value.find((g) => g?.dataset.year === year)
-  el?.scrollIntoView({ block: 'start', behavior: isMotionAllowed.value ? 'smooth' : 'auto' })
-}
+  const el = groupEls.value.find((g) => g?.dataset.year === year);
+  el?.scrollIntoView({
+    block: 'start',
+    behavior: isMotionAllowed.value ? 'smooth' : 'auto',
+  });
+};
 </script>
 
 <template>
@@ -77,16 +109,24 @@ const goToYear = (year) => {
     <aside class="timeline-aside">
       <div class="aside-inner">
         <div class="title-group">
-          <span class="small-label">{{ t('about_page.s4_timeline.label') }}</span>
+          <span class="small-label">{{
+            t('about_page.s4_timeline.label')
+          }}</span>
           <h2 class="section-title">
-            {{ t('about_page.s4_timeline.title') }}<span class="highlight">.</span>
+            {{ t('about_page.s4_timeline.title')
+            }}<span class="highlight">.</span>
           </h2>
-          <p class="section-subtitle">{{ t('about_page.s4_timeline.subtitle') }}</p>
+          <p class="section-subtitle">
+            {{ t('about_page.s4_timeline.subtitle') }}
+          </p>
         </div>
 
         <div class="year-track">
           <div class="progress-track" aria-hidden="true">
-            <div class="progress-fill" :style="{ height: `${Math.max(6, progress * 100)}%` }"></div>
+            <div
+              class="progress-fill"
+              :style="{ height: `${Math.max(6, progress * 100)}%` }"
+            ></div>
           </div>
 
           <ol class="years-list">
@@ -138,9 +178,20 @@ const goToYear = (year) => {
         class="year-group"
         :aria-label="group.year"
       >
-        <h3 class="group-year" :class="{ 'is-active': group.year === activeYear }">{{ group.year }}</h3>
+        <h3
+          class="group-year"
+          :class="{ 'is-active': group.year === activeYear }"
+        >
+          {{ group.year }}
+        </h3>
         <div class="group-events">
-          <TimelineItemCard v-for="event in group.events" :id="event.id" :key="event.id" :event="event" compact />
+          <TimelineItemCard
+            v-for="event in group.events"
+            :id="event.id"
+            :key="event.id"
+            :event="event"
+            compact
+          />
         </div>
       </section>
     </div>
@@ -282,7 +333,10 @@ const goToYear = (year) => {
   color: var(--text-secondary);
   font-size: var(--text-xs);
   font-weight: 600;
-  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .filter-pill:hover,

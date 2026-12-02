@@ -1,26 +1,26 @@
 <script setup>
-import { onMounted } from 'vue'
-import { useRoute } from 'vue-router'
-import { useTheme } from '@/shared/composables/useTheme'
-import { useSettings } from '@/shared/composables/useSettings'
-import TheNavbar from '@/shared/components/layout/TheNavbar.vue'
-import SettingsSidebar from '@/shared/components/layout/SettingsSidebar.vue'
-import TheFooter from '@/shared/components/layout/TheFooter.vue'
-import NodeMenuHost from '@/shared/components/node/NodeMenuHost.vue'
-import PartialTranslationNotice from '@/shared/components/ui/PartialTranslationNotice.vue'
-import LoadingScreen from '@/shared/components/ui/LoadingScreen.vue'
-import { isViewTransitioning } from '@/shared/composables/useViewTransition'
+import { onMounted } from 'vue';
+import { useRoute } from 'vue-router';
+import { useTheme } from '@/shared/composables/useTheme';
+import { useSettings } from '@/shared/composables/useSettings';
+import TheNavbar from '@/shared/components/layout/TheNavbar.vue';
+import SettingsSidebar from '@/shared/components/layout/SettingsSidebar.vue';
+import TheFooter from '@/shared/components/layout/TheFooter.vue';
+import NodeMenuHost from '@/shared/components/node/NodeMenuHost.vue';
+import PartialTranslationNotice from '@/shared/components/ui/PartialTranslationNotice.vue';
+import LoadingScreen from '@/shared/components/ui/LoadingScreen.vue';
+import { isViewTransitioning } from '@/shared/composables/useViewTransition';
 
-const route = useRoute()
+const route = useRoute();
 
-const { initTheme, listenToSystemChanges } = useTheme()
-const { initSettings } = useSettings()
+const { initTheme, listenToSystemChanges } = useTheme();
+const { initSettings } = useSettings();
 
 onMounted(() => {
-  initTheme()
-  initSettings()
-  listenToSystemChanges()
-})
+  initTheme();
+  initSettings();
+  listenToSystemChanges();
+});
 </script>
 
 <template>
@@ -57,7 +57,9 @@ onMounted(() => {
 /* A página antiga sai na hora (sem transição, o out-in não espera) e só a nova entra:
    com saída animada, cada clique esperava meio segundo antes de mostrar algo */
 .page-fade-enter-active {
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 .page-fade-enter-from {

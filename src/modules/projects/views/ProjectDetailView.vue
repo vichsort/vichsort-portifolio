@@ -1,57 +1,58 @@
 <script setup>
-import { vContentLinks } from '@/shared/directives/contentLinks'
-import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue'
-import { ref, onMounted, watch } from 'vue'
-import { useRoute } from 'vue-router'
-import { useI18n } from 'vue-i18n'
-import { useProjects } from '../composables/useProjects'
-import ProjectPagination from '../components/ProjectPagination.vue'
-import NodeMenu from '@/shared/components/node/NodeMenu.vue'
-import { ArrowLeft, ExternalLink, Github, Calendar } from 'lucide-vue-next'
+import { vContentLinks } from '@/shared/directives/contentLinks';
+import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue';
+import { ref, onMounted, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import { useI18n } from 'vue-i18n';
+import { useProjects } from '../composables/useProjects';
+import ProjectPagination from '../components/ProjectPagination.vue';
+import NodeMenu from '@/shared/components/node/NodeMenu.vue';
+import { ArrowLeft, ExternalLink, Github, Calendar } from 'lucide-vue-next';
 
 const props = defineProps({
-  slug: { type: String, default: '' }
-})
+  slug: { type: String, default: '' },
+});
 
-const route = useRoute()
-const { t, locale } = useI18n()
-const { loadProject, getAdjacentProjects, formatDateRange, isLoading } = useProjects()
+const route = useRoute();
+const { t, locale } = useI18n();
+const { loadProject, getAdjacentProjects, formatDateRange, isLoading } =
+  useProjects();
 
-const project = ref(null)
-const prevProject = ref(null)
-const nextProject = ref(null)
-const projectId = ref(props.slug || route.params.slug)
+const project = ref(null);
+const prevProject = ref(null);
+const nextProject = ref(null);
+const projectId = ref(props.slug || route.params.slug);
 
 const fetchProjectData = async () => {
-  if (!projectId.value) return
+  if (!projectId.value) return;
 
   const [data, adjacent] = await Promise.all([
     loadProject(projectId.value, locale.value),
-    getAdjacentProjects(projectId.value, locale.value)
-  ])
+    getAdjacentProjects(projectId.value, locale.value),
+  ]);
 
-  project.value = data
-  prevProject.value = adjacent.prev
-  nextProject.value = adjacent.next
-}
+  project.value = data;
+  prevProject.value = adjacent.prev;
+  nextProject.value = adjacent.next;
+};
 
 onMounted(() => {
-  fetchProjectData()
-})
+  fetchProjectData();
+});
 
 watch(locale, () => {
-  fetchProjectData()
-})
+  fetchProjectData();
+});
 
 watch(
   () => route.params.slug,
   (newSlug) => {
     if (newSlug) {
-      projectId.value = newSlug
-      fetchProjectData()
+      projectId.value = newSlug;
+      fetchProjectData();
     }
-  }
-)
+  },
+);
 </script>
 
 <template>
@@ -84,7 +85,10 @@ watch(
             {{ project.summary }}
           </p>
 
-          <div v-if="project.techs && project.techs.length > 0" class="tags-row">
+          <div
+            v-if="project.techs && project.techs.length > 0"
+            class="tags-row"
+          >
             <!-- s7: cada tech abre o menu de nó (onde mais ela aparece), sem o próprio projeto;
                  sem nada para mostrar, fica só o badge -->
             <NodeMenu
@@ -95,7 +99,9 @@ watch(
               class="tech-trigger"
             >
               <template #default="{ open }">
-                <span class="badge" :class="{ 'is-open': open }">{{ tech }}</span>
+                <span class="badge" :class="{ 'is-open': open }">{{
+                  tech
+                }}</span>
               </template>
             </NodeMenu>
           </div>
@@ -126,14 +132,14 @@ watch(
         </header>
 
         <div v-if="project.image" class="cover-image-wrapper surface-card">
-          <img
-            :src="project.image"
-            :alt="project.title"
-            class="cover-img"
-          />
+          <img :src="project.image" :alt="project.title" class="cover-img" />
         </div>
 
-        <section v-content-links class="markdown-content surface-card" v-html="project.html"></section>
+        <section
+          v-content-links
+          class="markdown-content surface-card"
+          v-html="project.html"
+        ></section>
 
         <!-- Next / Previous Navigation Component -->
         <ProjectPagination
@@ -227,7 +233,10 @@ watch(
 
 .tech-trigger .badge {
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .tech-trigger:hover .badge,

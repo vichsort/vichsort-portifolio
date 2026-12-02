@@ -1,21 +1,27 @@
 <script setup>
-import { vFitTitle } from '@/shared/directives/fitTitle'
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useContent } from '@/core/content/useContent'
-import { useListingFilters, yearsOf } from '@/shared/composables/useListingFilters'
-import { useRefFilter } from '@/shared/composables/useRefFilter'
-import { useListingView, listingItemStyle } from '@/shared/composables/useListingView'
-import ListingToolbar from '@/shared/components/ui/ListingToolbar.vue'
-import ListingEmpty from '@/shared/components/ui/ListingEmpty.vue'
-import ResearchCard from '../components/ResearchCard.vue'
+import { vFitTitle } from '@/shared/directives/fitTitle';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useContent } from '@/core/content/useContent';
+import {
+  useListingFilters,
+  yearsOf,
+} from '@/shared/composables/useListingFilters';
+import { useRefFilter } from '@/shared/composables/useRefFilter';
+import {
+  useListingView,
+  listingItemStyle,
+} from '@/shared/composables/useListingView';
+import ListingToolbar from '@/shared/components/ui/ListingToolbar.vue';
+import ListingEmpty from '@/shared/components/ui/ListingEmpty.vue';
+import ResearchCard from '../components/ResearchCard.vue';
 
-const { t } = useI18n()
-const { ofType, text, fallback, label, linked } = useContent()
+const { t } = useI18n();
+const { ofType, text, fallback, label, linked } = useContent();
 
 const rawResearches = computed(() =>
   ofType('research', { recent: true }).map((node) => {
-    const topics = linked(node.id, 'topics')
+    const topics = linked(node.id, 'topics');
     return {
       id: node.id,
       ...text(node.id),
@@ -25,37 +31,67 @@ const rawResearches = computed(() =>
       authors: node.data.authors || '',
       year: String(node.data.date),
       paper_url: node.data.paper_url || '',
-      tags: [...linked(node.id, 'techs'), ...topics].map(label)
-    }
-  })
-)
+      tags: [...linked(node.id, 'techs'), ...topics].map(label),
+    };
+  }),
+);
 
-const { view } = useListingView()
+const { view } = useListingView();
 
-const refFilter = useRefFilter()
+const refFilter = useRefFilter();
 
-const { searchQuery, selected, options, filtered, hasActiveFilters, clearFilters, resultsCount, totalCount } =
-  useListingFilters(rawResearches, {
-    search: (r) => [r.title, r.description, r.category, r.award, r.institution, r.authors, ...r.tags],
-    filters: {
-      category: { values: (r) => [r.category] },
-      award: { values: (r) => [r.award] },
-      year: { values: (r) => yearsOf(r.year), order: 'desc' }
-    },
-    predicates: [refFilter.matches]
-  })
+const {
+  searchQuery,
+  selected,
+  options,
+  filtered,
+  hasActiveFilters,
+  clearFilters,
+  resultsCount,
+  totalCount,
+} = useListingFilters(rawResearches, {
+  search: (r) => [
+    r.title,
+    r.description,
+    r.category,
+    r.award,
+    r.institution,
+    r.authors,
+    ...r.tags,
+  ],
+  filters: {
+    category: { values: (r) => [r.category] },
+    award: { values: (r) => [r.award] },
+    year: { values: (r) => yearsOf(r.year), order: 'desc' },
+  },
+  predicates: [refFilter.matches],
+});
 
 const toolbarFilters = computed(() => [
-  { key: 'category', label: t('researches_page.filter_category'), allLabel: t('researches_page.all_categories'), options: options.value.category },
-  { key: 'award', label: t('researches_page.filter_award'), allLabel: t('researches_page.all_awards'), options: options.value.award },
-  { key: 'year', label: t('researches_page.filter_year'), allLabel: t('researches_page.all_years'), options: options.value.year }
-])
+  {
+    key: 'category',
+    label: t('researches_page.filter_category'),
+    allLabel: t('researches_page.all_categories'),
+    options: options.value.category,
+  },
+  {
+    key: 'award',
+    label: t('researches_page.filter_award'),
+    allLabel: t('researches_page.all_awards'),
+    options: options.value.award,
+  },
+  {
+    key: 'year',
+    label: t('researches_page.filter_year'),
+    allLabel: t('researches_page.all_years'),
+    options: options.value.year,
+  },
+]);
 </script>
 
 <template>
   <main class="researches-page">
     <div class="page-container">
-
       <header class="page-header">
         <h1 v-fit-title class="page-title">{{ t('researches_page.title') }}</h1>
         <p class="page-subtitle">{{ t('researches_page.subtitle') }}</p>
@@ -65,7 +101,12 @@ const toolbarFilters = computed(() => [
           :search-placeholder="t('researches_page.search_placeholder')"
           :filters="toolbarFilters"
           :selected="selected"
-          :count-text="t('researches_page.showing_count', { count: resultsCount, total: totalCount })"
+          :count-text="
+            t('researches_page.showing_count', {
+              count: resultsCount,
+              total: totalCount,
+            })
+          "
           :clear-label="t('researches_page.clear_filters')"
           :has-active-filters="hasActiveFilters"
           :ref-label="refFilter.refLabel.value"
@@ -76,7 +117,11 @@ const toolbarFilters = computed(() => [
       </header>
 
       <!-- Grade: duas colunas com o resumo encurtado; lista: uma por linha, completa -->
-      <div v-if="filtered.length" class="researches-results" :class="`view-${view}`">
+      <div
+        v-if="filtered.length"
+        class="researches-results"
+        :class="`view-${view}`"
+      >
         <ResearchCard
           v-for="item in filtered"
           :id="item.id"
@@ -111,7 +156,6 @@ const toolbarFilters = computed(() => [
   max-width: var(--page-width);
   margin: 0 auto;
 }
-
 
 .page-header {
   margin-bottom: var(--spacing-2xl);

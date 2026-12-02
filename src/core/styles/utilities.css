@@ -13,10 +13,11 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
-  transition: transform var(--transition-base), 
-              box-shadow var(--transition-base), 
-              border-color var(--transition-base),
-              background-color var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base),
+    background-color var(--transition-base);
 }
 
 .surface-card.interactive:hover {
@@ -65,7 +66,9 @@
   text-decoration-color: var(--primary-border);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
-  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    text-decoration-color var(--transition-fast);
 }
 
 .markdown-content a:hover {
@@ -76,7 +79,9 @@
 /* Card destacado ao chegar por âncora (/certifications#id): ver core/router/scrollToHash.js */
 /* A classe fica ~1,6s; a transição de saída é a do próprio card */
 .is-flash {
-  box-shadow: 0 0 0 2px var(--primary), 0 0 24px var(--primary-border) !important;
+  box-shadow:
+    0 0 0 2px var(--primary),
+    0 0 24px var(--primary-border) !important;
 }
 
 /* Wikilink de nó sem página (tech, tópico, cargo): abre o menu de nó em vez de navegar.
@@ -97,7 +102,9 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
   border-radius: 3px;
-  transition: color var(--transition-fast), background-color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 /* Hover ou menu aberto: o pontilhado vira linha contínua sobre um fundo suave */
@@ -158,11 +165,15 @@
 }
 
 @keyframes listing-fade-out {
-  to { opacity: 0; }
+  to {
+    opacity: 0;
+  }
 }
 
 @keyframes listing-fade-in {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }
 
 /* A página em volta (cabeçalho, filtros) não pisca */
@@ -174,5 +185,8 @@
 /* Título das páginas internas: no celular, nunca mais largo que a tela (v-fit-title, n19).
    No desktop vale o --text-page-title de sempre */
 .page-title {
-  --text-page-title-fit: min(var(--text-page-title), calc((100vw - 2 * var(--spacing-md)) / var(--title-chars, 1)));
+  --text-page-title-fit: min(
+    var(--text-page-title),
+    calc((100vw - 2 * var(--spacing-md)) / var(--title-chars, 1))
+  );
 }

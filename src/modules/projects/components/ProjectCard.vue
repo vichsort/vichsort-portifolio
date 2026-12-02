@@ -1,48 +1,56 @@
 <script setup>
-import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue'
-import NeatLogo from '@/shared/components/ui/NeatLogo.vue'
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { getSocial } from '@/core/config/profile'
-import { formatDateRange } from '../composables/useProjects'
-import { Github, ExternalLink, ArrowRight, Calendar } from 'lucide-vue-next'
+import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue';
+import NeatLogo from '@/shared/components/ui/NeatLogo.vue';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { getSocial } from '@/core/config/profile';
+import { formatDateRange } from '../composables/useProjects';
+import { Github, ExternalLink, ArrowRight, Calendar } from 'lucide-vue-next';
 
 const props = defineProps({
   project: { type: Object, required: true },
-  variant: { type: String, default: 'grid' } // 'grid' | 'list' (listagem) | 'carousel' (home)
-})
+  variant: { type: String, default: 'grid' }, // 'grid' | 'list' (listagem) | 'carousel' (home)
+});
 
-const { t } = useI18n()
-const githubLabel = getSocial('github').label
+const { t } = useI18n();
+const githubLabel = getSocial('github').label;
 
-const projectId = computed(() => String(props.project?.id || '').trim())
-const projectName = computed(() => String(props.project?.title || props.project?.name || '').trim())
-const projectDate = computed(() => formatDateRange(props.project?.date))
-const projectCategory = computed(() => String(props.project?.category || '').trim())
+const projectId = computed(() => String(props.project?.id || '').trim());
+const projectName = computed(() =>
+  String(props.project?.title || props.project?.name || '').trim(),
+);
+const projectDate = computed(() => formatDateRange(props.project?.date));
+const projectCategory = computed(() =>
+  String(props.project?.category || '').trim(),
+);
 
 const projectTechs = computed(() => {
-  const raw = props.project?.techs || props.project?.tags
-  if (!raw) return []
-  if (Array.isArray(raw)) return raw.map((t) => String(t).trim()).filter(Boolean)
-  return String(raw).split(',').map((t) => t.trim()).filter(Boolean)
-})
+  const raw = props.project?.techs || props.project?.tags;
+  if (!raw) return [];
+  if (Array.isArray(raw))
+    return raw.map((t) => String(t).trim()).filter(Boolean);
+  return String(raw)
+    .split(',')
+    .map((t) => t.trim())
+    .filter(Boolean);
+});
 
 const projectImage = computed(() => {
-  const img = props.project?.image
-  return img && String(img).trim().length > 0 ? String(img).trim() : null
-})
+  const img = props.project?.image;
+  return img && String(img).trim().length > 0 ? String(img).trim() : null;
+});
 
 const githubLink = computed(() => {
-  const link = props.project?.github || props.project?.link_github
-  return link && String(link).trim().length > 0 ? String(link).trim() : null
-})
+  const link = props.project?.github || props.project?.link_github;
+  return link && String(link).trim().length > 0 ? String(link).trim() : null;
+});
 
 const liveLink = computed(() => {
-  const link = props.project?.live || props.project?.link_live
-  return link && String(link).trim().length > 0 ? String(link).trim() : null
-})
+  const link = props.project?.live || props.project?.link_live;
+  return link && String(link).trim().length > 0 ? String(link).trim() : null;
+});
 
-const renderedDescription = computed(() => props.project?.summaryHtml || '')
+const renderedDescription = computed(() => props.project?.summaryHtml || '');
 </script>
 
 <template>
@@ -77,22 +85,23 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '')
             <span v-if="projectCategory" class="badge badge-accent">
               {{ projectCategory }}
             </span>
-            <span
-              v-for="tech in projectTechs"
-              :key="tech"
-              class="badge"
-            >
+            <span v-for="tech in projectTechs" :key="tech" class="badge">
               {{ tech }}
             </span>
           </div>
-          <span v-if="variant !== 'grid' && projectDate" class="project-date">{{ projectDate }}</span>
+          <span v-if="variant !== 'grid' && projectDate" class="project-date">{{
+            projectDate
+          }}</span>
         </div>
 
         <h3 class="project-name">{{ projectName }}</h3>
         <UntranslatedNote :lang="project.fallback" />
       </header>
 
-      <div class="project-content markdown-body" v-html="renderedDescription"></div>
+      <div
+        class="project-content markdown-body"
+        v-html="renderedDescription"
+      ></div>
 
       <footer class="card-footer">
         <div class="external-links">
@@ -133,9 +142,10 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '')
 .project-card {
   overflow: hidden;
   border-radius: var(--radius-lg);
-  transition: transform var(--transition-base),
-              border-color var(--transition-base),
-              box-shadow var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
 }
 
 .project-card:hover {
@@ -342,7 +352,11 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '')
 }
 
 .variant-grid .image-overlay {
-  background: linear-gradient(to bottom, transparent 65%, var(--bg-surface-1) 100%);
+  background: linear-gradient(
+    to bottom,
+    transparent 65%,
+    var(--bg-surface-1) 100%
+  );
 }
 
 /* Variante list: a listagem no modo lista, uma linha com miniatura à esquerda */
@@ -368,7 +382,11 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '')
 }
 
 .variant-list .image-overlay {
-  background: linear-gradient(to right, transparent 70%, var(--bg-surface-1) 100%);
+  background: linear-gradient(
+    to right,
+    transparent 70%,
+    var(--bg-surface-1) 100%
+  );
 }
 
 .variant-list .card-body {
@@ -414,7 +432,11 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '')
 }
 
 .variant-carousel .image-overlay {
-  background: linear-gradient(to right, transparent 60%, var(--bg-surface-1) 100%);
+  background: linear-gradient(
+    to right,
+    transparent 60%,
+    var(--bg-surface-1) 100%
+  );
 }
 
 .variant-carousel .card-body {
@@ -443,7 +465,11 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '')
   }
 
   .variant-carousel .image-overlay {
-    background: linear-gradient(to bottom, transparent 60%, var(--bg-surface-1) 100%);
+    background: linear-gradient(
+      to bottom,
+      transparent 60%,
+      var(--bg-surface-1) 100%
+    );
   }
 
   .variant-carousel .card-body {
@@ -456,4 +482,3 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '')
   }
 }
 </style>
-

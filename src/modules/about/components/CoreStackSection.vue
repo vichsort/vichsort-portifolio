@@ -1,24 +1,24 @@
 <script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useContent } from '@/core/content/useContent'
-import TechIcon from '@/shared/components/node/TechIcon.vue'
-import { Code2, Server, Terminal } from 'lucide-vue-next'
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useContent } from '@/core/content/useContent';
+import TechIcon from '@/shared/components/node/TechIcon.vue';
+import { Code2, Server, Terminal } from 'lucide-vue-next';
 
-const { t } = useI18n()
-const { collection, label } = useContent()
+const { t } = useI18n();
+const { collection, label } = useContent();
 
 // Ícones Lucide aceitos no campo `lucide` dos grupos
-const GROUP_ICONS = { 'code-2': Code2, server: Server, terminal: Terminal }
+const GROUP_ICONS = { 'code-2': Code2, server: Server, terminal: Terminal };
 
 const stackGroups = computed(() =>
   collection('about-stack').map(({ group, items }) => ({
     id: group.id,
     title: label(group.id),
     icon: GROUP_ICONS[group.data.lucide] || Code2,
-    techIds: items.map((tech) => tech.id)
-  }))
-)
+    techIds: items.map((tech) => tech.id),
+  })),
+);
 </script>
 
 <template>
@@ -42,7 +42,13 @@ const stackGroups = computed(() =>
         </div>
 
         <div class="tech-items-row">
-          <TechIcon v-for="id in group.techIds" :id="id" :key="id" variant="tile" class="tech-item" />
+          <TechIcon
+            v-for="id in group.techIds"
+            :id="id"
+            :key="id"
+            variant="tile"
+            class="tech-item"
+          />
         </div>
       </div>
     </div>
@@ -87,7 +93,9 @@ const stackGroups = computed(() =>
   flex-direction: column;
   gap: var(--spacing-md);
   border-radius: var(--radius-lg);
-  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .stack-card:hover {

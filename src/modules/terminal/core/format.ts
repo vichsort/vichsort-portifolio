@@ -3,7 +3,8 @@
  */
 
 // Linha que abre e fecha os blocos
-export const RULE = '='.repeat(80)
+export const RULE = '='.repeat(80);
 
 /** "Rótulo:" numa coluna de `width` caracteres (com os dois-pontos), seguido do valor. */
-export const row = (label: string, value: unknown, width = 14): string => `${`${label}:`.padEnd(width)} ${value}`
+export const row = (label: string, value: unknown, width = 14): string =>
+  `${`${label}:`.padEnd(width)} ${value}`;

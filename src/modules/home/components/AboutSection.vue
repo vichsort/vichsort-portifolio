@@ -1,44 +1,50 @@
 <script setup>
-import { ref, computed } from 'vue'
-import { useElementSize, useWindowSize } from '@vueuse/core'
-import { useScrollProgress } from '@/shared/composables/useScrollProgress'
-import { useI18n } from 'vue-i18n'
+import { ref, computed } from 'vue';
+import { useElementSize, useWindowSize } from '@vueuse/core';
+import { useScrollProgress } from '@/shared/composables/useScrollProgress';
+import { useI18n } from 'vue-i18n';
 
-const { t } = useI18n()
+const { t } = useI18n();
 
-const containerRef = ref(null)
-const { progress } = useScrollProgress(containerRef)
+const containerRef = ref(null);
+const { progress } = useScrollProgress(containerRef);
 
 // Texto maior que a tela (celular, fonte ampliada): a seção cresce com ele, rola até
 // mostrar o fim e só então prende (top negativo), em vez de cortar o texto
-const stickyRef = ref(null)
-const { height: stickyHeight } = useElementSize(stickyRef, undefined, { box: 'border-box' })
-const { height: viewportHeight } = useWindowSize()
-const stickyStyle = computed(() => ({ top: `${Math.min(0, viewportHeight.value - stickyHeight.value)}px` }))
-const containerStyle = computed(() => ({ height: `max(250vh, ${stickyHeight.value}px + 150vh)` }))
+const stickyRef = ref(null);
+const { height: stickyHeight } = useElementSize(stickyRef, undefined, {
+  box: 'border-box',
+});
+const { height: viewportHeight } = useWindowSize();
+const stickyStyle = computed(() => ({
+  top: `${Math.min(0, viewportHeight.value - stickyHeight.value)}px`,
+}));
+const containerStyle = computed(() => ({
+  height: `max(250vh, ${stickyHeight.value}px + 150vh)`,
+}));
 
 const slides = [
   {
     id: 1,
     textKey: 'about.slide1',
-    hasAction: false
+    hasAction: false,
   },
   {
     id: 2,
     textKey: 'about.slide2',
-    hasAction: true
-  }
-]
+    hasAction: true,
+  },
+];
 
 const currentSlideIndex = computed(() => {
-  return progress.value < 0.5 ? 0 : 1
-})
+  return progress.value < 0.5 ? 0 : 1;
+});
 
-const currentSlide = computed(() => slides[currentSlideIndex.value])
+const currentSlide = computed(() => slides[currentSlideIndex.value]);
 
 const barHeight = computed(() => {
-  return Math.max(10, Math.min(progress.value * 100, 100)) + '%'
-})
+  return Math.max(10, Math.min(progress.value * 100, 100)) + '%';
+});
 </script>
 
 <template>
@@ -72,7 +78,8 @@ const barHeight = computed(() => {
         <div class="title-group">
           <span class="small-label">{{ t('about.small') }}</span>
           <h2 class="section-title">
-            {{ t('about.big') }}<span class="highlight">{{ t('about.highlight') }}</span>
+            {{ t('about.big')
+            }}<span class="highlight">{{ t('about.highlight') }}</span>
           </h2>
         </div>
 
@@ -202,7 +209,11 @@ const barHeight = computed(() => {
 .decorative-circle {
   width: 260px;
   height: 260px;
-  background: radial-gradient(circle, var(--accent) 0%, var(--accent-hover) 100%);
+  background: radial-gradient(
+    circle,
+    var(--accent) 0%,
+    var(--accent-hover) 100%
+  );
   border-radius: 50%;
   margin-right: 40px;
   box-shadow: 0 20px 50px var(--accent-glow);
@@ -214,16 +225,30 @@ const barHeight = computed(() => {
 }
 
 @keyframes circle-drift {
-  0%, 100% { translate: 0 0; }
-  25% { translate: 6px -14px; }
-  50% { translate: -4px -22px; }
-  75% { translate: -8px -8px; }
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: 6px -14px;
+  }
+  50% {
+    translate: -4px -22px;
+  }
+  75% {
+    translate: -8px -8px;
+  }
 }
 
 /* Só translate e scale: rodam no compositor. Animar a box-shadow repintava a página a cada quadro */
 @keyframes circle-breathe {
-  0%, 100% { scale: 1; }
-  50% { scale: 1.04; }
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.04;
+  }
 }
 
 :global(.motion-off) .decorative-circle {
@@ -232,7 +257,9 @@ const barHeight = computed(() => {
 
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
 }
 
 .fade-enter-from {

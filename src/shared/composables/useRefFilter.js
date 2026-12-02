@@ -1,6 +1,6 @@
-import { computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { useContent } from '@/core/content/useContent'
+import { computed } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { useContent } from '@/core/content/useContent';
 
 /**
  * Filtro ?ref=<id> das listagens: só os itens que apontam para esse nó.
@@ -10,30 +10,34 @@ import { useContent } from '@/core/content/useContent'
  * Uso: useListingFilters(items, { ..., predicates: [refFilter.matches] })
  */
 export function useRefFilter() {
-  const route = useRoute()
-  const router = useRouter()
-  const { node, label, backlinks } = useContent()
+  const route = useRoute();
+  const router = useRouter();
+  const { node, label, backlinks } = useContent();
 
   // Id de nó inexistente na URL é ignorado, como se não houvesse filtro
   const refId = computed(() => {
-    const id = String(route.query.ref || '')
-    return node(id) ? id : null
-  })
+    const id = String(route.query.ref || '');
+    return node(id) ? id : null;
+  });
 
-  const refLabel = computed(() => (refId.value ? label(refId.value) : ''))
+  const refLabel = computed(() => (refId.value ? label(refId.value) : ''));
 
   const ids = computed(() => {
-    if (!refId.value) return null
-    return new Set(Object.values(backlinks(refId.value)).flat().map((n) => n.id))
-  })
+    if (!refId.value) return null;
+    return new Set(
+      Object.values(backlinks(refId.value))
+        .flat()
+        .map((n) => n.id),
+    );
+  });
 
   /** @param {{ id: string }} item */
-  const matches = (item) => !ids.value || ids.value.has(item.id)
+  const matches = (item) => !ids.value || ids.value.has(item.id);
 
   const clear = () => {
-    const { ref, ...query } = route.query
-    router.replace({ query })
-  }
+    const { ref, ...query } = route.query;
+    router.replace({ query });
+  };
 
-  return { refId, refLabel, matches, clear }
+  return { refId, refLabel, matches, clear };
 }

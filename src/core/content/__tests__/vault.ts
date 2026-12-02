@@ -3,10 +3,11 @@
  * do GRAPH.md cobrem, e nenhum erro ou aviso. Cada teste parte daqui e muda só o que precisa.
  */
 
-export type VaultFiles = Record<string, string>
+export type VaultFiles = Record<string, string>;
 
 /** Arquivo Markdown com frontmatter (YAML já escrito) e corpo. */
-export const md = (yaml: string, body = ''): string => `---\n${yaml.trim()}\n---\n${body}`
+export const md = (yaml: string, body = ''): string =>
+  `---\n${yaml.trim()}\n---\n${body}`;
 
 export const BASE: VaultFiles = {
   'index.md': '# Índice',
@@ -28,26 +29,43 @@ export const BASE: VaultFiles = {
   'groups/frontend/frontend.pt.md': md('name: Frontend'),
   'groups/frontend/frontend.en.md': md('name: Frontend'),
 
-  'projects/alpha/alpha.md': md('category: "[[app]]"\ndate: 2025-03\ntechs:\n  - "[[py]]"\n  - "[[vue]]"'),
-  'projects/alpha/alpha.pt.md': md('title: Alfa\nsummary: Resumo', 'Feito para a [[web|internet]]. ![[shot.png]]'),
-  'projects/alpha/alpha.en.md': md('title: Alpha\nsummary: Summary', 'Built for the [[web]].'),
+  'projects/alpha/alpha.md': md(
+    'category: "[[app]]"\ndate: 2025-03\ntechs:\n  - "[[py]]"\n  - "[[vue]]"',
+  ),
+  'projects/alpha/alpha.pt.md': md(
+    'title: Alfa\nsummary: Resumo',
+    'Feito para a [[web|internet]]. ![[shot.png]]',
+  ),
+  'projects/alpha/alpha.en.md': md(
+    'title: Alpha\nsummary: Summary',
+    'Built for the [[web]].',
+  ),
 
-  'projects/beta/beta.md': md('category: "[[app]]"\ndate: [2024-01, 2024-06]\ntechs:\n  - "[[vue]]"\ntopics:\n  - "[[web]]"'),
+  'projects/beta/beta.md': md(
+    'category: "[[app]]"\ndate: [2024-01, 2024-06]\ntechs:\n  - "[[vue]]"\ntopics:\n  - "[[web]]"',
+  ),
   'projects/beta/beta.pt.md': md('title: Beta\nsummary: Resumo'),
   'projects/beta/beta.en.md': md('title: Beta\nsummary: Summary'),
 
-  'collections/stack/stack.md': md('items:\n  - group: "[[frontend]]"\n    items:\n      - "[[vue]]"\n      - "[[javascript]]"\n  - group: "[[frontend]]"\n    items:\n      - "[[python]]"')
-}
+  'collections/stack/stack.md': md(
+    'items:\n  - group: "[[frontend]]"\n    items:\n      - "[[vue]]"\n      - "[[javascript]]"\n  - group: "[[frontend]]"\n    items:\n      - "[[python]]"',
+  ),
+};
 
 /** O vault de exemplo com arquivos trocados (string) ou removidos (null). */
-export function vault(changes: Record<string, string | null> = {}): Array<{ path: string; raw: string }> {
-  const files: VaultFiles = { ...BASE }
+export function vault(
+  changes: Record<string, string | null> = {},
+): Array<{ path: string; raw: string }> {
+  const files: VaultFiles = { ...BASE };
   for (const [path, raw] of Object.entries(changes)) {
-    if (raw === null) delete files[path]
-    else files[path] = raw
+    if (raw === null) delete files[path];
+    else files[path] = raw;
   }
-  return Object.entries(files).map(([path, raw]) => ({ path, raw }))
+  return Object.entries(files).map(([path, raw]) => ({ path, raw }));
 }
 
 /** Ícones das techs da coleção: sem eles, a validação acusa missing-icon. */
-export const ICONS = ['vue', 'javascript', 'python'].map((id) => ({ path: `techs/${id}/icon.svg`, url: `/icons/${id}.svg` }))
+export const ICONS = ['vue', 'javascript', 'python'].map((id) => ({
+  path: `techs/${id}/icon.svg`,
+  url: `/icons/${id}.svg`,
+}));

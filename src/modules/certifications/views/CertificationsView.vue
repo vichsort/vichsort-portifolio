@@ -1,18 +1,24 @@
 <script setup>
-import { vFitTitle } from '@/shared/directives/fitTitle'
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useContent } from '@/core/content/useContent'
-import { useListingFilters, yearsOf } from '@/shared/composables/useListingFilters'
-import { useRefFilter } from '@/shared/composables/useRefFilter'
-import { useListingView, listingItemStyle } from '@/shared/composables/useListingView'
-import ListingToolbar from '@/shared/components/ui/ListingToolbar.vue'
-import ListingEmpty from '@/shared/components/ui/ListingEmpty.vue'
-import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue'
-import { CheckCircle2, ExternalLink, Calendar } from 'lucide-vue-next'
+import { vFitTitle } from '@/shared/directives/fitTitle';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useContent } from '@/core/content/useContent';
+import {
+  useListingFilters,
+  yearsOf,
+} from '@/shared/composables/useListingFilters';
+import { useRefFilter } from '@/shared/composables/useRefFilter';
+import {
+  useListingView,
+  listingItemStyle,
+} from '@/shared/composables/useListingView';
+import ListingToolbar from '@/shared/components/ui/ListingToolbar.vue';
+import ListingEmpty from '@/shared/components/ui/ListingEmpty.vue';
+import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue';
+import { CheckCircle2, ExternalLink, Calendar } from 'lucide-vue-next';
 
-const { t } = useI18n()
-const { ofType, text, fallback, label, linked } = useContent()
+const { t } = useI18n();
+const { ofType, text, fallback, label, linked } = useContent();
 
 const rawCertifications = computed(() =>
   ofType('certification', { recent: true }).map((node) => ({
@@ -22,38 +28,64 @@ const rawCertifications = computed(() =>
     issuer: node.data.issuer,
     date: String(node.data.date),
     credential_url: node.data.credential_url || '',
-    skills: [...linked(node.id, 'techs'), ...linked(node.id, 'topics')].map(label)
-  }))
-)
+    skills: [...linked(node.id, 'techs'), ...linked(node.id, 'topics')].map(
+      label,
+    ),
+  })),
+);
 
-const { view } = useListingView()
+const { view } = useListingView();
 
-const refFilter = useRefFilter()
+const refFilter = useRefFilter();
 
-const { searchQuery, selected, options, filtered, hasActiveFilters, clearFilters, resultsCount, totalCount } =
-  useListingFilters(rawCertifications, {
-    search: (c) => [c.name, c.issuer, ...c.skills],
-    filters: {
-      skill: { values: (c) => c.skills },
-      issuer: { values: (c) => [c.issuer] },
-      year: { values: (c) => yearsOf(c.date), order: 'desc' }
-    },
-    predicates: [refFilter.matches]
-  })
+const {
+  searchQuery,
+  selected,
+  options,
+  filtered,
+  hasActiveFilters,
+  clearFilters,
+  resultsCount,
+  totalCount,
+} = useListingFilters(rawCertifications, {
+  search: (c) => [c.name, c.issuer, ...c.skills],
+  filters: {
+    skill: { values: (c) => c.skills },
+    issuer: { values: (c) => [c.issuer] },
+    year: { values: (c) => yearsOf(c.date), order: 'desc' },
+  },
+  predicates: [refFilter.matches],
+});
 
 const toolbarFilters = computed(() => [
-  { key: 'skill', label: t('certifications_page.filter_skill'), allLabel: t('certifications_page.all_skills'), options: options.value.skill },
-  { key: 'issuer', label: t('certifications_page.filter_issuer'), allLabel: t('certifications_page.all_issuers'), options: options.value.issuer },
-  { key: 'year', label: t('certifications_page.filter_year'), allLabel: t('certifications_page.all_years'), options: options.value.year }
-])
+  {
+    key: 'skill',
+    label: t('certifications_page.filter_skill'),
+    allLabel: t('certifications_page.all_skills'),
+    options: options.value.skill,
+  },
+  {
+    key: 'issuer',
+    label: t('certifications_page.filter_issuer'),
+    allLabel: t('certifications_page.all_issuers'),
+    options: options.value.issuer,
+  },
+  {
+    key: 'year',
+    label: t('certifications_page.filter_year'),
+    allLabel: t('certifications_page.all_years'),
+    options: options.value.year,
+  },
+]);
 </script>
 
 <template>
   <main class="certifications-page">
     <div class="page-container">
-
       <header class="page-header">
-        <h1 v-fit-title class="page-title">{{ t('certifications_page.title') }}</h1>
+        <h1 v-fit-title class="page-title">
+          {{ t('certifications_page.title') }}
+        </h1>
         <p class="page-subtitle">{{ t('certifications_page.subtitle') }}</p>
 
         <ListingToolbar
@@ -61,7 +93,12 @@ const toolbarFilters = computed(() => [
           :search-placeholder="t('certifications_page.search_placeholder')"
           :filters="toolbarFilters"
           :selected="selected"
-          :count-text="t('certifications_page.showing_count', { count: resultsCount, total: totalCount })"
+          :count-text="
+            t('certifications_page.showing_count', {
+              count: resultsCount,
+              total: totalCount,
+            })
+          "
           :clear-label="t('certifications_page.clear_filters')"
           :has-active-filters="hasActiveFilters"
           :ref-label="refFilter.refLabel.value"
@@ -71,7 +108,11 @@ const toolbarFilters = computed(() => [
         />
       </header>
 
-      <div v-if="filtered.length" class="certifications-results" :class="`view-${view}`">
+      <div
+        v-if="filtered.length"
+        class="certifications-results"
+        :class="`view-${view}`"
+      >
         <article
           v-for="cert in filtered"
           :id="cert.id"
@@ -96,18 +137,19 @@ const toolbarFilters = computed(() => [
             <UntranslatedNote :lang="cert.fallback" />
 
             <!-- Skills Badges -->
-            <div v-if="cert.skills && cert.skills.length > 0" class="skills-container">
-              <span
-                v-for="skill in cert.skills"
-                :key="skill"
-                class="badge"
-              >
+            <div
+              v-if="cert.skills && cert.skills.length > 0"
+              class="skills-container"
+            >
+              <span v-for="skill in cert.skills" :key="skill" class="badge">
                 {{ skill }}
               </span>
             </div>
 
             <a
-              v-if="cert.credential_url && cert.credential_url.trim().length > 0"
+              v-if="
+                cert.credential_url && cert.credential_url.trim().length > 0
+              "
               :href="cert.credential_url"
               target="_blank"
               rel="noopener noreferrer"
@@ -141,7 +183,6 @@ const toolbarFilters = computed(() => [
   max-width: var(--page-width);
   margin: 0 auto;
 }
-
 
 .page-header {
   margin-bottom: var(--spacing-2xl);
@@ -179,7 +220,9 @@ const toolbarFilters = computed(() => [
   gap: var(--spacing-md);
   align-items: flex-start;
   border-radius: var(--radius-lg);
-  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .cert-card:hover {

@@ -1,107 +1,133 @@
 <script setup>
-import { ref, computed, watch, nextTick } from 'vue'
-import { useRoute } from 'vue-router'
-import { useScrollLock, onKeyStroke, useElementSize, useWindowSize } from '@vueuse/core'
-import { useSmartScroll } from '@/shared/composables/useSmartScroll'
-import { useSettings } from '@/shared/composables/useSettings'
-import { useHeroPresence } from '@/shared/composables/useHeroPresence'
-import { useI18n } from 'vue-i18n'
-import { Github, Linkedin, Settings, Menu, X, ChevronLeft, ChevronRight } from 'lucide-vue-next'
-import { getSocial } from '@/core/config/profile'
-import { NAV_ITEMS, NAV_MORE_ITEMS } from '@/core/config/pages'
-import NeatWordmark from '@/shared/components/ui/NeatWordmark.vue'
+import { ref, computed, watch, nextTick } from 'vue';
+import { useRoute } from 'vue-router';
+import {
+  useScrollLock,
+  onKeyStroke,
+  useElementSize,
+  useWindowSize,
+} from '@vueuse/core';
+import { useSmartScroll } from '@/shared/composables/useSmartScroll';
+import { useSettings } from '@/shared/composables/useSettings';
+import { useHeroPresence } from '@/shared/composables/useHeroPresence';
+import { useI18n } from 'vue-i18n';
+import {
+  Github,
+  Linkedin,
+  Settings,
+  Menu,
+  X,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-vue-next';
+import { getSocial } from '@/core/config/profile';
+import { NAV_ITEMS, NAV_MORE_ITEMS } from '@/core/config/pages';
+import NeatWordmark from '@/shared/components/ui/NeatWordmark.vue';
 
-const route = useRoute()
-const { t } = useI18n()
-const { isVisible, isAtTop } = useSmartScroll()
-const { toggleSidebar, fontSizeLevel } = useSettings()
-const { isHeroActive } = useHeroPresence()
+const route = useRoute();
+const { t } = useI18n();
+const { isVisible, isAtTop } = useSmartScroll();
+const { toggleSidebar, fontSizeLevel } = useSettings();
+const { isHeroActive } = useHeroPresence();
 
-const isMobileNavOpen = ref(false)
+const isMobileNavOpen = ref(false);
 
-const mobileItems = [...NAV_ITEMS, ...NAV_MORE_ITEMS]
-const github = getSocial('github')
-const linkedin = getSocial('linkedin')
-const year = new Date().getFullYear()
+const mobileItems = [...NAV_ITEMS, ...NAV_MORE_ITEMS];
+const github = getSocial('github');
+const linkedin = getSocial('linkedin');
+const year = new Date().getFullYear();
 
 const toggleMobileNav = () => {
-  isMobileNavOpen.value = !isMobileNavOpen.value
-}
+  isMobileNavOpen.value = !isMobileNavOpen.value;
+};
 
 const closeMobileNav = () => {
-  isMobileNavOpen.value = false
-}
+  isMobileNavOpen.value = false;
+};
 
 // Pílula do desktop em duas páginas: as abas principais e as demais (NAV_MORE_ITEMS).
 // A seta troca de página e muda de lado; a pílula anima a largura entre as duas,
 // centralizada. A página fora de vista fica absoluta e inerte, mas continua medida.
-const navPages = [NAV_ITEMS, NAV_MORE_ITEMS]
+const navPages = [NAV_ITEMS, NAV_MORE_ITEMS];
 // Aba ativa por prefixo: /projects/<id> marca Projetos (as rotas de detalhe são irmãs, não filhas)
-const isUnder = (path, base) => path === base || (base !== '/' && path.startsWith(`${base}/`))
-const isActive = (item) => isUnder(route.path, item.path)
-const isMorePath = (path) => NAV_MORE_ITEMS.some((item) => isUnder(path, item.path))
-const navPage = ref(isMorePath(route.path) ? 1 : 0)
+const isUnder = (path, base) =>
+  path === base || (base !== '/' && path.startsWith(`${base}/`));
+const isActive = (item) => isUnder(route.path, item.path);
+const isMorePath = (path) =>
+  NAV_MORE_ITEMS.some((item) => isUnder(path, item.path));
+const navPage = ref(isMorePath(route.path) ? 1 : 0);
 
-const pageEls = [ref(null), ref(null)]
-const pageSizes = pageEls.map((el) => useElementSize(el, undefined, { box: 'border-box' }))
+const pageEls = [ref(null), ref(null)];
+const pageSizes = pageEls.map((el) =>
+  useElementSize(el, undefined, { box: 'border-box' }),
+);
 
 // Sem medida ainda, a pílula fica com a largura natural da página em vista
 const pillStyle = computed(() => {
-  const width = pageSizes[navPage.value].width.value
-  return width ? { width: `${width}px` } : {}
-})
+  const width = pageSizes[navPage.value].width.value;
+  return width ? { width: `${width}px` } : {};
+});
 
 // Compacta (menu mobile) quando a pílula não cabe entre o logo e as ações: depende do
 // idioma (em espanhol ela é bem mais larga) e do tamanho de fonte das configurações,
 // não só da tela. A pílula continua medida mesmo escondida (ver .is-compact).
 // 26.5rem = logo e redes (~16.5) + paddings do desktop (8) + folgas (2)
-const MOBILE_BREAKPOINT = 860
-const { width: viewportWidth } = useWindowSize()
+const MOBILE_BREAKPOINT = 860;
+const { width: viewportWidth } = useWindowSize();
 const isCompact = computed(() => {
-  void fontSizeLevel.value // recalcula quando o nível muda
-  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
-  const pill = pageSizes[0].width.value + 0.8 * rem
-  return viewportWidth.value <= MOBILE_BREAKPOINT || pill + 26.5 * rem > viewportWidth.value
-})
+  void fontSizeLevel.value; // recalcula quando o nível muda
+  const rem =
+    parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const pill = pageSizes[0].width.value + 0.8 * rem;
+  return (
+    viewportWidth.value <= MOBILE_BREAKPOINT ||
+    pill + 26.5 * rem > viewportWidth.value
+  );
+});
 watch(isCompact, (compact) => {
-  if (!compact) closeMobileNav()
-})
+  if (!compact) closeMobileNav();
+});
 
 // A seta some com a página: o foco passa para a seta da outra
 const showNavPage = async (page) => {
-  navPage.value = page
-  await nextTick()
-  pageEls[page].value?.querySelector('.nav-pill-arrow')?.focus()
-}
+  navPage.value = page;
+  await nextTick();
+  pageEls[page].value?.querySelector('.nav-pill-arrow')?.focus();
+};
 
 // Com o menu aberto, a página atrás não rola
-const isLocked = useScrollLock(typeof document !== 'undefined' ? document.body : null)
+const isLocked = useScrollLock(
+  typeof document !== 'undefined' ? document.body : null,
+);
 watch(isMobileNavOpen, (open) => {
-  isLocked.value = open
-})
+  isLocked.value = open;
+});
 
 // A cada navegação o menu fecha, e a pílula vai para a página da rota ativa
-watch(() => route.path, (path) => {
-  closeMobileNav()
-  navPage.value = isMorePath(path) ? 1 : 0
-})
+watch(
+  () => route.path,
+  (path) => {
+    closeMobileNav();
+    navPage.value = isMorePath(path) ? 1 : 0;
+  },
+);
 
 onKeyStroke('Escape', (e) => {
   if (isMobileNavOpen.value) {
-    e.preventDefault()
-    closeMobileNav()
+    e.preventDefault();
+    closeMobileNav();
   }
-})
+});
 </script>
 
 <template>
   <header
     class="smart-navbar"
     :class="{
-      'hidden': !isVisible && !isMobileNavOpen,
-      'scrolled': !isAtTop || isMobileNavOpen,
+      hidden: !isVisible && !isMobileNavOpen,
+      scrolled: !isAtTop || isMobileNavOpen,
       'is-compact': isCompact,
-      'on-hero': isHeroActive
+      'on-hero': isHeroActive,
     }"
   >
     <div class="navbar-container">
@@ -135,7 +161,11 @@ onKeyStroke('Escape', (e) => {
       </div>
 
       <!-- Center: Apple-style Desktop Nav Pill -->
-      <nav class="desktop-nav" :aria-label="t('nav.main_label')" :inert="isCompact">
+      <nav
+        class="desktop-nav"
+        :aria-label="t('nav.main_label')"
+        :inert="isCompact"
+      >
         <div class="nav-pill" :style="pillStyle">
           <ul
             v-for="(items, page) in navPages"
@@ -157,7 +187,11 @@ onKeyStroke('Escape', (e) => {
               </button>
             </li>
             <li v-for="item in items" :key="item.path">
-              <router-link :to="item.path" class="nav-pill-link" :class="{ 'is-active': isActive(item) }">
+              <router-link
+                :to="item.path"
+                class="nav-pill-link"
+                :class="{ 'is-active': isActive(item) }"
+              >
                 {{ t(item.labelKey) }}
               </router-link>
             </li>
@@ -189,7 +223,9 @@ onKeyStroke('Escape', (e) => {
 
         <button
           class="icon-btn mobile-toggle-btn"
-          :aria-label="isMobileNavOpen ? t('nav.close_menu') : t('nav.open_menu')"
+          :aria-label="
+            isMobileNavOpen ? t('nav.close_menu') : t('nav.open_menu')
+          "
           :aria-expanded="isMobileNavOpen"
           @click="toggleMobileNav"
         >
@@ -246,7 +282,9 @@ onKeyStroke('Escape', (e) => {
               </a>
             </div>
 
-            <p class="mobile-copyright">{{ t('footer.rights', { year, brand: 'NEAT' }) }}</p>
+            <p class="mobile-copyright">
+              {{ t('footer.rights', { year, brand: 'NEAT' }) }}
+            </p>
           </div>
         </div>
       </div>
@@ -262,11 +300,12 @@ onKeyStroke('Escape', (e) => {
   width: 100%;
   z-index: 1000;
   padding: 1.1rem var(--spacing-xl);
-  transition: transform var(--transition-base),
-              background-color var(--transition-base),
-              border-color var(--transition-base),
-              padding var(--transition-base),
-              box-shadow var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    padding var(--transition-base),
+    box-shadow var(--transition-base);
 }
 
 .smart-navbar.hidden {
@@ -345,7 +384,9 @@ onKeyStroke('Escape', (e) => {
   gap: 0.25rem;
   width: max-content;
   flex-shrink: 0;
-  transition: opacity 0.25s ease 0.12s, visibility 0s;
+  transition:
+    opacity 0.25s ease 0.12s,
+    visibility 0s;
 }
 
 .nav-pill-list.is-away {
@@ -355,7 +396,9 @@ onKeyStroke('Escape', (e) => {
   transform: translate(-50%, -50%);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.15s ease, visibility 0s 0.15s;
+  transition:
+    opacity 0.15s ease,
+    visibility 0s 0.15s;
 }
 
 .nav-pill-arrow-item {
@@ -370,7 +413,9 @@ onKeyStroke('Escape', (e) => {
   padding: 0.4rem 0.45rem;
   border-radius: var(--radius-full);
   color: var(--text-secondary);
-  transition: color var(--transition-fast), background-color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .nav-pill-arrow:hover {
@@ -433,8 +478,8 @@ onKeyStroke('Escape', (e) => {
   animation: hero-pill-cycle 6s ease-in-out infinite;
 }
 
-:root[data-theme="light"] .on-hero .nav-pill-link.is-active,
-:root[data-theme="light"] .on-hero .mobile-nav-link.is-active {
+:root[data-theme='light'] .on-hero .nav-pill-link.is-active,
+:root[data-theme='light'] .on-hero .mobile-nav-link.is-active {
   animation-name: hero-pill-cycle-light;
 }
 
@@ -448,21 +493,37 @@ onKeyStroke('Escape', (e) => {
    página a cada quadro. Os valores reproduzem os tokens --neon-magenta e --neon-cyan
    a partir do --neon-pink de cada tema; o texto branco não muda */
 @keyframes hero-pill-cycle {
-  0%, 100% { filter: hue-rotate(0deg) saturate(1) brightness(1); }
-  33.333% { filter: hue-rotate(-58deg) saturate(2.6) brightness(1); }
-  66.666% { filter: hue-rotate(-91deg) saturate(1.9) brightness(2.3); }
+  0%,
+  100% {
+    filter: hue-rotate(0deg) saturate(1) brightness(1);
+  }
+  33.333% {
+    filter: hue-rotate(-58deg) saturate(2.6) brightness(1);
+  }
+  66.666% {
+    filter: hue-rotate(-91deg) saturate(1.9) brightness(2.3);
+  }
 }
 
 @keyframes hero-pill-cycle-light {
-  0%, 100% { filter: hue-rotate(0deg) saturate(1) brightness(1); }
-  33.333% { filter: hue-rotate(-44deg) saturate(0.9) brightness(1.15); }
-  66.666% { filter: hue-rotate(-141deg) saturate(1.5) brightness(1.3); }
+  0%,
+  100% {
+    filter: hue-rotate(0deg) saturate(1) brightness(1);
+  }
+  33.333% {
+    filter: hue-rotate(-44deg) saturate(0.9) brightness(1.15);
+  }
+  66.666% {
+    filter: hue-rotate(-141deg) saturate(1.5) brightness(1.3);
+  }
 }
 
 :global(.motion-off) .on-hero .nav-pill-link.is-active,
 :global(.motion-off) .on-hero .mobile-nav-link.is-active,
-:global(:root.motion-off[data-theme="light"]) .on-hero .nav-pill-link.is-active,
-:global(:root.motion-off[data-theme="light"]) .on-hero .mobile-nav-link.is-active {
+:global(:root.motion-off[data-theme='light']) .on-hero .nav-pill-link.is-active,
+:global(:root.motion-off[data-theme='light'])
+  .on-hero
+  .mobile-nav-link.is-active {
   animation: none;
 }
 
@@ -507,7 +568,8 @@ onKeyStroke('Escape', (e) => {
   min-height: calc(100vh - 65px);
   background-color: var(--backdrop);
   z-index: 999;
-  padding: var(--spacing-sm) var(--spacing-md) var(--spacing-xl) var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md) var(--spacing-xl)
+    var(--spacing-md);
   display: flex;
   flex-direction: column;
 }
@@ -604,11 +666,15 @@ onKeyStroke('Escape', (e) => {
 }
 
 .mobile-sheet-enter-active .mobile-menu-card {
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.28s ease;
 }
 
 .mobile-sheet-leave-active .mobile-menu-card {
-  transition: transform 0.2s ease-in, opacity 0.2s ease;
+  transition:
+    transform 0.2s ease-in,
+    opacity 0.2s ease;
 }
 
 .mobile-sheet-enter-from,

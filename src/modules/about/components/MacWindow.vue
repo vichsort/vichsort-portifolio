@@ -1,63 +1,67 @@
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { onKeyStroke, useScrollLock } from '@vueuse/core'
-import MacWindowFrame from '@/shared/components/ui/MacWindowFrame.vue'
+import { computed, nextTick, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { onKeyStroke, useScrollLock } from '@vueuse/core';
+import MacWindowFrame from '@/shared/components/ui/MacWindowFrame.vue';
 
 defineProps({
   title: {
     type: String,
-    default: 'profile.md'
-  }
-})
+    default: 'profile.md',
+  },
+});
 
-const { t } = useI18n()
+const { t } = useI18n();
 
-const isCollapsed = ref(false)
-const isMaximized = ref(false)
+const isCollapsed = ref(false);
+const isMaximized = ref(false);
 
-const slotRef = ref(null)
-const frame = ref(null)
-const slotHeight = ref(null)
+const slotRef = ref(null);
+const frame = ref(null);
+const slotHeight = ref(null);
 
-const isScrollLocked = useScrollLock(typeof document !== 'undefined' ? document.body : null)
+const isScrollLocked = useScrollLock(
+  typeof document !== 'undefined' ? document.body : null,
+);
 
 // Vermelho e amarelo fazem o mesmo: recolhem a janela até a barra de título
 const toggleCollapse = () => {
-  if (isMaximized.value) isMaximized.value = false
-  isCollapsed.value = !isCollapsed.value
-}
+  if (isMaximized.value) isMaximized.value = false;
+  isCollapsed.value = !isCollapsed.value;
+};
 
 const expand = () => {
-  isCollapsed.value = false
-}
+  isCollapsed.value = false;
+};
 
 const collapseLabel = computed(() =>
-  isCollapsed.value ? t('about_page.window.expand') : t('about_page.window.collapse')
-)
+  isCollapsed.value
+    ? t('about_page.window.expand')
+    : t('about_page.window.collapse'),
+);
 
 const toggleMaximize = () => {
   if (!isMaximized.value) {
     // Reserva a altura atual para a seção não "pular" enquanto a janela está no overlay
-    slotHeight.value = `${slotRef.value?.offsetHeight ?? 0}px`
-    isCollapsed.value = false
+    slotHeight.value = `${slotRef.value?.offsetHeight ?? 0}px`;
+    isCollapsed.value = false;
   }
-  isMaximized.value = !isMaximized.value
-}
+  isMaximized.value = !isMaximized.value;
+};
 
 watch(isMaximized, async (maximized) => {
-  isScrollLocked.value = maximized
-  if (!maximized) slotHeight.value = null
+  isScrollLocked.value = maximized;
+  if (!maximized) slotHeight.value = null;
   // O Teleport move o nó no DOM e o foco se perde; devolve ao botão de tela cheia
-  await nextTick()
-  frame.value?.focusMaximize()
-})
+  await nextTick();
+  frame.value?.focusMaximize();
+});
 
 onKeyStroke('Escape', (e) => {
-  if (!isMaximized.value) return
-  e.preventDefault()
-  isMaximized.value = false
-})
+  if (!isMaximized.value) return;
+  e.preventDefault();
+  isMaximized.value = false;
+});
 </script>
 
 <template>
@@ -77,7 +81,11 @@ onKeyStroke('Escape', (e) => {
           :title="title"
           :close-label="collapseLabel"
           :minimize-label="collapseLabel"
-          :maximize-label="isMaximized ? t('about_page.window.restore') : t('about_page.window.maximize')"
+          :maximize-label="
+            isMaximized
+              ? t('about_page.window.restore')
+              : t('about_page.window.maximize')
+          "
           :maximize-pressed="isMaximized"
           @close="toggleCollapse"
           @minimize="toggleCollapse"
@@ -124,11 +132,16 @@ onKeyStroke('Escape', (e) => {
 }
 
 @keyframes overlay-in {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes window-in {
-  from { transform: scale(0.96); opacity: 0; }
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
 }
 
 .is-collapsed :deep(.mac-titlebar) {

@@ -1,24 +1,26 @@
 <script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useLocalStorage } from '@vueuse/core'
-import { Languages, X } from 'lucide-vue-next'
-import { isPartialLang } from '@/core/i18n/languages'
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useLocalStorage } from '@vueuse/core';
+import { Languages, X } from 'lucide-vue-next';
+import { isPartialLang } from '@/core/i18n/languages';
 
 /**
  * Aviso de tradução parcial (n26): em es e it, parte do conteúdo cai para o inglês
  * (o selo "não traduzido" marca cada trecho). Dispensado uma vez por idioma,
  * guardado no navegador.
  */
-const { t, locale } = useI18n()
+const { t, locale } = useI18n();
 
-const dismissed = useLocalStorage('partial-translation-dismissed', [])
+const dismissed = useLocalStorage('partial-translation-dismissed', []);
 
-const visible = computed(() => isPartialLang(locale.value) && !dismissed.value.includes(locale.value))
+const visible = computed(
+  () => isPartialLang(locale.value) && !dismissed.value.includes(locale.value),
+);
 
 const dismiss = () => {
-  dismissed.value = [...dismissed.value, locale.value]
-}
+  dismissed.value = [...dismissed.value, locale.value];
+};
 </script>
 
 <template>
@@ -27,8 +29,16 @@ const dismiss = () => {
       <Languages :size="16" class="notice-icon" aria-hidden="true" />
       <p class="notice-text">{{ t('partial_translation.message') }}</p>
       <div class="notice-actions">
-        <button type="button" class="notice-ok" @click="dismiss">{{ t('partial_translation.dismiss') }}</button>
-        <button type="button" class="notice-close" :aria-label="t('partial_translation.close')" :title="t('partial_translation.close')" @click="dismiss">
+        <button type="button" class="notice-ok" @click="dismiss">
+          {{ t('partial_translation.dismiss') }}
+        </button>
+        <button
+          type="button"
+          class="notice-close"
+          :aria-label="t('partial_translation.close')"
+          :title="t('partial_translation.close')"
+          @click="dismiss"
+        >
           <X :size="14" aria-hidden="true" />
         </button>
       </div>
@@ -91,7 +101,9 @@ const dismiss = () => {
   height: 1.6rem;
   border-radius: var(--radius-full);
   color: var(--text-muted);
-  transition: color var(--transition-fast), background-color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .notice-close:hover {
@@ -101,7 +113,9 @@ const dismiss = () => {
 
 .notice-enter-active,
 .notice-leave-active {
-  transition: opacity var(--transition-base), transform var(--transition-base);
+  transition:
+    opacity var(--transition-base),
+    transform var(--transition-base);
 }
 
 .notice-enter-from,

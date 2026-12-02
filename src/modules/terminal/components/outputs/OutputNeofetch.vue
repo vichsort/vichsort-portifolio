@@ -1,37 +1,40 @@
 <script setup>
-import { computed } from 'vue'
+import { computed } from 'vue';
 
 /**
  * Saída do neofetch: logo em ASCII à esquerda, informações à direita e a
  * faixa de cores do tema embaixo. Em tela estreita o logo vai para cima.
  */
 const props = defineProps({
-  content: { type: Object, required: true }
-})
+  content: { type: Object, required: true },
+});
 
 // Cada caractere do logo ganha a cor de um neon (como o logo colorido do neofetch)
-const COLORS = { ')': 'cyan', '<': 'magenta', '(': 'pink', '.': 'muted' }
+const COLORS = { ')': 'cyan', '<': 'magenta', '(': 'pink', '.': 'muted' };
 
 /** Linhas do logo em trechos da mesma cor, para não gerar um span por caractere. */
 const logoLines = computed(() =>
   props.content.logo.split('\n').map((line) => {
-    const runs = []
+    const runs = [];
     for (const char of line) {
-      const color = COLORS[char] || 'plain'
-      const last = runs.at(-1)
-      if (last?.color === color) last.text += char
-      else runs.push({ color, text: char })
+      const color = COLORS[char] || 'plain';
+      const last = runs.at(-1);
+      if (last?.color === color) last.text += char;
+      else runs.push({ color, text: char });
     }
-    return runs
-  })
-)
+    return runs;
+  }),
+);
 
-const SWATCHES = ['cyan', 'magenta', 'pink', 'yellow', 'orange', 'primary']
+const SWATCHES = ['cyan', 'magenta', 'pink', 'yellow', 'orange', 'primary'];
 </script>
 
 <template>
   <div class="neofetch">
-    <pre class="logo" aria-hidden="true"><template v-for="(runs, i) in logoLines" :key="i"><span
+    <pre
+      class="logo"
+      aria-hidden="true"
+    ><template v-for="(runs, i) in logoLines" :key="i"><span
       v-for="(run, j) in runs"
       :key="j"
       :class="`c-${run.color}`"
@@ -39,7 +42,9 @@ const SWATCHES = ['cyan', 'magenta', 'pink', 'yellow', 'orange', 'primary']
 
     <div class="info">
       <p class="title">{{ content.title }}</p>
-      <p class="rule" aria-hidden="true">{{ '-'.repeat(content.title.length) }}</p>
+      <p class="rule" aria-hidden="true">
+        {{ '-'.repeat(content.title.length) }}
+      </p>
       <dl>
         <div v-for="[key, value] in content.rows" :key="key" class="row">
           <dt>{{ key }}:</dt>
@@ -47,7 +52,11 @@ const SWATCHES = ['cyan', 'magenta', 'pink', 'yellow', 'orange', 'primary']
         </div>
       </dl>
       <div class="swatches" aria-hidden="true">
-        <span v-for="swatch in SWATCHES" :key="swatch" :class="`bg-${swatch}`" />
+        <span
+          v-for="swatch in SWATCHES"
+          :key="swatch"
+          :class="`bg-${swatch}`"
+        />
       </div>
     </div>
   </div>

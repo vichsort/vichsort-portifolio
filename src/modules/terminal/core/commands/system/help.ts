@@ -1,9 +1,11 @@
-import { commandNotFound } from '../../dispatcher/dispatcher.ts'
-import type { Command, Translate } from '../../types.ts'
+import { commandNotFound } from '../../dispatcher/dispatcher.ts';
+import type { Command, Translate } from '../../types.ts';
 
 // Textos de um comando, por convenção em terminal.commands.<nome>
-const usageOf = (cmd: Command, t: Translate) => t(`terminal.commands.${cmd.name}.usage`)
-const descriptionOf = (cmd: Command, t: Translate) => t(`terminal.commands.${cmd.name}.description`)
+const usageOf = (cmd: Command, t: Translate) =>
+  t(`terminal.commands.${cmd.name}.usage`);
+const descriptionOf = (cmd: Command, t: Translate) =>
+  t(`terminal.commands.${cmd.name}.description`);
 
 /**
  * Sem argumento, lista os comandos; com um nome, mostra o manual dele.
@@ -12,12 +14,12 @@ export const helpCommand: Command = {
   name: 'help',
   aliases: ['man'],
   async execute(args, flags, context) {
-    const { registry, t } = context
-    const o = (key: string) => t(`terminal.output.help.${key}`)
+    const { registry, t } = context;
+    const o = (key: string) => t(`terminal.output.help.${key}`);
 
     if (args.length) {
-      const cmd = registry.get(args[0])
-      if (!cmd) return commandNotFound(args[0].toLowerCase(), context)
+      const cmd = registry.get(args[0]);
+      if (!cmd) return commandNotFound(args[0].toLowerCase(), context);
 
       const lines = [
         `${o('manual')}: ${cmd.name}`,
@@ -29,24 +31,28 @@ export const helpCommand: Command = {
         `  ${descriptionOf(cmd, t)}`,
         '',
         `${o('aliases')}:`,
-        `  ${cmd.aliases?.join(', ') || o('no_aliases')}`
-      ]
-      return { type: 'text', payload: lines.join('\n') }
+        `  ${cmd.aliases?.join(', ') || o('no_aliases')}`,
+      ];
+      return { type: 'text', payload: lines.join('\n') };
     }
 
     // Duas colunas: uso alinhado e descrição
-    const commands = registry.getAll().sort((a, b) => a.name.localeCompare(b.name))
-    const usages = commands.map((cmd) => usageOf(cmd, t))
-    const width = Math.max(22, ...usages.map((usage) => usage.length + 4))
+    const commands = registry
+      .getAll()
+      .sort((a, b) => a.name.localeCompare(b.name));
+    const usages = commands.map((cmd) => usageOf(cmd, t));
+    const width = Math.max(22, ...usages.map((usage) => usage.length + 4));
 
     const lines = [
       t('terminal.welcome'),
       o('title'),
       '',
-      ...commands.map((cmd, i) => `  ${usages[i].padEnd(width)}${descriptionOf(cmd, t)}`),
+      ...commands.map(
+        (cmd, i) => `  ${usages[i].padEnd(width)}${descriptionOf(cmd, t)}`,
+      ),
       '',
-      o('footer')
-    ]
-    return { type: 'text', payload: lines.join('\n') }
-  }
-}
+      o('footer'),
+    ];
+    return { type: 'text', payload: lines.join('\n') };
+  },
+};

@@ -1,2 +1,2 @@
 // API pública do módulo: o que as páginas de outros módulos podem montar (a19)
-export { default as GraphPreviewSection } from './components/GraphPreviewSection.vue'
+export { default as GraphPreviewSection } from './components/GraphPreviewSection.vue';

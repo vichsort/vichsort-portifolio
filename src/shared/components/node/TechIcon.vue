@@ -1,7 +1,7 @@
 <script setup>
-import { useContent } from '@/core/content/useContent'
-import { useTheme } from '@/shared/composables/useTheme'
-import NodeMenu from './NodeMenu.vue'
+import { useContent } from '@/core/content/useContent';
+import { useTheme } from '@/shared/composables/useTheme';
+import NodeMenu from './NodeMenu.vue';
 
 /**
  * Ícone de uma tech dos stacks (home e Sobre): o nome aparece no hover e o
@@ -12,11 +12,11 @@ import NodeMenu from './NodeMenu.vue'
  */
 const props = defineProps({
   id: { type: String, required: true },
-  variant: { type: String, default: 'card' }
-})
+  variant: { type: String, default: 'card' },
+});
 
-const { label, icon } = useContent()
-const { isDark } = useTheme()
+const { label, icon } = useContent();
+const { isDark } = useTheme();
 </script>
 
 <template>
@@ -58,8 +58,11 @@ const { isDark } = useTheme()
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-md);
-  transition: transform var(--transition-fast), border-color var(--transition-fast),
-    background-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .is-card .icon-wrapper {
@@ -77,7 +80,9 @@ const { isDark } = useTheme()
   height: 100%;
   object-fit: contain;
   opacity: 0.75;
-  transition: opacity var(--transition-fast), filter var(--transition-fast);
+  transition:
+    opacity var(--transition-fast),
+    filter var(--transition-fast);
 }
 
 .tech-icon.inverted-icon {

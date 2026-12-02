@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, ref } from 'vue';
 
 /**
  * Estado global de carregamento: a tela de carregamento (LoadingScreen) aparece enquanto
@@ -10,21 +10,21 @@ import { computed, ref } from 'vue'
  *
  * A própria tela só aparece se a espera passar de 0,3s, como a do index.html.
  */
-const navigating = ref(false)
-const pending = ref(0)
+const navigating = ref(false);
+const pending = ref(0);
 
-export const isLoading = computed(() => navigating.value || pending.value > 0)
+export const isLoading = computed(() => navigating.value || pending.value > 0);
 
 export function setNavigating(value) {
-  navigating.value = value
+  navigating.value = value;
 }
 
 /** Mostra a tela de carregamento enquanto a promessa não termina e a devolve. */
 export async function trackLoading(promise) {
-  pending.value++
+  pending.value++;
   try {
-    return await promise
+    return await promise;
   } finally {
-    pending.value--
+    pending.value--;
   }
 }

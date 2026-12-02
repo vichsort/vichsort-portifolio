@@ -1,13 +1,13 @@
 <script setup>
-import { useI18n } from 'vue-i18n'
-import TechAdoptionChart from './TechAdoptionChart.vue'
-import { ArrowUpRight, Waypoints } from 'lucide-vue-next'
+import { useI18n } from 'vue-i18n';
+import TechAdoptionChart from './TechAdoptionChart.vue';
+import { ArrowUpRight, Waypoints } from 'lucide-vue-next';
 
 /**
  * Prévia dos gráficos no Sobre (logo depois do stack): as techs mais usadas
  * no tempo e o caminho para a página completa (/graph).
  */
-const { t } = useI18n()
+const { t } = useI18n();
 </script>
 
 <template>

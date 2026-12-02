@@ -1,12 +1,12 @@
 <script setup>
-import { useI18n } from 'vue-i18n'
-import { Quote } from 'lucide-vue-next'
+import { useI18n } from 'vue-i18n';
+import { Quote } from 'lucide-vue-next';
 
 defineProps({
-  testimonial: { type: Object, required: true }
-})
+  testimonial: { type: Object, required: true },
+});
 
-const { rt } = useI18n()
+const { rt } = useI18n();
 </script>
 
 <template>

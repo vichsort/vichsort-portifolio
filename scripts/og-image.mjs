@@ -9,16 +9,18 @@
  *
  *   node scripts/og-image.mjs     (depois de npx playwright install chromium)
  */
-import { chromium } from '@playwright/test'
-import { fileURLToPath } from 'node:url'
+import { chromium } from '@playwright/test';
+import { fileURLToPath } from 'node:url';
 
-const OUT = fileURLToPath(new URL('../public/images/og-default.png', import.meta.url))
-const WIDTH = 1200
-const HEIGHT = 630
-const CELL = 56
+const OUT = fileURLToPath(
+  new URL('../public/images/og-default.png', import.meta.url),
+);
+const WIDTH = 1200;
+const HEIGHT = 630;
+const CELL = 56;
 
 // p (roxo), b (azul), k (tinta), vazio: o mesmo desenho do NeatLogo.vue
-const CELLS = ['', 'p', 'k', 'k', '', 'k', 'p', 'b', '']
+const CELLS = ['', 'p', 'k', 'k', '', 'k', 'p', 'b', ''];
 
 const html = `<!doctype html>
 <style>
@@ -29,11 +31,13 @@ const html = `<!doctype html>
   .b { background: #3a31d8; }
   .k { background: #f8fafc; }
 </style>
-<div class="logo">${CELLS.map((c) => `<span class="${c}"></span>`).join('')}</div>`
+<div class="logo">${CELLS.map((c) => `<span class="${c}"></span>`).join('')}</div>`;
 
-const browser = await chromium.launch()
-const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT } })
-await page.setContent(html)
-await page.screenshot({ path: OUT })
-await browser.close()
-console.log(`og-image: ${OUT}`)
+const browser = await chromium.launch();
+const page = await browser.newPage({
+  viewport: { width: WIDTH, height: HEIGHT },
+});
+await page.setContent(html);
+await page.screenshot({ path: OUT });
+await browser.close();
+console.log(`og-image: ${OUT}`);

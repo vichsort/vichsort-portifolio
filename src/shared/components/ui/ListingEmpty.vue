@@ -1,20 +1,25 @@
 <script setup>
-import { RotateCcw } from 'lucide-vue-next'
+import { RotateCcw } from 'lucide-vue-next';
 
 // Listagem sem resultados: a mensagem e, se houver filtro ativo, o atalho para limpar
 defineProps({
   text: { type: String, required: true },
   clearLabel: { type: String, default: '' },
-  canClear: { type: Boolean, default: false }
-})
+  canClear: { type: Boolean, default: false },
+});
 
-const emit = defineEmits(['clear'])
+const emit = defineEmits(['clear']);
 </script>
 
 <template>
   <div class="listing-empty surface-card">
     <p class="empty-text">{{ text }}</p>
-    <button v-if="canClear" type="button" class="empty-action" @click="emit('clear')">
+    <button
+      v-if="canClear"
+      type="button"
+      class="empty-action"
+      @click="emit('clear')"
+    >
       <RotateCcw :size="14" aria-hidden="true" />
       <span>{{ clearLabel }}</span>
     </button>
@@ -48,7 +53,10 @@ const emit = defineEmits(['clear'])
   font-size: var(--text-xs);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .empty-action:hover {

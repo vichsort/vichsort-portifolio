@@ -1,108 +1,120 @@
 <script setup>
-import { ref, computed } from 'vue'
-import { onClickOutside, onKeyStroke } from '@vueuse/core'
-import { ChevronDown, Check } from 'lucide-vue-next'
+import { ref, computed } from 'vue';
+import { onClickOutside, onKeyStroke } from '@vueuse/core';
+import { ChevronDown, Check } from 'lucide-vue-next';
 
 const props = defineProps({
   modelValue: {
     type: [String, Number],
-    default: ''
+    default: '',
   },
   options: {
     type: Array,
-    default: () => []
+    default: () => [],
   },
   placeholder: {
     type: String,
-    default: 'Selecione...'
+    default: 'Selecione...',
   },
   label: {
     type: String,
-    default: ''
+    default: '',
   },
   allLabel: {
     type: String,
-    default: 'Todos'
+    default: 'Todos',
   },
   showAllOption: {
     type: Boolean,
-    default: true
+    default: true,
   },
   disabled: {
     type: Boolean,
-    default: false
-  }
-})
+    default: false,
+  },
+});
 
-const emit = defineEmits(['update:modelValue', 'change'])
+const emit = defineEmits(['update:modelValue', 'change']);
 
-const isOpen = ref(false)
-const selectRef = ref(null)
+const isOpen = ref(false);
+const selectRef = ref(null);
 
 onClickOutside(selectRef, () => {
-  isOpen.value = false
-})
+  isOpen.value = false;
+});
 
 onKeyStroke('Escape', () => {
   if (isOpen.value) {
-    isOpen.value = false
+    isOpen.value = false;
   }
-})
+});
 
 const normalizedOptions = computed(() => {
   return props.options.map((opt) => {
     if (typeof opt === 'object' && opt !== null) {
       return {
         value: opt.value !== undefined ? opt.value : opt.label,
-        label: opt.label || String(opt.value)
-      }
+        label: opt.label || String(opt.value),
+      };
     }
     return {
       value: opt,
-      label: String(opt)
-    }
-  })
-})
+      label: String(opt),
+    };
+  });
+});
 
 const selectedOption = computed(() => {
-  if (!props.modelValue || props.modelValue === 'ALL' || props.modelValue === '') {
-    return null
+  if (
+    !props.modelValue ||
+    props.modelValue === 'ALL' ||
+    props.modelValue === ''
+  ) {
+    return null;
   }
-  return normalizedOptions.value.find((opt) => String(opt.value).toLowerCase() === String(props.modelValue).toLowerCase())
-})
+  return normalizedOptions.value.find(
+    (opt) =>
+      String(opt.value).toLowerCase() ===
+      String(props.modelValue).toLowerCase(),
+  );
+});
 
 const displayLabel = computed(() => {
   if (selectedOption.value) {
-    return selectedOption.value.label
+    return selectedOption.value.label;
   }
-  return props.showAllOption ? props.allLabel : props.placeholder
-})
+  return props.showAllOption ? props.allLabel : props.placeholder;
+});
 
 const isSelected = (value) => {
   if (!props.modelValue || props.modelValue === 'ALL') {
-    return value === '' || value === 'ALL'
+    return value === '' || value === 'ALL';
   }
-  return String(props.modelValue).toLowerCase() === String(value).toLowerCase()
-}
+  return String(props.modelValue).toLowerCase() === String(value).toLowerCase();
+};
 
 const toggleDropdown = () => {
   if (!props.disabled) {
-    isOpen.value = !isOpen.value
+    isOpen.value = !isOpen.value;
   }
-}
+};
 
 const selectOption = (value) => {
-  emit('update:modelValue', value)
-  emit('change', value)
-  isOpen.value = false
-}
+  emit('update:modelValue', value);
+  emit('change', value);
+  isOpen.value = false;
+};
 </script>
 
 <template>
   <div
     ref="selectRef"
     class="base-select-wrapper"
-    :class="{ 'is-open': isOpen, 'is-disabled': disabled, 'has-selection': selectedOption !== null }"
+    :class="{
+      'is-open': isOpen,
+      'is-disabled': disabled,
+      'has-selection': selectedOption !== null,
+    }"
   >
     <label v-if="label" class="select-label">{{ label }}</label>
 
@@ -117,7 +129,11 @@ const selectOption = (value) => {
         {{ displayLabel }}
       </span>
 
-      <ChevronDown :size="16" class="chevron-icon" :class="{ 'rotate': isOpen }" />
+      <ChevronDown
+        :size="16"
+        class="chevron-icon"
+        :class="{ rotate: isOpen }"
+      />
     </button>
 
     <transition name="dropdown-fade">
@@ -219,7 +235,9 @@ const selectOption = (value) => {
 .chevron-icon {
   color: var(--text-muted);
   flex-shrink: 0;
-  transition: transform var(--transition-base), color var(--transition-fast);
+  transition:
+    transform var(--transition-base),
+    color var(--transition-fast);
 }
 
 .chevron-icon.rotate {
@@ -281,7 +299,9 @@ const selectOption = (value) => {
 /* Transições */
 .dropdown-fade-enter-active,
 .dropdown-fade-leave-active {
-  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .dropdown-fade-enter-from,

@@ -8,12 +8,17 @@
 defineProps({
   x: { type: Number, required: true },
   y: { type: Number, required: true },
-  flip: { type: Boolean, default: false }
-})
+  flip: { type: Boolean, default: false },
+});
 </script>
 
 <template>
-  <div class="chart-tooltip" :class="{ 'is-flipped': flip }" :style="{ left: `${x}px`, top: `${y}px` }" role="tooltip">
+  <div
+    class="chart-tooltip"
+    :class="{ 'is-flipped': flip }"
+    :style="{ left: `${x}px`, top: `${y}px` }"
+    role="tooltip"
+  >
     <slot />
   </div>
 </template>

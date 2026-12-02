@@ -1,37 +1,38 @@
 <script setup>
-import { ref, onMounted, watch } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useDraggableScroll } from '@/shared/composables/useDraggableScroll'
-import { useProjects } from '../composables/useProjects'
-import ProjectCard from './ProjectCard.vue'
-import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-vue-next'
+import { ref, onMounted, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useDraggableScroll } from '@/shared/composables/useDraggableScroll';
+import { useProjects } from '../composables/useProjects';
+import ProjectCard from './ProjectCard.vue';
+import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-vue-next';
 
-const { t, locale } = useI18n()
-const { loadFeaturedProjects } = useProjects()
-const { containerRef, isDragging, startDrag, stopDrag, moveDrag } = useDraggableScroll()
+const { t, locale } = useI18n();
+const { loadFeaturedProjects } = useProjects();
+const { containerRef, isDragging, startDrag, stopDrag, moveDrag } =
+  useDraggableScroll();
 
-const projects = ref([])
+const projects = ref([]);
 
 const fetchProjects = async () => {
-  projects.value = await loadFeaturedProjects(locale.value)
-}
+  projects.value = await loadFeaturedProjects(locale.value);
+};
 
 onMounted(() => {
-  fetchProjects()
-})
+  fetchProjects();
+});
 
 watch(locale, () => {
-  fetchProjects()
-})
+  fetchProjects();
+});
 
-const scrollAmount = 880
+const scrollAmount = 880;
 
 const scrollLeft = () => {
-  containerRef.value?.scrollBy({ left: -scrollAmount, behavior: 'smooth' })
-}
+  containerRef.value?.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+};
 const scrollRight = () => {
-  containerRef.value?.scrollBy({ left: scrollAmount, behavior: 'smooth' })
-}
+  containerRef.value?.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+};
 </script>
 
 <template>
@@ -77,7 +78,9 @@ const scrollRight = () => {
       />
 
       <router-link to="/projects" class="see-all-card surface-card interactive">
-        <span class="see-all-text">{{ t('projects_section.action_view_all') }}</span>
+        <span class="see-all-text">{{
+          t('projects_section.action_view_all')
+        }}</span>
         <div class="see-all-icon">
           <ArrowRight :size="24" />
         </div>
@@ -194,7 +197,10 @@ const scrollRight = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .see-all-card:hover .see-all-icon {

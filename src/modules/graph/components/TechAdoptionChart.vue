@@ -1,12 +1,12 @@
 <script setup>
-import { computed, ref, useTemplateRef } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useElementSize } from '@vueuse/core'
-import { useContent } from '@/core/content/useContent'
-import { useNodeMenuHost } from '@/shared/composables/useNodeMenuHost'
-import { techUsage, topTechs, yearDomain } from '@/core/content/graphData'
-import { usePeriod } from '../composables/usePeriod'
-import ChartTooltip from './ChartTooltip.vue'
+import { computed, ref, useTemplateRef } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useElementSize } from '@vueuse/core';
+import { useContent } from '@/core/content/useContent';
+import { useNodeMenuHost } from '@/shared/composables/useNodeMenuHost';
+import { techUsage, topTechs, yearDomain } from '@/core/content/graphData';
+import { usePeriod } from '../composables/usePeriod';
+import ChartTooltip from './ChartTooltip.vue';
 
 /**
  * Adoção de techs no tempo: uma linha por tech, uma barra fina por projeto
@@ -18,39 +18,44 @@ import ChartTooltip from './ChartTooltip.vue'
  */
 const props = defineProps({
   // Mostra só as n techs mais usadas (null: todas)
-  limit: { type: Number, default: null }
-})
+  limit: { type: Number, default: null },
+});
 
-const { t } = useI18n()
-const { ofType, linked, node, label } = useContent()
-const { toggle } = useNodeMenuHost()
-const { period } = usePeriod()
+const { t } = useI18n();
+const { ofType, linked, node, label } = useContent();
+const { toggle } = useNodeMenuHost();
+const { period } = usePeriod();
 
-const container = useTemplateRef('container')
-const { width } = useElementSize(container)
+const container = useTemplateRef('container');
+const { width } = useElementSize(container);
 
-const ROW = 30
-const BAR = 10
-const AXIS = 28
+const ROW = 30;
+const BAR = 10;
+const AXIS = 28;
 
 const usage = computed(() => {
-  const all = techUsage({ ofType, linked, node })
-  return props.limit ? topTechs(all, props.limit) : all
-})
+  const all = techUsage({ ofType, linked, node });
+  return props.limit ? topTechs(all, props.limit) : all;
+});
 
-const domain = computed(() => yearDomain(usage.value))
-const labelWidth = computed(() => (width.value < 560 ? 104 : 148))
-const plotWidth = computed(() => Math.max(width.value - labelWidth.value - 8, 80))
-const height = computed(() => usage.value.length * ROW + AXIS)
+const domain = computed(() => yearDomain(usage.value));
+const labelWidth = computed(() => (width.value < 560 ? 104 : 148));
+const plotWidth = computed(() =>
+  Math.max(width.value - labelWidth.value - 8, 80),
+);
+const height = computed(() => usage.value.length * ROW + AXIS);
 
 const x = (month) =>
-  labelWidth.value + ((month - domain.value.start) / (domain.value.end - domain.value.start)) * plotWidth.value
+  labelWidth.value +
+  ((month - domain.value.start) / (domain.value.end - domain.value.start)) *
+    plotWidth.value;
 
 const years = computed(() => {
-  const list = []
-  for (let m = domain.value.start; m < domain.value.end; m += 12) list.push({ month: m, year: m / 12 })
-  return list
-})
+  const list = [];
+  for (let m = domain.value.start; m < domain.value.end; m += 12)
+    list.push({ month: m, year: m / 12 });
+  return list;
+});
 
 const rows = computed(() =>
   usage.value.map((tech, i) => ({
@@ -61,27 +66,27 @@ const rows = computed(() =>
       id: p.id,
       x: x(p.start),
       // Projeto de um mês só ainda aparece como uma marca legível
-      width: Math.max(x(p.end + 1) - x(p.start), 6)
-    }))
-  }))
-)
+      width: Math.max(x(p.end + 1) - x(p.start), 6),
+    })),
+  })),
+);
 
 // Tooltip: linha ativa (hover ou foco) e posição no contêiner
-const active = ref(null)
-const tip = ref({ x: 0, y: 0, flip: false })
+const active = ref(null);
+const tip = ref({ x: 0, y: 0, flip: false });
 
 function show(row, event) {
-  active.value = row
-  const box = container.value.getBoundingClientRect()
-  const px = event?.clientX ? event.clientX - box.left : x(row.last)
-  tip.value = { x: px, y: row.y + ROW / 2, flip: px > box.width * 0.6 }
+  active.value = row;
+  const box = container.value.getBoundingClientRect();
+  const px = event?.clientX ? event.clientX - box.left : x(row.last);
+  tip.value = { x: px, y: row.y + ROW / 2, flip: px > box.width * 0.6 };
 }
 
 const hide = () => {
-  active.value = null
-}
+  active.value = null;
+};
 
-const openMenu = (row, event) => toggle(row.id, event.currentTarget)
+const openMenu = (row, event) => toggle(row.id, event.currentTarget);
 </script>
 
 <template>
@@ -104,7 +109,12 @@ const openMenu = (row, event) => toggle(row.id, event.currentTarget)
           y1="0"
           :y2="height - AXIS"
         />
-        <line :x1="x(domain.end)" :x2="x(domain.end)" y1="0" :y2="height - AXIS" />
+        <line
+          :x1="x(domain.end)"
+          :x2="x(domain.end)"
+          y1="0"
+          :y2="height - AXIS"
+        />
       </g>
 
       <g
@@ -124,7 +134,13 @@ const openMenu = (row, event) => toggle(row.id, event.currentTarget)
         @keydown.enter.prevent="openMenu(row, $event)"
       >
         <rect class="row-hit" x="0" y="0" :width="width" :height="ROW" />
-        <text class="row-label" :x="labelWidth - 12" :y="ROW / 2" dominant-baseline="central" text-anchor="end">
+        <text
+          class="row-label"
+          :x="labelWidth - 12"
+          :y="ROW / 2"
+          dominant-baseline="central"
+          text-anchor="end"
+        >
           {{ row.name }}
         </text>
         <rect
@@ -139,7 +155,11 @@ const openMenu = (row, event) => toggle(row.id, event.currentTarget)
         />
       </g>
 
-      <g class="axis" aria-hidden="true" :transform="`translate(0, ${height - AXIS})`">
+      <g
+        class="axis"
+        aria-hidden="true"
+        :transform="`translate(0, ${height - AXIS})`"
+      >
         <text
           v-for="year in years"
           :key="year.year"
@@ -153,8 +173,12 @@ const openMenu = (row, event) => toggle(row.id, event.currentTarget)
     </svg>
 
     <ChartTooltip v-if="active" :x="tip.x" :y="tip.y" :flip="tip.flip">
-      <p class="tip-value">{{ t('graph.projects_count', active.projects.length) }}</p>
-      <p class="tip-label">{{ active.name }} · {{ period(active.first, active.last) }}</p>
+      <p class="tip-value">
+        {{ t('graph.projects_count', active.projects.length) }}
+      </p>
+      <p class="tip-label">
+        {{ active.name }} · {{ period(active.first, active.last) }}
+      </p>
       <ul class="tip-list">
         <li v-for="p in active.projects" :key="p.id">
           <span class="tip-key" aria-hidden="true" />

@@ -1,135 +1,148 @@
 <script setup>
-import { ref, onMounted } from 'vue'
-import { useI18n } from 'vue-i18n'
-import PromptPrefix from './PromptPrefix.vue'
+import { ref, onMounted } from 'vue';
+import { useI18n } from 'vue-i18n';
+import PromptPrefix from './PromptPrefix.vue';
 
 const props = defineProps({
   user: {
     type: String,
-    required: true
+    required: true,
   },
   host: {
     type: String,
-    required: true
+    required: true,
   },
   cwd: {
     type: String,
-    required: true
+    required: true,
   },
   disabled: {
     type: Boolean,
-    default: false
+    default: false,
   },
   modelValue: {
     type: String,
-    default: ''
+    default: '',
   },
   autofocus: {
     type: Boolean,
-    default: true
-  }
-})
+    default: true,
+  },
+});
 
-const emit = defineEmits(['submit', 'update:modelValue', 'history-prev', 'history-next', 'complete', 'interrupt', 'clear-screen'])
+const emit = defineEmits([
+  'submit',
+  'update:modelValue',
+  'history-prev',
+  'history-next',
+  'complete',
+  'interrupt',
+  'clear-screen',
+]);
 
-const { t } = useI18n()
-const inputRef = ref(null)
+const { t } = useI18n();
+const inputRef = ref(null);
 
 // preventScroll: focar não pode arrastar a página até o terminal
 const focus = () => {
-  inputRef.value?.focus({ preventScroll: true })
-}
+  inputRef.value?.focus({ preventScroll: true });
+};
 
 const handleInput = (event) => {
-  emit('update:modelValue', event.target.value)
-}
+  emit('update:modelValue', event.target.value);
+};
 
 const handlePaste = (event) => {
-  event.preventDefault()
-  const clipboardData = event.clipboardData || window.clipboardData
-  const text = clipboardData ? clipboardData.getData('text') : ''
-  if (!text) return
+  event.preventDefault();
+  const clipboardData = event.clipboardData || window.clipboardData;
+  const text = clipboardData ? clipboardData.getData('text') : '';
+  if (!text) return;
 
   // Colar várias linhas não executa nada: viram uma linha só
-  const sanitized = text.replace(/[\r\n]+/g, ' ')
-  const input = inputRef.value
+  const sanitized = text.replace(/[\r\n]+/g, ' ');
+  const input = inputRef.value;
   if (!input) {
-    emit('update:modelValue', sanitized)
-    return
+    emit('update:modelValue', sanitized);
+    return;
   }
 
-  const start = input.selectionStart ?? 0
-  const end = input.selectionEnd ?? 0
-  const current = props.modelValue || ''
-  const updated = current.slice(0, start) + sanitized + current.slice(end)
+  const start = input.selectionStart ?? 0;
+  const end = input.selectionEnd ?? 0;
+  const current = props.modelValue || '';
+  const updated = current.slice(0, start) + sanitized + current.slice(end);
 
-  emit('update:modelValue', updated)
+  emit('update:modelValue', updated);
 
-  const nextPos = start + sanitized.length
+  const nextPos = start + sanitized.length;
   requestAnimationFrame(() => {
     if (inputRef.value) {
-      inputRef.value.setSelectionRange(nextPos, nextPos)
+      inputRef.value.setSelectionRange(nextPos, nextPos);
     }
-  })
-}
+  });
+};
 
 // Texto selecionado no campo ou, se não houver, na tela
 const selectedText = () => {
-  const input = inputRef.value
+  const input = inputRef.value;
   if (input && input.selectionStart !== input.selectionEnd) {
-    return input.value.slice(input.selectionStart, input.selectionEnd)
+    return input.value.slice(input.selectionStart, input.selectionEnd);
   }
-  return window.getSelection()?.toString() || ''
-}
+  return window.getSelection()?.toString() || '';
+};
 
 const handleKeydown = (event) => {
-  const key = event.key.toLowerCase()
-  const plain = !event.ctrlKey && !event.metaKey && !event.altKey
+  const key = event.key.toLowerCase();
+  const plain = !event.ctrlKey && !event.metaKey && !event.altKey;
 
   if (key === 'enter' && plain && !event.shiftKey) {
-    event.preventDefault()
-    emit('submit', props.modelValue)
+    event.preventDefault();
+    emit('submit', props.modelValue);
   } else if (key === 'arrowup' && plain) {
-    event.preventDefault()
-    emit('history-prev')
+    event.preventDefault();
+    emit('history-prev');
   } else if (key === 'arrowdown' && plain) {
-    event.preventDefault()
-    emit('history-next')
+    event.preventDefault();
+    emit('history-next');
   } else if (key === 'tab' && plain && !event.shiftKey) {
-    event.preventDefault()
-    emit('complete')
-  } else if ((key === 'a' || key === 'e') && event.ctrlKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    emit('complete');
+  } else if (
+    (key === 'a' || key === 'e') &&
+    event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey
+  ) {
     // Como no bash: Ctrl+A vai para o início da linha, Ctrl+E para o fim (no input, Ctrl+A selecionaria tudo)
-    event.preventDefault()
-    const input = inputRef.value
-    const position = key === 'a' ? 0 : input.value.length
-    input.setSelectionRange(position, position)
+    event.preventDefault();
+    const input = inputRef.value;
+    const position = key === 'a' ? 0 : input.value.length;
+    input.setSelectionRange(position, position);
   } else if (key === 'l' && event.ctrlKey && !event.altKey) {
-    event.preventDefault()
-    emit('clear-screen')
+    event.preventDefault();
+    emit('clear-screen');
   } else if (key === 'c' && event.ctrlKey && !event.altKey) {
     // Como num terminal Linux: Ctrl+C interrompe; copiar é Ctrl+Shift+C
-    event.preventDefault()
+    event.preventDefault();
     if (!event.shiftKey) {
-      emit('interrupt')
-      return
+      emit('interrupt');
+      return;
     }
-    const text = selectedText()
-    if (text) navigator.clipboard?.writeText(text).catch(() => {})
+    const text = selectedText();
+    if (text) navigator.clipboard?.writeText(text).catch(() => {});
   } else if (key === 'v' && event.ctrlKey && !event.shiftKey && !event.altKey) {
     // Colar é Ctrl+Shift+V (o navegador cola sozinho e cai no handlePaste)
-    event.preventDefault()
+    event.preventDefault();
   }
-}
+};
 
 onMounted(() => {
-  if (props.autofocus) focus()
-})
+  if (props.autofocus) focus();
+});
 
 defineExpose({
   focus,
-  inputRef
-})
+  inputRef,
+});
 </script>
 
 <template>
@@ -194,4 +207,3 @@ defineExpose({
   cursor: not-allowed;
 }
 </style>
-

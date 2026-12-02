@@ -1,62 +1,62 @@
 <script setup>
-import { computed, onBeforeUnmount, ref } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useContent } from '@/core/content/useContent'
-import { useIntersectionObserver } from '@vueuse/core'
-import { useAsciiField } from '@/shared/composables/useAsciiField'
-import { useHeroPresence } from '@/shared/composables/useHeroPresence'
-import { NEON_TOKENS } from '@/shared/ascii/neonTokens'
-import { createHeroLayers } from '../hero/heroField'
-import HeroAsciiTitle from './hero/HeroAsciiTitle.vue'
-import NodeMenu from '@/shared/components/node/NodeMenu.vue'
-import NeatWordmark from '@/shared/components/ui/NeatWordmark.vue'
-import vitorArt from '../ascii/vitor.txt?raw'
+import { computed, onBeforeUnmount, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useContent } from '@/core/content/useContent';
+import { useIntersectionObserver } from '@vueuse/core';
+import { useAsciiField } from '@/shared/composables/useAsciiField';
+import { useHeroPresence } from '@/shared/composables/useHeroPresence';
+import { NEON_TOKENS } from '@/shared/ascii/neonTokens';
+import { createHeroLayers } from '../hero/heroField';
+import HeroAsciiTitle from './hero/HeroAsciiTitle.vue';
+import NodeMenu from '@/shared/components/node/NodeMenu.vue';
+import NeatWordmark from '@/shared/components/ui/NeatWordmark.vue';
+import vitorArt from '../ascii/vitor.txt?raw';
 
 // Ponto final do "VITOR." no estilo 4max
-const TITLE_DOT = 'db\nYP'
+const TITLE_DOT = 'db\nYP';
 
-const { t } = useI18n()
-const { collection, label } = useContent()
+const { t } = useI18n();
+const { collection, label } = useContent();
 
 // Cargos na ordem da coleção; a pontuação é da apresentação, não do conteúdo
 // (e fica fora do gatilho do menu do cargo)
 const roles = computed(() => {
-  const items = collection('hero-roles').flatMap((g) => g.items)
+  const items = collection('hero-roles').flatMap((g) => g.items);
   return items.map((role, i) => ({
     id: role.id,
     name: label(role.id),
-    punctuation: i === items.length - 1 ? '.' : ','
-  }))
-})
+    punctuation: i === items.length - 1 ? '.' : ',',
+  }));
+});
 
 const props = defineProps({
   currentTheme: {
     type: String,
-    default: 'dark'
-  }
-})
+    default: 'dark',
+  },
+});
 
 const logoSrc = computed(() => {
   return props.currentTheme === 'dark'
     ? '/images/neat-logo-dark.png'
-    : '/images/neat-logo-light.png'
-})
+    : '/images/neat-logo-light.png';
+});
 
-const fieldCanvas = ref(null)
+const fieldCanvas = ref(null);
 const { active, motion } = useAsciiField(fieldCanvas, {
   tokens: NEON_TOKENS,
-  createLayers: createHeroLayers
-})
+  createLayers: createHeroLayers,
+});
 
 // Avisa a navbar enquanto o hero estiver atrás dela (faixa dos 5% do topo da tela)
-const heroSection = ref(null)
-const { setHeroActive } = useHeroPresence()
+const heroSection = ref(null);
+const { setHeroActive } = useHeroPresence();
 useIntersectionObserver(
   heroSection,
   ([entry]) => setHeroActive(entry?.isIntersecting ?? false),
-  { rootMargin: '0px 0px -95% 0px' }
-)
-onBeforeUnmount(() => setHeroActive(false))
+  { rootMargin: '0px 0px -95% 0px' },
+);
+onBeforeUnmount(() => setHeroActive(false));
 </script>
 
 <template>
@@ -72,12 +72,19 @@ onBeforeUnmount(() => setHeroActive(false))
 
       <h1 class="main-title" data-ascii-safe>
         <NeatWordmark class="sr-only" />
-        <HeroAsciiTitle :art="vitorArt" :accent="TITLE_DOT" :active="active" :motion="motion" />
+        <HeroAsciiTitle
+          :art="vitorArt"
+          :accent="TITLE_DOT"
+          :active="active"
+          :motion="motion"
+        />
       </h1>
 
       <div class="roles-container" data-ascii-safe>
         <p v-for="role in roles" :key="role.id" class="role-line">
-          <NodeMenu :id="role.id" class="role-trigger">{{ role.name }}</NodeMenu>{{ role.punctuation }}
+          <NodeMenu :id="role.id" class="role-trigger">{{
+            role.name
+          }}</NodeMenu>{{ role.punctuation }}
         </p>
       </div>
     </div>
@@ -94,9 +101,18 @@ onBeforeUnmount(() => setHeroActive(false))
   justify-content: space-between;
   padding: var(--spacing-xl);
   overflow: hidden;
-  background: radial-gradient(circle at 10% 20%, var(--primary-subtle) 0%, transparent 40%),
-              radial-gradient(circle at 90% 80%, var(--accent-subtle) 0%, transparent 50%),
-              linear-gradient(180deg, var(--hero-bg-top) 0%, var(--hero-bg-bottom) 100%);
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      var(--primary-subtle) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      var(--accent-subtle) 0%,
+      transparent 50%
+    ),
+    linear-gradient(180deg, var(--hero-bg-top) 0%, var(--hero-bg-bottom) 100%);
 }
 
 /* Scanlines de CRT: acima do canvas, abaixo do conteúdo */
@@ -179,7 +195,9 @@ onBeforeUnmount(() => setHeroActive(false))
   text-decoration-color: transparent;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
-  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    text-decoration-color var(--transition-fast);
 }
 
 .role-line :deep(.role-trigger:hover),

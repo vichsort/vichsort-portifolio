@@ -1,29 +1,29 @@
 <script setup>
-import { vFitTitle } from '@/shared/directives/fitTitle'
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useContent } from '@/core/content/useContent'
-import { nodeRoute } from '@/core/content/routes'
-import { useTimeline } from '../composables/useTimeline'
-import { allPhotos } from '@/core/content/photos'
+import { vFitTitle } from '@/shared/directives/fitTitle';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useContent } from '@/core/content/useContent';
+import { nodeRoute } from '@/core/content/routes';
+import { useTimeline } from '../composables/useTimeline';
+import { allPhotos } from '@/core/content/photos';
 
-import ProfileSummarySection from '../components/ProfileSummarySection.vue'
-import CoreStackSection from '../components/CoreStackSection.vue'
-import { GraphPreviewSection } from '@/modules/graph'
-import DescriptionSection from '../components/DescriptionSection.vue'
-import TimelineSection from '../components/TimelineSection.vue'
-import GallerySection from '../components/GallerySection.vue'
+import ProfileSummarySection from '../components/ProfileSummarySection.vue';
+import CoreStackSection from '../components/CoreStackSection.vue';
+import { GraphPreviewSection } from '@/modules/graph';
+import DescriptionSection from '../components/DescriptionSection.vue';
+import TimelineSection from '../components/TimelineSection.vue';
+import GallerySection from '../components/GallerySection.vue';
 
-import { FolderGit2, Mail, ArrowUpRight } from 'lucide-vue-next'
+import { FolderGit2, Mail, ArrowUpRight } from 'lucide-vue-next';
 
-const { t } = useI18n()
-const { ofType, node, text, fallback, label, linked } = useContent()
+const { t } = useI18n();
+const { ofType, node, text, fallback, label, linked } = useContent();
 
 // date é 'AAAA', 'AAAA-MM' ou [início, fim]; o marco fica no início
-const startDate = (date) => String([date].flat()[0] ?? '')
+const startDate = (date) => String([date].flat()[0] ?? '');
 
 const event = (item, fields) => {
-  const route = nodeRoute(item)
+  const route = nodeRoute(item);
   return {
     id: item.id,
     date: startDate(item.data.date),
@@ -31,11 +31,12 @@ const event = (item, fields) => {
     fallback: fallback(item.id),
     link_type: route ? item.type : '',
     link_url: route || '',
-    ...fields
-  }
-}
+    ...fields,
+  };
+};
 
-const tagsOf = (id, ...fields) => fields.flatMap((field) => linked(id, field)).map(label)
+const tagsOf = (id, ...fields) =>
+  fields.flatMap((field) => linked(id, field)).map(label);
 
 /**
  * Marcos da linha do tempo, todos reais e vindos do grafo: os nós da timeline
@@ -43,44 +44,61 @@ const tagsOf = (id, ...fields) => fields.flatMap((field) => linked(id, field)).m
  */
 const timelineEvents = computed(() => {
   const milestones = ofType('timeline').map((item) => {
-    const target = item.links.link ? node(item.links.link) : null
-    const route = nodeRoute(target)
+    const target = item.links.link ? node(item.links.link) : null;
+    const route = nodeRoute(target);
     return {
-      ...event(item, { type: item.data.kind, ...text(item.id), tags: tagsOf(item.id, 'techs', 'topics') }),
+      ...event(item, {
+        type: item.data.kind,
+        ...text(item.id),
+        tags: tagsOf(item.id, 'techs', 'topics'),
+      }),
       link_type: route ? target.type : '',
-      link_url: route || ''
-    }
-  })
+      link_url: route || '',
+    };
+  });
   const researches = ofType('research').map((item) => {
-    const { title, institution, award, description } = text(item.id)
-    return event(item, { type: 'research', title, organization: institution, award, description, tags: tagsOf(item.id, 'topics') })
-  })
+    const { title, institution, award, description } = text(item.id);
+    return event(item, {
+      type: 'research',
+      title,
+      organization: institution,
+      award,
+      description,
+      tags: tagsOf(item.id, 'topics'),
+    });
+  });
   const projects = ofType('project')
     .filter((item) => item.data.featured === true)
     .map((item) => {
-      const { title, summary } = text(item.id)
-      const [category] = linked(item.id, 'category')
+      const { title, summary } = text(item.id);
+      const [category] = linked(item.id, 'category');
       return event(item, {
         type: 'project',
         title,
         organization: category ? label(category) : '',
         description: summary,
-        tags: tagsOf(item.id, 'techs').slice(0, 4)
-      })
-    })
-  return [...milestones, ...researches, ...projects]
-})
+        tags: tagsOf(item.id, 'techs').slice(0, 4),
+      });
+    });
+  return [...milestones, ...researches, ...projects];
+});
 
-const { sortOrder, selectedCategory, availableCategories, eventsByYear, totalCount, toggleSortOrder, setCategory } =
-  useTimeline(timelineEvents)
+const {
+  sortOrder,
+  selectedCategory,
+  availableCategories,
+  eventsByYear,
+  totalCount,
+  toggleSortOrder,
+  setCategory,
+} = useTimeline(timelineEvents);
 
-const hasPhotos = allPhotos('pt').length > 0
+const hasPhotos = allPhotos('pt').length > 0;
 </script>
 
 <template>
   <main class="overview-page">
     <div class="page-container">
-
       <!-- Cabeçalho Principal -->
       <header class="page-header">
         <h1 v-fit-title class="page-title">{{ t('about_page.title') }}</h1>
@@ -151,7 +169,6 @@ const hasPhotos = allPhotos('pt').length > 0
   gap: var(--spacing-xl);
 }
 
-
 .page-header {
   margin-bottom: var(--spacing-md);
 }
@@ -178,7 +195,11 @@ const hasPhotos = allPhotos('pt').length > 0
   flex-wrap: wrap;
   gap: var(--spacing-xl);
   margin-top: var(--spacing-2xl);
-  background: radial-gradient(circle at bottom left, var(--primary-subtle), var(--bg-surface-1) 70%);
+  background: radial-gradient(
+    circle at bottom left,
+    var(--primary-subtle),
+    var(--bg-surface-1) 70%
+  );
   border: 1px solid var(--border-subtle);
 }
 

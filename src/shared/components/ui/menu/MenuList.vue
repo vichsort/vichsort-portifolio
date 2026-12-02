@@ -1,5 +1,5 @@
 <script setup>
-import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
+import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
 /**
  * Um nível do menu de contexto: só desenha as linhas e avisa o que aconteceu.
@@ -16,17 +16,17 @@ defineProps({
   // Título no topo do nível, numa cor de destaque (ex.: "Ações"); não é uma linha do menu
   title: { type: String, default: '' },
   // key do grupo com submenu aberto (fica destacado, como no macOS)
-  activeKey: { type: String, default: null }
-})
+  activeKey: { type: String, default: null },
+});
 
-const emit = defineEmits(['enter', 'activate', 'select'])
+const emit = defineEmits(['enter', 'activate', 'select']);
 
 const kindOf = (item) => {
-  if (item.back) return 'back'
-  if (item.children) return 'group'
-  if (item.to) return 'link'
-  return 'info'
-}
+  if (item.back) return 'back';
+  if (item.children) return 'group';
+  if (item.to) return 'link';
+  return 'info';
+};
 </script>
 
 <template>

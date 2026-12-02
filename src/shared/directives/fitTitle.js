@@ -6,9 +6,20 @@
  *
  * Uso: <h1 v-fit-title class="page-title">...</h1>
  */
-const longestWord = (text) => Math.max(1, ...text.trim().split(/\s+/).map((word) => word.length))
+const longestWord = (text) =>
+  Math.max(
+    1,
+    ...text
+      .trim()
+      .split(/\s+/)
+      .map((word) => word.length),
+  );
 
-const fit = (el) => el.style.setProperty('--title-chars', String(longestWord(el.textContent || '')))
+const fit = (el) =>
+  el.style.setProperty(
+    '--title-chars',
+    String(longestWord(el.textContent || '')),
+  );
 
 // updated: a troca de idioma muda o texto
-export const vFitTitle = { mounted: fit, updated: fit }
+export const vFitTitle = { mounted: fit, updated: fit };

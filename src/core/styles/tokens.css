@@ -2,22 +2,30 @@
 :root {
   /* Fontes */
   --font-heading: 'Arcade Gamer', monospace, sans-serif;
-  --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  --font-body:
+    'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
 
   /* Typography Scale (16px base) */
   --text-2xs: 0.6875rem; /* 11px */
-  --text-xs: 0.75rem;    /* 12px */
+  --text-xs: 0.75rem; /* 12px */
   --text-menu: 0.8125rem; /* 13px */
-  --text-sm: 0.875rem;   /* 14px */
-  --text-base: 1rem;     /* 16px */
-  --text-lg: 1.125rem;   /* 18px */
-  --text-xl: 1.25rem;    /* 20px */
-  --text-2xl: 1.5rem;    /* 24px */
-  --text-3xl: 2rem;      /* 32px */
-  --text-4xl: 2.75rem;   /* 44px */
-  --text-5xl: 3.75rem;   /* 60px */
-  --text-page-title: clamp(2.5rem, 6vw, 4.5rem); /* título das páginas internas */
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.25rem; /* 20px */
+  --text-2xl: 1.5rem; /* 24px */
+  --text-3xl: 2rem; /* 32px */
+  --text-4xl: 2.75rem; /* 44px */
+  --text-5xl: 3.75rem; /* 60px */
+  --text-page-title: clamp(
+    2.5rem,
+    6vw,
+    4.5rem
+  ); /* título das páginas internas */
 
   /* Espaçamento */
   --spacing-xs: 0.5rem;
@@ -42,7 +50,7 @@
   --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Altura dos campos de formulário (busca, selects), para alinharem lado a lado */
-  --control-height: 2.625rem;   /* 42px */
+  --control-height: 2.625rem; /* 42px */
 
   /* Camadas: menus de contexto acima da navbar (1000), abaixo da sidebar de ajustes;
      a tela de carregamento acima de tudo, inclusive da sidebar (9999) */
@@ -67,7 +75,12 @@
   --on-photo-text-secondary: rgba(248, 250, 252, 0.8);
   --on-photo-text-muted: rgba(248, 250, 252, 0.6);
   --on-photo-pill: rgba(8, 7, 17, 0.7);
-  --on-photo-scrim: linear-gradient(to top, rgba(8, 7, 17, 0.95) 0%, rgba(8, 7, 17, 0.45) 50%, rgba(8, 7, 17, 0.1) 100%);
+  --on-photo-scrim: linear-gradient(
+    to top,
+    rgba(8, 7, 17, 0.95) 0%,
+    rgba(8, 7, 17, 0.45) 50%,
+    rgba(8, 7, 17, 0.1) 100%
+  );
 
   /* Preto translúcido: escurece o que fica atrás de um painel aberto e faz as sombras
      que valem nos dois temas */
@@ -79,7 +92,7 @@
 }
 
 /* Tema escuro: o padrão */
-:root[data-theme="dark"],
+:root[data-theme='dark'],
 :root:not([data-theme]) {
   /* Marca */
   --primary: #3a31d8;
@@ -115,14 +128,17 @@
 
   /* Sombras */
   --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
-  --shadow-card-hover: 0 20px 40px -15px rgba(58, 49, 216, 0.25), 0 0 25px rgba(93, 29, 231, 0.15);
+  --shadow-card-hover:
+    0 20px 40px -15px rgba(58, 49, 216, 0.25), 0 0 25px rgba(93, 29, 231, 0.15);
   --shadow-glow: 0 0 30px rgba(58, 49, 216, 0.35);
 
   /* Hero (synthwave noturno) */
   --hero-bg-top: #1a0838;
   --hero-bg-bottom: #080711;
   --hero-glow: 6; /* raio do brilho dos glifos no canvas, em px (0 desliga) */
-  --hero-title-shadow: -2px 0 rgba(58, 49, 216, 0.55), 2px 0 rgba(93, 29, 231, 0.45), 0 0 18px rgba(93, 29, 231, 0.35);
+  --hero-title-shadow:
+    -2px 0 rgba(58, 49, 216, 0.55), 2px 0 rgba(93, 29, 231, 0.45),
+    0 0 18px rgba(93, 29, 231, 0.35);
   --hero-scanline: rgba(0, 0, 0, 0.22);
 
   --neon-pink: #ff2e97;
@@ -137,7 +153,8 @@
   --menu-separator: rgba(255, 255, 255, 0.1);
   --menu-active: rgba(255, 255, 255, 0.08);
   --menu-title: #a29dff;
-  --menu-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 14px 36px -8px rgba(0, 0, 0, 0.65);
+  --menu-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 14px 36px -8px rgba(0, 0, 0, 0.65);
 
   /* Estados */
   --danger: #f87171;
@@ -150,7 +167,7 @@
 }
 
 /* Tema claro */
-:root[data-theme="light"] {
+:root[data-theme='light'] {
   /* Marca */
   --primary: #2f27ce;
   --primary-hover: #261fa8;
@@ -184,15 +201,19 @@
   --border-accent: rgba(88, 24, 226, 0.3);
 
   /* Sombras */
-  --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-  --shadow-card-hover: 0 20px 35px -10px rgba(47, 39, 206, 0.15), 0 0 15px rgba(88, 24, 226, 0.08);
+  --shadow-card:
+    0 10px 25px -5px rgba(15, 23, 42, 0.06),
+    0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover:
+    0 20px 35px -10px rgba(47, 39, 206, 0.15), 0 0 15px rgba(88, 24, 226, 0.08);
   --shadow-glow: 0 0 25px rgba(47, 39, 206, 0.2);
 
   /* Hero (synthwave amanhecer) */
   --hero-bg-top: #ece3ff;
   --hero-bg-bottom: #f8f9fe;
   --hero-glow: 0;
-  --hero-title-shadow: -1.5px 0 rgba(47, 39, 206, 0.25), 1.5px 0 rgba(88, 24, 226, 0.25);
+  --hero-title-shadow:
+    -1.5px 0 rgba(47, 39, 206, 0.25), 1.5px 0 rgba(88, 24, 226, 0.25);
   --hero-scanline: rgba(88, 24, 226, 0.04);
 
   --neon-pink: #d1006b;
@@ -207,7 +228,8 @@
   --menu-separator: rgba(15, 23, 42, 0.08);
   --menu-active: rgba(15, 23, 42, 0.06);
   --menu-title: #2f27ce;
-  --menu-shadow: 0 0 0 0.5px rgba(15, 23, 42, 0.08), 0 12px 32px -8px rgba(15, 23, 42, 0.25);
+  --menu-shadow:
+    0 0 0 0.5px rgba(15, 23, 42, 0.08), 0 12px 32px -8px rgba(15, 23, 42, 0.25);
 
   /* Estados */
   --danger: #dc2626;

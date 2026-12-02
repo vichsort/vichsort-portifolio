@@ -1,13 +1,13 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
-import { useI18n } from 'vue-i18n'
-import { onClickOutside, useMediaQuery } from '@vueuse/core'
-import MenuList from './MenuList.vue'
-import { useMenuState } from './useMenuState'
-import { useMenuPosition } from './useMenuPosition'
-import { useSubmenuAim } from './useSubmenuAim'
-import { useMenuKeyboard, focusFirst } from './useMenuKeyboard'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import { useI18n } from 'vue-i18n';
+import { onClickOutside, useMediaQuery } from '@vueuse/core';
+import MenuList from './MenuList.vue';
+import { useMenuState } from './useMenuState';
+import { useMenuPosition } from './useMenuPosition';
+import { useSubmenuAim } from './useSubmenuAim';
+import { useMenuKeyboard, focusFirst } from './useMenuKeyboard';
 
 /**
  * Painel do menu de contexto no estilo do macOS, sem gatilho próprio: abre
@@ -36,179 +36,205 @@ const props = defineProps({
   // Título do primeiro nível (ex.: "Ações"); os submenus não têm
   title: { type: String, default: '' },
   // Cliques nesses elementos (refs ou seletores) não contam como "fora"
-  ignore: { type: Array, default: () => [] }
-})
+  ignore: { type: Array, default: () => [] },
+});
 
-const emit = defineEmits(['update:open'])
+const emit = defineEmits(['update:open']);
 
-const { t } = useI18n()
-const route = useRoute()
+const { t } = useI18n();
+const route = useRoute();
 
-const anchorEl = computed(() => props.anchor)
-const rootEl = ref(null)
-const submenuEl = ref(null)
-const submenuAnchor = ref(null)
+const anchorEl = computed(() => props.anchor);
+const rootEl = ref(null);
+const submenuEl = ref(null);
+const submenuAnchor = ref(null);
 
-const state = useMenuState()
-const drill = useMediaQuery('(max-width: 640px)')
+const state = useMenuState();
+const drill = useMediaQuery('(max-width: 640px)');
 
-const openGroup = computed(() =>
-  props.items.find((item) => item.children && item.key === state.submenu.value) || null
-)
+const openGroup = computed(
+  () =>
+    props.items.find(
+      (item) => item.children && item.key === state.submenu.value,
+    ) || null,
+);
 
 // Painel lateral só no desktop; no mobile o grupo abre dentro do painel raiz
-const showSubmenu = computed(() => state.isOpen.value && !!openGroup.value && !drill.value)
+const showSubmenu = computed(
+  () => state.isOpen.value && !!openGroup.value && !drill.value,
+);
 
 const rootItems = computed(() => {
-  if (!drill.value || !openGroup.value) return props.items
-  return [{ key: '__back', label: t('common.back'), back: true }, ...openGroup.value.children]
-})
+  if (!drill.value || !openGroup.value) return props.items;
+  return [
+    { key: '__back', label: t('common.back'), back: true },
+    ...openGroup.value.children,
+  ];
+});
 
-const root = useMenuPosition(anchorEl, rootEl, { placement: props.placement, offset: 8, open: state.isOpen })
+const root = useMenuPosition(anchorEl, rootEl, {
+  placement: props.placement,
+  offset: 8,
+  open: state.isOpen,
+});
 const submenu = useMenuPosition(submenuAnchor, submenuEl, {
   placement: 'right-start',
   // Encosta no menu e alinha a primeira linha do submenu com a linha do grupo
   offset: { mainAxis: 6, crossAxis: -5 },
-  open: showSubmenu
-})
+  open: showSubmenu,
+});
 
-const aim = useSubmenuAim(submenuEl)
+const aim = useSubmenuAim(submenuEl);
 
 // Direção da troca de nível no mobile: entrando (→) ou voltando (←)
-const drillDirection = ref('forward')
+const drillDirection = ref('forward');
 
 // No mobile o nível novo só existe no fim da transição (out-in): o foco espera por ela
-let pendingFocus = null
+let pendingFocus = null;
 
 const focusLater = async (fn) => {
   if (drill.value) {
-    pendingFocus = fn
-    return
+    pendingFocus = fn;
+    return;
   }
-  await nextTick()
-  fn()
-}
+  await nextTick();
+  fn();
+};
 
 const onDrillEntered = () => {
-  pendingFocus?.()
-  pendingFocus = null
-}
+  pendingFocus?.();
+  pendingFocus = null;
+};
 
 /* Abrir e fechar */
 
 const openMenu = async () => {
-  state.open()
-  await nextTick()
-  focusFirst(rootEl.value)
-}
+  state.open();
+  await nextTick();
+  focusFirst(rootEl.value);
+};
 
 const closeMenu = ({ restoreFocus = true } = {}) => {
-  aim.cancel()
-  state.close()
-  if (restoreFocus) props.anchor?.focus({ preventScroll: true })
-}
+  aim.cancel();
+  state.close();
+  if (restoreFocus) props.anchor?.focus({ preventScroll: true });
+};
 
 watch(
   () => props.open,
   (open) => (open ? openMenu() : closeMenu({ restoreFocus: false })),
-  { immediate: true }
-)
+  { immediate: true },
+);
 
 // Fechou por dentro (ou porque outro menu abriu): avisa quem controla
 watch(state.isOpen, (open) => {
-  if (open) return
-  submenuAnchor.value = null
-  if (props.open) emit('update:open', false)
-})
+  if (open) return;
+  submenuAnchor.value = null;
+  if (props.open) emit('update:open', false);
+});
 
 onClickOutside(rootEl, () => closeMenu({ restoreFocus: false }), {
-  ignore: computed(() => [anchorEl, submenuEl, ...props.ignore])
-})
+  ignore: computed(() => [anchorEl, submenuEl, ...props.ignore]),
+});
 
-watch(() => route.fullPath, () => closeMenu({ restoreFocus: false }))
+watch(
+  () => route.fullPath,
+  () => closeMenu({ restoreFocus: false }),
+);
 
-onBeforeUnmount(() => state.close())
+onBeforeUnmount(() => state.close());
 
 /* Submenu */
 
 const openSubmenu = (item, anchor, { lock = false, focus = false } = {}) => {
-  submenuAnchor.value = anchor
-  drillDirection.value = 'forward'
+  submenuAnchor.value = anchor;
+  drillDirection.value = 'forward';
   // 'toggle': clique no grupo (trava, ou destrava se já travado); true: teclado, sempre trava
-  if (lock === 'toggle') state.clickSubmenu(item.key)
-  else state.openSubmenu(item.key, { lock })
-  if (focus) focusLater(() => focusFirst(drill.value ? rootEl.value : submenuEl.value))
-}
+  if (lock === 'toggle') state.clickSubmenu(item.key);
+  else state.openSubmenu(item.key, { lock });
+  if (focus)
+    focusLater(() => focusFirst(drill.value ? rootEl.value : submenuEl.value));
+};
 
 const closeSubmenu = ({ focusGroup = false } = {}) => {
-  const key = state.submenu.value
-  drillDirection.value = 'back'
-  state.closeSubmenu()
+  const key = state.submenu.value;
+  drillDirection.value = 'back';
+  state.closeSubmenu();
   if (focusGroup) {
-    focusLater(() => rootEl.value?.querySelector(`[data-key="${key}"]`)?.focus({ preventScroll: true }))
+    focusLater(() =>
+      rootEl.value
+        ?.querySelector(`[data-key="${key}"]`)
+        ?.focus({ preventScroll: true }),
+    );
   }
-}
+};
 
 /* Mouse */
 
 const onRootEnter = (item, el) => {
-  el.focus({ preventScroll: true })
-  if (drill.value || state.locked.value) return
+  el.focus({ preventScroll: true });
+  if (drill.value || state.locked.value) return;
   aim.defer(() => {
-    if (item.children) openSubmenu(item, el)
-    else state.closeSubmenu()
-  })
-}
+    if (item.children) openSubmenu(item, el);
+    else state.closeSubmenu();
+  });
+};
 
 const onRootActivate = (item, el, event) => {
   // Enter/Espaço também chegam como clique, mas com detail 0
-  const byKeyboard = event?.detail === 0
-  aim.cancel()
+  const byKeyboard = event?.detail === 0;
+  aim.cancel();
 
   if (item.back) {
-    closeSubmenu({ focusGroup: byKeyboard })
+    closeSubmenu({ focusGroup: byKeyboard });
   } else {
-    openSubmenu(item, el, { lock: 'toggle', focus: drill.value && byKeyboard })
+    openSubmenu(item, el, { lock: 'toggle', focus: drill.value && byKeyboard });
   }
 
   // No mobile a linha clicada some com a troca de nível: o foco fica no painel
   // (para Esc e as setas), sem destacar nenhuma linha
-  if (drill.value && !byKeyboard) focusLater(() => rootEl.value?.focus({ preventScroll: true }))
-}
+  if (drill.value && !byKeyboard)
+    focusLater(() => rootEl.value?.focus({ preventScroll: true }));
+};
 
 const onSubmenuEnter = (item, el) => {
-  aim.cancel()
-  el.focus({ preventScroll: true })
-}
+  aim.cancel();
+  el.focus({ preventScroll: true });
+};
 
-const onSelect = () => closeMenu({ restoreFocus: false })
+const onSelect = () => closeMenu({ restoreFocus: false });
 
 /* Teclado */
 
 const onRootKeydown = useMenuKeyboard({
   onRight: (el) => {
-    const item = props.items.find((i) => i.children && i.key === el?.dataset.key)
-    if (!item) return false
-    openSubmenu(item, el, { lock: true, focus: true })
-    return true
+    const item = props.items.find(
+      (i) => i.children && i.key === el?.dataset.key,
+    );
+    if (!item) return false;
+    openSubmenu(item, el, { lock: true, focus: true });
+    return true;
   },
   onLeft: () => {
-    if (!drill.value || !openGroup.value) return false
-    closeSubmenu({ focusGroup: true })
-    return true
+    if (!drill.value || !openGroup.value) return false;
+    closeSubmenu({ focusGroup: true });
+    return true;
   },
-  onEscape: () => (drill.value && openGroup.value ? closeSubmenu({ focusGroup: true }) : closeMenu()),
-  onTab: () => closeMenu({ restoreFocus: false })
-})
+  onEscape: () =>
+    drill.value && openGroup.value
+      ? closeSubmenu({ focusGroup: true })
+      : closeMenu(),
+  onTab: () => closeMenu({ restoreFocus: false }),
+});
 
 const onSubmenuKeydown = useMenuKeyboard({
   onLeft: () => {
-    closeSubmenu({ focusGroup: true })
-    return true
+    closeSubmenu({ focusGroup: true });
+    return true;
   },
   onEscape: () => closeSubmenu({ focusGroup: true }),
-  onTab: () => closeMenu({ restoreFocus: false })
-})
+  onTab: () => closeMenu({ restoreFocus: false }),
+});
 </script>
 
 <template>
@@ -224,7 +250,11 @@ const onSubmenuKeydown = useMenuKeyboard({
         @mousemove="aim.track"
         @keydown="onRootKeydown"
       >
-        <Transition :name="`menu-drill-${drillDirection}`" mode="out-in" @after-enter="onDrillEntered">
+        <Transition
+          :name="`menu-drill-${drillDirection}`"
+          mode="out-in"
+          @after-enter="onDrillEntered"
+        >
           <MenuList
             :key="drill && openGroup ? openGroup.key : '__root'"
             :items="rootItems"
@@ -247,7 +277,11 @@ const onSubmenuKeydown = useMenuKeyboard({
         :style="submenu.floatingStyles.value"
         @keydown="onSubmenuKeydown"
       >
-        <MenuList :items="openGroup.children" @enter="onSubmenuEnter" @select="onSelect" />
+        <MenuList
+          :items="openGroup.children"
+          @enter="onSubmenuEnter"
+          @select="onSelect"
+        />
       </div>
     </Transition>
   </Teleport>
@@ -283,11 +317,15 @@ const onSubmenuKeydown = useMenuKeyboard({
 }
 
 .menu-pop-enter-active {
-  transition: opacity 0.16s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 0.16s ease,
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .menu-pop-leave-active {
-  transition: opacity 0.12s ease, transform 0.12s ease;
+  transition:
+    opacity 0.12s ease,
+    transform 0.12s ease;
 }
 
 .menu-pop-enter-from,
@@ -303,7 +341,9 @@ const onSubmenuKeydown = useMenuKeyboard({
 
 /* Submenu: aparece deslizando para fora do menu, para o lado em que abriu */
 .menu-sub-enter-active {
-  transition: opacity 0.12s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 0.12s ease,
+    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .menu-sub-leave-active {
@@ -328,7 +368,9 @@ const onSubmenuKeydown = useMenuKeyboard({
 .menu-drill-forward-leave-active,
 .menu-drill-back-enter-active,
 .menu-drill-back-leave-active {
-  transition: opacity 0.1s ease, transform 0.14s ease;
+  transition:
+    opacity 0.1s ease,
+    transform 0.14s ease;
 }
 
 .menu-drill-forward-enter-from,

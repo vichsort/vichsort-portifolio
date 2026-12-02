@@ -1,7 +1,7 @@
 <script setup>
-import { useI18n } from 'vue-i18n'
-import { isLoading } from '@/shared/composables/useLoading'
-import NeatLogo from './NeatLogo.vue'
+import { useI18n } from 'vue-i18n';
+import { isLoading } from '@/shared/composables/useLoading';
+import NeatLogo from './NeatLogo.vue';
 
 /**
  * A tela de carregamento do index.html (n18) depois que o app montou: na navegação
@@ -9,13 +9,18 @@ import NeatLogo from './NeatLogo.vue'
  * logo NEAT acendendo em sequência e o mesmo atraso de 0,3s, para não piscar
  * quando a espera é curta.
  */
-const { t } = useI18n()
+const { t } = useI18n();
 </script>
 
 <template>
   <!-- duration: sem ela, o Vue esperaria também a animação de entrada (0,6s) para tirar a tela -->
   <Transition name="loading-fade" :duration="{ enter: 0, leave: 150 }">
-    <div v-if="isLoading" class="loading-screen" role="status" :aria-label="t('common.loading')">
+    <div
+      v-if="isLoading"
+      class="loading-screen"
+      role="status"
+      :aria-label="t('common.loading')"
+    >
       <NeatLogo pulse />
     </div>
   </Transition>
@@ -45,6 +50,9 @@ const { t } = useI18n()
 }
 
 @keyframes loading-in {
-  to { opacity: 1; visibility: visible; }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 </style>

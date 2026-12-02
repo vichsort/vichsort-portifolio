@@ -2,9 +2,9 @@
 defineProps({
   content: {
     type: String,
-    default: ''
-  }
-})
+    default: '',
+  },
+});
 </script>
 
 <template>
@@ -27,7 +27,12 @@ defineProps({
   font-size: var(--text-xs);
   line-height: 1.15;
   white-space: pre;
-  background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--accent) 50%, var(--neon-magenta) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--neon-cyan) 0%,
+    var(--accent) 50%,
+    var(--neon-magenta) 100%
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -36,4 +41,3 @@ defineProps({
   user-select: none;
 }
 </style>
-
