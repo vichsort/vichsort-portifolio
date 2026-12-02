@@ -50,7 +50,7 @@ const channels = SOCIALS.map(social => ({
             <span class="email-address">{{ emailUser }}<wbr />@{{ emailDomain }}</span>
           </div>
 
-          <button @click="copyToClipboard" class="btn-copy">
+          <button class="btn-copy" @click="copyToClipboard">
             <component :is="copied ? Check : Copy" :size="16" />
             <span>{{ copied ? t('contact_page.copied') : t('contact_page.copy_email') }}</span>
           </button>

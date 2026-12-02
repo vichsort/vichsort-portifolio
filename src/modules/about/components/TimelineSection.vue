@@ -140,7 +140,7 @@ const goToYear = (year) => {
       >
         <h3 class="group-year" :class="{ 'is-active': group.year === activeYear }">{{ group.year }}</h3>
         <div class="group-events">
-          <TimelineItemCard v-for="event in group.events" :key="event.id" :id="event.id" :event="event" compact />
+          <TimelineItemCard v-for="event in group.events" :id="event.id" :key="event.id" :event="event" compact />
         </div>
       </section>
     </div>

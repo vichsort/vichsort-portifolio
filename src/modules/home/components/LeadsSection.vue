@@ -49,7 +49,7 @@ const statsCards = computed(() => {
         <div class="card-inner">
           <div class="stat-header">
             <span class="stat-value">
-              {{ card.value }}<span class="stat-unit" v-if="card.unit">{{ card.unit }}</span>
+              {{ card.value }}<span v-if="card.unit" class="stat-unit">{{ card.unit }}</span>
             </span>
 
             <span class="arrow-wrapper">

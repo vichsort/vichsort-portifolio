@@ -68,7 +68,7 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4))
         <div class="card-content">
           <div class="card-meta">
             <span v-if="item.category" class="category-pill">{{ item.category }}</span>
-            <span class="date-pill" v-if="item.date">
+            <span v-if="item.date" class="date-pill">
               <Calendar :size="11" />
               <span>{{ item.date }}</span>
             </span>
@@ -79,7 +79,7 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4))
             <p class="item-caption">{{ item.caption }}</p>
           </div>
 
-          <div class="location-row" v-if="item.location">
+          <div v-if="item.location" class="location-row">
             <MapPin :size="12" class="loc-icon" />
             <span>{{ item.location }}</span>
           </div>

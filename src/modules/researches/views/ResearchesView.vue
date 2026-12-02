@@ -79,8 +79,8 @@ const toolbarFilters = computed(() => [
       <div v-if="filtered.length" class="researches-results" :class="`view-${view}`">
         <ResearchCard
           v-for="item in filtered"
-          :key="item.id"
           :id="item.id"
+          :key="item.id"
           :research="item"
           class="listing-item"
           :style="listingItemStyle(item.id)"

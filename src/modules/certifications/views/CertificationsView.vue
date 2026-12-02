@@ -74,8 +74,8 @@ const toolbarFilters = computed(() => [
       <div v-if="filtered.length" class="certifications-results" :class="`view-${view}`">
         <article
           v-for="cert in filtered"
-          :key="cert.id"
           :id="cert.id"
+          :key="cert.id"
           class="cert-card surface-card interactive listing-item"
           :style="listingItemStyle(cert.id)"
         >

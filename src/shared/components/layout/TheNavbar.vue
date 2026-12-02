@@ -178,19 +178,19 @@ onKeyStroke('Escape', (e) => {
       <!-- Right: Settings & Mobile Toggle -->
       <div class="actions-group">
         <button
-          @click="toggleSidebar"
           class="icon-btn settings-btn"
           :aria-label="t('nav.settings')"
           :title="t('nav.settings')"
+          @click="toggleSidebar"
         >
           <Settings :size="19" />
         </button>
 
         <button
-          @click="toggleMobileNav"
           class="icon-btn mobile-toggle-btn"
           :aria-label="isMobileNavOpen ? t('nav.close_menu') : t('nav.open_menu')"
           :aria-expanded="isMobileNavOpen"
+          @click="toggleMobileNav"
         >
           <X v-if="isMobileNavOpen" :size="22" />
           <Menu v-else :size="22" />

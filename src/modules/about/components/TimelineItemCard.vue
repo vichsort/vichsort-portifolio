@@ -99,7 +99,7 @@ const linkLabel = computed(() => {
     <div class="title-block">
       <h3 class="event-title">{{ event.title }}</h3>
       <UntranslatedNote :lang="event.fallback" />
-      <div class="org-row" v-if="event.organization">
+      <div v-if="event.organization" class="org-row">
         <Building2 :size="13" class="org-icon" />
         <span>{{ event.organization }}</span>
       </div>
@@ -108,7 +108,7 @@ const linkLabel = computed(() => {
     <p class="event-desc">{{ event.description }}</p>
 
     <div class="card-bottom">
-      <div class="tags-row" v-if="event.tags && event.tags.length > 0">
+      <div v-if="event.tags && event.tags.length > 0" class="tags-row">
         <span
           v-for="tag in event.tags"
           :key="tag"

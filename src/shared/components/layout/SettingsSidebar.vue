@@ -56,9 +56,9 @@ const openTerminal = () => {
             <h3 class="sidebar-title">Configs</h3>
 
             <button
-              @click="closeSidebar"
               class="close-btn"
               :aria-label="t('settings.close_menu')"
+              @click="closeSidebar"
             >
               <X :size="22" />
             </button>
@@ -69,9 +69,9 @@ const openTerminal = () => {
             <div class="setting-group">
               <label class="group-label">{{ t('settings.appearance.label') }}</label>
               <button
-                @click="toggleTheme"
                 class="theme-toggle-btn"
                 :class="theme"
+                @click="toggleTheme"
               >
                 <div class="theme-icon">
                   <Sun v-if="theme === 'light'" :size="18" />
@@ -92,9 +92,9 @@ const openTerminal = () => {
                 <button
                   v-for="lang in LANGUAGES"
                   :key="lang.code"
-                  @click="setLanguage(lang.code)"
                   class="lang-btn"
                   :class="{ active: currentLang === lang.code }"
+                  @click="setLanguage(lang.code)"
                 >
                   <span class="flag">{{ lang.flag }}</span>
                   <span class="lang-name">{{ lang.label }}</span>
@@ -112,9 +112,9 @@ const openTerminal = () => {
                 <span class="control-label">{{ t('settings.accessibility.font_size') }}</span>
                 <div class="stepper">
                   <button
-                    @click="changeFontSize('down')"
                     :disabled="fontSizeLevel <= -1"
                     :aria-label="t('settings.accessibility.font_decrease')"
+                    @click="changeFontSize('down')"
                   >
                     <Minus :size="14" />
                   </button>
@@ -122,9 +122,9 @@ const openTerminal = () => {
                     {{ fontSizeLevel > 0 ? '+' : '' }}{{ fontSizeLevel }}
                   </span>
                   <button
-                    @click="changeFontSize('up')"
                     :disabled="fontSizeLevel >= 3"
                     :aria-label="t('settings.accessibility.font_increase')"
+                    @click="changeFontSize('up')"
                   >
                     <Plus :size="14" />
                   </button>
@@ -134,10 +134,10 @@ const openTerminal = () => {
               <div class="control-row">
                 <span class="control-label">{{ t('settings.accessibility.animations') }}</span>
                 <button
-                  @click="toggleAnimations"
                   class="toggle-btn"
                   :class="{ active: areAnimationsEnabled }"
                   :aria-pressed="areAnimationsEnabled"
+                  @click="toggleAnimations"
                 >
                   {{ areAnimationsEnabled ? t('settings.accessibility.on') : t('settings.accessibility.off') }}
                 </button>

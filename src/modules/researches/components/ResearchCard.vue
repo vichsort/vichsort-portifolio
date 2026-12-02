@@ -49,20 +49,20 @@ const tags = computed(() => {
         <button
           type="button"
           class="badge category-badge"
-          @click="emit('selectCategory', category)"
           :title="category"
+          @click="emit('selectCategory', category)"
         >
           <BookOpen :size="12" />
           <span>{{ category }}</span>
         </button>
 
-        <span class="badge badge-accent" v-if="award">
+        <span v-if="award" class="badge badge-accent">
           <Award :size="12" />
           <span>{{ award }}</span>
         </span>
       </div>
 
-      <span class="year-badge" v-if="year">
+      <span v-if="year" class="year-badge">
         <Calendar :size="13" />
         <span>{{ year }}</span>
       </span>
@@ -71,12 +71,12 @@ const tags = computed(() => {
     <h2 class="research-title">{{ title }}</h2>
     <UntranslatedNote :lang="research.fallback" />
 
-    <div class="institutional-meta" v-if="institution || authors">
-      <span class="meta-item" v-if="institution" :title="t('researches_page.institution_label')">
+    <div v-if="institution || authors" class="institutional-meta">
+      <span v-if="institution" class="meta-item" :title="t('researches_page.institution_label')">
         <Building2 :size="13" class="meta-icon" />
         <span>{{ institution }}</span>
       </span>
-      <span class="meta-item" v-if="authors" :title="t('researches_page.authors_label')">
+      <span v-if="authors" class="meta-item" :title="t('researches_page.authors_label')">
         <Users :size="13" class="meta-icon" />
         <span>{{ authors }}</span>
       </span>
@@ -85,7 +85,7 @@ const tags = computed(() => {
     <p class="research-desc">{{ description }}</p>
 
     <div class="card-footer">
-      <div class="tags-container" v-if="tags.length > 0">
+      <div v-if="tags.length > 0" class="tags-container">
         <button
           v-for="tag in tags"
           :key="tag"

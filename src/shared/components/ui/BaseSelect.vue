@@ -100,18 +100,18 @@ const selectOption = (value) => {
 
 <template>
   <div
-    class="base-select-wrapper"
     ref="selectRef"
+    class="base-select-wrapper"
     :class="{ 'is-open': isOpen, 'is-disabled': disabled, 'has-selection': selectedOption !== null }"
   >
     <label v-if="label" class="select-label">{{ label }}</label>
 
     <button
       type="button"
-      @click="toggleDropdown"
       class="select-trigger surface-card"
       :aria-expanded="isOpen"
       aria-haspopup="listbox"
+      @click="toggleDropdown"
     >
       <span class="trigger-text" :class="{ 'is-placeholder': !selectedOption }">
         {{ displayLabel }}
@@ -125,11 +125,11 @@ const selectOption = (value) => {
         <ul class="options-list">
           <li
             v-if="showAllOption"
-            @click="selectOption('ALL')"
             class="option-item"
             :class="{ active: isSelected('ALL') }"
             role="option"
             :aria-selected="isSelected('ALL')"
+            @click="selectOption('ALL')"
           >
             <span class="option-text">{{ allLabel }}</span>
             <Check v-if="isSelected('ALL')" :size="15" class="check-icon" />
@@ -138,11 +138,11 @@ const selectOption = (value) => {
           <li
             v-for="opt in normalizedOptions"
             :key="opt.value"
-            @click="selectOption(opt.value)"
             class="option-item"
             :class="{ active: isSelected(opt.value) }"
             role="option"
             :aria-selected="isSelected(opt.value)"
+            @click="selectOption(opt.value)"
           >
             <span class="option-text">{{ opt.label }}</span>
             <Check v-if="isSelected(opt.value)" :size="15" class="check-icon" />

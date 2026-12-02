@@ -54,22 +54,22 @@ const handleKeydown = (event) => {
 
     <input
       :value="modelValue"
-      @input="handleInput"
-      @keydown="handleKeydown"
       :placeholder="placeholder || t('common.search_label')"
       :disabled="disabled"
       type="text"
       class="input-field"
       :aria-label="t('common.search_label')"
+      @input="handleInput"
+      @keydown="handleKeydown"
     />
 
     <button
       v-if="clearable && hasValue"
-      @click="clearInput"
       type="button"
       class="clear-btn"
       :aria-label="t('common.clear_search')"
       :title="t('common.clear_search')"
+      @click="clearInput"
     >
       <X :size="14" />
     </button>

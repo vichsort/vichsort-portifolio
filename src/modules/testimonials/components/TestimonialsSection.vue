@@ -26,16 +26,16 @@ const scrollRight = () => {
 
       <div class="controls-top">
         <button
-          @click="scrollLeft"
           class="nav-btn"
           :aria-label="t('testimonials_section.prev')"
+          @click="scrollLeft"
         >
           <ChevronLeft :size="20" />
         </button>
         <button
-          @click="scrollRight"
           class="nav-btn"
           :aria-label="t('testimonials_section.next')"
+          @click="scrollRight"
         >
           <ChevronRight :size="20" />
         </button>
@@ -43,9 +43,9 @@ const scrollRight = () => {
     </div>
 
     <div
+      ref="containerRef"
       class="carousel-track"
       :class="{ active: isDragging }"
-      ref="containerRef"
       @mousedown="startDrag"
       @mouseleave="stopDrag"
       @mouseup="stopDrag"
