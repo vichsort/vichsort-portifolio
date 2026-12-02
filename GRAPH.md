@@ -467,6 +467,7 @@ src/core/content/
 ├── queries.ts       # consultas com idioma explícito, sobre uma fonte de textos (TextSource)
 ├── projects.ts      # formato de projeto usado pelas telas e pelo terminal (projectView, allProjects)
 ├── photos.ts        # formato de foto da galeria (photoView, allPhotos)
+├── graphData.js     # cálculo sobre o grafo: períodos dos projetos, uso de techs, nós e arestas (página do grafo, neofetch)
 ├── routes.ts        # destino de cada nó (nodeRoute) e listagem filtrada por ?ref= (listingRoute)
 ├── nodeMenu.ts      # grupos do menu de nó (n4/n5): backlinks por tipo, até 6 itens, "ver todos"
 ├── useNodeMenu.ts   # nodeMenu no idioma ativo, convertido para os itens do ContextMenu

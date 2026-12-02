@@ -52,9 +52,8 @@ Ordem combinada: `c9` → documento de desenho do `n21` → `n21`. A fundação 
 
 ### Fundação técnica
 
-Decidido em 2026-10-13, no brainstorm do `a10` (padrão de mercado, recortado para um portfólio de uma pessoa só). Ordem: a estrutura primeiro, depois o lint que a protege, depois a documentação, que descreve o resultado: `a19` → `a20` → `a22` com `a10` e `a21` → `a23` com `a15`. O `a24` e o `a25` entram a qualquer momento.
+Decidido em 2026-10-13, no brainstorm do `a10` (padrão de mercado, recortado para um portfólio de uma pessoa só). Ordem: a estrutura primeiro, depois o lint que a protege, depois a documentação, que descreve o resultado: `a20` → `a22` com `a10` e `a21` → `a23` com `a15`. O `a24` e o `a25` entram a qualquer momento.
 
-- **`a19`** `[core]` **Camadas com API pública por módulo.** Camadas: app (`main`, `App`, `router`) → `modules` → `shared` → `core`; cada uma só importa as de baixo, e `core` só importa `core`. Cada módulo tem um `index.ts` que exporta o que os outros podem usar; import de dentro da pasta de outro módulo é proibido. `home` e `about` são módulos de página: compõem os módulos de área pela API pública (vitrine de projetos, depoimentos, terminal, prévia do grafo); o contrário não vale. Sem camada `widgets/` (considerada e descartada: separaria a vitrine do resto de projetos). O `graphData.js` vai para `core/content/` (cálculo sobre o grafo, base das análises do `n21`), e a exceção do `neofetch` deixa de existir.
 - **`a20`** `[ci]` **Lint e formatação no `npm run check` e na CI.**
   - ESLint (flat config) com `eslint-plugin-vue`, `typescript-eslint`, `eslint-plugin-boundaries` (as camadas e a API pública do `a19`) e `@intlify/eslint-plugin-vue-i18n` (`no-raw-text`: texto e `aria-label`/`title`/`alt` escritos à mão).
   - Stylelint com `stylelint-declaration-strict-value`: cor só existe em `tokens.css`, sem exceção. Antes, as cores que hoje são exceção viram tokens que não mudam com o tema (botões da janela do macOS, texto e degradê sobre foto, sombra em preto translúcido).

@@ -93,7 +93,9 @@ src/
 
 Cada módulo com dados próprios de interface tem `locales/<idioma>.json`. Os dados de conteúdo (projetos, pesquisas, certificações, timeline, techs, fotos da galeria) não ficam nos módulos: vêm do grafo em `src/content/`.
 
-**Dependências entre módulos.** Um módulo importa de `core/` e `shared/`. As exceções aceitas hoje: a `home` monta seções de `projects` (`ProjectShowcaseSection`), `testimonials` e `terminal` (`TerminalSection`); o `about` monta a prévia do `graph` (`GraphPreviewSection`); e o `neofetch` do terminal usa o `techUsage` do `graph` (o stack mais usado).
+**Camadas.** De cima para baixo: o app (`main.js`, `App.vue`, `router/`), `modules/`, `shared/` e `core/`. Cada camada só importa as de baixo, e `core/` só importa `core/`. Por isso os dicionários dos módulos chegam ao i18n pelo `main.js` (`addLocaleFiles`), e quem precisa do router o recebe pelo Vue (seção das páginas, abaixo).
+
+**API pública dos módulos.** Um módulo importa de outro só pelo `index.ts` dele, nunca de dentro da pasta. Hoje: `projects` (`ProjectShowcaseSection`), `testimonials` (`TestimonialsSection`), `terminal` (`TerminalSection`) e `graph` (`GraphPreviewSection`); módulo sem `index.ts` não exporta nada. A `home` e o `about` são módulos de página: montam as seções dos módulos de área, e o contrário não vale. A exceção é o router, que conhece as páginas e importa as `views/` de cada módulo direto, para cada uma virar um chunk próprio. Cálculo sobre o grafo que mais de um módulo usa fica em `core/content/` (o `graphData.js`, da página do grafo e do `neofetch`).
 
 ---
 
@@ -103,7 +105,7 @@ Cada módulo com dados próprios de interface tem `locales/<idioma>.json`. Os da
 
 `src/core/i18n/languages.js` é a fonte única dos idiomas: **pt, en, es, it**. É JavaScript puro, usado pelo i18n da interface, pelo grafo de conteúdo e pelo script do vault.
 
-- **Interface:** `src/core/i18n/index.js` lê `core/i18n/locales/*.json` e `modules/**/locales/*.json`, identifica o idioma pelo nome do arquivo e mescla tudo por idioma (*deep merge*). Um arquivo com idioma fora da lista é ignorado (com aviso em dev). Fallback da interface: en, depois pt.
+- **Interface:** `src/core/i18n/index.js` lê `core/i18n/locales/*.json` e recebe os `modules/**/locales/*.json` do `main.js`, identifica o idioma pelo nome do arquivo e mescla tudo por idioma (*deep merge*). Um arquivo com idioma fora da lista é ignorado (com aviso em dev). Fallback da interface: en, depois pt.
 - **Conteúdo:** pt e en são obrigatórios em todo nó com texto; es e it são opcionais. Sem o texto do idioma ativo, o grafo usa o primeiro da cadeia *ativo → en → pt*, e as telas mostram o selo `UntranslatedNote`. Detalhes no [GRAPH.md](GRAPH.md), seção 6.
 - **Terminal:** os textos fixos das saídas ficam em `terminal.output.*` dos dicionários do módulo, nunca no código.
 

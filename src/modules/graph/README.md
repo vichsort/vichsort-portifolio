@@ -23,8 +23,8 @@ Tokens `--viz-*` em `core/styles/tokens.css` (ver [DESIGN.md](../../../DESIGN.md
 
 ```
 src/modules/graph/
+├── index.ts          # API pública (a19): GraphPreviewSection, a prévia no Sobre
 ├── core/
-│   ├── graphData.js      # Dados puros: períodos dos projetos, uso de techs, nós e arestas, contagens
 │   └── forceLayout.js    # Layout de forças determinístico (mesma entrada, mesmo desenho)
 ├── composables/
 │   └── usePeriod.js      # Meses e períodos no idioma ativo (Intl)

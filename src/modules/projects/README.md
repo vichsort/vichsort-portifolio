@@ -16,6 +16,7 @@ Módulo responsável pela listagem, filtragem, vitrine (*showcase*) e páginas d
 
 ```
 src/modules/projects/
+├── index.ts          # API pública (a19): ProjectShowcaseSection, a vitrine da home
 ├── components/
 │   ├── ProjectCard.vue             # Card com variantes 'grid' e 'list' (catálogo) e 'carousel' (Home)
 │   ├── ProjectPagination.vue       # Navegação simétrica (← Anterior / Próximo →) para a página de detalhes
