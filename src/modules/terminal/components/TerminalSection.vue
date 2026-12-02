@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 import { useMediaQuery } from '@vueuse/core'
 import TerminalWindow from './TerminalWindow.vue'
 import TerminalMobileDemo from './TerminalMobileDemo.vue'
@@ -15,12 +16,13 @@ import { navigateWithTransition } from '@/shared/composables/useViewTransition'
  * No celular, o vídeo de demonstração no lugar da janela (t13).
  */
 const { t } = useI18n()
+const router = useRouter()
 const { reset } = useTerminal()
 
 const collapsed = ref(false)
 const isMobile = useMediaQuery('(max-width: 768px)')
 
-const open = () => navigateWithTransition('/terminal', { waitFor: 'terminal-page' })
+const open = () => navigateWithTransition(router, '/terminal', { waitFor: 'terminal-page' })
 </script>
 
 <template>

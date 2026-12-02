@@ -3,7 +3,7 @@
  * ficam de fora: um wikilink para eles abre o menu de nó (ver markdown.js).
  *
  * Tipos listados numa tela só (certificações, pesquisas, timeline) levam ao card
- * pela âncora: o id do nó é o id do card na tela (ver core/router/scrollToHash.js).
+ * pela âncora: o id do nó é o id do card na tela (ver src/router/scrollToHash.ts).
  *
  * JavaScript puro, sem depender do grafo carregado: recebe o nó já resolvido.
  */

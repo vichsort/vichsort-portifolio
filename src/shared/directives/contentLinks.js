@@ -1,4 +1,3 @@
-import router from '@/core/router'
 import { useNodeMenuHost } from '@/shared/composables/useNodeMenuHost'
 
 /**
@@ -11,6 +10,10 @@ import { useNodeMenuHost } from '@/shared/composables/useNodeMenuHost'
  * Uso: <section v-content-links v-html="html" />
  */
 const { toggle } = useNodeMenuHost()
+
+// Router de cada elemento, pego da instância do componente no mounted: o app instala um
+// só, mas importá-lo daqui faria o shared depender da camada de cima
+const routers = new WeakMap()
 
 function handleClick(event) {
   if (event.defaultPrevented || event.button !== 0) return
@@ -30,7 +33,7 @@ function handleClick(event) {
   if (!href.startsWith('/') || href.startsWith('//') || link.target === '_blank') return
 
   event.preventDefault()
-  router.push(href)
+  routers.get(event.currentTarget).push(href)
 }
 
 function handleKeydown(event) {
@@ -41,7 +44,8 @@ function handleKeydown(event) {
 }
 
 export const vContentLinks = {
-  mounted(el) {
+  mounted(el, { instance }) {
+    routers.set(el, instance.$router)
     el.addEventListener('click', handleClick)
     el.addEventListener('keydown', handleKeydown)
   },

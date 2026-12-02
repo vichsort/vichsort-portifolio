@@ -2,10 +2,11 @@ import type { Router } from 'vue-router'
 import { navigateWithTransition } from '@/shared/composables/useViewTransition'
 import type { Command } from '../../types.ts'
 
-const onTerminalPage = (router: Router | null) => router?.currentRoute.value.name === 'terminal'
+const onTerminalPage = (router: Router | null): router is Router => router?.currentRoute.value.name === 'terminal'
 
 // Mesmo caminho dos botões da janela: a janela "encolhe" de volta para a seção da home
-const backToHome = () => navigateWithTransition({ path: '/', hash: '#terminal' }, { waitFor: 'terminal', center: true })
+const backToHome = (router: Router) =>
+  navigateWithTransition(router, { path: '/', hash: '#terminal' }, { waitFor: 'terminal', center: true })
 
 /**
  * Encerra a sessão, como o botão vermelho: tela, histórico e diretório voltam
@@ -18,7 +19,7 @@ export const exitCommand: Command = {
     restart()
     // A linha "exit" some junto com a sessão encerrada
     clear()
-    if (onTerminalPage(router)) backToHome()
+    if (onTerminalPage(router)) backToHome(router)
     return null
   }
 }
@@ -32,7 +33,7 @@ export const guiCommand: Command = {
   aliases: ['startx'],
   async execute(args, flags, { router, t }) {
     if (!onTerminalPage(router)) return { type: 'text', payload: t('terminal.output.gui.already') }
-    backToHome()
+    backToHome(router)
     return null
   }
 }

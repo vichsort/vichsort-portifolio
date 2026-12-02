@@ -1,7 +1,7 @@
 import '@/core/styles/index.css'
 import { createApp } from 'vue'
 import App from './App.vue'
-import router from '@/core/router'
+import router from '@/router'
 import i18n, { loadLocale } from '@/core/i18n'
 
 const app = createApp(App)

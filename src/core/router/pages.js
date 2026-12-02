@@ -2,7 +2,7 @@
  * Fonte única das páginas do site (a14). JavaScript puro, sem Vite nem Vue:
  * o router, a navbar, o footer e o scripts/meta.mjs (no Node) leem daqui.
  *
- * - name / path: a rota; o componente fica no router (core/router/index.js), por nome
+ * - name / path: a rota; o componente fica no router (src/router/index.ts), por nome
  * - titleKey: título da aba e da prévia de link
  * - descriptionKey: descrição da prévia de link (sem ela, a descrição do site)
  * - preview: o meta.mjs grava um index.html com prévia própria para a página

@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 import { useFullscreen, useMediaQuery } from '@vueuse/core'
 import TerminalWindow from '../components/TerminalWindow.vue'
 import TerminalMobileDemo from '../components/TerminalMobileDemo.vue'
@@ -15,12 +16,13 @@ import { navigateWithTransition } from '@/shared/composables/useViewTransition'
  * No celular, o vídeo de demonstração e o caminho de volta ao site (t13).
  */
 const { t } = useI18n()
+const router = useRouter()
 const { reset } = useTerminal()
 const { isFullscreen, toggle: toggleFullscreen } = useFullscreen()
 const isMobile = useMediaQuery('(max-width: 768px)')
 
 // A janela "encolhe" de volta para o lugar dela na home
-const backToHome = () => navigateWithTransition({ path: '/', hash: '#terminal' }, { waitFor: 'terminal', center: true })
+const backToHome = () => navigateWithTransition(router, { path: '/', hash: '#terminal' }, { waitFor: 'terminal', center: true })
 
 const endSession = () => {
   reset()

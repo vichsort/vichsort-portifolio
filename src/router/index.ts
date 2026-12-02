@@ -1,13 +1,22 @@
+import type { Ref } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import { useNavigation } from '@/shared/composables/useNavigation'
 import i18n from '@/core/i18n'
 import { scrollToHash } from './scrollToHash'
-import { PAGES, pageTitle } from './pages'
-import { requireBodies } from '@/core/content'
+import { PAGES, pageTitle } from '@/core/router/pages'
+import { requireBodies, type BodyKind } from '@/core/content'
 import { isViewTransitioning } from '@/shared/composables/useViewTransition'
 import { setNavigating } from '@/shared/composables/useLoading'
 
-// Componente de cada página da tabela (pages.js), por nome
+declare module 'vue-router' {
+  interface RouteMeta {
+    titleKey?: string
+    bare: boolean
+    bodies: BodyKind | null
+  }
+}
+
+// Componente de cada página da tabela (core/router/pages.js), por nome
 const VIEWS = {
   home: () => import('@/modules/home/views/HomeView.vue'),
   overview: () => import('@/modules/about/views/OverviewView.vue'),
@@ -23,12 +32,16 @@ const VIEWS = {
   'not-found': () => import('@/shared/views/NotFoundView.vue')
 }
 
+// O i18n é criado em JS com legacy: false, mas o tipo do vue-i18n só vê isso com o literal
+// em TS: lido daqui, global.locale pareceria uma string, e é um ref
+const locale = () => (i18n.global.locale as unknown as Ref<string>).value
+
 const routes = PAGES.map(({ name, path, titleKey, bare, props, bodies }) => ({
   path,
   name,
-  component: VIEWS[name],
+  component: VIEWS[name as keyof typeof VIEWS],
   props: Boolean(props),
-  meta: { titleKey, bare: Boolean(bare), bodies: bodies || null }
+  meta: { titleKey, bare: Boolean(bare), bodies: (bodies as BodyKind | undefined) || null }
 }))
 
 const router = createRouter({
@@ -50,9 +63,9 @@ const router = createRouter({
 // da página (beforeEach) e a navegação espera os dois (beforeResolve, a mesma busca)
 router.beforeEach((to) => {
   setNavigating(true)
-  if (to.meta.bodies) requireBodies(to.meta.bodies, i18n.global.locale.value).catch(() => {})
+  if (to.meta.bodies) requireBodies(to.meta.bodies, locale()).catch(() => {})
 })
-router.beforeResolve((to) => (to.meta.bodies ? requireBodies(to.meta.bodies, i18n.global.locale.value) : undefined))
+router.beforeResolve((to) => (to.meta.bodies ? requireBodies(to.meta.bodies, locale()) : undefined))
 
 // Fim da navegação, concluída ou não (afterEach também recebe as canceladas); onError, quando
 // um chunk ou os corpos não chegam

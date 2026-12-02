@@ -1,5 +1,5 @@
 import { ref, computed, watch } from 'vue'
-import router from '@/core/router'
+import { useRouter } from 'vue-router'
 import i18n from '@/core/i18n'
 import { LANGUAGES } from '@/core/i18n/languages'
 import { requireBodies } from '@/core/content'
@@ -31,7 +31,8 @@ async function renderMarkdownOutputs(outputs) {
 
 /**
  * A sessão do terminal: tela, prompt, histórico e execução. Criada na primeira
- * chamada e compartilhada por todas as telas que mostram o terminal.
+ * chamada e compartilhada por todas as telas que mostram o terminal. Só pode ser
+ * chamada no setup de um componente: é lá que a sessão pega o router (useRouter).
  */
 export function useTerminal() {
   session ??= createSession()
@@ -40,6 +41,7 @@ export function useTerminal() {
 
 function createSession() {
   const { t, locale } = i18n.global
+  const router = useRouter()
   const { setLanguage, isMotionAllowed } = useSettings()
   const { theme } = useTheme()
   const { vfs, displayPath } = useVFS()
