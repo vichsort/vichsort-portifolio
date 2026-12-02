@@ -248,7 +248,7 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4))
 .gradient-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(8, 7, 17, 0.95) 0%, rgba(8, 7, 17, 0.45) 50%, rgba(8, 7, 17, 0.1) 100%);
+  background: var(--on-photo-scrim);
   pointer-events: none;
 }
 
@@ -290,7 +290,7 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4))
   gap: 0.25rem;
   font-size: var(--text-xs);
   color: var(--text-muted);
-  background-color: rgba(8, 7, 17, 0.7);
+  background-color: var(--on-photo-pill);
   padding: 0.2rem 0.5rem;
   border-radius: var(--radius-full);
   backdrop-filter: blur(4px);
@@ -307,7 +307,7 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4))
   font-family: var(--font-body);
   font-weight: 700;
   font-size: var(--text-base);
-  color: #ffffff;
+  color: var(--on-photo-text);
   line-height: 1.3;
 }
 
@@ -317,7 +317,7 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4))
 
 .item-caption {
   font-size: var(--text-xs);
-  color: rgba(248, 250, 252, 0.8);
+  color: var(--on-photo-text-secondary);
   line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -330,7 +330,7 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4))
   align-items: center;
   gap: 0.3rem;
   font-size: var(--text-xs);
-  color: rgba(248, 250, 252, 0.6);
+  color: var(--on-photo-text-muted);
   padding-top: var(--spacing-xs);
 }
 

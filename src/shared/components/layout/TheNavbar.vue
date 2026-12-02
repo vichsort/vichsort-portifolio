@@ -333,7 +333,7 @@ onKeyStroke('Escape', (e) => {
   background-color: var(--bg-surface-2);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-full);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-inset);
   transition: width 0.45s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
@@ -427,7 +427,7 @@ onKeyStroke('Escape', (e) => {
 
 .on-hero .nav-pill-link.is-active,
 .on-hero .mobile-nav-link.is-active {
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  text-shadow: var(--shadow-text-on-neon);
   box-shadow: 0 2px 14px var(--neon-pink);
   animation: hero-pill-cycle 6s ease-in-out infinite;
 }
@@ -504,7 +504,7 @@ onKeyStroke('Escape', (e) => {
   left: 0;
   width: 100%;
   min-height: calc(100vh - 65px);
-  background-color: rgba(0, 0, 0, 0.65);
+  background-color: var(--backdrop);
   z-index: 999;
   padding: var(--spacing-sm) var(--spacing-md) var(--spacing-xl) var(--spacing-md);
   display: flex;

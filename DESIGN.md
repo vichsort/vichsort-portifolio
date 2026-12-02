@@ -43,6 +43,10 @@ Este documento consolida os princípios visuais, o sistema de tokens, as camadas
 | `--border-accent` | `rgba(93, 29, 231, 0.4)` | `rgba(88, 24, 226, 0.3)` | Destaques de borda no hover |
 | `--text-on-primary` | `#ffffff` | `#ffffff` | Texto sobre fundos em `--primary` (botões e pills ativos) |
 | `--logo-purple` / `--logo-blue` | `#5d1de7` / `#3a31d8` | iguais | Quadrados do logo NEAT na tela de carregamento (os mesmos do `index.html`) |
+| `--mac-close` / `--mac-minimize` / `--mac-maximize` | `#ff5f56` / `#ffbd2e` / `#27c93f` | iguais | Botões da janela (`MacWindowFrame`), nas cores do macOS; o brilho é a mesma cor a 40% (`color-mix`) |
+| `--on-photo-text` / `--on-photo-text-secondary` / `--on-photo-text-muted` | `#ffffff` / `rgba(248, 250, 252, 0.8)` / `rgba(248, 250, 252, 0.6)` | iguais | Texto sobre foto (cards da galeria do Sobre): a foto não muda com o tema |
+| `--on-photo-scrim` / `--on-photo-pill` | degradê de `rgba(8, 7, 17, 0.95)` a `0.1` / `rgba(8, 7, 17, 0.7)` | iguais | Degradê que garante a leitura sobre a foto / fundo da data sobre a foto |
+| `--backdrop` | `rgba(0, 0, 0, 0.65)` | igual | Escurece a página atrás de um painel aberto (ajustes, menu do celular, janela em tela cheia) |
 | `--danger` | `#f87171` | `#dc2626` | Erros e estados destrutivos |
 | `--neon-cyan` | `#00e5ff` | `#0086a3` | Neon: campos ASCII, prompt e links do terminal |
 | `--neon-magenta` | `#c51bff` | `#8a12d6` | Neon: campos ASCII, diretório do prompt e ênfases do terminal |
@@ -50,7 +54,7 @@ Este documento consolida os princípios visuais, o sistema de tokens, as camadas
 | `--viz-accent` | `#7a72f0` | `#2f27ce` | Gráficos: marca de tom único (adoção, matriz). No escuro é mais claro que o `--primary`, que fica abaixo de 3:1 na superfície |
 | `--viz-project` / `--viz-tech` / `--viz-research` | `#3987e5` / `#d95926` / `#199e70` | `#2a78d6` / `#eb6834` / `#1baf7a` | Gráficos: paleta categórica dos tipos de nó, validada para todos os pares nos dois temas. Sempre com forma ou rótulo junto (o verde do claro fica abaixo de 3:1) |
 
-**Nenhuma cor fixa em componentes.** Toda cor vem de um token, inclusive no terminal, que segue o tema do site. Os neons têm valores próprios no tema claro, escurecidos para manter contraste. Exceções aceitas: os três botões de janela do `MacWindowFrame` (cores do macOS), textos e degradês sobre fotos, e sombras/fundos escurecidos em preto translúcido (`rgba(0, 0, 0, …)`), que valem igual nos dois temas.
+**Cor só existe em `tokens.css`, sem exceção.** Toda cor vem de um token, inclusive no terminal, que segue o tema do site. Os neons têm valores próprios no tema claro, escurecidos para manter contraste. O que não muda com o tema (botões do macOS, texto e degradê sobre foto, preto translúcido de overlays e sombras) também é token, no bloco do `:root` que vale para os dois. Uma variação de um token (a mesma cor mais transparente) se faz com `color-mix(in srgb, var(--token) 40%, transparent)`, sem escrever a cor de novo.
 
 ---
 
@@ -100,6 +104,8 @@ Nada rola para o lado no celular: o `npm run test:e2e` confere todas as rotas a 
 | :--- | :--- |
 | `--shadow-card` / `--shadow-card-hover` | Card parado / card `.interactive` no hover |
 | `--shadow-glow` | Brilho de botões primários |
+| `--shadow-tooltip` / `--shadow-sidebar` / `--shadow-inset` | Tooltip dos gráficos / painel de ajustes / trilho da pílula da navbar (iguais nos dois temas) |
+| `--shadow-text-on-neon` | Texto sobre a pílula neon da navbar no hero |
 | `--transition-fast` (`0.15s`) | Cor e fundo de links e botões |
 | `--transition-base` (`0.25s`, ease-out) | Subida de cards, bordas e sombras |
 | `--transition-smooth` (`0.4s`, ease-out) | Zoom de imagens e movimentos maiores |

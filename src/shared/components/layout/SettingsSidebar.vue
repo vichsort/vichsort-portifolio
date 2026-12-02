@@ -171,7 +171,7 @@ const openTerminal = () => {
 .sidebar-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.65);
+  background-color: var(--backdrop);
   z-index: 9999;
   display: flex;
   justify-content: flex-end;
@@ -185,7 +185,7 @@ const openTerminal = () => {
   border-left: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
-  box-shadow: -10px 0 35px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--shadow-sidebar);
   padding: var(--spacing-md);
   position: relative;
   overflow: hidden;

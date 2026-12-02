@@ -29,7 +29,7 @@ defineProps({
   border-radius: var(--radius-md);
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-medium);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-tooltip);
   backdrop-filter: blur(12px);
   pointer-events: none;
   font-size: var(--text-xs);

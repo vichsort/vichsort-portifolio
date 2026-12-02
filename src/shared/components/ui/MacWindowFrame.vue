@@ -120,20 +120,19 @@ defineExpose({
   outline-offset: 2px;
 }
 
-/* Cores do macOS: exceção aceita no DESIGN.md */
 .close-dot {
-  background-color: #ff5f56;
-  box-shadow: 0 0 4px rgba(255, 95, 86, 0.4);
+  background-color: var(--mac-close);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--mac-close) 40%, transparent);
 }
 
 .minimize-dot {
-  background-color: #ffbd2e;
-  box-shadow: 0 0 4px rgba(255, 189, 46, 0.4);
+  background-color: var(--mac-minimize);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--mac-minimize) 40%, transparent);
 }
 
 .maximize-dot {
-  background-color: #27c93f;
-  box-shadow: 0 0 4px rgba(39, 201, 63, 0.4);
+  background-color: var(--mac-maximize);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--mac-maximize) 40%, transparent);
 }
 
 .window-title {

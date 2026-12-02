@@ -111,7 +111,7 @@ onKeyStroke('Escape', (e) => {
   align-items: center;
   justify-content: center;
   padding: 4vh 4vw;
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: var(--backdrop);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   animation: overlay-in 0.25s ease;
