@@ -9,6 +9,7 @@ import { NEON_TOKENS } from '@/shared/ascii/neonTokens'
 import { createHeroLayers } from '../hero/heroField'
 import HeroAsciiTitle from './hero/HeroAsciiTitle.vue'
 import NodeMenu from '@/shared/components/node/NodeMenu.vue'
+import NeatWordmark from '@/shared/components/ui/NeatWordmark.vue'
 import vitorArt from '../ascii/vitor.txt?raw'
 
 // Ponto final do "VITOR." no estilo 4max
@@ -70,7 +71,7 @@ onBeforeUnmount(() => setHeroActive(false))
       <p class="intro-text" data-ascii-safe>{{ t('hero.introduction') }}</p>
 
       <h1 class="main-title" data-ascii-safe>
-        <span class="sr-only">VITOR.</span>
+        <NeatWordmark class="sr-only" />
         <HeroAsciiTitle :art="vitorArt" :accent="TITLE_DOT" :active="active" :motion="motion" />
       </h1>
 

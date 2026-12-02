@@ -5,6 +5,7 @@ import { useClipboard } from '@vueuse/core'
 import { ArrowUp, Check, Copy, Github, Linkedin, Mail, Send, SquareTerminal } from 'lucide-vue-next'
 import { EMAIL, SOCIALS } from '@/core/config/profile'
 import { NAV_ITEMS } from '@/core/config/pages'
+import NeatWordmark from '@/shared/components/ui/NeatWordmark.vue'
 import { useTheme } from '@/shared/composables/useTheme'
 import { useAsciiField } from '@/shared/composables/useAsciiField'
 import { NEON_TOKENS } from '@/shared/ascii/neonTokens'
@@ -72,7 +73,7 @@ function backToTop() {
         <section class="footer-brand">
           <img :src="logoSrc" :alt="t('common.logo_alt')" class="footer-logo" data-ascii-safe />
           <router-link to="/" class="footer-name" data-ascii-safe>
-            VITOR<span class="highlight">.</span>
+            <NeatWordmark />
           </router-link>
           <p class="footer-tagline" data-ascii-safe>{{ t('footer.tagline') }}</p>
         </section>
@@ -197,19 +198,13 @@ function backToTop() {
 }
 
 .footer-name {
-  font-family: var(--font-heading);
+  display: inline-flex;
   font-size: var(--text-2xl);
-  letter-spacing: 0.5px;
-  color: var(--text-primary);
   transition: opacity var(--transition-fast);
 }
 
 .footer-name:hover {
   opacity: 0.85;
-}
-
-.highlight {
-  color: var(--primary);
 }
 
 .footer-tagline {

@@ -9,6 +9,7 @@ import { useI18n } from 'vue-i18n'
 import { Github, Linkedin, Settings, Menu, X, ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import { getSocial } from '@/core/config/profile'
 import { NAV_ITEMS, NAV_MORE_ITEMS } from '@/core/config/pages'
+import NeatWordmark from '@/shared/components/ui/NeatWordmark.vue'
 
 const route = useRoute()
 const { t } = useI18n()
@@ -106,8 +107,7 @@ onKeyStroke('Escape', (e) => {
       <!-- Left: Brand Logo & Socials -->
       <div class="brand-group">
         <router-link to="/" class="brand-logo" :aria-label="t('nav.home')">
-          <span class="brand-text">VITOR</span>
-          <span class="brand-dot">.</span>
+          <NeatWordmark />
         </router-link>
 
         <div class="social-links desktop-only">
@@ -297,11 +297,8 @@ onKeyStroke('Escape', (e) => {
 }
 
 .brand-logo {
-  font-family: var(--font-heading);
   font-size: var(--text-lg);
   font-weight: 700;
-  letter-spacing: 0.5px;
-  color: var(--text-primary);
   display: inline-flex;
   align-items: center;
   transition: opacity var(--transition-fast);
@@ -309,11 +306,6 @@ onKeyStroke('Escape', (e) => {
 
 .brand-logo:hover {
   opacity: 0.85;
-}
-
-.brand-dot {
-  color: var(--primary);
-  font-weight: bold;
 }
 
 .social-links {
