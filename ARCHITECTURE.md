@@ -33,6 +33,9 @@ A arquitetura foi desenhada para resolver os problemas de escalabilidade, coesã
 src/
 ├── App.vue                         # Shell: navbar, configurações, RouterView e footer (rotas com meta.bare, como o /terminal, ficam sem navbar e footer)
 ├── main.js                         # Entry point: estilos, router e i18n
+├── router/                         # Acima das camadas, com o main.js e o App.vue: conhece as páginas de todos os módulos
+│   ├── index.ts                    # Componente de cada página (lazy-loading), rolagem e título da aba
+│   └── scrollToHash.ts             # Rota com âncora (/certifications#id): rola até o card e o destaca
 │
 ├── content/                        # Vault de conteúdo (um nó por pasta; ícones e capas junto). Ver GRAPH.md
 │
@@ -48,9 +51,7 @@ src/
 │   │   ├── index.js                # Dicionários de core e dos módulos, um arquivo por idioma; loadLocale baixa o do idioma e os textos do conteúdo
 │   │   └── locales/                # Dicionários globais: <idioma>.json (nav, settings, common, footer)
 │   ├── router/
-│   │   ├── index.js                # Componente de cada página (lazy-loading), rolagem e título da aba
-│   │   ├── pages.js                # Tabela de páginas, JS puro: caminho, título, prévia, navegação (router, navbar, footer, meta.mjs)
-│   │   └── scrollToHash.js         # Rota com âncora (/certifications#id): rola até o card e o destaca
+│   │   └── pages.js                # Tabela de páginas, JS puro: caminho, título, prévia, navegação (router, navbar, footer, meta.mjs)
 │   └── styles/                     # tokens, fonts, reset, utilities e o agregador index.css
 │
 ├── shared/                         # Reutilizáveis sem domínio
@@ -139,7 +140,7 @@ Formato, regras e API completos em [GRAPH.md](GRAPH.md). Validação: `npm run c
 | `/terminal` | `TerminalView` | `terminal` | Shell interativo sobre o grafo, só a janela (sem navbar nem footer) |
 | `/*` | `NotFoundView` | `shared` | Página 404 |
 
-As páginas vivem numa tabela só, [`core/router/pages.js`](src/core/router/pages.js) (caminho, `titleKey`, descrição e se tem prévia de link, lugar na navbar), lida pelo router, pela navbar, pelo footer e pelo `scripts/meta.mjs`. Página nova: uma linha na tabela e o componente em `VIEWS` (`core/router/index.js`). Na navbar, as páginas `nav: 'main'` ficam na pílula; as `nav: 'more'` (Galeria, Grafo e Terminal) ficam na segunda página dela, atrás da seta. As rotas de detalhe são irmãs da listagem, não filhas: a aba ativa é decidida por prefixo do caminho.
+As páginas vivem numa tabela só, [`core/router/pages.js`](src/core/router/pages.js) (caminho, `titleKey`, descrição e se tem prévia de link, lugar na navbar), lida pelo router, pela navbar, pelo footer e pelo `scripts/meta.mjs`. Página nova: uma linha na tabela e o componente em `VIEWS` (`src/router/index.ts`). Fora do `src/router/` e do `main.js`, ninguém importa o router: componentes usam `useRouter()`, e quem não é componente recebe o router de quem chama (o `navigateWithTransition`, os comandos do terminal pelo contexto, a diretiva `contentLinks` pela instância). Na navbar, as páginas `nav: 'main'` ficam na pílula; as `nav: 'more'` (Galeria, Grafo e Terminal) ficam na segunda página dela, atrás da seta. As rotas de detalhe são irmãs da listagem, não filhas: a aba ativa é decidida por prefixo do caminho.
 
 ---
 
