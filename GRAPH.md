@@ -453,7 +453,7 @@ O vault é lido no **build**, não no navegador (a13): o plugin `scripts/content
 
 As arestas não viajam: o site as recalcula das ligações de cada nó (`edgesOf`). Os arquivos (`icon.svg`, `cover.*`, imagens dos artigos) são importados só pela estrutura; o HTML leva uma marca (`@@asset:<i>@@`) trocada pela URL quando chega.
 
-**Contrato:** as consultas continuam síncronas. Um texto pedido antes de o módulo dele chegar volta vazio; por isso o app só monta depois do `loadLocale` do idioma salvo, a troca de idioma só muda o `locale` depois de baixar o novo, e as páginas que mostram o corpo declaram `bodies` na tabela de páginas (`core/router/pages.js`), que o router espera. No dev, editar qualquer arquivo do vault refaz os módulos e recarrega a página.
+**Contrato:** as consultas continuam síncronas. Um texto pedido antes de o módulo dele chegar volta vazio; por isso o app só monta depois do `loadLocale` do idioma salvo, a troca de idioma só muda o `locale` depois de baixar o novo, e as páginas que mostram o corpo declaram `bodies` na tabela de páginas (`core/config/pages.js`), que o router espera. No dev, editar qualquer arquivo do vault refaz os módulos e recarrega a página.
 
 ```
 src/core/content/

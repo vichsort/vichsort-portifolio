@@ -81,7 +81,7 @@ Depende do Vitor, não de código.
 - **`n8`** `[certifications]` **Modal de certificação** (decidido): o que foi estudado (conteúdo, carga horária, techs) e a imagem da credencial, sem obrigar a baixar nada. As certificações reais já estão no site.
 - **`a5`** `[i18n]` **Revisar as traduções es/it**, feitas por IA a partir do pt; principalmente o Sobre e os depoimentos. Depois do `c8`, para não revisar texto que vai sair. Os depoimentos ficam nos dicionários (`testimonials/locales`), não no grafo: cada idioma novo traduz esses itens também.
 - **`a11`** `[docs]` **README por pasta**, em inglês (`a22`), no tom do Beta (Atena); o de cada módulo descreve a API pública dele (`a19`): o que a pasta é, como funciona, por quê, armadilhas e como estender. Existem `about`, `graph`, `projects` e `researches` (o GRAPH.md faz o papel do de `core/content`). Faltam:
-  - `core/i18n`, `core/router`, `core/styles`, `core/config`;
+  - `core/i18n`, `core/styles`, `core/config` e o `router/` (fora de `core`);
   - `shared/ascii`, `shared/components/ui/menu`, `shared/components/node`, `shared/composables`;
   - os módulos `home`, `gallery`, `certifications`, `contact`, `testimonials` e `terminal` (o do terminal herda o antigo `terminal.md`: princípios, pipeline do interpretador, contrato do comando e catálogo);
   - `scripts/`.

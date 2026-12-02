@@ -3,7 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { useNavigation } from '@/shared/composables/useNavigation'
 import i18n from '@/core/i18n'
 import { scrollToHash } from './scrollToHash'
-import { PAGES, pageTitle } from '@/core/router/pages'
+import { PAGES, pageTitle } from '@/core/config/pages'
 import { requireBodies, type BodyKind } from '@/core/content'
 import { isViewTransitioning } from '@/shared/composables/useViewTransition'
 import { setNavigating } from '@/shared/composables/useLoading'
@@ -16,7 +16,7 @@ declare module 'vue-router' {
   }
 }
 
-// Componente de cada página da tabela (core/router/pages.js), por nome
+// Componente de cada página da tabela (core/config/pages.js), por nome
 const VIEWS = {
   home: () => import('@/modules/home/views/HomeView.vue'),
   overview: () => import('@/modules/about/views/OverviewView.vue'),

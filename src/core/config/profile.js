@@ -1,7 +1,7 @@
 /**
  * Fonte única dos dados de perfil.
  * Consumida pela navbar, pelo footer, pela página de contato e pelo terminal.
- * As páginas e os itens de navegação ficam em core/router/pages.js.
+ * As páginas e os itens de navegação ficam ao lado, em pages.js.
  *
  * TODO: substituir os placeholders pelos dados reais.
  */

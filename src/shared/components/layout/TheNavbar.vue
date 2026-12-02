@@ -8,7 +8,7 @@ import { useHeroPresence } from '@/shared/composables/useHeroPresence'
 import { useI18n } from 'vue-i18n'
 import { Github, Linkedin, Settings, Menu, X, ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import { getSocial } from '@/core/config/profile'
-import { NAV_ITEMS, NAV_MORE_ITEMS } from '@/core/router/pages'
+import { NAV_ITEMS, NAV_MORE_ITEMS } from '@/core/config/pages'
 
 const route = useRoute()
 const { t } = useI18n()

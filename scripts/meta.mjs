@@ -18,7 +18,7 @@ import { dirname, extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createBuildQueries } from '../src/core/content/render.ts'
 import { DEFAULT_OG_IMAGE, SITE_URL } from '../src/core/config/profile.js'
-import { PAGES as ROUTES, SITE_TITLE, pageTitle } from '../src/core/router/pages.js'
+import { PAGES as ROUTES, SITE_TITLE, pageTitle } from '../src/core/config/pages.js'
 import { ROOT, load } from './vault.mjs'
 
 const LANG = 'en'

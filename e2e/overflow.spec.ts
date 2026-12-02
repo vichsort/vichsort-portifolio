@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { PAGES } from '../src/core/router/pages.js'
+import { PAGES } from '../src/core/config/pages.js'
 import { LANGS } from '../src/core/i18n/languages.js'
 
 /**

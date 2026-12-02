@@ -18,7 +18,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SITE_URL } from '../src/core/config/profile.js'
-import { PAGES } from '../src/core/router/pages.js'
+import { PAGES } from '../src/core/config/pages.js'
 import { load } from './vault.mjs'
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url))
