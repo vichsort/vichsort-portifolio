@@ -61,7 +61,8 @@ src/
 │   │   │                           # TechIcon: ícone de tech dos stacks, com hover e menu;
 │   │   │                           # NodeMenuHost: menu único dos wikilinks nos textos (n10), no App.vue
 │   │   └── ui/                     # BaseSearchInput, BaseSelect, ListingToolbar, ListingEmpty, UntranslatedNote,
-│   │                               # MacWindowFrame (moldura de janela do macOS: README do Sobre e terminal)
+│   │                               # MacWindowFrame (moldura de janela do macOS: README do Sobre e terminal),
+│   │                               # NeatLogo e NeatWordmark (o logo e o "VITOR." do NEAT: navbar, footer, hero, cards sem capa)
 │   │       └── menu/               # Menu de contexto estilo macOS: ContextMenu (gatilho <button>) sobre o
 │   │                               # ContextMenuPanel (ancorado em qualquer elemento), MenuList (um nível), useMenuState
 │   │                               # (aberto, submenu, trava por clique), useMenuPosition (@floating-ui),
