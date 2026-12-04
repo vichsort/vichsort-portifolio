@@ -1,44 +1,37 @@
-# Módulo de Pesquisas (`src/modules/researches`)
+# Researches module (`src/modules/researches`) /// vichsort-portifolio
 
-Módulo responsável pela listagem, filtragem e exibição de artigos acadêmicos, premiações e projetos de iniciação científica do portfólio.
+The listing, filters and display of academic papers, awards and undergraduate research projects in the portfolio.
 
----
+## How it works
 
-## Arquitetura & Fonte de Dados
+- Researches are content graph nodes, in `src/content/researches/<id>/` (see [GRAPH.md](../../../GRAPH.md)). The `locales/` files hold interface text only.
+- The central i18n setup merges this module's dictionaries on its own, under the `researches_page` namespace key.
+- Search and filters come from `useListingFilters` and the `ListingToolbar` bar (in `src/shared/`), shared by projects, researches and certifications; the grid/list choice is global (`useListingView`). With `?ref=<id>` in the URL (`useRefFilter`), the listing shows only what points to that node, with a removable chip in the bar. The category, award and year options come from the list itself. In the grid, researches sit in two columns, with a shortened summary (`ResearchCard` with `compact`).
 
-* **Fonte de Dados**: As pesquisas são nós do grafo de conteúdo, em `src/content/researches/<id>/` (ver [GRAPH.md](../../../GRAPH.md)). Os arquivos `locales/` guardam só os textos de interface.
-* **Deep Merge Automático**: O motor i18n central do projeto compila e mescla automaticamente os dicionários deste módulo sob a chave de namespace `researches_page`.
-* **Busca e Filtros**: Busca e filtros vêm do `useListingFilters` e da barra `ListingToolbar` (em `src/shared/`), comuns a projetos, pesquisas e certificações; a escolha grade/lista é global (`useListingView`). Com `?ref=<id>` na URL (`useRefFilter`), a listagem mostra só o que aponta para esse nó, com um chip removível na barra. As opções de categoria, premiação e ano saem da própria lista. Na grade as pesquisas ficam em duas colunas, com o resumo encurtado (`ResearchCard` com `compact`).
-
----
-
-## Estrutura de Arquivos
+## Files
 
 ```
 src/modules/researches/
 ├── components/
-│   └── ResearchCard.vue          # Card para exibição de cada pesquisa com metadados e badges
+│   └── ResearchCard.vue          # card for each research, with metadata and badges
 ├── locales/
-│   └── <idioma>.json             # Textos de UI (pt, en, es, it)
+│   └── <language>.json           # UI text (pt, en, es, it)
 ├── views/
-│   └── ResearchesView.vue        # Rota '/researches' (barra de busca e filtros + grade ou lista)
-└── README.md                     # Documentação e guia de manutenção do módulo
+│   └── ResearchesView.vue        # the '/researches' route (search bar and filters + grid or list)
+└── README.md                     # this file
 ```
 
----
+## Adding a research
 
-## Como Cadastrar uma Nova Pesquisa
+Researches are content graph nodes. Create the folder `src/content/researches/<id>/` with:
 
-As pesquisas são nós do grafo de conteúdo. Crie a pasta `src/content/researches/<id>/` com:
-1. `<id>.md` /// estrutura: `date`, `authors`, `paper_url`, `techs`, `topics`, `roles`
-2. `<id>.pt.md` e `<id>.en.md` /// `title`, `institution`, `award`, `description`
+1. `<id>.md` /// structure: `date`, `authors`, `paper_url`, `techs`, `topics`, `roles`
+2. `<id>.pt.md` and `<id>.en.md` /// `title`, `institution`, `award`, `description`
 
-O formato completo está no [GRAPH.md](../../../GRAPH.md) (seção 4.7). A antiga `category` passou a ser o primeiro tópico (`topics`), e as `tags` são os nomes das techs e tópicos ligados. Depois rode `npm run check:content` e `npm run content:index`.
+The full format is in [GRAPH.md](../../../GRAPH.md) (section 4.7). The old `category` is now the first topic (`topics`), and the `tags` are the names of the linked techs and topics. Then run `npm run check:content` and `npm run content:index`.
 
----
+## Maintenance
 
-## Boas Práticas & Dicas de Manutenção
-
-1. **Paridade Bilíngue**: O `npm run check:content` acusa textos que existem num idioma e não no outro.
-2. **Links Opcionais**: Quando o artigo não possuir link público ou DOI ativo, omita `paper_url` para evitar que botões vazios ou quebrados sejam renderizados.
-3. **Tipografia Padrão**: Títulos de pesquisas utilizam a fonte **Montserrat** (`var(--font-body)`), mantendo a fonte arcade (`var(--font-heading)`) restrita ao cabeçalho da página.
+1. `npm run check:content` reports texts that exist in one language and not in the other.
+2. When a paper has no public link or active DOI, leave out `paper_url`, so no empty or broken button is rendered.
+3. Research titles use **Montserrat** (`var(--font-body)`); the arcade font (`var(--font-heading)`) is kept for the page header.

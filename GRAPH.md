@@ -1,94 +1,88 @@
-# Grafo de Conteúdo /// vichsort-portifolio
+# Content graph /// vichsort-portifolio
 
-> **Status: migração implementada.** O vault está em `src/content/` e todas as telas e o terminal leem dele. Ainda não feito: o teste no Obsidian (seção 10). Todos os dados são exemplos (o conteúdo atual do portfólio é fictício).
+> **Status: migration done.** The vault is in `src/content/` and every page and the terminal read from it. Not done yet: the test in Obsidian (section 10). All data are examples (the current portfolio content is fictional).
 
-Este documento define como o conteúdo do portfólio (techs, tópicos, cargos, categorias, projetos, certificações, pesquisas, eventos da timeline e coleções) passa a ser um **grafo de notas interligadas**, no modelo do Obsidian: cada coisa é um nó, os nós se citam por `id`, e as ligações inversas (*backlinks*) são calculadas.
+This document defines how the portfolio content (techs, topics, roles, categories, projects, certifications, researches, timeline events and collections) becomes a **graph of linked notes**, in the Obsidian model: each thing is a node, nodes cite each other by `id`, and the reverse links (_backlinks_) are computed.
 
-Resolve a discussão `d1` do [PENDENCIAS.md](PENDENCIAS.md) e é pré-requisito do `n4` (techs clicáveis) e do `n5` (cargos do hero clicáveis).
+It settles discussion `d1` in [PENDENCIAS.md](PENDENCIAS.md) and is a prerequisite for `n4` (clickable techs) and `n5` (clickable hero roles).
 
----
+## 1. Principles
 
-## 1. Princípios
+1. **One node = one folder.** Each tech, topic, project and so on has its own folder, named after its `id`. Inside it go the structure, the texts per language and the node's files (icon, cover, images).
+2. **Structure and text apart.** What the node _is_ (links, dates, URLs) goes in a file with no language. What is _said_ about it (title, definition, long text) goes in one file per language.
+3. **Links are declared once**, in the structure file (or in the body of a text, see 3.3). Writing a text in another language never creates or breaks a structure link.
+4. **Backlinks are computed.** The "uses" of a tech and the "examples" of a role are whatever points to them; nobody keeps those lists by hand.
+5. **Text is allowed, not required.** A node can exist with structure only. The site hides what does not exist instead of making it up. When the text for the active language is missing, it shows another language's text with a notice (section 6).
+6. **Obsidian-compatible.** The content folder opens as a _vault_, and Obsidian's graph shows the same links the site uses.
 
-1. **Um nó = uma pasta.** Cada tech, tópico, projeto etc. tem a sua pasta, com o nome do `id`. Dentro dela ficam a estrutura, os textos por idioma e os arquivos do nó (ícone, capa, imagens).
-2. **Estrutura e conversa separadas.** O que o nó *é* (ligações, datas, URLs) fica num arquivo sem idioma. O que se *diz* sobre ele (título, definição, texto longo) fica em um arquivo por idioma.
-3. **Ligações são declaradas uma única vez**, no arquivo de estrutura (ou no corpo de um texto, ver 3.3). Traduzir nunca cria nem quebra uma ligação de estrutura.
-4. **Backlinks são calculados.** Os "usos" de uma tech e os "exemplos" de um cargo são quem aponta para eles; ninguém mantém essas listas à mão.
-5. **Texto é permitido, não obrigatório.** Um nó pode existir só com estrutura. O site esconde o que não existe em vez de inventar. Quando falta o texto do idioma ativo, mostra o de outro idioma com um aviso (seção 6).
-6. **Compatível com Obsidian.** A pasta de conteúdo pode ser aberta como *vault*, e o grafo do Obsidian mostra as mesmas ligações que o site usa.
-
----
-
-## 2. Onde fica
+## 2. Where it lives
 
 ```
-src/content/                         # raiz do vault do Obsidian
-├── index.md                         # índice geral, gerado (ver 2.2)
-├── COMO-ADICIONAR.md                # guia curto para criar nós
-├── _templates/                      # modelos por tipo: <tipo>.md e <tipo>.texto.md (ver 2.3)
+src/content/                         # Obsidian vault root
+├── index.md                         # overall index, written by a script (see 2.2)
+├── HOW-TO-ADD.md                    # short guide to creating nodes
+├── _templates/                      # templates per type: <type>.md and <type>.texto.md (see 2.3)
 ├── techs/
 │   ├── python/
-│   │   ├── python.md                # estrutura
-│   │   ├── python.pt.md             # conversa em português (opcional)
-│   │   ├── python.en.md             # conversa em inglês (opcional)
+│   │   ├── python.md                # structure
+│   │   ├── python.pt.md             # text in Portuguese (optional)
+│   │   ├── python.en.md             # text in English (optional)
 │   │   └── icon.svg
 │   └── vue/
 │       └── ...
-├── topics/                          # áreas e conceitos: gis, agritech, edge-computing
-├── roles/                           # cargos do hero
-├── categories/                      # categorias de projeto: app, cli, website
-├── groups/                          # grupos das coleções: languages, frontend, backend
+├── topics/                          # areas and concepts: gis, agritech, edge-computing
+├── roles/                           # hero roles
+├── categories/                      # project categories: app, cli, website
+├── groups/                          # collection groups: languages, frontend, backend
 ├── projects/
 │   └── plante/
 │       ├── plante.md
-│       ├── plante.pt.md             # título, resumo e o artigo completo (corpo)
+│       ├── plante.pt.md             # title, summary and the full article (body)
 │       ├── plante.en.md
 │       └── cover.jpg
 ├── certifications/
 ├── researches/
 ├── timeline/
-├── gallery/                         # fotos da galeria (tipo photo)
-└── collections/                     # listas ordenadas: stacks, cargos do hero
+├── gallery/                         # gallery photos (type photo)
+└── collections/                     # ordered lists: stacks, hero roles
 ```
 
-### 2.1 Regras da pasta do nó
+### 2.1 Node folder rules
 
-- **O arquivo principal tem o mesmo nome da pasta** (`python/python.md`, a convenção de *folder note*). É isso que faz `[[python]]` funcionar no Obsidian, que resolve links pelo nome do arquivo. Um `index.md` por pasta quebraria os links.
-- **O tipo do nó é a pasta de cima.** Não existe campo `type`: tudo em `techs/` é tech.
-- **Os textos usam o sufixo do idioma**: `.pt.md`, `.en.md`, `.es.md`, `.it.md` (lista em `src/core/i18n/languages.js`). O nome de `python.pt.md` é `python.pt`, então não disputa com `[[python]]`.
-- **Arquivos do nó têm nome fixo quando o site depende deles:** `icon.svg` (techs, tópicos) e `cover.*` (projetos, pesquisas, certificações e a própria foto, na galeria). O site detecta esses arquivos sozinho, sem campo no frontmatter. Outros arquivos (imagens do artigo) podem ter qualquer nome e são citados pelo corpo.
-- **`.obsidian/`** (configuração local do Obsidian) entra no `.gitignore`.
+- **The main file has the same name as the folder** (`python/python.md`, the _folder note_ convention). That is what makes `[[python]]` work in Obsidian, which resolves links by file name. An `index.md` per folder would break the links.
+- **The node type is the parent folder.** There is no `type` field: everything in `techs/` is a tech.
+- **Texts use the language suffix**: `.pt.md`, `.en.md`, `.es.md`, `.it.md` (list in `src/core/i18n/languages.js`). The name of `python.pt.md` is `python.pt`, so it does not compete with `[[python]]`.
+- **Node files have a fixed name when the site depends on them:** `icon.svg` (techs, topics) and `cover.*` (projects, researches, certifications, and the photo itself in the gallery). The site finds these files on its own, with no frontmatter field. Other files (article images) can have any name and are cited from the body.
+- **`.obsidian/`** (Obsidian's local settings) goes in `.gitignore`.
 
-- **Notas soltas na raiz e pastas que começam com `_`** (como `_templates/`) não são conteúdo: o site e a validação as ignoram.
+- **Loose notes at the root and folders starting with `_`** (like `_templates/`) are not content: the site and the validation ignore them.
 
-### 2.2 Índice geral
+### 2.2 Overall index
 
-`src/content/index.md` lista todos os nós, agrupados por tipo, como wikilinks. No Obsidian ele vira o ponto de entrada do vault e o centro do grafo.
+`src/content/index.md` lists every node, grouped by type, as wikilinks. In Obsidian it is the entry point of the vault and the center of the graph.
 
-Ele é **gerado** por um script (`npm run content:index`), não escrito à mão: escrito à mão, ficaria desatualizado na primeira tech nova. O site não depende dele (descobre os nós pelas pastas), e a validação avisa se ele estiver desatualizado.
+It is **written by a script** (`npm run content:index`), not by hand: by hand, it would be out of date with the first new tech. The site does not depend on it (it finds nodes by their folders), and the validation warns when it is out of date.
 
-### 2.3 Modelos
+### 2.3 Templates
 
-`_templates/` tem dois modelos por tipo: `<tipo>.md` (estrutura) e `<tipo>.texto.md` (texto, igual para todo idioma), com comentários marcando o que é obrigatório e opcional.
+`_templates/` has two templates per type: `<type>.md` (structure) and `<type>.texto.md` (text, the same for every language), with comments marking what is required and what is optional.
 
 ```
 npm run content:new -- project meu-app
 ```
 
-cria `projects/meu-app/` com `meu-app.md`, `meu-app.pt.md` e `meu-app.en.md` a partir dos modelos. Os idiomas opcionais (es, it) não são criados: um modelo esquecido apareceria como tradução, enquanto um arquivo ausente cai no fallback com aviso. No Obsidian, os mesmos arquivos servem para o plugin **Templates** (pasta de modelos: `_templates`).
+creates `projects/meu-app/` with `meu-app.md`, `meu-app.pt.md` and `meu-app.en.md` from the templates. The optional languages (es, it) are not created: a forgotten template would show up as a real text, while a missing file falls back with a notice. In Obsidian, the same files serve the **Templates** plugin (template folder: `_templates`).
 
----
-
-## 3. Convenções
+## 3. Conventions
 
 ### 3.1 Ids
 
-- Nome da pasta e do arquivo principal, em `kebab-case`, minúsculo, sem acento: `python`, `web-development`, `aws-cloud-practitioner`.
-- **Únicos no vault inteiro**, não só dentro do tipo. Um projeto e uma tech com o mesmo id seriam ambíguos para o Obsidian. A validação acusa duplicatas.
+- Name of the folder and of the main file, in `kebab-case`, lowercase, no accents: `python`, `web-development`, `aws-cloud-practitioner`.
+- **Unique across the whole vault**, not only within the type. A project and a tech with the same id would be ambiguous for Obsidian. The validation reports duplicates.
 
-### 3.2 Ligações na estrutura
+### 3.2 Links in the structure
 
-Ficam no frontmatter, como **wikilinks entre aspas**, uma por linha:
+They go in the frontmatter, as **quoted wikilinks**, one per line:
 
 ```yaml
 techs:
@@ -96,169 +90,165 @@ techs:
   - "[[vue]]"
 ```
 
-- As aspas são obrigatórias. Sem elas, o YAML lê `[[python]]` como uma lista dentro de lista.
-- O site remove os colchetes e usa o id (`python`). O Obsidian enxerga como link de verdade. *(A confirmar na versão instalada do Obsidian: links em propriedades aparecem no grafo.)*
-- `[[vue|Vue 3]]` (link com rótulo) é aceito; para a ligação vale só a parte antes do `|`.
+- The quotes are required. Without them, YAML reads `[[python]]` as a list inside a list.
+- The site strips the brackets and uses the id (`python`). Obsidian sees a real link. _(To be confirmed in the installed Obsidian version: links in properties show up in the graph.)_
+- `[[vue|Vue 3]]` (link with a label) is accepted; for the link, only the part before the `|` counts.
 
-**Campos de ligação:**
+**Link fields:**
 
-| Campo | Aponta para | Quem pode declarar |
+| Field | Points to | Who can declare it |
 | :--- | :--- | :--- |
-| `techs` | `techs/` | todos os tipos, exceto categorias e coleções |
-| `topics` | `topics/` | todos os tipos, exceto categorias e coleções |
-| `roles` | `roles/` | projetos, certificações, pesquisas, timeline |
-| `category` | `categories/` (um só) | projetos |
-| `items` | qualquer tipo, ordenado | coleções |
-| `group` | `groups/` (um só, dentro de `items`) | coleções |
+| `techs` | `techs/` | every type except categories and collections |
+| `topics` | `topics/` | every type except categories and collections |
+| `roles` | `roles/` | projects, certifications, researches, timeline |
+| `category` | `categories/` (one only) | projects |
+| `items` | any type, ordered | collections |
+| `group` | `groups/` (one only, inside `items`) | collections |
 
-Ligações entre conceitos são permitidas: `flask` declara `techs: [[python]]`, `gis` declara `techs: [[postgis]]`. O link é sempre de mão única na escrita, e o backlink aparece do outro lado.
+Links between concepts are allowed: `flask` declares `techs: [[python]]`, `gis` declares `techs: [[postgis]]`. A link is always written one way, and the backlink shows up on the other side.
 
-### 3.3 Wikilinks no corpo
+### 3.3 Wikilinks in the body
 
-`[[plante]]` ou `[[plante|o app]]` dentro do texto de um idioma vira um link para a página do nó citado (`core/content/routes.js`: projetos e fotos têm página própria; pesquisas, certificações e timeline levam ao card na listagem, por âncora: `/certifications#id`). Nós sem página (techs, tópicos, cargos...) viram um nome com sublinhado pontilhado que abre o menu de nó (seção 5.6); o nó dono do texto fica fora desse menu, e se não sobrar nada o nome fica como texto. Um link para a página em que o texto já está também fica como texto. Nas telas, a diretiva `v-content-links` faz os links navegarem pelo router, sem recarregar, e abre o menu dos nomes pontilhados.
+`[[plante]]` or `[[plante|o app]]` inside a language's text becomes a link to the cited node's page (`core/content/routes.ts`: projects and photos have their own page; researches, certifications and timeline lead to the card in the listing, by anchor: `/certifications#id`). Nodes without a page (techs, topics, roles...) become a name with a dotted underline that opens the node menu (section 5.6); the node that owns the text stays out of that menu, and if nothing is left the name stays plain text. A link to the page the text is already on also stays plain text. On the pages, the `v-content-links` directive makes links navigate through the router, without a reload, and opens the menu of the dotted names.
 
-- Contam como ligação no grafo, igual às de estrutura. Como o corpo é por idioma, a ligação pode existir em pt e não em en. A validação avisa quando isso acontece.
-- Link para id inexistente é erro, como na estrutura.
+- They count as links in the graph, like the structure ones. Since the body is per language, the link can exist in pt and not in en. The validation warns when that happens.
+- A link to an id that does not exist is an error, as in the structure.
 
 ### 3.4 Aliases
 
-O campo `aliases` é o nativo do Obsidian. Com `aliases: [Vue 3, Vue.js]` em `vue.md`, tanto o Obsidian quanto o site resolvem `[[Vue 3]]` para `vue`. Isso cobre o problema atual de `Vue 3` vs `Vue.js`.
+The `aliases` field is Obsidian's own. With `aliases: [Vue 3, Vue.js]` in `vue.md`, both Obsidian and the site resolve `[[Vue 3]]` to `vue`. This covers the current `Vue 3` vs `Vue.js` problem.
 
-### 3.5 Corpo do arquivo de estrutura
+### 3.5 Body of the structure file
 
-O site ignora o corpo de `python.md`. Ele pode ser usado para notas no Obsidian, por exemplo `![Python](icon.svg)` para ver o ícone na nota. Não vai para o site, mas o repositório é público: nada privado ali.
+The site ignores the body of `python.md`. It can hold notes for Obsidian, for example `![Python](icon.svg)` to see the icon in the note. It does not reach the site, but the repository is public: nothing private there.
 
-### 3.6 Origem do conteúdo
+### 3.6 Content source
 
-O campo opcional `source`, em qualquer tipo, diz de onde veio o conteúdo do nó:
+The optional `source` field, in any type, says where the node's content came from:
 
-- `placeholder`: texto provisório, ainda não revisado. É o caso de todo o conteúdo inicial do vault.
-- `auto-generated`: gerado por IA a partir dos repositórios do GitHub.
+- `placeholder`: provisional text, not reviewed yet. This is the case for all the initial vault content.
+- `auto-generated`: drafted automatically from the GitHub repositories.
 
-Sem o campo, o conteúdo é considerado escrito à mão. Ao revisar um nó, apague a linha. Outro valor é erro de validação.
+Without the field, the content counts as written by hand. When you review a node, delete the line. Any other value is a validation error.
 
----
+## 4. Node types
 
-## 4. Tipos de nó
+For each type: what goes in the structure and what goes in the text. Fields marked with `*` are required.
 
-Para cada tipo: o que vai na estrutura e o que vai na conversa. Campos marcados com `*` são obrigatórios.
+### 4.1 `techs/` /// technology
 
-### 4.1 `techs/` /// tecnologia
-
-| Estrutura | Conversa |
+| Structure | Text |
 | :--- | :--- |
-| `name`* /// nome próprio, igual em todo idioma | `definition` /// o que é (curto) |
-| `aliases` | `note` /// como eu uso (curto) |
-| `techs`, `topics` /// ligações entre conceitos | corpo /// texto livre |
-| arquivo `icon.svg` | |
+| `name`* /// proper name, the same in every language | `definition` /// what it is (short) |
+| `aliases` | `note` /// how I use it (short) |
+| `techs`, `topics` /// links between concepts | body /// free text |
+| `icon.svg` file | |
 
-### 4.2 `topics/` /// área ou conceito
+### 4.2 `topics/` /// area or concept
 
-Mesmo formato da tech, mas o nome é traduzido ("Análise Espacial" / "Spatial Analysis"). Por isso o nome fica na conversa.
+Same format as a tech, but the name changes per language ("Análise Espacial" / "Spatial Analysis"). So the name goes in the text.
 
-| Estrutura | Conversa |
+| Structure | Text |
 | :--- | :--- |
 | `aliases` | `name`* |
-| `techs`, `topics` | `definition`, `note`, corpo |
-| arquivo `icon.svg` (opcional) | |
+| `techs`, `topics` | `definition`, `note`, body |
+| `icon.svg` file (optional) | |
 
-### 4.3 `roles/` /// cargo do hero
+### 4.3 `roles/` /// hero role
 
-| Estrutura | Conversa |
+| Structure | Text |
 | :--- | :--- |
 | `techs`, `topics` | `name`* /// "Desenvolvimento Web" / "Web Development" |
-| | `description`, corpo |
+| | `description`, body |
 
-A ordem no hero vem da coleção `hero-roles`, não de um campo no cargo.
+The order in the hero comes from the `hero-roles` collection, not from a field in the role.
 
-### 4.4 `categories/` /// categoria de projeto
+### 4.4 `categories/` /// project category
 
-| Estrutura | Conversa |
+| Structure | Text |
 | :--- | :--- |
-| *(vazia)* | `name`* /// "Aplicativo" / "App" |
+| _(empty)_ | `name`* /// "Aplicativo" / "App" |
 | | `description` |
 
-### 4.5 `projects/` /// projeto
+### 4.5 `projects/` /// project
 
-| Estrutura | Conversa |
+| Structure | Text |
 | :--- | :--- |
 | `category`* /// link | `title`* |
-| `date`* /// `[início, fim]` em `AAAA-MM` | `summary`* |
-| `techs`, `topics`, `roles` | corpo /// artigo completo |
+| `date`* /// `[start, end]` as `YYYY-MM` | `summary`* |
+| `techs`, `topics`, `roles` | body /// full article |
 | `github`, `live` | |
-| `featured` /// `true` para destacar | |
-| arquivo `cover.*` | |
+| `featured` /// `true` to feature it | |
+| `cover.*` file | |
 
-### 4.6 `certifications/` /// certificação ou curso
+### 4.6 `certifications/` /// certification or course
 
-| Estrutura | Conversa |
+| Structure | Text |
 | :--- | :--- |
-| `issuer`* /// instituição | `name`* |
-| `date`* /// `AAAA-MM` | `description` |
+| `issuer`* /// institution | `name`* |
+| `date`* /// `YYYY-MM` | `description` |
 | `credential_url` | |
 | `techs`, `topics`, `roles` | |
-| arquivo `cover.*` (imagem da credencial) | |
+| `cover.*` file (image of the credential) | |
 
-### 4.7 `researches/` /// pesquisa ou prêmio
+### 4.7 `researches/` /// research or award
 
-| Estrutura | Conversa |
+| Structure | Text |
 | :--- | :--- |
 | `date`* | `title`* |
-| `authors` | `institution` /// traduzida ("Universidade Federal" / "Federal University") |
-| `paper_url` | `award` /// "1º Lugar /// Apresentação Técnica" |
-| `techs`, `topics`, `roles` | `description`, corpo |
+| `authors` | `institution` /// per language ("Universidade Federal" / "Federal University") |
+| `paper_url` | `award` /// "1st Place /// Technical Presentation" |
+| `techs`, `topics`, `roles` | `description`, body |
 
-A antiga `category` das pesquisas ("Iniciação Científica & GIS") é substituída por `topics`. A página de pesquisas usa o primeiro tópico como categoria.
+The old research `category` ("Iniciação Científica & GIS") is replaced by `topics`. The researches page uses the first topic as the category.
 
-### 4.8 `timeline/` /// evento da trajetória
+### 4.8 `timeline/` /// career event
 
-| Estrutura | Conversa |
+| Structure | Text |
 | :--- | :--- |
 | `date`* | `title`* |
 | `kind`* /// `education`, `work`, `research`, `project` | `organization` |
-| `link` /// um nó (projeto, pesquisa, certificação) | `description` |
+| `link` /// a node (project, research, certification) | `description` |
 | `techs`, `topics`, `roles` | |
 
-`link` vira o botão "Ver Projeto" / "Ver Pesquisa" do card, com a rota do nó citado.
+`link` becomes the card's "View Project" / "View Research" button, with the route of the cited node.
 
-### 4.8b `gallery/` /// foto da galeria (tipo `photo`)
+### 4.8b `gallery/` /// gallery photo (type `photo`)
 
-| Estrutura | Conversa |
+| Structure | Text |
 | :--- | :--- |
 | `date`* | `title`* |
-| `format` /// `portrait`, `landscape`, `square` (encaixe na grade do Sobre) | `caption` /// legenda embaixo da foto |
-| `link` /// um nó (projeto, pesquisa, certificação, marco) | `location` |
-| `techs`, `topics`, `roles` | corpo /// a história da foto, na página de detalhes |
-| arquivo `cover.*` /// a própria foto | |
+| `format` /// `portrait`, `landscape`, `square` (fit in the overview page grid) | `caption` /// caption under the photo |
+| `link` /// a node (project, research, certification, milestone) | `location` |
+| `techs`, `topics`, `roles` | body /// the story of the photo, on the detail page |
+| `cover.*` file /// the photo itself | |
 
-A página `/gallery` lista as fotos da mais recente para a mais antiga; `/gallery/<id>` mostra a foto inteira, o corpo, as ligações e o `link` como "Relacionado". A seção do Sobre mostra as quatro mais recentes. O formato de tela vem de `core/content/photos.js` (`photoView`, `allPhotos`).
+The `/gallery` page lists photos from newest to oldest; `/gallery/<id>` shows the full photo, the body, the links and the `link` as "Related". The overview page section shows the four most recent. The page format comes from `core/content/photos.ts` (`photoView`, `allPhotos`).
 
-### 4.9 `groups/` /// grupo de uma coleção
+### 4.9 `groups/` /// collection group
 
-Os grupos dos stacks ("Linguagens", "Backend & Dados") são nós próprios, para poderem ser explicados como qualquer outra coisa.
+The stack groups ("Languages", "Backend & Data") are nodes of their own, so they can be explained like anything else.
 
-| Estrutura | Conversa |
+| Structure | Text |
 | :--- | :--- |
-| `lucide` /// nome do ícone Lucide (opcional) | `name`* |
-| arquivo `icon.svg` (opcional, alternativa ao Lucide) | `description`, corpo |
+| `lucide` /// Lucide icon name (optional) | `name`* |
+| `icon.svg` file (optional, instead of Lucide) | `description`, body |
 
-O mesmo grupo pode aparecer em mais de uma coleção (`frontend` na home e no Sobre).
+The same group can appear in more than one collection (`frontend` on the home page and on the overview page).
 
-### 4.10 `collections/` /// lista ordenada
+### 4.10 `collections/` /// ordered list
 
-Uma coleção diz **quais nós aparecem num lugar do site e em que ordem**. Os stacks e o hero são coleções.
+A collection says **which nodes appear in a place on the site, and in what order**. The stacks and the hero are collections.
 
-| Estrutura | Conversa |
+| Structure | Text |
 | :--- | :--- |
-| `items`* /// links, ou grupos de links (ver 5.4) | `title` |
+| `items`* /// links, or groups of links (see 5.4) | `title` |
 
-Coleções previstas: `home-stack`, `about-stack`, `hero-roles`.
+Planned collections: `home-stack`, `about-stack`, `hero-roles`.
 
----
+## 5. Full examples
 
-## 5. Exemplos completos
-
-### 5.1 Uma tech com definição e ligação a outra tech
+### 5.1 A tech with a definition and a link to another tech
 
 `techs/python/python.md`
 ```markdown
@@ -287,7 +277,7 @@ techs:
 ---
 ```
 
-### 5.2 Uma tech sem nenhum texto
+### 5.2 A tech with no text at all
 
 `techs/redis/redis.md` + `techs/redis/icon.svg`
 ```markdown
@@ -296,9 +286,9 @@ name: Redis
 ---
 ```
 
-Sem `redis.pt.md` nem `redis.en.md`. É válido: o cartão mostra nome, ícone e os usos, sem definição.
+No `redis.pt.md` and no `redis.en.md`. That is valid: the card shows the name, the icon and the uses, with no definition.
 
-### 5.3 Um projeto
+### 5.3 A project
 
 `projects/plante/plante.md`
 ```markdown
@@ -332,9 +322,9 @@ A API foi escrita em [[flask|Flask]] e o diagnóstico roda sobre [[gemini]].
 ![Tela inicial](screenshot-home.png)
 ```
 
-O `[[gemini]]` do corpo cria uma ligação `plante → gemini` só em pt. Se `plante.en.md` não citar `gemini`, a validação avisa.
+The `[[gemini]]` in the body creates a `plante → gemini` link in pt only. If `plante.en.md` does not cite `gemini`, the validation warns.
 
-### 5.4 Uma coleção com grupos
+### 5.4 A collection with groups
 
 `collections/home-stack/home-stack.md`
 ```markdown
@@ -366,7 +356,7 @@ description: As linguagens em que escrevo no dia a dia.
 ---
 ```
 
-`collections/hero-roles/hero-roles.md` (sem grupos)
+`collections/hero-roles/hero-roles.md` (no groups)
 ```markdown
 ---
 items:
@@ -377,23 +367,23 @@ items:
 ---
 ```
 
-### 5.5 O que o grafo calcula
+### 5.5 What the graph computes
 
-Supondo também `tera` (techs: python) e o evento `2023-fullstack` (techs: vue, python):
+Assuming also `tera` (techs: python) and the event `2023-fullstack` (techs: vue, python):
 
-| Consulta | Resultado |
+| Query | Result |
 | :--- | :--- |
-| `backlinks('python')` | techs: `flask` · projetos: `plante`, `tera` · timeline: `2023-fullstack` · coleções: `home-stack` |
-| `backlinks('redis')` | só coleções → cartão mostra "no stack, sem uso público ainda" |
-| `backlinks('data-science')` | projetos: `plante` |
-| `backlinks('app')` | projetos: `plante` (é assim que a listagem filtra por categoria) |
-| `related('plante')` | nós que compartilham ligações, ordenados por quantidade em comum |
+| `backlinks('python')` | techs: `flask`; projects: `plante`, `tera`; timeline: `2023-fullstack`; collections: `home-stack` |
+| `backlinks('redis')` | collections only → the card shows "in the stack, no public use yet" |
+| `backlinks('data-science')` | projects: `plante` |
+| `backlinks('app')` | projects: `plante` (this is how the listing filters by category) |
+| `related('plante')` | nodes that share links, ordered by how many they have in common |
 
-Backlinks vindos de coleções servem para a validação e para o Obsidian, mas não aparecem no cartão do site.
+Backlinks from collections serve the validation and Obsidian, but do not show on the site's card.
 
-### 5.6 O que o visitante vê
+### 5.6 What the visitor sees
 
-**`n4` /// clicar no Vue.js no stack (idioma pt):** um menu de contexto, no estilo do macOS, com o que aponta para o nó. Sem contadores nem títulos; o rótulo segue o número de itens.
+**`n4` /// clicking Vue.js in the stack (language pt):** a context menu, macOS style, with what points to the node. No counters and no titles; the label follows the number of items.
 ```
  [Vue]
 ┌──────────────────────┐   ┌───────────────────┐
@@ -401,140 +391,130 @@ Backlinks vindos de coleções servem para a validação e para o Obsidian, mas 
 │ Ver pesquisa         │   │ Cemitério Caboclo │
 │ Ver certificado      │   └───────────────────┘
 │ Ver na trajetória  › │
-│ Relacionadas       › │  (JavaScript, Pinia: em cinza, sem destino)
+│ Relacionadas       › │  (JavaScript, Pinia: grayed out, no target)
 └──────────────────────┘
 ```
 
-- Os grupos vêm de `backlinks(id)` por tipo, sem coleções; as techs relacionadas, de `relatedTechs(id)` (só o campo `techs`).
-- Um item só: a linha já é o link. Mais de 6: os 6 mais recentes e "Ver todos", que abre a listagem com `?ref=<id>`.
-- Certificações, pesquisas e timeline não têm página própria: o link vai ao card, por âncora (`/certifications#id`).
-- Passar o mouse abre o submenu; o clique o trava. No mobile, o submenu desliza para dentro do menu.
+- The groups come from `backlinks(id)` by type, without collections; the related techs, from `relatedTechs(id)` (the `techs` field only).
+- A single item: the row itself is the link. More than 6: the 6 most recent and "See all", which opens the listing with `?ref=<id>`.
+- Certifications, researches and timeline have no page of their own: the link goes to the card, by anchor (`/certifications#id`).
+- Hovering opens the submenu; a click pins it. On mobile, the submenu slides into the menu.
 
-**`n5` /// clicar em "Ciência de Dados" no hero:** o mesmo menu, com o que aponta para `[[data-science]]`.
+**`n5` /// clicking "Data Science" in the hero:** the same menu, with what points to `[[data-science]]`.
 
-**Wikilink no corpo:** "Python" no texto do PlantE abre o mesmo menu, sem o próprio PlantE (que é a página em que se está). O HTML traz `<button class="node-ref" data-node="python" data-from="plante">`; a diretiva `v-content-links` abre o `NodeMenuHost`, um menu único montado no `App.vue`.
+**Wikilink in the body:** "Python" in the PlantE text opens the same menu, without PlantE itself (the page you are on). The HTML carries `<button class="node-ref" data-node="python" data-from="plante">`; the `v-content-links` directive opens `NodeMenuHost`, a single menu mounted in `App.vue`.
 
----
+## 6. Validation
 
-## 6. Validação
+Runs on load in dev (a warning in the console) and in a script, `npm run check:content` (exits with a non-zero code, to run before the build).
 
-Roda no carregamento em dev (aviso no console) e num script `npm run check:content` (falha com código ≠ 0, para usar antes do build).
-
-| Nível | Caso | Exemplo |
+| Level | Case | Example |
 | :--- | :--- | :--- |
-| erro | link para id inexistente (estrutura ou corpo) | `"[[pyhton]]"` em `plante.md` |
-| erro | id duplicado no vault | `projects/vue/` e `techs/vue/` |
-| erro | arquivo principal com nome diferente da pasta | `techs/python/index.md` |
-| erro | campo obrigatório ausente | `plante.pt.md` sem `title` |
-| erro | link no campo errado | `category: "[[python]]"` (python não é categoria) |
-| erro | campo de ligação que o tipo não aceita | `roles` em `techs/python/python.md` |
-| aviso | texto opcional só num idioma | `definition` em `python.pt.md` mas não em `python.en.md` |
-| aviso | wikilink do corpo só num idioma | `[[gemini]]` em `plante.pt.md` mas não em `plante.en.md` |
-| erro | tech numa coleção (stack) sem `icon.svg` | `fastapi` no `home-stack` sem o ícone na pasta |
-| aviso | tech com ícone fora de qualquer coleção | `techs/sass/` com `icon.svg` e fora dos stacks |
-| aviso | `index.md` desatualizado | nó novo sem rodar `content:index` |
+| error | link to an id that does not exist (structure or body) | `"[[pyhton]]"` in `plante.md` |
+| error | duplicate id in the vault | `projects/vue/` and `techs/vue/` |
+| error | main file named differently from the folder | `techs/python/index.md` |
+| error | required field missing | `plante.pt.md` without `title` |
+| error | link in the wrong field | `category: "[[python]]"` (python is not a category) |
+| error | link field the type does not accept | `roles` in `techs/python/python.md` |
+| warning | optional text in one language only | `definition` in `python.pt.md` but not in `python.en.md` |
+| warning | body wikilink in one language only | `[[gemini]]` in `plante.pt.md` but not in `plante.en.md` |
+| error | tech in a collection (stack) without `icon.svg` | `fastapi` in `home-stack` without the icon in its folder |
+| warning | tech with an icon outside every collection | `techs/sass/` with `icon.svg` and outside the stacks |
+| warning | `index.md` out of date | new node without running `content:index` |
 
-**Idiomas obrigatórios e opcionais.** pt e en são obrigatórios: os campos de `requiredText` precisam existir nos dois. es e it são opcionais: só são validados quando o arquivo existe, e a assimetria é comparada sempre contra o pt.
+**Required and optional languages.** pt and en are required: the `requiredText` fields must exist in both. es and it are optional: they are validated only when the file exists, and the asymmetry is always checked against pt.
 
-**Fallback por arquivo, com aviso.** Se o nó não tem o arquivo de texto do idioma ativo, o site usa o primeiro que existir na ordem *idioma ativo → en → pt* e mostra o selo "não traduzido" (`UntranslatedNote`) nos cards e páginas do nó. O fallback é do arquivo inteiro, não de campo: se o arquivo do idioma existe e um campo opcional falta nele, o campo não aparece. Os avisos de assimetria existem para isso não passar despercebido.
+**Fallback per file, with a notice.** If the node has no text file for the active language, the site uses the first one that exists in the order _active language → en → pt_ and shows the "Not translated" badge (`UntranslatedNote`) on the node's cards and pages. The fallback covers the whole file, not a field: if the language's file exists and an optional field is missing from it, the field does not show. The asymmetry warnings exist so that this does not go unnoticed.
 
----
+## 7. How the site consumes it
 
-## 7. Como o site consome
+The vault is read at **build** time, not in the browser (a13): the `scripts/contentPlugin.mjs` plugin builds the graph in Node, validates it, renders the Markdown and hands over ready modules. The site never receives the YAML or the Markdown parser.
 
-O vault é lido no **build**, não no navegador (a13): o plugin `scripts/contentPlugin.mjs` monta o grafo no Node, valida, renderiza o Markdown e entrega módulos prontos. O site não recebe o parser de YAML nem o de Markdown.
-
-| Módulo gerado | O que tem | Quando o site baixa |
+| Built module | What it holds | When the site downloads it |
 | :--- | :--- | :--- |
-| `virtual:content/structure` | nós (dados, ligações, aliases, coleções) e as URLs dos arquivos | no arquivo principal |
-| `virtual:content/texts/<idioma>` | campos de texto de cada nó (sem o corpo), já com o fallback de idioma | antes da primeira tela e a cada troca de idioma (`loadLocale`, em `core/i18n`) |
-| `virtual:content/html/<idioma>` | corpos em HTML, com os wikilinks resolvidos | ao abrir uma página com `bodies: 'html'` (detalhe do projeto e da foto) |
-| `virtual:content/plain/<idioma>` | corpos em Markdown simples, sem wikilinks nem embeds | no terminal (`bodies: 'plain'` na página; na seção da home, no primeiro comando) |
+| `virtual:content/structure` | nodes (data, links, aliases, collections) and the file URLs | in the main bundle |
+| `virtual:content/texts/<language>` | each node's text fields (without the body), language fallback already applied | before the first page and on each language change (`loadLocale`, in `core/i18n`) |
+| `virtual:content/html/<language>` | bodies in HTML, with wikilinks resolved | when a page with `bodies: 'html'` opens (project and photo detail) |
+| `virtual:content/plain/<language>` | bodies in plain Markdown, without wikilinks or embeds | in the terminal (`bodies: 'plain'` on the page; in the home section, on the first command) |
 
-As arestas não viajam: o site as recalcula das ligações de cada nó (`edgesOf`). Os arquivos (`icon.svg`, `cover.*`, imagens dos artigos) são importados só pela estrutura; o HTML leva uma marca (`@@asset:<i>@@`) trocada pela URL quando chega.
+Edges do not travel: the site recomputes them from each node's links (`edgesOf`). Files (`icon.svg`, `cover.*`, article images) are imported by the structure only; the HTML carries a marker (`@@asset:<i>@@`) swapped for the URL when it arrives.
 
-**Contrato:** as consultas continuam síncronas. Um texto pedido antes de o módulo dele chegar volta vazio; por isso o app só monta depois do `loadLocale` do idioma salvo, a troca de idioma só muda o `locale` depois de baixar o novo, e as páginas que mostram o corpo declaram `bodies` na tabela de páginas (`core/config/pages.js`), que o router espera. No dev, editar qualquer arquivo do vault refaz os módulos e recarrega a página.
+**Contract:** queries stay synchronous. A text asked for before its module arrives comes back empty; so the app mounts only after `loadLocale` for the saved language, a language change only switches the `locale` after the new one is downloaded, and pages that show the body declare `bodies` in the page table (`core/config/pages.js`), which the router waits for. In dev, editing any vault file rebuilds the modules and reloads the page.
 
 ```
 src/core/content/
-├── index.ts         # o grafo no site: estrutura + textos por idioma (loadLanguage, requireBodies)
-├── structure.ts     # remonta o grafo a partir da estrutura gerada (hydrateGraph, edgesOf)
-├── render.ts        # consultas com o vault inteiro e o Markdown renderizado: só no build (plugin, meta.mjs)
-├── schema.ts        # tipos, campos obrigatórios e campos de ligação (seção 4)
-├── links.ts         # lê "[[id|rótulo]]" no frontmatter e no corpo
-├── graph.ts         # monta nós, resolve ids e aliases, arestas e backlinks (no Node)
-├── validate.ts      # regras da seção 6
-├── queries.ts       # consultas com idioma explícito, sobre uma fonte de textos (TextSource)
-├── projects.ts      # formato de projeto usado pelas telas e pelo terminal (projectView, allProjects)
-├── photos.ts        # formato de foto da galeria (photoView, allPhotos)
-├── graphData.js     # cálculo sobre o grafo: períodos dos projetos, uso de techs, nós e arestas (página do grafo, neofetch)
-├── routes.ts        # destino de cada nó (nodeRoute) e listagem filtrada por ?ref= (listingRoute)
-├── nodeMenu.ts      # grupos do menu de nó (n4/n5): backlinks por tipo, até 6 itens, "ver todos"
-├── useNodeMenu.ts   # nodeMenu no idioma ativo, convertido para os itens do ContextMenu
-├── markdown.ts      # renderiza o corpo (no build) e o Markdown do terminal (baixado sob demanda)
-└── useContent.ts    # as mesmas consultas no idioma ativo, para componentes
-scripts/contentPlugin.mjs  # plugin do Vite: os módulos virtual:content/* (tabela acima)
+├── index.ts         # the graph on the site: structure + texts per language (loadLanguage, requireBodies)
+├── structure.ts     # rebuilds the graph from the built structure (hydrateGraph, edgesOf)
+├── render.ts        # queries with the whole vault and the rendered Markdown: build only (plugin, meta.mjs)
+├── schema.ts        # types, required fields and link fields (section 4)
+├── links.ts         # reads "[[id|label]]" in the frontmatter and in the body
+├── graph.ts         # builds nodes, resolves ids and aliases, edges and backlinks (in Node)
+├── validate.ts      # the rules in section 6
+├── queries.ts       # queries with an explicit language, over a text source (TextSource)
+├── projects.ts      # project shape used by the pages and the terminal (projectView, allProjects)
+├── photos.ts        # gallery photo shape (photoView, allPhotos)
+├── graphData.js     # computations over the graph: project periods, tech usage, nodes and edges (graph page, neofetch)
+├── routes.ts        # target of each node (nodeRoute) and listing filtered by ?ref= (listingRoute)
+├── nodeMenu.ts      # node menu groups (n4/n5): backlinks by type, up to 6 items, "see all"
+├── useNodeMenu.ts   # nodeMenu in the active language, turned into ContextMenu items
+├── markdown.ts      # renders the body (at build) and the terminal Markdown (downloaded on demand)
+└── useContent.ts    # the same queries in the active language, for components
+scripts/contentPlugin.mjs  # Vite plugin: the virtual:content/* modules (table above)
 scripts/content.mjs  # npm run check:content / content:index / content:new
-scripts/vault.mjs    # lê o vault do disco no Node (sem Vite), para os scripts e o plugin
-scripts/meta.mjs     # depois do vite build: um index.html por rota com a prévia de link (s10)
+scripts/vault.mjs    # reads the vault from disk in Node (without Vite), for the scripts and the plugin
+scripts/meta.mjs     # after vite build: one index.html per route with the link preview (s10)
 ```
 
-API para componentes:
+API for components:
 
 ```js
 const { node, text, fallback, label, ofType, linked, collection, backlinks, outlinks, related, icon, cover, html } = useContent()
 
-node('python')                     // { id, type, data, aliases, assets, links } (texts fica vazio no site)
-text('python')                     // { definition, note } no idioma ativo (ou no do fallback), ou {}
-fallback('python')                 // idioma usado no lugar do ativo, ou null se não precisou
-label('python')                    // nome de exibição no idioma ativo
-ofType('research', { recent: true }) // nós do tipo; recent ordena por data, mais novo primeiro
-linked('plante', 'techs')          // ids ligados por um campo
-collection('home-stack')           // [{ group, items }] já resolvidos, na ordem
+node('python')                     // { id, type, data, aliases, assets, links } (texts stays empty on the site)
+text('python')                     // { definition, note } in the active language (or the fallback one), or {}
+fallback('python')                 // language used instead of the active one, or null if not needed
+label('python')                    // display name in the active language
+ofType('research', { recent: true }) // nodes of the type; recent sorts by date, newest first
+linked('plante', 'techs')          // ids linked through a field
+collection('home-stack')           // [{ group, items }] already resolved, in order
 backlinks('python')                // { tech: [...], project: [...], timeline: [...] }
-outlinks('python')                 // o inverso: para onde o nó aponta, agrupado por tipo do destino
-relatedTechs('vue')                // techs ligadas pelo campo techs, nos dois sentidos
-related('plante')                  // [{ node, shared }] do mais ao menos parecido
-icon('python'), cover('plante')    // URLs dos arquivos da pasta do nó
-html('plante')                     // corpo em HTML; vazio até os corpos do idioma chegarem
+outlinks('python')                 // the reverse: where the node points, grouped by target type
+relatedTechs('vue')                // techs linked through the techs field, both ways
+related('plante')                  // [{ node, shared }] from most to least similar
+icon('python'), cover('plante')    // URLs of the files in the node's folder
+html('plante')                     // body in HTML; empty until the language's bodies arrive
 ```
 
-Fora de componentes (terminal), `content` de `@/core/content` tem as mesmas funções, recebendo o idioma como último argumento.
+Outside components (terminal), `content` from `@/core/content` has the same functions, taking the language as the last argument.
 
-Para o `n4` e o `n5`, `<NodeMenu id="...">gatilho</NodeMenu>` (`shared/components/node/`) monta o menu de qualquer nó sobre o `ContextMenu` genérico (`shared/components/ui/menu/`); o `TechIcon` é o ícone de tech dos stacks já com o menu.
+For `n4` and `n5`, `<NodeMenu id="...">trigger</NodeMenu>` (`shared/components/node/`) builds the menu of any node on top of the generic `ContextMenu` (`shared/components/ui/menu/`); `TechIcon` is the stacks' tech icon with the menu already attached.
 
----
+## 8. What changed in the code
 
-## 8. O que mudou no código
-
-| Antes | Agora |
+| Before | Now |
 | :--- | :--- |
-| `projects/content/*.{pt,en}.md` com frontmatter duplicado | `content/projects/<id>/` |
-| `category` do projeto como texto (`App`, `CLI`, `Website`) | `content/categories/` |
-| `certifications_page.list` em `certifications/locales/*.json` | `content/certifications/` |
-| `researches_page.list` em `researches/locales/*.json` | `content/researches/` |
-| `tags` de pesquisas e timeline (texto livre) | `techs` + `topics` |
-| `s5_timeline.events` em `about/locales/*.json` | `content/timeline/` |
-| listas fixas em `TechStackSection.vue` e `CoreStackSection.vue` | `collections/home-stack` e `collections/about-stack` |
-| `hero.roles` em `home/locales/*.json` | `content/roles/` + `collections/hero-roles` |
-| `src/assets/techs/*.svg` | `icon.svg` na pasta de cada tech |
-| texto fixo do stack em `terminal/core/vfs/connectors.js` | gerado a partir de `collections/about-stack` |
+| `projects/content/*.{pt,en}.md` with duplicated frontmatter | `content/projects/<id>/` |
+| project `category` as text (`App`, `CLI`, `Website`) | `content/categories/` |
+| `certifications_page.list` in `certifications/locales/*.json` | `content/certifications/` |
+| `researches_page.list` in `researches/locales/*.json` | `content/researches/` |
+| `tags` of researches and timeline (free text) | `techs` + `topics` |
+| `s5_timeline.events` in `about/locales/*.json` | `content/timeline/` |
+| fixed lists in `TechStackSection.vue` and `CoreStackSection.vue` | `collections/home-stack` and `collections/about-stack` |
+| `hero.roles` in `home/locales/*.json` | `content/roles/` + `collections/hero-roles` |
+| `src/assets/techs/*.svg` | `icon.svg` in each tech's folder |
+| fixed stack text in `terminal/core/vfs/connectors.js` | built from `collections/about-stack` |
 
-Os `locales/*.json` ficam só com textos de interface: rótulos, botões, placeholders.
+The `locales/*.json` files keep interface text only: labels, buttons, placeholders.
 
-Como o conteúdo é fictício, a migração é reescrever exemplos, não converter dados.
+Since the content is fictional, the migration means rewriting examples, not converting data.
 
----
+## 9. Out of scope (later gains)
 
-## 9. Fora do escopo (ganhos futuros)
+- **Testimonials** (`modules/testimonials`) and the **gallery** (`about/GallerySection.vue`) stay as they are. They can become graph types later: a testimonial linked to the project the person worked on, a photo linked to a timeline event.
+- **Graph view on the site**, Obsidian style (maybe in ASCII, with the `AsciiField` engine).
+- **Graph navigation from the terminal** (`ls /techs/python` listing backlinks).
 
-- **Depoimentos** (`modules/testimonials`) e **galeria** (`about/GallerySection.vue`) continuam como estão. Podem virar tipos do grafo depois: um depoimento ligado ao projeto em que a pessoa trabalhou, uma foto ligada a um evento da timeline.
-- **Visualização do grafo no site**, estilo Obsidian (talvez em ASCII, com o motor do `AsciiField`).
-- **Navegação do grafo pelo terminal** (`ls /techs/python` listando backlinks).
+## 10. Open questions
 
----
-
-## 10. Questões em aberto
-
-1. **Carregamento.** Implementado como "tudo junto": o vault inteiro entra no JavaScript inicial. Se o conteúdo crescer, os corpos longos podem passar a ser carregados sob demanda sem mudar a API do `useContent`.
-2. **Confirmar no Obsidian** que links em propriedades aparecem no grafo, com um vault de teste de 2 ou 3 nós, antes de migrar.
+1. **Loading.** Implemented as "all at once": the whole vault goes into the initial JavaScript. If the content grows, the long bodies can move to on-demand loading without changing the `useContent` API.
+2. **Confirm in Obsidian** that links in properties show up in the graph, with a test vault of 2 or 3 nodes, before migrating.

@@ -1,40 +1,38 @@
-# Módulo Grafo (`src/modules/graph`)
+# Graph module (`src/modules/graph`) /// vichsort-portifolio
 
-Gráficos a partir do grafo de conteúdo (`a4`): a página `/graph` e a prévia no Sobre (logo depois do stack).
+Charts built from the content graph (`a4`): the `/graph` page and the preview on the overview page (right after the stack).
 
----
+## What it shows
 
-## O que mostra
+- **Knowledge map** (`KnowledgeGraph`): projects, real researches and the techs that link them. Node type = color + shape (circle, square, diamond), so identity does not depend on color alone. Selective labels: projects always (except on narrow screens); the rest on hover or focus, together with their neighbors. A click goes to the node's page or opens the node menu (techs). On touch, the first tap selects and the second opens.
+- **Adoption over time** (`TechAdoptionChart`): one row per tech, a thin bar per project over its period; overlap gets darker. With `limit`, only the most used techs (the overview page preview uses 10). A table version sits right below it.
+- **Tech x project** (`TechMatrix`): a real `<table>`, which is already the accessible version. Hover highlights the row and the column and writes the reading above.
 
-* **Mapa de conhecimento** (`KnowledgeGraph`): projetos, pesquisas reais e as techs que os ligam. Tipo de nó = cor + forma (círculo, quadrado, losango), então a identidade não depende só da cor. Rótulos seletivos: os projetos sempre (menos em tela estreita); o resto com hover ou foco, junto com os vizinhos. Clique leva à página do nó ou abre o menu de nó (techs). No toque, o primeiro toque seleciona e o segundo abre.
-* **Adoção no tempo** (`TechAdoptionChart`): uma linha por tech, uma barra fina por projeto no período dele; sobreposição escurece. Com `limit`, só as techs mais usadas (a prévia do Sobre usa 10). Tem a versão em tabela logo abaixo.
-* **Tecnologia × projeto** (`TechMatrix`): uma `<table>` de verdade, que já é a versão acessível. Hover destaca linha e coluna e escreve a leitura acima.
+Only structure links (the `techs` field) count, so the result is the same in every language. Researches and certifications with `source: placeholder` are left out; so are nodes with no link at all (they do not show on the map, but they count in the totals at the top).
 
-Só ligações de estrutura (campo `techs`) contam, então o resultado é igual em todos os idiomas. Pesquisas e certificações com `source: placeholder` ficam de fora; nós sem nenhuma ligação também (não aparecem no mapa, mas entram nas contagens do topo).
+## Colors
 
-## Cores
+The `--viz-*` tokens in `core/styles/tokens.css` (see [DESIGN.md](../../../DESIGN.md)):
 
-Tokens `--viz-*` em `core/styles/tokens.css` (ver [DESIGN.md](../../../DESIGN.md)):
+- `--viz-accent`: the single hue of the adoption chart and the matrix (in the dark theme, lighter than `--primary` to pass 3:1 on the surface).
+- `--viz-project`, `--viz-tech`, `--viz-research`: a 3-color categorical palette, checked in both themes for every pair (that is the limit for charts where every pair shows together). A fourth node type gets no new color: it comes in with a shape or goes into "other".
 
-* `--viz-accent`: tom único da adoção e da matriz (no escuro, mais claro que o `--primary` para passar de 3:1 sobre a superfície).
-* `--viz-project`, `--viz-tech`, `--viz-research`: paleta categórica de 3 cores, validada nos dois temas para todos os pares (é o limite para gráficos em que todos os pares aparecem juntos). Um quarto tipo de nó não ganha cor nova: entra com forma ou vira "outros".
-
-## Estrutura
+## Files
 
 ```
 src/modules/graph/
-├── index.ts          # API pública (a19): GraphPreviewSection, a prévia no Sobre
+├── index.ts          # public API (a19): GraphPreviewSection, the preview on the overview page
 ├── core/
-│   └── forceLayout.js    # Layout de forças determinístico (mesma entrada, mesmo desenho)
+│   └── forceLayout.js    # deterministic force layout (same input, same drawing)
 ├── composables/
-│   └── usePeriod.js      # Meses e períodos no idioma ativo (Intl)
+│   └── usePeriod.js      # months and periods in the active language (Intl)
 ├── components/
-│   ├── GraphPreviewSection.vue   # Prévia no Sobre + "Explorar o grafo"
+│   ├── GraphPreviewSection.vue   # preview on the overview page + "Explore the graph"
 │   ├── KnowledgeGraph.vue
 │   ├── TechAdoptionChart.vue
 │   ├── TechMatrix.vue
-│   └── ChartTooltip.vue          # Tooltip compartilhado (valor primeiro, rótulo depois)
+│   └── ChartTooltip.vue          # shared tooltip (value first, label after)
 ├── views/
-│   └── GraphView.vue     # /graph: contagens, mapa, adoção, matriz
-└── locales/              # pt, en, es, it (chave graph.*)
+│   └── GraphView.vue     # /graph: totals, map, adoption, matrix
+└── locales/              # pt, en, es, it (key graph.*)
 ```

@@ -1,64 +1,57 @@
-# Módulo de Projetos (`src/modules/projects`)
+# Projects module (`src/modules/projects`) /// vichsort-portifolio
 
-Módulo responsável pela listagem, filtragem, vitrine (*showcase*) e páginas de detalhes de todos os projetos e cases do portfólio.
+The listing, filters, home showcase and detail pages of every project in the portfolio.
 
----
+## Where the data comes from
 
-## Arquitetura & Fonte Única da Verdade (SST)
+- Projects are content graph nodes, in `src/content/projects/<id>/`. Format, fields and links are in [GRAPH.md](../../../GRAPH.md).
+- A new project needs no route and no JSON edit. `useProjects.js` reads the projects from the graph and hands them to the views in the shape below.
+- The `locales/*.json` files hold interface labels only (placeholders, section titles, action buttons and counters).
 
-* **Single Source of Truth (SST)**: Os projetos são nós do grafo de conteúdo, em `src/content/projects/<id>/`. Formato, campos e ligações estão no [GRAPH.md](../../../GRAPH.md).
-* **Zero Config para Novos Projetos**: Não é necessário registrar rotas nem editar JSON. `useProjects.js` lê os projetos do grafo e os entrega às views no formato abaixo.
-* **Separação de Textos de UI**: Os arquivos `locales/*.json` contêm estritamente rótulos de interface (placeholders, títulos de seção, botões de ação e contadores).
-
----
-
-## Estrutura de Arquivos
+## Files
 
 ```
 src/modules/projects/
-├── index.ts          # API pública (a19): ProjectShowcaseSection, a vitrine da home
+├── index.ts          # public API (a19): ProjectShowcaseSection, the home showcase
 ├── components/
-│   ├── ProjectCard.vue             # Card com variantes 'grid' e 'list' (catálogo) e 'carousel' (Home)
-│   ├── ProjectPagination.vue       # Navegação simétrica (← Anterior / Próximo →) para a página de detalhes
-│   └── ProjectShowcaseSection.vue  # Carrossel horizontal da Home page com suporte a drag scroll
+│   ├── ProjectCard.vue             # card with 'grid' and 'list' variants (catalog) and 'carousel' (home)
+│   ├── ProjectPagination.vue       # symmetric navigation (Previous / Next) for the detail page
+│   └── ProjectShowcaseSection.vue  # horizontal carousel on the home page, with drag to scroll
 ├── composables/
-│   └── useProjects.js              # Projetos do grafo de conteúdo no formato das views + formatador de datas
+│   └── useProjects.js              # graph projects in the views' shape + date formatter
 ├── locales/
-│   └── <idioma>.json               # Textos de UI (pt, en, es, it)
+│   └── <language>.json             # UI text (pt, en, es, it)
 └── views/
-    ├── ProjectsListView.vue        # Rota '/projects' (grade ou lista, com a barra de busca e filtros)
-    └── ProjectDetailView.vue       # Rota '/projects/:slug' (Artigo completo do projeto)
+    ├── ProjectsListView.vue        # the '/projects' route (grid or list, with the search bar and filters)
+    └── ProjectDetailView.vue       # the '/projects/:slug' route (full project article)
 ```
 
----
+## Adding a project
 
-## Como Cadastrar um Novo Projeto
+Create the folder `src/content/projects/<id>/` with:
 
-Crie a pasta `src/content/projects/<id>/` com:
-1. `<id>.md` /// estrutura: `category`, `date`, `techs`, `topics`, `roles`, `github`, `live`
-2. `<id>.pt.md` e `<id>.en.md` /// `title`, `summary` e o artigo completo no corpo
-3. `cover.jpg` (opcional) /// imagem de capa
+1. `<id>.md` /// structure: `category`, `date`, `techs`, `topics`, `roles`, `github`, `live`
+2. `<id>.pt.md` and `<id>.en.md` /// `title`, `summary` and the full article in the body
+3. `cover.jpg` (optional) /// cover image
 
-O formato completo, com exemplo, está no [GRAPH.md](../../../GRAPH.md) (seções 4.5 e 5.3). Depois rode `npm run check:content` e `npm run content:index`.
+The full format, with an example, is in [GRAPH.md](../../../GRAPH.md) (sections 4.5 and 5.3). Then run `npm run check:content` and `npm run content:index`.
 
----
-
-## Composables e Funções Utilitárias
+## Composables and helpers
 
 ### 1. `useProjects()`
-* `loadAllProjects(locale = 'pt')`: Retorna array com todos os projetos do grafo. `category` e `techs` vêm como nomes de exibição; os ids ficam em `categoryId` e `techIds`.
-* `loadProject(id, locale = 'pt')`: Retorna o projeto específico com HTML compilado em `.html`.
-* `getAdjacentProjects(currentId, locale = 'pt')`: Retorna `{ prev, next }` com os projetos vizinhos para paginação circular.
-* `formatDateRange(dateVal)`: Helper que formata `["2024-08", "2024-12"]` para `"08/2024 /// 12/2024"`.
 
-### 2. Busca e filtros
-* Na listagem, busca e filtros vêm do `useListingFilters` e da barra `ListingToolbar` (em `src/shared/`), comuns a projetos, pesquisas e certificações; a escolha grade/lista é global (`useListingView`). Com `?ref=<id>` na URL (`useRefFilter`), a listagem mostra só o que aponta para esse nó, com um chip removível na barra. A página só declara onde a busca procura (título, resumo, categoria, techs) e os filtros (categoria, tecnologia, ano).
+- `loadAllProjects(locale = 'pt')`: array with every project in the graph. `category` and `techs` come as display names; the ids are in `categoryId` and `techIds`.
+- `loadProject(id, locale = 'pt')`: one project, with its compiled HTML in `.html`.
+- `getAdjacentProjects(currentId, locale = 'pt')`: `{ prev, next }` with the neighboring projects, for circular pagination.
+- `formatDateRange(dateVal)`: formats `["2024-08", "2024-12"]` as `"08/2024 /// 12/2024"`.
 
----
+### 2. Search and filters
 
-## Boas Práticas & Dicas de Manutenção
+- In the listing, search and filters come from `useListingFilters` and the `ListingToolbar` bar (in `src/shared/`), shared by projects, researches and certifications; the grid/list choice is global (`useListingView`). With `?ref=<id>` in the URL (`useRefFilter`), the listing shows only what points to that node, with a removable chip in the bar. The page only declares where the search looks (title, summary, category, techs) and the filters (category, technology, year).
 
-1. **Paridade de Idiomas**: O `npm run check:content` acusa campos obrigatórios ausentes e textos que existem num idioma e não no outro.
-2. **Formato de Datas**: `AAAA-MM` (ou só `AAAA`); a validação recusa outros formatos.
-3. **Links Ausentes**: Para projetos de código fechado ou sem demo ativa, mantenha `github: ""` ou `live: ""`. Não insira links fictícios (`#`).
-4. **Tipografia**: Os títulos de projetos utilizam a fonte **Montserrat** (`var(--font-body)`). A fonte arcade (`var(--font-heading)`) é reservada para títulos globais da aplicação.
+## Maintenance
+
+1. `npm run check:content` reports missing required fields and texts that exist in one language and not in the other.
+2. Dates are `YYYY-MM` (or `YYYY` alone); the validation rejects any other format.
+3. For closed-source projects or projects with no live demo, keep `github: ""` or `live: ""`. Do not add fake links (`#`).
+4. Project titles use **Montserrat** (`var(--font-body)`). The arcade font (`var(--font-heading)`) is kept for the app's global titles.

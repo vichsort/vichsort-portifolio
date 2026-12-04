@@ -1,62 +1,54 @@
-# Módulo Sobre Mim (`src/modules/about`)
+# About module (`src/modules/about`) /// vichsort-portifolio
 
-Módulo responsável pela página de apresentação pessoal e profissional (`/overview`), detalhando informações biográficas, stack de desenvolvimento, filosofia de engenharia, linha do tempo interativa e galeria de registros de campo em Bento Grid.
+The overview page (`/overview`): profile, development stack, engineering approach, interactive timeline and a bento grid gallery of field photos.
 
----
+## How it works
 
-## Arquitetura & Princípios
+- Each section of the page (`s1` to `s6`) is its own component and can be tested on its own.
+- The timeline (`s4`, `TimelineSection`) keeps the left column fixed on screen (title, year track and filters) while the milestones scroll on the right, grouped by year; the active year follows the scroll (`IntersectionObserver`). No scroll lock: it behaves the same with reduced motion, and becomes a single column on a phone.
+- The milestones are all real and come from the graph: timeline nodes (education, work), researches and featured projects (`featured: true`), put together in `OverviewView`.
+- The gallery (`s6`, only when there are photos) is a 3x2 bento grid with photos in mixed shapes (portrait, landscape and square), visual placeholders and a link to the full gallery (`/gallery`, `gallery` module).
+- Right after the stack (`s2b`) comes a preview of the charts (`GraphPreviewSection`, from the [graph](../graph/README.md) module), with the link to `/graph`.
+- Data sources: the timeline milestones (`src/content/timeline/`, researches and featured projects) and the stack come from the content graph (the `about-stack` collection, see [GRAPH.md](../../../GRAPH.md)). The gallery photos come from `src/content/gallery/`. The profile and the README texts are in `src/modules/about/locales/`, one file per language.
 
-* **Desacoplamento Visual & Semântico**: Cada seção da página (`s1` a `s6`) é um componente isolado e testável de forma independente.
-* **Storytelling Interativo & Acessibilidade**:
-  * A linha do tempo (**s4**, `TimelineSection`) tem a coluna da esquerda presa na tela (título, trilha de anos e filtros) e os marcos rolando à direita, agrupados por ano; o ano ativo acompanha a rolagem (`IntersectionObserver`). Sem scroll lock: igual com movimento reduzido, e uma coluna só no celular.
-  * Os marcos são todos reais e vêm do grafo: nós da timeline (formação, trabalho), pesquisas e projetos em destaque (`featured: true`), montados no `OverviewView`.
-* **Galeria Bento Box (3x2)**: A seção **s6** (só quando há fotos) exibe registros de fotos e momentos em uma grade assimétrica (retrato, paisagem e quadrados) com placeholders visuais e link para a galeria completa (`/gallery`, módulo `gallery`).
-* **Stack em uso (s2b)**: logo depois do stack entra a prévia dos gráficos (`GraphPreviewSection`, do módulo [graph](../graph/README.md)), com o link para `/graph`.
-* **Fontes de Dados**: Os marcos da timeline (`src/content/timeline/`, pesquisas e projetos em destaque) e o stack vêm do grafo de conteúdo (a coleção `about-stack`, ver [GRAPH.md](../../../GRAPH.md)). As fotos da galeria vêm de `src/content/gallery/`. Perfil e textos do README ficam em `src/modules/about/locales/`, um arquivo por idioma.
-
----
-
-## Estrutura de Arquivos
+## Files
 
 ```
 src/modules/about/
 ├── components/
-│   ├── ProfileSummarySection.vue    # s1: Perfil direto, formação na UFSM, status e contato
-│   ├── CoreStackSection.vue         # s2: Stack principal e ferramentas do dia a dia
-│   ├── DescriptionSection.vue       # s3: Grid dividindo narrativa autoral e janela macOS
-│   ├── MacWindow.vue                # Componente de moldura com controles de janela do macOS
-│   ├── GithubReadmeContent.vue      # Conteúdo estilizado como Markdown do GitHub
-│   ├── TimelineSection.vue          # s4: Linha do tempo: coluna presa (anos, filtros) e marcos por ano
-│   ├── TimelineItemCard.vue         # Card reutilizável de evento da timeline
-│   └── GallerySection.vue           # s6: Galeria Bento Grid de registros de campo e bastidores
+│   ├── ProfileSummarySection.vue    # s1: profile, studies at UFSM, status and contact
+│   ├── CoreStackSection.vue         # s2: main stack and everyday tools
+│   ├── DescriptionSection.vue       # s3: grid with the personal narrative and a macOS window
+│   ├── MacWindow.vue                # frame with macOS window controls
+│   ├── GithubReadmeContent.vue      # content styled as GitHub Markdown
+│   ├── TimelineSection.vue          # s4: timeline: fixed column (years, filters) and milestones by year
+│   ├── TimelineItemCard.vue         # card for a timeline event, reused
+│   └── GallerySection.vue           # s6: bento grid gallery of field and behind-the-scenes photos
 ├── composables/
-│   └── useTimeline.js               # Filtro por categoria, ordem e agrupamento por ano
+│   └── useTimeline.js               # filter by category, ordering and grouping by year
 ├── locales/
-│   └── <idioma>.json                # Textos de UI e perfil (pt, en, es, it)
+│   └── <language>.json              # UI and profile text (pt, en, es, it)
 ├── views/
-│   └── OverviewView.vue             # Orquestrador da rota '/overview' e bloco final de CTA
-└── README.md                        # Documentação e guia de manutenção do módulo
+│   └── OverviewView.vue             # the '/overview' route and the closing CTA block
+└── README.md                        # this file
 ```
 
----
+## Gallery photos
 
-## Fotos da Galeria
-
-As fotos são nós do grafo de conteúdo, em `src/content/gallery/<id>/` (tipo `photo`): a imagem fica na pasta como `cover.*`, e cada idioma tem título, legenda e local. A seção **s6** mostra as quatro mais recentes; a página completa fica no módulo `gallery` (`/gallery`).
+Photos are content graph nodes, in `src/content/gallery/<id>/` (type `photo`): the image sits in the folder as `cover.*`, and each language has a title, a caption and a location. Section `s6` shows the four most recent; the full page is in the `gallery` module (`/gallery`).
 
 ```
 npm run content:new -- photo minha-foto
 ```
 
-O campo `format` da estrutura define o encaixe na grade do Sobre:
-* `portrait`: Foto vertical ocupando 2 linhas de altura (`grid-row: span 2`).
-* `landscape`: Foto horizontal ocupando 2 colunas de largura (`grid-column: span 2`).
-* `square`: Foto padrão de 1 coluna x 1 linha (`1x1`).
+The `format` field of the structure sets how the photo fits the overview page grid:
 
----
+- `portrait`: vertical photo, 2 rows tall (`grid-row: span 2`).
+- `landscape`: horizontal photo, 2 columns wide (`grid-column: span 2`).
+- `square`: default photo, 1 column by 1 row (`1x1`).
 
-## Boas Práticas de Manutenção
+## Maintenance
 
-1. **Paridade de Locales**: Mantenha as chaves sincronizadas entre os arquivos de todos os idiomas em `locales/`.
-2. **Fallback Visual**: Caso uma imagem física ainda não exista na pasta `public/`, o card renderiza automaticamente um padrão geométrico e ícone de placeholder elegante sem quebrar o layout.
-3. **Tipografia e Tokens**: Títulos seguem a tipografia `Montserrat` (`var(--font-body)`), mantendo a fonte arcade exclusivamente para os cabeçalhos de seção.
+1. Keep the keys in sync across every language file in `locales/`.
+2. When an image does not exist yet in `public/`, the card renders a geometric pattern and a placeholder icon without breaking the layout.
+3. Titles use `Montserrat` (`var(--font-body)`); the arcade font is only for section headings.

@@ -1,49 +1,49 @@
-# n21 /// Página do Grafo: rascunho do documento de desenho
+# n21 /// Graph page: draft of the design document
 
-Base para o documento de desenho do `n21`, a aprovar antes de qualquer código. Em aberto: o que é mais importante mostrar (define a hierarquia) e quais análises são mais "o Vitor".
+Starting point for the `n21` design document, to be approved before any code. Still open: what matters most to show (it sets the hierarchy) and which analyses are most "Vitor".
 
-## Objetivo
+## Goal
 
-A página não só mostra o que foi feito: mostra que o Vitor pensa fora da caixa, como num Obsidian. Tem que ser fonte de dados e impressionar. Três camadas na mesma página:
+The page does not only show what was done: it shows that Vitor thinks outside the box, as in Obsidian. It has to be a data source and impress. Three layers on the same page:
 
-- **arte**: o mapa vivo, na identidade do site (neon, a estética ASCII do hero);
-- **fonte**: tudo navegável até o nó;
-- **ciência**: análises que revelam o que não se vê lendo os projetos um a um, com o método à mostra.
+- **art**: the live map, in the site's identity (neon, the ASCII look of the hero);
+- **source**: everything navigable down to the node;
+- **science**: analyses that reveal what you do not see reading the projects one by one, with the method in view.
 
-## Problemas de hoje
+## Problems today
 
-- O clique leva à página quando o nó tem uma e abre o menu quando não tem (tech, tópico): quem usa não prevê.
-- O layout é calculado uma vez e desenhado parado, sem zoom, arrastar nem movimento: parece travado.
-- Tudo depende de hover e não funciona no toque.
-- Na matriz tech × projeto, as colunas giram e cortam nomes ("Cemitério Caboclo" vira "Cemitério") e, no celular, ela só cabe rolando de lado.
-- A adoção no tempo tem 39 linhas sem agrupamento.
-- Os gráficos não conversam entre si.
+- A click goes to the page when the node has one and opens the menu when it does not (tech, topic): the user cannot predict it.
+- The layout is computed once and drawn still, with no zoom, drag or movement: it looks frozen.
+- Everything depends on hover and does not work on touch.
+- In the tech x project matrix, the columns rotate and cut names ("Cemitério Caboclo" becomes "Cemitério") and, on a phone, it only fits by scrolling sideways.
+- Adoption over time has 39 rows with no grouping.
+- The charts do not talk to each other.
 
-## Interação, no estilo Obsidian
+## Interaction, Obsidian style
 
-- Clique esquerdo seleciona (destaca os vizinhos e abre um painel lateral com resumo, ligações e "abrir"), nunca navega direto.
-- Duplo clique ou o botão do painel abre a página.
-- Clique direito abre o menu de nó do site.
-- Roda dá zoom, arrastar o fundo move a vista, arrastar um nó mexe nele e a simulação reage e assenta.
-- Grafo local: o nó e os vizinhos de 1 ou 2 níveis.
-- No toque: tocar seleciona, pinça dá zoom, pressionar e segurar abre o menu.
+- Left click selects (highlights the neighbors and opens a side panel with a summary, links and "open"), never navigates directly.
+- Double click or the panel button opens the page.
+- Right click opens the site's node menu.
+- The wheel zooms, dragging the background pans the view, dragging a node moves it and the simulation reacts and settles.
+- Local graph: the node and its neighbors 1 or 2 levels out.
+- On touch: tap selects, pinch zooms, press and hold opens the menu.
 
-## Biblioteca do mapa
+## Map library
 
-Em TS puro, sem Vue nem imports do site (física, canvas, zoom e arrastar, eventos), escrita como se já fosse biblioteca. Proposta: a física pelo `d3-force` (pequeno, sem DOM) e o resto à mão (canvas, zoom, eventos, toque), que é a parte que mostra trabalho; o componente Vue só a envolve.
+Plain TS, with no Vue and no imports from the site (physics, canvas, zoom and drag, events), written as if it were a library already. Proposal: physics from `d3-force` (small, no DOM) and the rest by hand (canvas, zoom, events, touch), which is the part that shows the work; the Vue component only wraps it.
 
-Fica neste repositório, numa pasta isolada, enquanto a API muda; extrair para um repositório próprio (e publicar) quando estabilizar, e ela vira um projeto de portfólio por si. Um clone do Obsidian inteiro (editor, vault, plugins) fica fora: é outro produto.
+It stays in this repository, in an isolated folder, while the API changes; it moves to its own repository (and gets published) once it settles, and becomes a portfolio project on its own. A full Obsidian clone (editor, vault, plugins) is out: that is another product.
 
-## Etapas, nesta ordem
+## Steps, in this order
 
-1. **Auditoria do vault** (`c9`): as análises só valem se as ligações estiverem certas.
-2. **Análises no build**, entregues e testadas antes de a página nova existir. O plugin de conteúdo (`scripts/contentPlugin.mjs`) calcula e entrega um módulo pronto (`virtual:content/analytics`): leve no navegador, reproduzível e atualizado com o conteúdo. Cada análise responde uma pergunta que alguém faria sobre o Vitor e traz uma nota de "como foi calculado". O dado é descritivo (cerca de 140 nós, 18 projetos), não estatístico; serve bem à análise de rede. Candidatas, da mais forte à mais simples:
-   - comunidades: o algoritmo descobre os grupos de atuação sozinho, para comparar com os tópicos manuais;
-   - centralidade de intermediação: as techs e os temas que fazem ponte entre áreas (o Python entre web e dados?);
-   - eras do stack: quando cada tech entra e sai, projetos em paralelo (pico de 9 em out/2025);
-   - similaridade entre projetos (Jaccard das ligações), projetada em 2D: o mapa dos parecidos;
-   - rede de coautoria: 32 coautores em 9 pesquisas.
+1. **Vault audit** (`c9`): the analyses are only worth something if the links are right.
+2. **Analyses at build time**, delivered and tested before the new page exists. The content plugin (`scripts/contentPlugin.mjs`) computes them and hands over a ready module (`virtual:content/analytics`): light in the browser, reproducible and up to date with the content. Each analysis answers a question someone would ask about Vitor and carries a "how it was computed" note. The data is descriptive (about 140 nodes, 18 projects), not statistical; it suits network analysis well. Candidates, from strongest to simplest:
+   - communities: the algorithm finds the areas of work by itself, to compare with the manual topics;
+   - betweenness centrality: the techs and themes that bridge areas (Python between web and data, maybe);
+   - stack eras: when each tech comes in and goes out, projects in parallel (peak of 9 in Oct 2025);
+   - project similarity (Jaccard over the links), projected in 2D: the map of look-alikes;
+   - co-authorship network: 32 co-authors in 9 researches.
 
-   Comunidades e centralidade também desenham o mapa: as comunidades viram regiões e a centralidade, o tamanho do nó.
-3. **A biblioteca do mapa**, com teste.
-4. **A página.** O mapa interativo como protagonista, em largura total, com o painel lateral; embaixo, as análises, que filtram junto com a seleção no mapa. Período e tipo como filtros; techs agrupadas por área, nas cores das stacks.
+   Communities and centrality also draw the map: communities become regions and centrality, the node size.
+3. **The map library**, with tests.
+4. **The page.** The interactive map as the lead, full width, with the side panel; below it, the analyses, which filter along with the selection on the map. Period and type as filters; techs grouped by area, in the stack colors.
