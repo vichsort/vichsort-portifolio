@@ -8,13 +8,13 @@ import { contentPlugin } from './scripts/contentPlugin.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-// Bibliotecas que toda página usa: num arquivo à parte, o cache do navegador sobrevive aos deploys
+// Libraries every page uses: in a file of their own, the browser cache survives deploys
 const VENDOR =
   /\/node_modules\/(vue|@vue|vue-router|vue-i18n|@intlify|@vueuse)\//;
 
 /**
- * Divisão dos arquivos do build (a13): bibliotecas, um dicionário por idioma (os de todos
- * os módulos juntos) e o conteúdo de cada idioma (scripts/contentPlugin.mjs).
+ * How the build splits its files (a13): libraries, one dictionary per language (every
+ * module's together) and the content of each language (scripts/contentPlugin.mjs).
  */
 function chunkOf(id) {
   if (VENDOR.test(id)) return 'vendor';
@@ -36,7 +36,7 @@ export default defineConfig({
         resolve(__dirname, './src/modules/**/locales/**'),
       ],
       strictMessage: false,
-      // Os dicionários chegam compilados pelo plugin: o compilador de mensagens não vai para o site
+      // The plugin precompiles the dictionaries, so the message compiler stays out of the site
       dropMessageCompiler: true,
     }),
     contentPlugin(),

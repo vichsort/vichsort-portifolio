@@ -1,28 +1,28 @@
 import { ref, shallowRef, watch } from 'vue';
 
 /**
- * Menu de nó único para gatilhos que não são componentes Vue: os wikilinks
- * de techs, tópicos e cargos dentro do HTML renderizado (n10).
+ * A single node menu for triggers that are not Vue components: the wikilinks
+ * to techs, topics and roles inside rendered HTML (n10).
  *
- * A diretiva v-content-links chama toggle(id, botão); o NodeMenuHost (montado
- * uma vez no App.vue) mostra o menu ancorado no botão.
+ * The v-content-links directive calls toggle(id, button); NodeMenuHost (mounted
+ * once in App.vue) shows the menu anchored on the button.
  */
 const nodeId = ref(null);
-// Nó dono do texto em que o gatilho está: fica fora do menu
+// Node that owns the text holding the trigger: left out of the menu
 const sourceId = ref(null);
 const anchor = shallowRef(null);
 const isOpen = ref(false);
-// Conta as aberturas: cada gatilho novo ganha um painel novo, mesmo para o mesmo nó
+// Counts openings: each new trigger gets a new panel, even for the same node
 const session = ref(0);
 
-// Os botões vêm de v-html, sem binding: o aria-expanded é mantido aqui
+// The buttons come from v-html, with no binding: aria-expanded is kept here
 watch([anchor, isOpen], ([el, open], [previous]) => {
   if (previous && previous !== el)
     previous.setAttribute('aria-expanded', 'false');
   el?.setAttribute('aria-expanded', String(open));
 });
 
-/** Abre o menu do nó no botão; clicar de novo no mesmo botão aberto fecha. */
+/** Opens the node menu on the button; clicking the same open button again closes it. */
 function toggle(id, el, source = null) {
   if (isOpen.value && anchor.value === el) {
     isOpen.value = false;

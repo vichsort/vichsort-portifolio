@@ -7,7 +7,7 @@
 }
 
 html {
-  /* 100%: parte do tamanho que a pessoa escolheu no navegador (WCAG 1.4.4) */
+  /* 100%: starts from the size the person chose in the browser (WCAG 1.4.4) */
   font-size: 100%;
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
@@ -29,15 +29,15 @@ body {
   min-height: 100vh;
 }
 
-/* Seleção de texto em ciano, a cor do prompt do terminal (n27). O texto vai no fundo do
-   site: escuro sobre o ciano claro do tema escuro, claro sobre o ciano escuro do tema claro */
+/* Text selection in cyan, the terminal prompt color (n27). The text takes the site background:
+   dark on the light cyan of the dark theme, light on the dark cyan of the light theme */
 ::selection {
   background-color: var(--neon-cyan);
   color: var(--bg-canvas);
 }
 
-/* Controles não selecionam: duplo clique ou arrasto num botão, filtro ou link de navegação
-   não marca texto (n27). Conteúdo (títulos, resumos, o e-mail) continua selecionável */
+/* Controls are not selectable: a double click or drag on a button, filter or nav link
+   marks no text (n27). Content (titles, summaries, the e-mail) stays selectable */
 button,
 summary,
 select,
@@ -75,7 +75,7 @@ button {
   color: inherit;
 }
 
-/* Barras de rolagem */
+/* Scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;

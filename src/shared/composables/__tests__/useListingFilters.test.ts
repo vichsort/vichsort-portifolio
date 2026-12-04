@@ -3,7 +3,7 @@ import { ref } from 'vue';
 import { ALL, useListingFilters, yearsOf } from '../useListingFilters.js';
 
 describe('yearsOf', () => {
-  it('um período vale todos os anos entre o início e o fim', () => {
+  it('a period counts for every year from start to end', () => {
     expect(yearsOf('2024-08')).toEqual(['2024']);
     expect(yearsOf(2023)).toEqual(['2023']);
     expect(yearsOf(['2024-11', '2026-09'])).toEqual(['2024', '2025', '2026']);
@@ -45,13 +45,13 @@ const setup = (
 const titles = (list: Item[]) => list.map((item) => item.title);
 
 describe('useListingFilters', () => {
-  it('opções: todos os valores encontrados, em ordem; anos do mais recente', () => {
+  it('options: every value found, in order; years newest first', () => {
     const { options } = setup();
     expect(options.value.tech).toEqual(['Python', 'React', 'Vue']);
     expect(options.value.year).toEqual(['2026', '2025', '2024', '2023']);
   });
 
-  it('busca sem acento nem maiúsculas, também nas techs', () => {
+  it('search ignores accents and case, techs included', () => {
     const { searchQuery, filtered } = setup();
     searchQuery.value = 'computacao';
     expect(titles(filtered.value)).toEqual(['Computação Gráfica']);
@@ -59,7 +59,7 @@ describe('useListingFilters', () => {
     expect(titles(filtered.value)).toEqual(['Computação Gráfica', 'Iarte']);
   });
 
-  it('filtros combinados; o ano do meio de um período encontra o item', () => {
+  it('combined filters; a year in the middle of a period finds the item', () => {
     const { selected, filtered, resultsCount, hasActiveFilters } = setup();
     selected.year = '2025';
     expect(titles(filtered.value)).toEqual(['Computação Gráfica']);
@@ -70,7 +70,7 @@ describe('useListingFilters', () => {
     expect(hasActiveFilters.value).toBe(true);
   });
 
-  it('limpar volta tudo para ALL', () => {
+  it('clear puts everything back to ALL', () => {
     const { selected, searchQuery, clearFilters, filtered, hasActiveFilters } =
       setup();
     selected.tech = 'React';
@@ -81,7 +81,7 @@ describe('useListingFilters', () => {
     expect(filtered.value).toHaveLength(3);
   });
 
-  it('predicates ficam fora do limpar e restringem as opções', () => {
+  it('predicates stay out of clear and narrow the options', () => {
     const { options, totalCount, clearFilters, filtered } = setup(ref(ITEMS), [
       (item) => item.techs.includes('Python'),
     ]);
@@ -91,7 +91,7 @@ describe('useListingFilters', () => {
     expect(titles(filtered.value)).toEqual(['Computação Gráfica', 'Iarte']);
   });
 
-  it('a lista é reativa', () => {
+  it('the list is reactive', () => {
     const items = ref(ITEMS.slice(0, 1));
     const { filtered } = setup(items);
     items.value = ITEMS;

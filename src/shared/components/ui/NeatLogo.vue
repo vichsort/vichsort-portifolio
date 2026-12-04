@@ -1,18 +1,18 @@
 <script setup>
 /**
- * O logo NEAT: grade 3x3 de quadrados, nas cores do tema. Desenhado em CSS para
- * acompanhar o tema claro e o escuro. O mesmo desenho está no index.html (tela de
- * carregamento antes do JavaScript) e no scripts/og-image.mjs (prévia de link).
+ * The NEAT logo: a 3x3 grid of squares in the theme colors. Drawn in CSS so it
+ * follows the light and dark themes. The same drawing is in index.html (loading
+ * screen before the JavaScript) and in scripts/og-image.mjs (link preview).
  *
- * size: lado de cada quadrado (qualquer medida CSS)
- * pulse: os quadrados acendem em sequência (tela de carregamento)
+ * size: side of each square (any CSS length)
+ * pulse: the squares light up in sequence (loading screen)
  */
 defineProps({
   size: { type: String, default: '18px' },
   pulse: { type: Boolean, default: false },
 });
 
-// p (roxo), b (azul), k (tinta do tema), vazio
+// p (purple), b (blue), k (theme ink), empty
 const CELLS = ['', 'p', 'k', 'k', '', 'k', 'p', 'b', ''];
 </script>
 

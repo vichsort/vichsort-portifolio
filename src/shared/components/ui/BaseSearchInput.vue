@@ -8,7 +8,7 @@ const props = defineProps({
     type: String,
     default: '',
   },
-  // Sem placeholder, usa o rótulo da busca no idioma ativo
+  // Without a placeholder, uses the search label in the active language
   placeholder: {
     type: String,
     default: '',

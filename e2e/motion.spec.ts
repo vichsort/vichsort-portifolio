@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Animações (n28): o sistema decide só na primeira visita; depois vale o interruptor
- * do site, nos dois sentidos. O CSS inteiro consulta html.motion-off.
+ * Animations (n28): the system decides only on the first visit; after that the
+ * animations switch wins, both ways. All CSS checks html.motion-off.
  */
 
 const KEY = 'user-animations-enabled';
@@ -24,7 +24,7 @@ async function open(
   await expect(page.locator('.loading-screen')).toHaveCount(0);
 }
 
-// Duração da transição de um card: 0.01ms (1e-05s) quando o movimento está desligado
+// Transition duration of a card: 0.01ms (1e-05s) when motion is off
 const cardTransition = (page: Page) =>
   page
     .locator('.email-card')
@@ -35,7 +35,7 @@ const motionOff = (page: Page) =>
     document.documentElement.classList.contains('motion-off'),
   );
 
-test('primeira visita com movimento reduzido no sistema: sem animação, e a escolha fica salva', async ({
+test('first visit with reduced motion in the system: no animation, and the choice is saved', async ({
   page,
 }) => {
   await open(page, { system: 'reduce' });
@@ -46,7 +46,7 @@ test('primeira visita com movimento reduzido no sistema: sem animação, e a esc
   );
 });
 
-test('o interruptor ligado vence o movimento reduzido do sistema', async ({
+test('the switch turned on wins over the system reduced motion', async ({
   page,
 }) => {
   await open(page, { system: 'reduce', saved: 'true' });
@@ -54,14 +54,14 @@ test('o interruptor ligado vence o movimento reduzido do sistema', async ({
   expect(await cardTransition(page)).not.toBe('1e-05s');
 });
 
-test('o interruptor desligado vale mesmo sem preferência no sistema', async ({
+test('the switch turned off holds even with no system preference', async ({
   page,
 }) => {
   await open(page, { system: 'no-preference', saved: 'false' });
   expect(await motionOff(page)).toBe(true);
 });
 
-test('o interruptor muda na hora, sem recarregar', async ({ page }) => {
+test('the switch applies at once, without a reload', async ({ page }) => {
   await open(page, { system: 'reduce' });
   await page
     .getByRole('button', { name: /configura|settings/i })

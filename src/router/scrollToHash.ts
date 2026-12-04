@@ -1,23 +1,23 @@
 import { waitForElement } from '@/shared/composables/useViewTransition';
 
-// Altura da navbar fixa, mais um respiro, para o card não ficar escondido atrás dela
+// Height of the fixed navbar plus some room, so the card is not hidden behind it
 const NAVBAR_OFFSET = 96;
 
 const FLASH_MS = 1600;
 
-/** Destaca o elemento por um instante (classe .is-flash em utilities.css). */
+/** Highlights the element for a moment (class .is-flash in utilities.css). */
 function flash(el: HTMLElement) {
   el.classList.remove('is-flash');
-  void el.offsetWidth; // reinicia a transição se o mesmo card for destacado de novo
+  void el.offsetWidth; // restarts the transition if the same card is highlighted again
   el.classList.add('is-flash');
   setTimeout(() => el.classList.remove('is-flash'), FLASH_MS);
 }
 
 /**
- * Posição de rolagem para uma rota com âncora (/certifications#aws-serverless-mindset):
- * o card com esse id, abaixo da navbar, destacado. Sem o card, o topo da página.
- * Usa getElementById porque ids de nós podem começar com dígito (2023-ifc-tecnico),
- * o que não é um seletor CSS válido.
+ * Scroll position for a route with an anchor (/certifications#aws-serverless-mindset):
+ * the card with that id, below the navbar, highlighted. Without the card, the page top.
+ * Uses getElementById because node ids may start with a digit (2023-ifc-tecnico),
+ * which is not a valid CSS selector.
  */
 export async function scrollToHash(hash: string) {
   const el = await waitForElement(decodeURIComponent(hash.slice(1)));

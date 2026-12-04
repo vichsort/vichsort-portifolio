@@ -1,14 +1,14 @@
 /**
- * Satélites do hero: três camadas independentes com ritmos próprios.
- * As cores são chaves da paleta (resolvidas no desenho), então trocar o
- * tema não exige reiniciar o estado.
+ * Hero satellites: three independent layers, each with its own pace.
+ * Colors are palette keys (resolved when drawing), so changing the
+ * theme does not require resetting the state.
  */
 
 const rnd = (n) => Math.floor(Math.random() * n);
 const pick = (list) => list[rnd(list.length)];
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
-/* ---------- estrelas: fixas, piscam variando o glifo ---------- */
+/* Stars: fixed, they twinkle by changing glyph */
 
 const STAR_LEVELS = ['.', '·', '+', '*', '✦'];
 const STAR_COLORS = ['yellow', 'cyan', 'text', 'text', 'pink'];
@@ -61,7 +61,7 @@ export function createStarsLayer({ density = 1 / 160 } = {}) {
   };
 }
 
-/* ---------- errantes: andam uma célula por vez, mutam glifo e cor ---------- */
+/* Wanderers: move one cell at a time, changing glyph and color */
 
 const WANDER_CHARS = '@#%&*+=:o';
 const WANDER_COLORS = ['pink', 'cyan', 'yellow', 'orange', 'magenta'];
@@ -92,7 +92,7 @@ export function createWanderersLayer({ density = 1 / 110 } = {}) {
         const r = Math.random();
 
         if (r < 0.03) {
-          // some e reaparece em outra célula
+          // vanishes and reappears in another cell
           const to = grid.claimRandom();
           if (to >= 0) {
             grid.release(w.idx);
@@ -141,15 +141,15 @@ export function createWanderersLayer({ density = 1 / 110 } = {}) {
   };
 }
 
-/* ---------- cometas: cruzam o céu deixando rastro ---------- */
+/* Comets: cross the sky leaving a trail */
 
 const COMET_TRAIL = ['@', '#', '*', '+', ':', '.'];
 const COMET_COLORS = ['cyan', 'pink', 'yellow'];
 
 /**
- * Cometas espontâneos entram pelas laterais e descem levemente.
- * `launch(px, py)` dispara um cometa sob demanda, subindo a partir de um ponto
- * (em px, relativo ao container do canvas) /// usado em interações.
+ * Spontaneous comets come in from the sides and drift slightly down.
+ * `launch(px, py)` fires a comet on demand, rising from a point
+ * (in px, relative to the canvas container), for interactions.
  */
 export function createCometsLayer({
   max = 2,
@@ -159,7 +159,7 @@ export function createCometsLayer({
   let comets = [];
   let field = null;
 
-  // Posição contínua (x, y) + velocidade por passo; o rastro guarda as células visitadas
+  // Continuous position (x, y) + velocity per step; the trail keeps the visited cells
   const add = (comet) =>
     comets.push({
       ...comet,
@@ -173,7 +173,7 @@ export function createCometsLayer({
       x: dir > 0 ? -1 : cols,
       y: rnd(Math.max(1, Math.floor(rows * skyRatio))),
       vx: dir,
-      vy: 1 / (3 + rnd(4)), // desce uma linha a cada 3–6 passos
+      vy: 1 / (3 + rnd(4)), // one row down every 3 to 6 steps
     });
   };
 
@@ -188,14 +188,14 @@ export function createCometsLayer({
     launch(px, py) {
       if (!field) return;
       const { cols, rows } = field.grid;
-      // o ponto pode estar fora do canvas (ex.: botão abaixo dele); nasce na borda mais próxima
+      // the point may be outside the canvas (e.g. a button below it); it starts at the nearest edge
       add({
         x: Math.min(cols - 1, Math.max(0, px / field.cw)),
         y: Math.min(rows - 1, Math.max(0, py / field.ch)),
         vx: (Math.random() < 0.5 ? -1 : 1) * 0.35,
         vy: -1,
         color: 'cyan',
-        overText: true, // é uma resposta a um clique: aparece mesmo sobre áreas protegidas
+        overText: true, // it answers a click, so it shows even over protected areas
       });
     },
 
@@ -221,7 +221,7 @@ export function createCometsLayer({
       for (const comet of comets) {
         comet.trail.forEach(([x, y], i) => {
           if (!grid.inBounds(x, y)) return;
-          // cometas espontâneos passam "por trás" do texto e de áreas reservadas (ex.: o piso)
+          // spontaneous comets pass "behind" text and reserved areas (e.g. the floor)
           if (
             !comet.overText &&
             (grid.isBlocked(x, y) || grid.isOccupied(x, y))

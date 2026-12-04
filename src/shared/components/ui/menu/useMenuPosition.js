@@ -1,22 +1,22 @@
 import { computed } from 'vue';
 import { useFloating, autoUpdate, offset, flip, shift } from '@floating-ui/vue';
 
-// Distância mínima das bordas da tela
+// Minimum distance from the screen edges
 const VIEWPORT_PADDING = 8;
 
 /**
- * Posição de um painel do menu ancorado num elemento, com @floating-ui.
- * Vira para o lado oposto se não couber (abaixo → acima, direita → esquerda),
- * encosta nas bordas da tela e acompanha scroll e resize enquanto aberto.
+ * Position of a menu panel anchored on an element, with @floating-ui.
+ * Flips to the opposite side if it does not fit (below → above, right → left),
+ * stays inside the screen edges and follows scroll and resize while open.
  *
- * Posiciona por top/left (transform: false) para o transform ficar livre
- * para a animação de entrada.
+ * Positions by top/left (transform: false) so transform stays free
+ * for the enter animation.
  *
  * @param {import('vue').Ref<HTMLElement|null>} reference
  * @param {import('vue').Ref<HTMLElement|null>} floating
  * @param {{ placement: string, offset?: number|object, open?: import('vue').Ref<boolean> }} options
  * @returns {{ floatingStyles: import('vue').Ref<object>, side: import('vue').ComputedRef<string> }}
- *   side: lado escolhido no fim ('top', 'bottom', 'left', 'right'), para a animação
+ *   side: the side chosen in the end ('top', 'bottom', 'left', 'right'), for the animation
  */
 export function useMenuPosition(
   reference,

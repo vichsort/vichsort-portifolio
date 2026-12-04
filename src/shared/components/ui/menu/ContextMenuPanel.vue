@@ -10,32 +10,31 @@ import { useSubmenuAim } from './useSubmenuAim';
 import { useMenuKeyboard, focusFirst } from './useMenuKeyboard';
 
 /**
- * Painel do menu de contexto no estilo do macOS, sem gatilho próprio: abre
- * ancorado em qualquer elemento (anchor). Genérico: recebe uma árvore de itens
- * (formato em MenuList.vue) e não sabe de onde ela veio.
+ * macOS-style context menu panel, with no trigger of its own: it opens
+ * anchored on any element (anchor). Generic: it takes a tree of items
+ * (format in MenuList.vue) and does not know where it came from.
  *
- * Passar o mouse num grupo abre o submenu ao lado, e o clique no grupo o trava
- * aberto. Em telas pequenas, o submenu desliza para dentro do próprio menu,
- * com uma linha para voltar. Os painéis vão para o <body>, para não serem
- * cortados por overflow.
+ * Hovering a group opens its submenu alongside, and clicking the group locks it
+ * open. On small screens the submenu slides into the menu itself, with a row
+ * to go back. The panels go to <body>, so overflow does not clip them.
  *
- * Quem usa controla a abertura com v-model:open; o painel avisa quando fecha
- * sozinho (Esc, clique fora, troca de rota, outro menu aberto) e devolve o
- * foco à âncora quando fechado pelo teclado.
+ * The caller controls opening with v-model:open; the panel reports when it closes
+ * by itself (Esc, click outside, route change, another menu opened) and gives
+ * focus back to the anchor when closed from the keyboard.
  *
- * Usado pelo ContextMenu (gatilho em <button>) e pelo NodeMenuHost
- * (gatilhos dentro de HTML renderizado).
+ * Used by ContextMenu (trigger in a <button>) and by NodeMenuHost
+ * (triggers inside rendered HTML).
  */
 const props = defineProps({
-  // Elemento em que o menu se ancora
+  // Element the menu is anchored on
   anchor: { type: Object, default: null },
   items: { type: Array, required: true },
   open: { type: Boolean, default: false },
-  // Lado preferido em relação à âncora (vira se não couber)
+  // Preferred side relative to the anchor (flips if it does not fit)
   placement: { type: String, default: 'bottom-start' },
-  // Título do primeiro nível (ex.: "Ações"); os submenus não têm
+  // Title of the first level (e.g. "Actions"); submenus have none
   title: { type: String, default: '' },
-  // Cliques nesses elementos (refs ou seletores) não contam como "fora"
+  // Clicks on these elements (refs or selectors) do not count as "outside"
   ignore: { type: Array, default: () => [] },
 });
 
@@ -59,7 +58,7 @@ const openGroup = computed(
     ) || null,
 );
 
-// Painel lateral só no desktop; no mobile o grupo abre dentro do painel raiz
+// Side panel on desktop only; on mobile the group opens inside the root panel
 const showSubmenu = computed(
   () => state.isOpen.value && !!openGroup.value && !drill.value,
 );
@@ -79,17 +78,17 @@ const root = useMenuPosition(anchorEl, rootEl, {
 });
 const submenu = useMenuPosition(submenuAnchor, submenuEl, {
   placement: 'right-start',
-  // Encosta no menu e alinha a primeira linha do submenu com a linha do grupo
+  // Sits against the menu and aligns the submenu's first row with the group row
   offset: { mainAxis: 6, crossAxis: -5 },
   open: showSubmenu,
 });
 
 const aim = useSubmenuAim(submenuEl);
 
-// Direção da troca de nível no mobile: entrando (→) ou voltando (←)
+// Direction of the level change on mobile: going in ('forward') or out ('back')
 const drillDirection = ref('forward');
 
-// No mobile o nível novo só existe no fim da transição (out-in): o foco espera por ela
+// On mobile the new level exists only at the end of the transition (out-in): focus waits for it
 let pendingFocus = null;
 
 const focusLater = async (fn) => {
@@ -106,7 +105,7 @@ const onDrillEntered = () => {
   pendingFocus = null;
 };
 
-/* Abrir e fechar */
+/* Open and close */
 
 const openMenu = async () => {
   state.open();
@@ -126,7 +125,7 @@ watch(
   { immediate: true },
 );
 
-// Fechou por dentro (ou porque outro menu abriu): avisa quem controla
+// Closed from inside (or because another menu opened): tell the caller
 watch(state.isOpen, (open) => {
   if (open) return;
   submenuAnchor.value = null;
@@ -149,7 +148,7 @@ onBeforeUnmount(() => state.close());
 const openSubmenu = (item, anchor, { lock = false, focus = false } = {}) => {
   submenuAnchor.value = anchor;
   drillDirection.value = 'forward';
-  // 'toggle': clique no grupo (trava, ou destrava se já travado); true: teclado, sempre trava
+  // 'toggle': click on the group (locks, or unlocks if already locked); true: keyboard, always locks
   if (lock === 'toggle') state.clickSubmenu(item.key);
   else state.openSubmenu(item.key, { lock });
   if (focus)
@@ -181,7 +180,7 @@ const onRootEnter = (item, el) => {
 };
 
 const onRootActivate = (item, el, event) => {
-  // Enter/Espaço também chegam como clique, mas com detail 0
+  // Enter/Space also arrive as a click, but with detail 0
   const byKeyboard = event?.detail === 0;
   aim.cancel();
 
@@ -191,8 +190,8 @@ const onRootActivate = (item, el, event) => {
     openSubmenu(item, el, { lock: 'toggle', focus: drill.value && byKeyboard });
   }
 
-  // No mobile a linha clicada some com a troca de nível: o foco fica no painel
-  // (para Esc e as setas), sem destacar nenhuma linha
+  // On mobile the clicked row goes away with the level change: focus stays on the panel
+  // (for Esc and the arrows), with no row highlighted
   if (drill.value && !byKeyboard)
     focusLater(() => rootEl.value?.focus({ preventScroll: true }));
 };
@@ -204,7 +203,7 @@ const onSubmenuEnter = (item, el) => {
 
 const onSelect = () => closeMenu({ restoreFocus: false });
 
-/* Teclado */
+/* Keyboard */
 
 const onRootKeydown = useMenuKeyboard({
   onRight: (el) => {
@@ -288,7 +287,7 @@ const onSubmenuKeydown = useMenuKeyboard({
 </template>
 
 <style scoped>
-/* Painel no estilo do macOS: translúcido, cantos de 10px, sombra difusa */
+/* macOS-style panel: translucent, 10px corners, diffuse shadow */
 .menu-panel {
   z-index: var(--z-menu);
   min-width: 13rem;
@@ -307,7 +306,7 @@ const onSubmenuKeydown = useMenuKeyboard({
   outline: none;
 }
 
-/* Abrir: desce a partir do gatilho, ou sobe quando o menu abriu acima dele */
+/* Open: slides down from the trigger, or up when the menu opened above it */
 .menu-panel[data-side='bottom'] {
   transform-origin: top center;
 }
@@ -339,7 +338,7 @@ const onSubmenuKeydown = useMenuKeyboard({
   transform: translateY(6px) scale(0.97);
 }
 
-/* Submenu: aparece deslizando para fora do menu, para o lado em que abriu */
+/* Submenu: slides out of the menu, toward the side it opened on */
 .menu-sub-enter-active {
   transition:
     opacity 0.12s ease,
@@ -363,7 +362,7 @@ const onSubmenuKeydown = useMenuKeyboard({
   transform: translateX(4px);
 }
 
-/* Mobile: o nível novo entra pela direita; voltando, pela esquerda */
+/* Mobile: the new level comes in from the right; going back, from the left */
 .menu-drill-forward-enter-active,
 .menu-drill-forward-leave-active,
 .menu-drill-back-enter-active,

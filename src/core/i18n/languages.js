@@ -1,6 +1,6 @@
 /**
- * Idiomas do site. Fonte única para o i18n da interface, o grafo de conteúdo
- * e o script do vault (por isso é JavaScript puro, sem Vite nem Vue).
+ * The site's languages, in one place for the interface i18n, the content graph
+ * and the vault script (hence plain JavaScript, no Vite or Vue).
  */
 
 export const LANGUAGES = [
@@ -14,14 +14,14 @@ export const LANGS = LANGUAGES.map((l) => l.code);
 
 export const DEFAULT_LANG = 'pt';
 
-// Todo conteúdo precisa existir nestes; os demais idiomas são opcionais
+// All content must exist in these; other languages are optional
 export const REQUIRED_LANGS = ['pt', 'en'];
 
 export const isLang = (value) => LANGS.includes(value);
 
-/** Idioma com conteúdo opcional (es, it): parte do site aparece em inglês (aviso no App.vue). */
+/** Language with optional content (es, it): part of the site shows in English (notice in App.vue). */
 export const isPartialLang = (value) =>
   isLang(value) && !REQUIRED_LANGS.includes(value);
 
-/** Ordem de busca de um texto: o idioma pedido, depois inglês, depois português. */
+/** Lookup order for a text: the requested language, then English, then Portuguese. */
 export const fallbackChain = (lang) => [...new Set([lang, 'en', 'pt'])];

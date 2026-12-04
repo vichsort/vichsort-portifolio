@@ -1,6 +1,6 @@
 /**
- * Converte um ASCII art em texto puro numa grade retangular de linhas.
- * Linhas mais curtas são completadas com espaços à direita.
+ * Turns plain-text ASCII art into a rectangular grid of lines.
+ * Shorter lines are padded with spaces on the right.
  *
  * @param {string} text
  * @returns {{ cols: number, rows: number, lines: string[] }}
@@ -16,9 +16,9 @@ export function parseArt(text) {
 }
 
 /**
- * Grade de células com duas máscaras:
- * - blocked: células proibidas (áreas de texto protegidas); nada é desenhado nelas.
- * - occupied: células já tomadas por algum glifo ou reservadas por uma camada.
+ * Cell grid with two masks:
+ * - blocked: forbidden cells (protected text areas); nothing is drawn on them.
+ * - occupied: cells already taken by a glyph or reserved by a layer.
  */
 export class CellGrid {
   constructor(cols, rows) {
@@ -58,7 +58,7 @@ export class CellGrid {
   }
 
   /**
-   * Bloqueia as células cobertas por um elemento do DOM (com folga de `pad` células).
+   * Blocks the cells covered by a DOM element (with a margin of `pad` cells).
    */
   blockElement(el, hostRect, cw, ch, pad = 1) {
     const r = el.getBoundingClientRect();
@@ -71,8 +71,8 @@ export class CellGrid {
   }
 
   /**
-   * Sorteia uma célula livre e a marca como ocupada.
-   * @returns {number} índice da célula, ou -1 se não encontrou.
+   * Picks a random free cell and marks it as occupied.
+   * @returns {number} cell index, or -1 if none was found.
    */
   claimRandom(tries = 40) {
     for (let t = 0; t < tries && this.size > 0; t++) {

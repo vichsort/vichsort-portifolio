@@ -1,5 +1,5 @@
-# Commits só de formatação: o git blame pula estes e mostra quem escreveu a linha.
-# No GitHub é automático; localmente: git config blame.ignoreRevsFile .git-blame-ignore-revs
+# Formatting-only commits: git blame skips these and shows who wrote the line.
+# GitHub does it by itself; locally: git config blame.ignoreRevsFile .git-blame-ignore-revs
 
 # style: attribute order from eslint --fix (a20)
 0114a8f1b15b3e6c7d8932d052067eff6cd6f51d

@@ -4,11 +4,11 @@ import { useTheme } from '@/shared/composables/useTheme';
 import NodeMenu from './NodeMenu.vue';
 
 /**
- * Ícone de uma tech dos stacks (home e Sobre): o nome aparece no hover e o
- * clique abre o menu do nó (n4). Ocupa o espaço que o pai der (tamanho e grade
- * ficam com quem usa).
+ * Icon of a tech in the stacks (home and overview): the name shows on hover and a
+ * click opens the node menu (n4). It fills the space the parent gives it (size and
+ * grid are up to the caller).
  *
- * variant: 'card' (cartão elevado, home) ou 'tile' (quadrado dentro de um card, Sobre)
+ * variant: 'card' (raised card, home) or 'tile' (square inside a card, overview)
  */
 const props = defineProps({
   id: { type: String, required: true },
@@ -90,7 +90,7 @@ const { isDark } = useTheme();
   opacity: 0.85;
 }
 
-/* Hover, ou menu aberto: o ícone sobe e acende */
+/* Hover, or open menu: the icon rises and lights up */
 .tech-icon-item:hover .icon-wrapper,
 .tech-icon-item:has([aria-expanded='true']) .icon-wrapper {
   transform: translateY(-4px) scale(1.06);
@@ -146,7 +146,7 @@ const { isDark } = useTheme();
   transform: translateX(-50%) translateY(0);
 }
 
-/* Com o menu aberto, o nome sai de cima do ícone */
+/* With the menu open, the name moves off the icon */
 .tech-icon-item:has([aria-expanded='true']) .tooltip {
   opacity: 0;
   visibility: hidden;

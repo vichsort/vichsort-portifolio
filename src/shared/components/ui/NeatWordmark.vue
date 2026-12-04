@@ -1,9 +1,9 @@
 <script setup>
 /**
- * O "VITOR." do NEAT, irmão do NeatLogo: o nome na fonte de título e o ponto na cor
- * primária. É marca, não texto da interface: não passa pelos dicionários e é igual
- * em todos os idiomas. Tamanho e peso vêm de quem usa (font-size, font-weight); no
- * hero, onde o título é desenhado em ASCII, entra com a classe sr-only.
+ * The NEAT "VITOR.", sibling of NeatLogo: the name in the heading font and the dot in
+ * the primary color. It is a brand, not interface text: it skips the dictionaries and is
+ * the same in every language. Size and weight come from the caller (font-size,
+ * font-weight); in the hero, where the title is drawn in ASCII, it goes in with sr-only.
  */
 </script>
 

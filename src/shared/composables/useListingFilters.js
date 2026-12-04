@@ -1,9 +1,9 @@
 import { ref, reactive, computed, unref } from 'vue';
 
-// Valor de um filtro sem seleção ("Todas as categorias")
+// Value of a filter with nothing selected ("All categories")
 export const ALL = 'ALL';
 
-// Minúsculas e sem acento: "Computação" e "computacao" se encontram na busca
+// Lowercase and without accents: "Computação" and "computacao" match each other in search
 const normalize = (value) =>
   String(value ?? '')
     .normalize('NFD')
@@ -12,8 +12,8 @@ const normalize = (value) =>
     .trim();
 
 /**
- * Anos (AAAA) de um valor de data: '2024-08', ['2023', '2024-02']... Um período vale
- * todos os anos entre o início e o fim: [2024-11, 2026-09] aparece também no filtro de 2025.
+ * Years (YYYY) of a date value: '2024-08', ['2023', '2024-02']... A period counts for
+ * every year from start to end: [2024-11, 2026-09] also shows under the 2025 filter.
  */
 export function yearsOf(date) {
   const years = (String([date].flat().join(' ')).match(/\b\d{4}\b/g) || []).map(
@@ -27,7 +27,7 @@ export function yearsOf(date) {
 }
 
 /**
- * Busca e filtros de uma listagem (projetos, pesquisas, certificações).
+ * Search and filters of a listing (projects, research, certifications).
  *
  * @template T
  * @param {import('vue').MaybeRef<T[]>} itemsSource
@@ -36,11 +36,11 @@ export function yearsOf(date) {
  *   filters: Record<string, { values: (item: T) => string[], order?: 'asc'|'desc' }>,
  *   predicates?: Array<(item: T) => boolean>
  * }} config
- *   search: textos de cada item em que a busca procura.
- *   filters: para cada filtro, os valores do item (um item pode ter vários, como techs);
- *   as opções do select são todos os valores encontrados, em ordem alfabética (ou decrescente, para anos).
- *   predicates: condições extras que o item precisa cumprir, fora da toolbar e do "limpar"
- *   (ex.: o filtro ?ref= do useRefFilter). Os selects mostram só as opções dos itens que passam nelas.
+ *   search: the texts of each item the search looks in.
+ *   filters: for each filter, the item's values (an item may have several, like techs);
+ *   the select options are every value found, in alphabetical order (or descending, for years).
+ *   predicates: extra conditions the item must meet, outside the toolbar and "clear"
+ *   (e.g. the ?ref= filter of useRefFilter). Selects show only options from items that pass them.
  */
 export function useListingFilters(
   itemsSource,

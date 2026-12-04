@@ -1,6 +1,6 @@
-/* Tokens de design (tabela e regras no DESIGN.md). Primeiro o que não muda com o tema */
+/* Design tokens (table and rules in DESIGN.md). First what does not change with the theme */
 :root {
-  /* Fontes */
+  /* Fonts */
   --font-heading: 'Arcade Gamer', monospace, sans-serif;
   --font-body:
     'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
@@ -21,13 +21,9 @@
   --text-3xl: 2rem; /* 32px */
   --text-4xl: 2.75rem; /* 44px */
   --text-5xl: 3.75rem; /* 60px */
-  --text-page-title: clamp(
-    2.5rem,
-    6vw,
-    4.5rem
-  ); /* título das páginas internas */
+  --text-page-title: clamp(2.5rem, 6vw, 4.5rem); /* title of inner pages */
 
-  /* Espaçamento */
+  /* Spacing */
   --spacing-xs: 0.5rem;
   --spacing-sm: 0.75rem;
   --spacing-md: 1rem;
@@ -35,42 +31,42 @@
   --spacing-xl: 4rem;
   --spacing-2xl: 6rem;
 
-  /* Largura do conteúdo das páginas (listagens, Sobre, grafo): todas com a mesma borda */
+  /* Width of page content (listings, overview, graph): all share the same edge */
   --page-width: 1100px;
 
-  /* Raios */
+  /* Radii */
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 24px;
   --radius-full: 9999px;
 
-  /* Transições */
+  /* Transitions */
   --transition-fast: 0.15s ease;
   --transition-base: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Altura dos campos de formulário (busca, selects), para alinharem lado a lado */
+  /* Height of form controls (search, selects), so they line up side by side */
   --control-height: 2.625rem; /* 42px */
 
-  /* Camadas: menus de contexto acima da navbar (1000), abaixo da sidebar de ajustes;
-     a tela de carregamento acima de tudo, inclusive da sidebar (9999) */
+  /* Layers: context menus above the navbar (1000), below the settings sidebar;
+     the loading screen above everything, the sidebar included (9999) */
   --z-menu: 1100;
   --z-loading: 10000;
 
-  /* Texto sobre fundos na cor primária (igual nos dois temas) */
+  /* Text on primary-colored backgrounds (same in both themes) */
   --text-on-primary: #ffffff;
 
-  /* Cores do logo NEAT (tela de carregamento), iguais nos dois temas como no index.html */
+  /* NEAT logo colors (loading screen), the same in both themes, as in index.html */
   --logo-purple: #5d1de7;
   --logo-blue: #3a31d8;
 
-  /* Botões da janela (MacWindowFrame): as cores do macOS, que o visitante reconhece */
+  /* Window buttons (MacWindowFrame): the macOS colors, which the visitor recognizes */
   --mac-close: #ff5f56;
   --mac-minimize: #ffbd2e;
   --mac-maximize: #27c93f;
 
-  /* Sobre foto (cards da galeria do Sobre): a foto é a mesma nos dois temas, então o
-     texto e o degradê que garante a leitura dele também */
+  /* On a photo (gallery cards on the overview page): the photo is the same in both themes,
+     so is the text and the gradient that keeps it readable */
   --on-photo-text: #ffffff;
   --on-photo-text-secondary: rgba(248, 250, 252, 0.8);
   --on-photo-text-muted: rgba(248, 250, 252, 0.6);
@@ -82,8 +78,8 @@
     rgba(8, 7, 17, 0.1) 100%
   );
 
-  /* Preto translúcido: escurece o que fica atrás de um painel aberto e faz as sombras
-     que valem nos dois temas */
+  /* Translucent black: dims what sits behind an open panel and makes the shadows
+     that work in both themes */
   --backdrop: rgba(0, 0, 0, 0.65);
   --shadow-tooltip: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
   --shadow-sidebar: -10px 0 35px rgba(0, 0, 0, 0.4);
@@ -91,10 +87,10 @@
   --shadow-text-on-neon: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
-/* Tema escuro: o padrão */
+/* Dark theme: the default */
 :root[data-theme='dark'],
 :root:not([data-theme]) {
-  /* Marca */
+  /* Brand */
   --primary: #3a31d8;
   --primary-hover: #4f46e5;
   --primary-glow: rgba(58, 49, 216, 0.4);
@@ -106,7 +102,7 @@
   --accent-glow: rgba(93, 29, 231, 0.35);
   --accent-subtle: rgba(93, 29, 231, 0.15);
 
-  /* Superfícies, do fundo para a frente */
+  /* Surfaces, back to front */
   --bg-canvas: #080711;
   --bg-surface-1: #110f22;
   --bg-surface-2: #191632;
@@ -126,16 +122,16 @@
   --border-medium: rgba(255, 255, 255, 0.15);
   --border-accent: rgba(93, 29, 231, 0.4);
 
-  /* Sombras */
+  /* Shadows */
   --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
   --shadow-card-hover:
     0 20px 40px -15px rgba(58, 49, 216, 0.25), 0 0 25px rgba(93, 29, 231, 0.15);
   --shadow-glow: 0 0 30px rgba(58, 49, 216, 0.35);
 
-  /* Hero (synthwave noturno) */
+  /* Hero (night synthwave) */
   --hero-bg-top: #1a0838;
   --hero-bg-bottom: #080711;
-  --hero-glow: 6; /* raio do brilho dos glifos no canvas, em px (0 desliga) */
+  --hero-glow: 6; /* glow radius of the canvas glyphs, in px (0 turns it off) */
   --hero-title-shadow:
     -2px 0 rgba(58, 49, 216, 0.55), 2px 0 rgba(93, 29, 231, 0.45),
     0 0 18px rgba(93, 29, 231, 0.35);
@@ -147,7 +143,7 @@
   --neon-orange: #ff7a1a;
   --neon-magenta: #c51bff;
 
-  /* Menu de contexto (macOS nas cores do site) */
+  /* Context menu (macOS in the site's colors) */
   --menu-bg: rgba(25, 22, 50, 0.78);
   --menu-border: rgba(255, 255, 255, 0.12);
   --menu-separator: rgba(255, 255, 255, 0.1);
@@ -156,19 +152,19 @@
   --menu-shadow:
     0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 14px 36px -8px rgba(0, 0, 0, 0.65);
 
-  /* Estados */
+  /* States */
   --danger: #f87171;
 
-  /* Gráficos (a4): marca de tom único e paleta categórica validada (3 tipos de nó) */
+  /* Charts (a4): single-hue brand and a validated categorical palette (3 node types) */
   --viz-accent: #7a72f0;
   --viz-project: #3987e5;
   --viz-tech: #d95926;
   --viz-research: #199e70;
 }
 
-/* Tema claro */
+/* Light theme */
 :root[data-theme='light'] {
-  /* Marca */
+  /* Brand */
   --primary: #2f27ce;
   --primary-hover: #261fa8;
   --primary-glow: rgba(47, 39, 206, 0.25);
@@ -180,7 +176,7 @@
   --accent-glow: rgba(88, 24, 226, 0.2);
   --accent-subtle: rgba(88, 24, 226, 0.08);
 
-  /* Superfícies, do fundo para a frente */
+  /* Surfaces, back to front */
   --bg-canvas: #f8f9fe;
   --bg-surface-1: #ffffff;
   --bg-surface-2: #f0f2fa;
@@ -200,7 +196,7 @@
   --border-medium: rgba(15, 23, 42, 0.15);
   --border-accent: rgba(88, 24, 226, 0.3);
 
-  /* Sombras */
+  /* Shadows */
   --shadow-card:
     0 10px 25px -5px rgba(15, 23, 42, 0.06),
     0 8px 10px -6px rgba(15, 23, 42, 0.04);
@@ -208,7 +204,7 @@
     0 20px 35px -10px rgba(47, 39, 206, 0.15), 0 0 15px rgba(88, 24, 226, 0.08);
   --shadow-glow: 0 0 25px rgba(47, 39, 206, 0.2);
 
-  /* Hero (synthwave amanhecer) */
+  /* Hero (dawn synthwave) */
   --hero-bg-top: #ece3ff;
   --hero-bg-bottom: #f8f9fe;
   --hero-glow: 0;
@@ -222,7 +218,7 @@
   --neon-orange: #d9480f;
   --neon-magenta: #8a12d6;
 
-  /* Menu de contexto (macOS nas cores do site) */
+  /* Context menu (macOS in the site's colors) */
   --menu-bg: rgba(255, 255, 255, 0.82);
   --menu-border: rgba(15, 23, 42, 0.1);
   --menu-separator: rgba(15, 23, 42, 0.08);
@@ -231,7 +227,7 @@
   --menu-shadow:
     0 0 0 0.5px rgba(15, 23, 42, 0.08), 0 12px 32px -8px rgba(15, 23, 42, 0.25);
 
-  /* Estados */
+  /* States */
   --danger: #dc2626;
 
   --viz-accent: #2f27ce;

@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-/** O que é controle não seleciona; o que é conteúdo seleciona (n27). */
+/** Controls are not selectable; content is (n27). */
 
-test('controles sem seleção, conteúdo com seleção', async ({ page }) => {
+test('controls without selection, content with selection', async ({ page }) => {
   await page.goto('/projects/plante');
   await expect(page.locator('.loading-screen')).toHaveCount(0);
 

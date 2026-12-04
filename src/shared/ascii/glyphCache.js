@@ -1,9 +1,9 @@
 /**
- * Cache de glifos com brilho pré-renderizados.
+ * Cache of prerendered glowing glyphs.
  *
- * `shadowBlur` é caro para aplicar glifo a glifo a cada quadro; aqui cada
- * combinação caractere + cor + brilho é desenhada uma única vez num canvas
- * auxiliar e depois só copiada com drawImage.
+ * `shadowBlur` is too costly to apply glyph by glyph on every frame; here each
+ * character + color + glow combination is drawn once on a helper canvas
+ * and then only copied with drawImage.
  */
 export function createGlyphCache() {
   const sprites = new Map();
@@ -25,16 +25,16 @@ export function createGlyphCache() {
     ctx.textBaseline = 'middle';
     ctx.fillStyle = color;
     ctx.shadowColor = color;
-    ctx.shadowBlur = glow * dpr; // shadowBlur ignora a transformação, então é escalado à mão
+    ctx.shadowBlur = glow * dpr; // shadowBlur ignores the transform, so it is scaled by hand
     ctx.fillText(char, pad, pad + ch / 2);
     ctx.shadowBlur = 0;
-    ctx.fillText(char, pad, pad + ch / 2); // núcleo nítido por cima do brilho
+    ctx.fillText(char, pad, pad + ch / 2); // sharp core on top of the glow
 
     return { canvas, pad, w: canvas.width / dpr, h: canvas.height / dpr };
   }
 
   return {
-    /** Redefine as métricas da fonte (após resize) e descarta os sprites antigos. */
+    /** Sets the font metrics (after a resize) and drops the old sprites. */
     reset(nextMetrics) {
       metrics = nextMetrics;
       sprites.clear();

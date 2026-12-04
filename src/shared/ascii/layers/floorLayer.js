@@ -1,14 +1,14 @@
 /**
- * Piso em perspectiva no estilo "outrun" ocupando a base do hero.
+ * "Outrun" perspective floor across the bottom of the hero.
  *
- * - Raios convergem para um ponto de fuga no centro do horizonte.
- * - Linhas horizontais se aproximam do observador (espaçamento quadrático).
- * - Cruzamentos viram '+'.
+ * - Rays converge on a vanishing point at the center of the horizon.
+ * - Horizontal lines move toward the viewer (quadratic spacing).
+ * - Crossings become '+'.
  *
- * O piso reserva sua área na grade para que estrelas e errantes não a invadam.
+ * The floor reserves its area on the grid so stars and wanderers stay out of it.
  *
- * A profundidade é `ratio` da altura da grade, ou `depthPx` fixo quando informado
- * (útil quando o layout reserva um espaço exato para o piso).
+ * The depth is `ratio` of the grid height, or a fixed `depthPx` when given
+ * (for a layout that reserves an exact space for the floor).
  */
 export function createFloorLayer({
   ratio = 0.22,
@@ -23,11 +23,11 @@ export function createFloorLayer({
   let rayCellsByRow = new Map();
 
   /**
-   * Células de cada raio, linha a linha. Raios inclinados avançam várias colunas
-   * por linha; o trecho entre uma linha e outra é preenchido (até `maxRun` células)
-   * para o raio parecer contínuo e não pontilhado.
+   * Cells of each ray, row by row. Slanted rays move several columns per row;
+   * the gap between one row and the next is filled (up to `maxRun` cells)
+   * so the ray looks continuous rather than dotted.
    * @returns {Map<number, { cells: Map<number, string>, anchors: Set<number> }>}
-   *   por linha: células do raio (x -> caractere) e a posição exata de cada raio
+   *   per row: the ray cells (x -> character) and the exact position of each ray
    */
   const traceRays = (cols, rows) => {
     const cx = (cols - 1) / 2;
@@ -73,13 +73,12 @@ export function createFloorLayer({
     draw(field) {
       const { grid, palette } = field;
 
-      // horizonte
       for (let x = 0; x < grid.cols; x++) {
         if (!grid.isBlocked(x, horizon))
           field.glyph('_', x, horizon, palette.orange, 0.45);
       }
 
-      // linhas horizontais: t² concentra as linhas perto do horizonte
+      // horizontal lines: t^2 packs the lines near the horizon
       const rowsWithLine = new Map();
       for (let i = 0; i < lines; i++) {
         const t = ((i + phase) / lines) ** 2;
@@ -95,7 +94,7 @@ export function createFloorLayer({
           const char = lineT < 0.15 ? '.' : lineT < 0.5 ? '-' : '=';
           for (let x = 0; x < grid.cols; x++) {
             if (grid.isBlocked(x, y)) continue;
-            // perto do horizonte os raios se amontoam; cruzamentos só aparecem mais à frente
+            // near the horizon the rays crowd together; crossings only show further forward
             const crossing = lineT >= 0.15 && rayRow?.anchors.has(x);
             field.glyph(
               crossing ? '+' : char,

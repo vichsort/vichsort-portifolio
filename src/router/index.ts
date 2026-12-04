@@ -16,7 +16,7 @@ declare module 'vue-router' {
   }
 }
 
-// Componente de cada página da tabela (core/config/pages.js), por nome
+// Component for each page in the table (core/config/pages.js), by name
 const VIEWS = {
   home: () => import('@/modules/home/views/HomeView.vue'),
   overview: () => import('@/modules/about/views/OverviewView.vue'),
@@ -35,8 +35,8 @@ const VIEWS = {
   'not-found': () => import('@/shared/views/NotFoundView.vue'),
 };
 
-// O i18n é criado em JS com legacy: false, mas o tipo do vue-i18n só vê isso com o literal
-// em TS: lido daqui, global.locale pareceria uma string, e é um ref
+// i18n is created in JS with legacy: false, but vue-i18n's types only see that from a TS
+// literal: read from here, global.locale would look like a string, and it is a ref
 const locale = () => (i18n.global.locale as unknown as Ref<string>).value;
 
 const routes = PAGES.map(({ name, path, titleKey, bare, props, bodies }) => ({
@@ -54,10 +54,10 @@ const routes = PAGES.map(({ name, path, titleKey, bare, props, bodies }) => ({
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   scrollBehavior(to, from, savedPosition) {
-    // Na troca animada (View Transition) quem posiciona a página é a própria transição
+    // In an animated swap (View Transition) the transition itself positions the page
     if (isViewTransitioning.value) return false;
-    // Troca de página vai direto à posição: 'instant', porque o scroll-behavior: smooth
-    // do <html> tornaria suave o padrão ('auto'). O suave fica para as âncoras
+    // A page change jumps straight to its position: 'instant', because scroll-behavior: smooth
+    // on <html> would make the default ('auto') smooth. Smooth is for anchors
     if (savedPosition) return { ...savedPosition, behavior: 'instant' };
     if (to.hash) return scrollToHash(to.hash);
     return { top: 0, behavior: 'instant' };
@@ -65,9 +65,9 @@ const router = createRouter({
   routes,
 });
 
-// Toda navegação marca o carregamento (a LoadingScreen só aparece se passar de 0,3s). Nas
-// páginas com o texto completo dos nós, o download dos corpos começa junto com o do chunk
-// da página (beforeEach) e a navegação espera os dois (beforeResolve, a mesma busca)
+// Every navigation flags loading (LoadingScreen shows only past 0.3s). On pages with the
+// full text of nodes, the bodies start downloading along with the page chunk
+// (beforeEach) and the navigation waits for both (beforeResolve, the same request)
 router.beforeEach((to) => {
   setNavigating(true);
   if (to.meta.bodies) requireBodies(to.meta.bodies, locale()).catch(() => {});
@@ -76,13 +76,13 @@ router.beforeResolve((to) =>
   to.meta.bodies ? requireBodies(to.meta.bodies, locale()) : undefined,
 );
 
-// Fim da navegação, concluída ou não (afterEach também recebe as canceladas); onError, quando
-// um chunk ou os corpos não chegam
+// End of navigation, finished or not (afterEach also gets cancelled ones); onError, when
+// a chunk or the bodies fail to arrive
 router.onError(() => setNavigating(false));
 
 router.afterEach((to) => {
   setNavigating(false);
-  // A cada navegação, o menu do celular fecha
+  // Every navigation closes the mobile menu
   const { closeNav } = useNavigation();
   closeNav();
 

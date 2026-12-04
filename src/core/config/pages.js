@@ -1,21 +1,21 @@
 /**
- * Fonte única das páginas do site (a14). JavaScript puro, sem Vite nem Vue:
- * o router, a navbar, o footer e o scripts/meta.mjs (no Node) leem daqui.
+ * The site's pages, in one place (a14). Plain JavaScript, no Vite or Vue:
+ * the router, the navbar, the footer and scripts/meta.mjs (in Node) read from here.
  *
- * - name / path: a rota; o componente fica no router (src/router/index.ts), por nome
- * - titleKey: título da aba e da prévia de link
- * - descriptionKey: descrição da prévia de link (sem ela, a descrição do site)
- * - preview: o meta.mjs grava um index.html com prévia própria para a página
- *   (as de detalhe saem do grafo, uma por nó)
- * - nav: 'main' (pílula da navbar e footer) ou 'more' (segunda página da pílula,
- *   atrás da seta, e fim do menu mobile); navKey é o rótulo no menu
- * - bare: só o conteúdo da página, sem navbar nem footer
- * - bodies: a página mostra o texto completo dos nós, em 'html' (detalhe) ou 'plain'
- *   (terminal); o router espera esses corpos chegarem antes de abri-la (core/content/index.ts)
- * - props: os parâmetros da rota viram props do componente
+ * - name / path: the route; the component lives in the router (src/router/index.ts), by name
+ * - titleKey: title of the tab and of the link preview
+ * - descriptionKey: link preview description (without it, the site description)
+ * - preview: meta.mjs writes an index.html with the page's own link preview
+ *   (detail pages come from the graph, one per node)
+ * - nav: 'main' (navbar pill and footer) or 'more' (second page of the pill,
+ *   behind the arrow, and end of the mobile menu); navKey is the menu label
+ * - bare: only the page content, no navbar or footer
+ * - bodies: the page shows the full text of nodes, as 'html' (detail) or 'plain'
+ *   (terminal); the router waits for those bodies before opening it (core/content/index.ts)
+ * - props: route params become component props
  */
 
-/** Título do site: aba do navegador e prévias de link. */
+/** Site title: browser tab and link previews. */
 export const SITE_TITLE = 'Vitor /// Software Engineering';
 
 export const PAGES = [
@@ -127,12 +127,12 @@ const navItems = (group) =>
     path,
   }));
 
-/** Abas da pílula da navbar (e colunas do footer), na ordem da tabela. */
+/** Tabs of the navbar pill (and footer columns), in table order. */
 export const NAV_ITEMS = navItems('main');
 
-/** Páginas fora da pílula principal: aparecem pela seta (desktop) e no fim do menu mobile. */
+/** Pages outside the main pill: reached by the arrow (desktop) and at the end of the mobile menu. */
 export const NAV_MORE_ITEMS = navItems('more');
 
-/** Título da aba: o da página seguido do do site; na home (ou sem título), só o do site. */
+/** Tab title: the page's followed by the site's; on home (or with no title), only the site's. */
 export const pageTitle = (title, name) =>
   title && name !== 'home' ? `${title} | ${SITE_TITLE}` : SITE_TITLE;

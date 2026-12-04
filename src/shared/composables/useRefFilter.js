@@ -3,18 +3,18 @@ import { useRoute, useRouter } from 'vue-router';
 import { useContent } from '@/core/content/useContent';
 
 /**
- * Filtro ?ref=<id> das listagens: só os itens que apontam para esse nó.
- * É o destino do "Ver todos" do menu de nó (core/content/nodeMenu.ts) e usa
- * os mesmos backlinks, então a listagem mostra exatamente o que o menu contou.
+ * The ?ref=<id> filter of listings: only the items that point to that node.
+ * It is where "See all" in the node menu (core/content/nodeMenu.ts) leads, and it uses
+ * the same backlinks, so the listing shows exactly what the menu counted.
  *
- * Uso: useListingFilters(items, { ..., predicates: [refFilter.matches] })
+ * Usage: useListingFilters(items, { ..., predicates: [refFilter.matches] })
  */
 export function useRefFilter() {
   const route = useRoute();
   const router = useRouter();
   const { node, label, backlinks } = useContent();
 
-  // Id de nó inexistente na URL é ignorado, como se não houvesse filtro
+  // A node id in the URL that does not exist is ignored, as if there were no filter
   const refId = computed(() => {
     const id = String(route.query.ref || '');
     return node(id) ? id : null;

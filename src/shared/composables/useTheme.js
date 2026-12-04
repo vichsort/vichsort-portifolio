@@ -24,7 +24,7 @@ export function useTheme() {
   };
 
   const listenToSystemChanges = () => {
-    // Nada a fazer: o useColorMode do VueUse já acompanha o tema do sistema
+    // Nothing to do: VueUse's useColorMode already follows the system theme
   };
 
   return {

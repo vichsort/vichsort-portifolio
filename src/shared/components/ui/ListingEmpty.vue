@@ -1,7 +1,7 @@
 <script setup>
 import { RotateCcw } from 'lucide-vue-next';
 
-// Listagem sem resultados: a mensagem e, se houver filtro ativo, o atalho para limpar
+// Listing with no results: the message and, with an active filter, the shortcut to clear it
 defineProps({
   text: { type: String, required: true },
   clearLabel: { type: String, default: '' },

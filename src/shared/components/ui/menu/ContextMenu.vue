@@ -3,15 +3,15 @@ import { ref } from 'vue';
 import ContextMenuPanel from './ContextMenuPanel.vue';
 
 /**
- * Menu de contexto com gatilho: o slot fica dentro de um <button> que recebe
- * os atributos passados ao componente (class, aria-label...). O clique abre
- * e fecha; ↓ no gatilho também abre. O resto é do ContextMenuPanel.
+ * Context menu with a trigger: the slot sits inside a <button> that gets
+ * the attributes passed to the component (class, aria-label...). A click opens
+ * and closes it; ↓ on the trigger opens it too. The rest is ContextMenuPanel's.
  */
 defineOptions({ inheritAttrs: false });
 
 defineProps({
   items: { type: Array, required: true },
-  // Lado preferido em relação ao gatilho (vira se não couber)
+  // Preferred side relative to the trigger (flips if it does not fit)
   placement: { type: String, default: 'bottom-start' },
   title: { type: String, default: '' },
 });

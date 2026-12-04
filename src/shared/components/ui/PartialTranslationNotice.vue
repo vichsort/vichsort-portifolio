@@ -6,9 +6,9 @@ import { Languages, X } from 'lucide-vue-next';
 import { isPartialLang } from '@/core/i18n/languages';
 
 /**
- * Aviso de tradução parcial (n26): em es e it, parte do conteúdo cai para o inglês
- * (o selo "não traduzido" marca cada trecho). Dispensado uma vez por idioma,
- * guardado no navegador.
+ * Notice for partial languages (n26): in es and it, part of the content falls back to
+ * English (the "not translated" badge marks each piece). Dismissed once per language,
+ * remembered in the browser.
  */
 const { t, locale } = useI18n();
 
@@ -51,7 +51,7 @@ const dismiss = () => {
   position: fixed;
   left: var(--spacing-lg);
   bottom: var(--spacing-lg);
-  z-index: 900; /* abaixo da navbar (1000) e das configurações */
+  z-index: 900; /* below the navbar (1000) and the settings */
   display: flex;
   align-items: flex-start;
   gap: var(--spacing-sm);

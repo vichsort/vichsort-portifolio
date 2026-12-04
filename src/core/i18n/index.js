@@ -24,18 +24,18 @@ function deepMerge(target, source) {
 const loadersByLang = Object.fromEntries(LANGS.map((lang) => [lang, []]));
 
 /**
- * Registra dicionários (nome do arquivo: <idioma>.json), baixados por idioma: o build junta
- * os de um idioma num arquivo só (manualChunks no vite.config.js). Os globais entram aqui;
- * os dos módulos, pelo main.js, antes do primeiro loadLocale: o core não conhece os módulos.
+ * Registers dictionaries (file name: <language>.json), downloaded per language: the build
+ * joins a language's dictionaries into one file (manualChunks in vite.config.js). The global
+ * ones come in here; module ones through main.js, before the first loadLocale: core knows no module.
  *
- * @param {Record<string, () => Promise<object>>} files resultado de um import.meta.glob
+ * @param {Record<string, () => Promise<object>>} files result of an import.meta.glob
  */
 export function addLocaleFiles(files) {
   for (const [path, loader] of Object.entries(files)) {
     const lang = path.split('/').pop().replace('.json', '');
     if (isLang(lang)) loadersByLang[lang].push(loader);
     else if (import.meta.env?.DEV)
-      console.warn(`[i18n] idioma desconhecido ignorado: ${path}`);
+      console.warn(`[i18n] unknown language ignored: ${path}`);
   }
 }
 
@@ -73,9 +73,9 @@ function loadMessages(lang) {
 }
 
 /**
- * Baixa o que um idioma precisa para ser mostrado: o dicionário da interface e os
- * textos do conteúdo. Os dicionários estão completos nos quatro idiomas, então o
- * fallbackLocale fica só como rede de segurança e o inglês não é baixado junto.
+ * Downloads what a language needs to be shown: the interface dictionary and the
+ * content texts. Dictionaries are complete in all four languages, so
+ * fallbackLocale is only a safety net and English is not downloaded along.
  */
 export function loadLocale(lang) {
   return Promise.all([loadMessages(lang), loadLanguage(lang)]);

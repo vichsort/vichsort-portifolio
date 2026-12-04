@@ -1,14 +1,14 @@
 import { computed, ref } from 'vue';
 
 /**
- * Estado global de carregamento: a tela de carregamento (LoadingScreen) aparece enquanto
- * houver algo pendente. Duas fontes:
+ * Global loading state: the loading screen (LoadingScreen) shows while anything is
+ * pending. Two sources:
  *
- * - a navegação em curso (o router marca no beforeEach e desmarca ao terminar), que
- *   espera o chunk da página e, nas páginas com bodies, os corpos do conteúdo;
- * - trabalhos avulsos passados a trackLoading (a troca de idioma, no useSettings).
+ * - the navigation in progress (the router sets it in beforeEach and clears it when done),
+ *   which waits for the page chunk and, on pages with bodies, the content bodies;
+ * - one-off work passed to trackLoading (the language change, in useSettings).
  *
- * A própria tela só aparece se a espera passar de 0,3s, como a do index.html.
+ * The screen itself shows only if the wait goes past 0.3s, like the one in index.html.
  */
 const navigating = ref(false);
 const pending = ref(0);
@@ -19,7 +19,7 @@ export function setNavigating(value) {
   navigating.value = value;
 }
 
-/** Mostra a tela de carregamento enquanto a promessa não termina e a devolve. */
+/** Shows the loading screen until the promise settles, and returns it. */
 export async function trackLoading(promise) {
   pending.value++;
   try {

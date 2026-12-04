@@ -2,19 +2,19 @@
 import { ref } from 'vue';
 
 /**
- * Moldura de janela do macOS: barra de título com os três botões e o conteúdo
- * no slot. Só desenha e avisa os cliques; o que cada botão faz fica com quem usa
- * (o README do Sobre recolhe e maximiza; o terminal reinicia, minimiza e expande).
+ * macOS window frame: title bar with the three buttons and the content in the
+ * slot. It only draws and reports clicks; what each button does is up to the caller
+ * (the README on the overview page collapses and maximizes; the terminal restarts, minimizes and expands).
  *
- * Atributos (class, role, aria-*, style) vão para a janela.
+ * Attributes (class, role, aria-*, style) go to the window.
  */
 defineProps({
   title: { type: String, default: '' },
-  // Rótulos acessíveis de cada botão (aria-label e title)
+  // Accessible labels of each button (aria-label and title)
   closeLabel: { type: String, required: true },
   minimizeLabel: { type: String, required: true },
   maximizeLabel: { type: String, required: true },
-  // aria-pressed do botão verde, quando ele alterna um estado (ex.: maximizado)
+  // aria-pressed of the green button, when it toggles a state (e.g. maximized)
   maximizePressed: { type: Boolean, default: undefined },
 });
 

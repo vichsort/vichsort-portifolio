@@ -1,9 +1,9 @@
 /**
- * Resolve tokens CSS em valores utilizáveis pelo canvas.
+ * Resolves CSS tokens into values the canvas can use.
  *
- * @param {Element} el - elemento de onde as variáveis são lidas (herdam do :root)
+ * @param {Element} el - element the variables are read from (they inherit from :root)
  * @param {{ colors?: Record<string, string>, numbers?: Record<string, string> }} tokens
- *   mapas `chave -> --variavel-css`; `numbers` é convertido com parseFloat.
+ *   maps of `key -> --css-variable`; `numbers` goes through parseFloat.
  * @returns {Record<string, string|number>}
  */
 export function readPalette(el, { colors = {}, numbers = {} } = {}) {

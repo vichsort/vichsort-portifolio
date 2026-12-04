@@ -1,5 +1,5 @@
 /**
- * Tokens CSS da paleta neon lidos pelos canvas ASCII (definidos por tema em tokens.css).
+ * CSS tokens of the neon palette read by the ASCII canvases (set per theme in tokens.css).
  */
 export const NEON_TOKENS = {
   colors: {

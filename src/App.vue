@@ -24,13 +24,13 @@ onMounted(() => {
 </script>
 
 <template>
-  <!-- Rotas com meta.bare (o terminal) ocupam a tela sozinhas -->
+  <!-- Routes with meta.bare (the terminal) take the whole screen -->
   <TheNavbar v-if="!route.meta.bare" />
   <SettingsSidebar />
 
-  <!-- Na troca animada (View Transition), a própria transição anima: o fade entre páginas
-       sai de cena (sem CSS e sem out-in, a troca é imediata e não espera frames,
-       que a View Transition pausa) -->
+  <!-- In an animated swap (View Transition) the transition itself animates: the page fade
+       steps aside (no CSS and no out-in, so the swap is immediate and waits for no frames,
+       which the View Transition pauses) -->
   <router-view v-slot="{ Component }">
     <transition
       name="page-fade"
@@ -43,19 +43,19 @@ onMounted(() => {
 
   <TheFooter v-if="!route.meta.bare" />
 
-  <!-- Menu de nó dos wikilinks nos textos (v-content-links) -->
+  <!-- Node menu for wikilinks inside texts (v-content-links) -->
   <NodeMenuHost />
 
-  <!-- Em es e it, aviso de que parte do conteúdo aparece em inglês (fora do terminal) -->
+  <!-- In es and it, a notice that part of the content shows in English (outside the terminal) -->
   <PartialTranslationNotice v-if="!route.meta.bare" />
 
-  <!-- Navegação ou troca de idioma que demora (chunk da página, textos do conteúdo) -->
+  <!-- Slow navigation or language change (page chunk, content texts) -->
   <LoadingScreen />
 </template>
 
 <style>
-/* A página antiga sai na hora (sem transição, o out-in não espera) e só a nova entra:
-   com saída animada, cada clique esperava meio segundo antes de mostrar algo */
+/* The old page leaves at once (no transition, so out-in does not wait) and only the new one
+   animates in: with an animated exit, every click waited half a second before showing anything */
 .page-fade-enter-active {
   transition:
     opacity 0.2s ease,

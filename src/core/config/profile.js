@@ -1,26 +1,26 @@
 /**
- * Fonte única dos dados de perfil.
- * Consumida pela navbar, pelo footer, pela página de contato e pelo terminal.
- * As páginas e os itens de navegação ficam ao lado, em pages.js.
+ * Profile data, in one place.
+ * Read by the navbar, the footer, the contact page and the terminal.
+ * Pages and navigation items sit next door, in pages.js.
  *
- * TODO: substituir os placeholders pelos dados reais.
+ * TODO: replace the placeholders with the real data.
  */
 
 export const EMAIL = 'vitor@example.com';
 
 /**
- * Endereço público do site, sem barra no fim (ex.: https://vitor.dev).
- * As prévias de link (scripts/meta.mjs) precisam dele para a URL absoluta da
- * imagem; no build, a variável de ambiente SITE_URL tem precedência.
+ * Public address of the site, without a trailing slash (e.g. https://vitor.dev).
+ * Link previews (scripts/meta.mjs) need it for the absolute image URL;
+ * at build time the SITE_URL environment variable takes precedence.
  */
 export const SITE_URL = 'https://vichsort.com';
 
-/** Prévia de link de toda página sem capa própria (1200x630, sem texto; gerada por scripts/og-image.mjs). */
+/** Link preview for every page without its own cover (1200x630, no text; drawn by scripts/og-image.mjs). */
 export const DEFAULT_OG_IMAGE = '/images/og-default.png';
 
 /**
- * Redes sociais. Os ícones ficam a cargo de cada componente (mapeados por `id`),
- * para este arquivo continuar sendo dado puro e importável fora do Vue.
+ * Social networks. Each component picks its own icons (mapped by `id`), so this
+ * file stays plain data, importable outside Vue.
  */
 export const SOCIALS = [
   {

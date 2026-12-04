@@ -4,17 +4,17 @@ import { useSettings } from './useSettings';
 
 const VIEWS = ['grid', 'list'];
 
-// Classe no <html> durante a troca: só então os cards ganham view-transition-name
-// (core/styles/utilities.css), para não entrarem nas outras transições de página
+// Class on <html> during the switch: only then do cards get a view-transition-name
+// (core/styles/utilities.css), so they stay out of the other page transitions
 const MORPH_CLASS = 'listing-morph';
 
-// Uma preferência só para todas as listagens: escolher "lista" em projetos vale também nas outras
+// One preference for every listing: choosing "list" on projects applies to the others too
 const stored = useLocalStorage('listing-view', 'grid');
 
 /**
- * Modo de exibição das listagens: 'grid' (grade) ou 'list' (lista).
- * A troca anima cada card da posição antiga para a nova (View Transitions, n24);
- * sem suporte do navegador ou com animações desligadas, troca seca.
+ * Display mode of listings: 'grid' or 'list'.
+ * The switch animates each card from its old position to the new one (View Transitions, n24);
+ * without browser support or with animations off, it switches at once.
  */
 export function useListingView() {
   const { isMotionAllowed } = useSettings();
@@ -44,5 +44,5 @@ export function useListingView() {
   return { view };
 }
 
-/** Nome da transição de um card de listagem (prefixo: id que começa com dígito não é nome válido). */
+/** Transition name of a listing card (prefixed: an id starting with a digit is not a valid name). */
 export const listingItemStyle = (id) => ({ '--listing-vt': `listing-${id}` });

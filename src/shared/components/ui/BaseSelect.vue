@@ -245,7 +245,7 @@ const selectOption = (value) => {
   color: var(--primary);
 }
 
-/* Painel */
+/* Panel */
 .dropdown-panel {
   position: absolute;
   top: calc(100% + 6px);
@@ -296,7 +296,7 @@ const selectOption = (value) => {
   flex-shrink: 0;
 }
 
-/* Transições */
+/* Transitions */
 .dropdown-fade-enter-active,
 .dropdown-fade-leave-active {
   transition:

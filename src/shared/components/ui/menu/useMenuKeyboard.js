@@ -1,6 +1,6 @@
 const itemsOf = (list) => [...list.querySelectorAll('[role="menuitem"]')];
 
-/** Foca a linha no índice (negativo conta do fim; passa do fim e volta ao começo). */
+/** Focuses the row at the index (negative counts from the end; past the end wraps to the start). */
 function focusAt(list, index) {
   const items = itemsOf(list);
   if (!items.length) return;
@@ -9,13 +9,12 @@ function focusAt(list, index) {
   });
 }
 
-/** Foca a primeira linha de um painel do menu. */
 export const focusFirst = (list) => list && focusAt(list, 0);
 
 /**
- * Teclado de um painel do menu (padrão ARIA de menu):
- * ↑↓ Home End entre as linhas, → entra no submenu, ← volta, Esc fecha, Tab sai.
- * Enter e Espaço são o clique nativo dos botões e links.
+ * Keyboard for a menu panel (ARIA menu pattern):
+ * ↑↓ Home End move between rows, → enters the submenu, ← goes back, Esc closes, Tab leaves.
+ * Enter and Space are the native click of buttons and links.
  *
  * @param {{
  *   onRight?: (el: HTMLElement) => boolean,
@@ -23,8 +22,8 @@ export const focusFirst = (list) => list && focusAt(list, 0);
  *   onEscape: () => void,
  *   onTab: () => void
  * }} handlers
- *   onRight e onLeft devolvem false quando não há o que fazer, e a tecla segue normal.
- * @returns {(event: KeyboardEvent) => void} para o @keydown do painel
+ *   onRight and onLeft return false when there is nothing to do, and the key goes on as usual.
+ * @returns {(event: KeyboardEvent) => void} for the panel's @keydown
  */
 export function useMenuKeyboard({
   onRight = () => false,

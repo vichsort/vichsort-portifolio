@@ -1,4 +1,4 @@
-# Portão antes do deploy (a12): o Cloudflare Pages publica o master; o master só recebe o que passou aqui
+# Gate before deploy (a12): Cloudflare Pages publishes master; master only gets what passed here
 name: CI
 
 on:

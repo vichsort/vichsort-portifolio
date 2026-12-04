@@ -24,9 +24,9 @@ import {
   createStarsLayer,
 } from '@/shared/ascii/layers/satellitesLayer';
 
-// Altura reservada para a estrada; o piso do canvas usa exatamente esse espaço
+// Height reserved for the road; the canvas floor uses exactly this space
 const ROAD_HEIGHT = 140;
-// Tempo para o cometa do "voltar ao topo" aparecer antes da página começar a rolar
+// Time for the "back to top" comet to show before the page starts scrolling
 const LAUNCH_LEAD_MS = 350;
 
 const SOCIAL_ICONS = { github: Github, linkedin: Linkedin, telegram: Send };
@@ -64,7 +64,7 @@ function backToTop() {
     return;
   }
 
-  // Dispara um cometa subindo a partir do botão e só então rola a página
+  // Fires a comet rising from the button, and only then scrolls the page
   const scene = sceneCanvas.value?.parentElement;
   const button = backToTopButton.value;
   if (scene && button) {
@@ -154,7 +154,7 @@ function backToTop() {
                 <span class="external-mark" aria-hidden="true">↗</span>
               </a>
             </li>
-            <!-- n25: o terminal é outra forma de ver o site, não um canal de contato; fica separado -->
+            <!-- n25: the terminal is another way to see the site, not a contact channel, so it stands apart -->
             <li class="footer-item-apart" data-ascii-safe>
               <router-link
                 to="/terminal"
@@ -193,7 +193,7 @@ function backToTop() {
 </template>
 
 <style scoped>
-/* Degradê inverso ao do hero: a página começa e termina no roxo */
+/* Gradient reversed from the hero's: the page starts and ends in purple */
 .site-footer {
   position: relative;
   background: linear-gradient(
@@ -209,7 +209,7 @@ function backToTop() {
   overflow: hidden;
 }
 
-/* Scanlines de CRT, como no hero: acima do canvas, abaixo do conteúdo */
+/* CRT scanlines, as in the hero: above the canvas, below the content */
 .footer-scene::after {
   content: '';
   position: absolute;

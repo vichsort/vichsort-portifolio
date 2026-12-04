@@ -1,18 +1,18 @@
 import { useNodeMenuHost } from '@/shared/composables/useNodeMenuHost';
 
 /**
- * Cliques no HTML gerado do corpo dos nós (v-html):
- * - links internos navegam pelo router, sem recarregar a página, como um router-link
- *   (Ctrl/Cmd/Shift ou botão do meio continuam abrindo em outra aba);
- * - wikilinks de nós sem página (<button data-node>, ver core/content/markdown.ts)
- *   abrem o menu de nó (NodeMenuHost); ↓ também abre.
+ * Clicks in the HTML rendered from node bodies (v-html):
+ * - internal links go through the router, without reloading the page, like a router-link
+ *   (Ctrl/Cmd/Shift or the middle button still open another tab);
+ * - wikilinks to nodes without a page (<button data-node>, see core/content/markdown.ts)
+ *   open the node menu (NodeMenuHost); ↓ opens it too.
  *
- * Uso: <section v-content-links v-html="html" />
+ * Usage: <section v-content-links v-html="html" />
  */
 const { toggle } = useNodeMenuHost();
 
-// Router de cada elemento, pego da instância do componente no mounted: o app instala um
-// só, mas importá-lo daqui faria o shared depender da camada de cima
+// Router of each element, taken from the component instance on mount: the app installs
+// only one, but importing it here would make shared depend on the layer above
 const routers = new WeakMap();
 
 function handleClick(event) {
@@ -29,7 +29,7 @@ function handleClick(event) {
 
   const link = event.target.closest('a[href]');
   const href = link?.getAttribute('href') || '';
-  // Interno: caminho do próprio site ("/projects/x"), não "//outro-dominio"
+  // Internal: a path on this site ("/projects/x"), not "//other-domain"
   if (
     !href.startsWith('/') ||
     href.startsWith('//') ||

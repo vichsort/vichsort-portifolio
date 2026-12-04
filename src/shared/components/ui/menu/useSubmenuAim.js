@@ -1,10 +1,10 @@
 import { onBeforeUnmount, unref } from 'vue';
 
-// Espera antes de trocar o submenu ao passar o mouse numa linha
+// Wait before switching the submenu when hovering a row
 const HOVER_DELAY = 60;
-// Espera quando o mouse parece estar indo para o submenu aberto
+// Wait when the mouse seems headed for the open submenu
 const AIM_DELAY = 280;
-// Folga vertical do triângulo além das bordas do submenu
+// Vertical slack of the triangle past the submenu edges
 const AIM_SLACK = 12;
 
 const sign = (p, a, b) => (p.x - b.x) * (a.y - b.y) - (a.x - b.x) * (p.y - b.y);
@@ -19,12 +19,12 @@ function inTriangle(p, a, b, c) {
 }
 
 /**
- * Tolerância diagonal do submenu: o mouse pode cruzar outras linhas a caminho
- * do submenu aberto sem que ele troque.
+ * Diagonal tolerance for the submenu: the mouse can cross other rows on its way
+ * to the open submenu without switching it.
  *
- * Guarda as duas últimas posições do mouse. Se a atual está no triângulo entre
- * a anterior e a borda do submenu mais próxima, o mouse está indo para ele:
- * a troca espera mais. Se o mouse parar numa linha, a troca acontece mesmo assim.
+ * Keeps the last two mouse positions. If the current one is in the triangle between
+ * the previous one and the nearest submenu edge, the mouse is headed there:
+ * the switch waits longer. If the mouse stops on a row, the switch happens anyway.
  *
  * @param {import('vue').Ref<HTMLElement|null>} submenuEl
  */
@@ -42,7 +42,7 @@ export function useSubmenuAim(submenuEl) {
     const el = unref(submenuEl);
     if (!el || !previous || !last) return false;
     const rect = el.getBoundingClientRect();
-    // Submenu à direita ou à esquerda do menu (o posicionamento pode virar)
+    // Submenu to the right or left of the menu (the placement may flip)
     const edge = rect.left >= last.x ? rect.left : rect.right;
     return inTriangle(
       last,
@@ -57,7 +57,7 @@ export function useSubmenuAim(submenuEl) {
     timer = null;
   };
 
-  /** Agenda a troca de submenu, esperando mais se o mouse estiver indo para ele. */
+  /** Schedules the submenu switch, waiting longer if the mouse is headed for it. */
   const defer = (fn) => {
     cancel();
     timer = setTimeout(fn, aiming() ? AIM_DELAY : HOVER_DELAY);

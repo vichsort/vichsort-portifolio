@@ -21,7 +21,7 @@ const {
 
 const { theme, toggleTheme } = useTheme();
 
-// Com a sidebar aberta, a página atrás não rola
+// With the sidebar open, the page behind does not scroll
 const isLocked = useScrollLock(
   typeof document !== 'undefined' ? document.body : null,
 );
@@ -426,7 +426,7 @@ const openTerminal = () => {
   color: var(--accent);
 }
 
-/* Transições */
+/* Transitions */
 .slide-fade-enter-active,
 .slide-fade-leave-active {
   transition: opacity var(--transition-base);

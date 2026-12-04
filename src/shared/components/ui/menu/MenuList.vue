@@ -2,20 +2,20 @@
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
 /**
- * Um nível do menu de contexto: só desenha as linhas e avisa o que aconteceu.
- * Quem decide abrir submenu, travar ou fechar é o ContextMenu.
+ * One level of the context menu: it only draws the rows and reports what happened.
+ * Opening a submenu, locking or closing is up to ContextMenu.
  *
- * Linha (item):
+ * Row (item):
  *   { key, label, to?, children?, separator?, back? }
- *   to: link (router-link) · children: abre submenu · back: volta um nível (mobile)
- *   sem to nem children: só informativa, em cinza (ex.: techs relacionadas)
- *   separator: linha fina antes do item
+ *   to: link (router-link); children: opens a submenu; back: goes up a level (mobile)
+ *   with neither to nor children: informative only, in gray (e.g. related techs)
+ *   separator: thin line before the item
  */
 defineProps({
   items: { type: Array, required: true },
-  // Título no topo do nível, numa cor de destaque (ex.: "Ações"); não é uma linha do menu
+  // Title at the top of the level, in an accent color (e.g. "Actions"); not a menu row
   title: { type: String, default: '' },
-  // key do grupo com submenu aberto (fica destacado, como no macOS)
+  // key of the group with an open submenu (highlighted, as on macOS)
   activeKey: { type: String, default: null },
 });
 
@@ -130,7 +130,7 @@ const kindOf = (item) => {
   user-select: none;
 }
 
-/* Linha destacada: mouse, teclado ou grupo com submenu aberto (fundo sutil, texto mantém a cor) */
+/* Highlighted row: mouse, keyboard or a group with an open submenu (subtle background, text keeps its color) */
 .menu-item:not(.is-info):hover,
 .menu-item:not(.is-info):focus-visible,
 .menu-item.is-open {

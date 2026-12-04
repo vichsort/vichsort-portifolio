@@ -6,22 +6,22 @@ import { useNodeMenuHost } from '@/shared/composables/useNodeMenuHost';
 import ContextMenuPanel from '@/shared/components/ui/menu/ContextMenuPanel.vue';
 
 /**
- * Menu de nó dos wikilinks no HTML renderizado (n10), montado uma vez no App.vue.
- * Trocar de nome com o menu aberto recria o painel (key), que abre de novo
- * a partir do novo gatilho.
+ * Node menu for the wikilinks in rendered HTML (n10), mounted once in App.vue.
+ * Switching node with the menu open recreates the panel (key), which opens again
+ * from the new trigger.
  */
 const { nodeId, sourceId, anchor, isOpen, session, close } = useNodeMenuHost();
 
-// Trocar o idioma refaz o HTML do texto: o botão em que o menu se ancorava some
+// A language change rebuilds the text HTML: the button the menu was anchored on is gone
 const { t, locale } = useI18n();
 watch(locale, close);
 
-// O nó da página em que o texto está não aparece no próprio menu
+// The node of the page holding the text does not show in its own menu
 const items = useNodeMenu(() => nodeId.value || '', {
   exclude: () => (sourceId.value ? [sourceId.value] : []),
 });
 
-// Outros gatilhos de texto não contam como clique fora: o clique neles troca o menu
+// Other text triggers do not count as a click outside: clicking them switches the menu
 const IGNORE = ['[data-node]'];
 </script>
 

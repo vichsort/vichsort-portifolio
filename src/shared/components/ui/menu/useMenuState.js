@@ -1,21 +1,21 @@
 import { computed, ref, watch } from 'vue';
 
-// Menu aberto no site inteiro: abrir um fecha o outro
+// The open menu across the whole site: opening one closes the other
 const activeMenu = ref(null);
 
 /**
- * Estado de um menu de contexto: aberto ou não, qual submenu está aberto
- * e se ele foi travado por clique.
+ * State of a context menu: open or not, which submenu is open
+ * and whether a click locked it.
  *
- * Como no macOS: passar o mouse numa linha abre o submenu dela, e o clique
- * trava o submenu aberto (passar por outras linhas não troca mais).
- * Um nível de submenu só, que é o que o menu de nó usa.
+ * As on macOS: hovering a row opens its submenu, and a click
+ * locks the submenu open (hovering other rows no longer switches it).
+ * Only one submenu level, which is what the node menu uses.
  */
 export function useMenuState() {
   const id = Symbol('menu');
 
   const isOpen = computed(() => activeMenu.value === id);
-  const submenu = ref(null); // key do grupo com submenu aberto
+  const submenu = ref(null); // key of the group with an open submenu
   const locked = ref(false);
 
   const closeSubmenu = () => {
@@ -33,13 +33,13 @@ export function useMenuState() {
 
   const toggle = () => (isOpen.value ? close() : open());
 
-  /** Abre o submenu do grupo; com lock, ele fica até outro clique. */
+  /** Opens the group's submenu; with lock, it stays until another click. */
   const openSubmenu = (key, { lock = false } = {}) => {
     submenu.value = key;
     locked.value = lock;
   };
 
-  /** Clique num grupo: abre e trava; clicar de novo no grupo travado fecha. */
+  /** Click on a group: opens and locks; clicking the locked group again closes it. */
   const clickSubmenu = (key) => {
     if (submenu.value === key && locked.value) closeSubmenu();
     else openSubmenu(key, { lock: true });

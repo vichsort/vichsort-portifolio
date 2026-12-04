@@ -2,18 +2,18 @@ import { CellGrid } from './grid';
 import { createGlyphCache } from './glyphCache';
 
 /**
- * Motor de grade de caracteres sobre um único canvas.
+ * A character grid over a single canvas.
  *
- * Não sabe nada sobre o que é desenhado: apenas mantém a grade, o loop e as
- * ferramentas de desenho, e delega o comportamento a uma lista de camadas.
+ * It knows nothing about what is drawn: it keeps the grid, the loop and the
+ * drawing tools, and leaves behavior to a list of layers.
  *
- * Contrato de camada (todos os métodos opcionais):
- *   interval: number            - intervalo entre ticks, em ms
- *   setup(field)                - (re)inicia o estado após montagem/resize
- *   tick(field)                 - avança um passo da animação
- *   draw(field)                 - desenha o estado atual
+ * Layer contract (every method optional):
+ *   interval: number            - time between ticks, in ms
+ *   setup(field)                - (re)starts the state after mount/resize
+ *   tick(field)                 - advances the animation one step
+ *   draw(field)                 - draws the current state
  *
- * Camadas são desenhadas na ordem da lista (a primeira fica ao fundo).
+ * Layers are drawn in list order (the first one sits at the back).
  */
 
 const DEFAULTS = {
@@ -43,8 +43,6 @@ export class AsciiField {
     this.glyphs = createGlyphCache();
     this.setup();
   }
-
-  /* ---------- montagem da grade ---------- */
 
   setup() {
     const { canvas, ctx, options } = this;
@@ -94,10 +92,8 @@ export class AsciiField {
     this.setup();
   }
 
-  /* ---------- desenho ---------- */
-
   /**
-   * Desenha um caractere na célula (x, y), com brilho quando a paleta define `glow`.
+   * Draws a character at cell (x, y), with a glow when the palette sets `glow`.
    */
   glyph(char, x, y, color, alpha = 1) {
     const { ctx, cw, ch } = this;
@@ -119,8 +115,6 @@ export class AsciiField {
     this.layers.forEach((layer) => layer.draw?.(this));
     this.ctx.globalAlpha = 1;
   }
-
-  /* ---------- loop ---------- */
 
   start() {
     if (!this.motion || this.running) return;

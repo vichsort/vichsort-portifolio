@@ -45,11 +45,11 @@ const closeMobileNav = () => {
   isMobileNavOpen.value = false;
 };
 
-// Pílula do desktop em duas páginas: as abas principais e as demais (NAV_MORE_ITEMS).
-// A seta troca de página e muda de lado; a pílula anima a largura entre as duas,
-// centralizada. A página fora de vista fica absoluta e inerte, mas continua medida.
+// Desktop pill in two pages: the main tabs and the rest (NAV_MORE_ITEMS).
+// The arrow switches page and changes side; the pill animates its width between the two,
+// centered. The page out of view is absolute and inert, but still measured.
 const navPages = [NAV_ITEMS, NAV_MORE_ITEMS];
-// Aba ativa por prefixo: /projects/<id> marca Projetos (as rotas de detalhe são irmãs, não filhas)
+// Active tab by prefix: /projects/<id> marks Projects (detail routes are siblings, not children)
 const isUnder = (path, base) =>
   path === base || (base !== '/' && path.startsWith(`${base}/`));
 const isActive = (item) => isUnder(route.path, item.path);
@@ -62,20 +62,20 @@ const pageSizes = pageEls.map((el) =>
   useElementSize(el, undefined, { box: 'border-box' }),
 );
 
-// Sem medida ainda, a pílula fica com a largura natural da página em vista
+// Before any measure, the pill takes the natural width of the page in view
 const pillStyle = computed(() => {
   const width = pageSizes[navPage.value].width.value;
   return width ? { width: `${width}px` } : {};
 });
 
-// Compacta (menu mobile) quando a pílula não cabe entre o logo e as ações: depende do
-// idioma (em espanhol ela é bem mais larga) e do tamanho de fonte das configurações,
-// não só da tela. A pílula continua medida mesmo escondida (ver .is-compact).
-// 26.5rem = logo e redes (~16.5) + paddings do desktop (8) + folgas (2)
+// Compact (mobile menu) when the pill does not fit between the logo and the actions: it
+// depends on the language (much wider in Spanish) and on the font size setting, not only
+// on the screen. The pill is still measured while hidden (see .is-compact).
+// 26.5rem = logo and socials (~16.5) + desktop paddings (8) + slack (2)
 const MOBILE_BREAKPOINT = 860;
 const { width: viewportWidth } = useWindowSize();
 const isCompact = computed(() => {
-  void fontSizeLevel.value; // recalcula quando o nível muda
+  void fontSizeLevel.value; // recomputes when the level changes
   const rem =
     parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const pill = pageSizes[0].width.value + 0.8 * rem;
@@ -88,14 +88,14 @@ watch(isCompact, (compact) => {
   if (!compact) closeMobileNav();
 });
 
-// A seta some com a página: o foco passa para a seta da outra
+// The arrow goes away with its page: focus moves to the other page's arrow
 const showNavPage = async (page) => {
   navPage.value = page;
   await nextTick();
   pageEls[page].value?.querySelector('.nav-pill-arrow')?.focus();
 };
 
-// Com o menu aberto, a página atrás não rola
+// With the menu open, the page behind does not scroll
 const isLocked = useScrollLock(
   typeof document !== 'undefined' ? document.body : null,
 );
@@ -103,7 +103,7 @@ watch(isMobileNavOpen, (open) => {
   isLocked.value = open;
 });
 
-// A cada navegação o menu fecha, e a pílula vai para a página da rota ativa
+// Every navigation closes the menu and moves the pill to the active route's page
 watch(
   () => route.path,
   (path) => {
@@ -131,7 +131,7 @@ onKeyStroke('Escape', (e) => {
     }"
   >
     <div class="navbar-container">
-      <!-- Left: Brand Logo & Socials -->
+      <!-- Left: logo and socials -->
       <div class="brand-group">
         <router-link to="/" class="brand-logo" :aria-label="t('nav.home')">
           <NeatWordmark />
@@ -160,7 +160,7 @@ onKeyStroke('Escape', (e) => {
         </div>
       </div>
 
-      <!-- Center: Apple-style Desktop Nav Pill -->
+      <!-- Center: desktop nav pill -->
       <nav
         class="desktop-nav"
         :aria-label="t('nav.main_label')"
@@ -210,7 +210,7 @@ onKeyStroke('Escape', (e) => {
         </div>
       </nav>
 
-      <!-- Right: Settings & Mobile Toggle -->
+      <!-- Right: settings and mobile toggle -->
       <div class="actions-group">
         <button
           class="icon-btn settings-btn"
@@ -235,7 +235,7 @@ onKeyStroke('Escape', (e) => {
       </div>
     </div>
 
-    <!-- Mobile Dropdown Navigation (Apple-style fluid sheet) -->
+    <!-- Mobile menu -->
     <transition name="mobile-sheet">
       <div
         v-if="isMobileNavOpen"
@@ -356,7 +356,7 @@ onKeyStroke('Escape', (e) => {
   border-left: 1px solid var(--border-subtle);
 }
 
-/* Pílula de navegação */
+/* Nav pill */
 .desktop-nav {
   display: flex;
   align-items: center;
@@ -367,7 +367,7 @@ onKeyStroke('Escape', (e) => {
   display: flex;
   justify-content: center;
   align-items: center;
-  /* width (inline) é a da página em vista; o padding fica por fora */
+  /* width (inline) is that of the page in view; the padding sits outside it */
   box-sizing: content-box;
   padding: 0.3rem 0.4rem;
   background-color: var(--bg-surface-2);
@@ -377,7 +377,7 @@ onKeyStroke('Escape', (e) => {
   transition: width 0.45s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* max-content: a medida é a mesma dentro ou fora do fluxo */
+/* max-content: the measure is the same in or out of the flow */
 .nav-pill-list {
   display: flex;
   align-items: center;
@@ -424,8 +424,8 @@ onKeyStroke('Escape', (e) => {
 }
 
 .nav-pill-link {
-  /* inline-block para o ::before do item ativo ficar sobre o fundo do link;
-     a margem negativa anula o padding vertical na altura, como no modo inline */
+  /* inline-block so the active item's ::before sits over the link background;
+     the negative margin cancels the vertical padding in the height, as in inline mode */
   display: inline-block;
   margin-block: -0.4rem;
   font-size: var(--text-menu);
@@ -449,10 +449,10 @@ onKeyStroke('Escape', (e) => {
   box-shadow: 0 2px 10px var(--primary-glow);
 }
 
-/* Sobre o hero: o item ativo passeia entre as cores neon do hero, uma de
-   cada vez (A -> B -> C -> A), com ease-in-out em cada passagem.
-   A cor fica num ::before para o fade de entrada/saída do hero ser suave
-   sem disputar com a animação. */
+/* Over the hero: the active item cycles through the hero's neon colors, one at
+   a time (A -> B -> C -> A), with ease-in-out on each step.
+   The color sits on a ::before so the fade in/out of the hero stays smooth
+   without fighting the animation. */
 .nav-pill-link.is-active,
 .mobile-nav-link.is-active {
   position: relative;
@@ -488,10 +488,10 @@ onKeyStroke('Escape', (e) => {
   opacity: 1;
 }
 
-/* A pílula e o brilho ficam no rosa e um filter leva os dois ao magenta e ao ciano.
-   Filter anima no compositor; background-color e box-shadow não, e repintavam a
-   página a cada quadro. Os valores reproduzem os tokens --neon-magenta e --neon-cyan
-   a partir do --neon-pink de cada tema; o texto branco não muda */
+/* The pill and its glow stay pink and a filter takes both to magenta and cyan.
+   Filter animates on the compositor; background-color and box-shadow do not, and
+   repainted the page every frame. The values reproduce the --neon-magenta and --neon-cyan
+   tokens from each theme's --neon-pink; the white text does not change */
 @keyframes hero-pill-cycle {
   0%,
   100% {
@@ -527,7 +527,7 @@ onKeyStroke('Escape', (e) => {
   animation: none;
 }
 
-/* Ações */
+/* Actions */
 .actions-group {
   display: flex;
   align-items: center;
@@ -559,7 +559,7 @@ onKeyStroke('Escape', (e) => {
   color: var(--text-primary);
 }
 
-/* Menu do celular */
+/* Mobile menu */
 .mobile-menu-overlay {
   position: fixed;
   top: 100%;
@@ -659,7 +659,7 @@ onKeyStroke('Escape', (e) => {
   color: var(--text-muted);
 }
 
-/* Transições */
+/* Transitions */
 .mobile-sheet-enter-active,
 .mobile-sheet-leave-active {
   transition: opacity var(--transition-fast);
@@ -692,8 +692,8 @@ onKeyStroke('Escape', (e) => {
   opacity: 0;
 }
 
-/* Compacta: decidido no script (isCompact), não por largura fixa. A pílula
-   sai de vista mas segue no layout, para a medida dela continuar valendo. */
+/* Compact: decided in the script (isCompact), not by a fixed width. The pill
+   leaves the view but stays in the layout, so its measure stays valid. */
 .is-compact .desktop-only {
   display: none !important;
 }

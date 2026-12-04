@@ -1,20 +1,20 @@
 import { ref } from 'vue';
 import { useSettings } from './useSettings';
 
-// Tempo máximo esperando o elemento: a troca de página (transição out-in) atrasa a montagem
+// Longest wait for the element: the page change (out-in transition) delays the mount
 const WAIT_MS = 2000;
 
 /**
- * true durante uma troca de página animada pela View Transitions API.
- * O App.vue desliga o fade entre páginas e o router não rola a página:
- * quem anima e posiciona é a própria transição.
+ * true during a page change animated by the View Transitions API.
+ * App.vue turns off the page fade and the router does not scroll the page:
+ * the transition itself animates and positions it.
  */
 export const isViewTransitioning = ref(false);
 
 /**
- * Espera um elemento com esse id aparecer no DOM, ou null se não aparecer a tempo.
- * Verifica por setTimeout, não requestAnimationFrame: dentro de uma View Transition
- * o navegador pausa a renderização (e com ela os frames).
+ * Waits for an element with that id to show up in the DOM, or null if it does not in time.
+ * Polls with setTimeout, not requestAnimationFrame: inside a View Transition
+ * the browser pauses rendering (and the frames with it).
  *
  * @param {string} id
  * @returns {Promise<HTMLElement | null>}
@@ -33,19 +33,19 @@ export function waitForElement(id) {
 }
 
 /**
- * Navega animando entre as duas páginas: elementos com o mesmo
- * view-transition-name nas duas (ex.: a janela do terminal) se transformam
- * um no outro. Sem suporte do navegador, ou com animações desligadas,
- * é uma navegação comum.
+ * Navigates with an animation between the two pages: elements with the same
+ * view-transition-name on both (e.g. the terminal window) morph into each
+ * other. Without browser support, or with animations off, it is a plain
+ * navigation.
  *
- * O router vem de quem chama (useRouter() num componente, o contexto num comando
- * do terminal): importar o do app daqui faria o shared depender da camada de cima.
+ * The router comes from the caller (useRouter() in a component, the context in a
+ * terminal command): importing the app's router here would make shared depend on the layer above.
  *
  * @param {import('vue-router').Router} router
  * @param {import('vue-router').RouteLocationRaw} to
  * @param {{ waitFor?: string, center?: boolean }} [options]
- *   waitFor: id do elemento que precisa estar na tela nova antes da captura
- *   center: centraliza esse elemento na tela (ao voltar para o meio de uma página)
+ *   waitFor: id of the element that must be on the new page before the capture
+ *   center: centers that element on screen (when going back to the middle of a page)
  */
 export async function navigateWithTransition(
   router,

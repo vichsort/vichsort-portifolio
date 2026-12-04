@@ -13,9 +13,9 @@ const app = createApp(App);
 app.use(router);
 app.use(i18n);
 
-// Monta só com a primeira página resolvida (o chunk dela já baixado) e o idioma carregado
-// (dicionário e textos do conteúdo): até lá fica a tela de carregamento do index.html, em vez
-// da navbar e do footer colados sem conteúdo no meio
+// Mounts only once the first page is resolved (its chunk downloaded) and the language loaded
+// (dictionary and content texts): until then the loading screen from index.html stays, instead
+// of the navbar and footer stuck together with nothing between them
 Promise.all([router.isReady(), loadLocale(i18n.global.locale.value)]).then(() =>
   app.mount('#app'),
 );

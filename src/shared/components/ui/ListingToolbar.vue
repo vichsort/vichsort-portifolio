@@ -13,9 +13,9 @@ import BaseSearchInput from './BaseSearchInput.vue';
 import BaseSelect from './BaseSelect.vue';
 
 /**
- * Barra das listagens: busca, filtros, contador, "limpar" e grade/lista.
- * Com refLabel, mostra o chip do filtro ?ref= (useRefFilter), removível à parte do "limpar".
- * Os dados vêm do useListingFilters da página; os textos, dos dicionários dela.
+ * Listing toolbar: search, filters, counter, "clear" and grid/list.
+ * With refLabel, shows the chip of the ?ref= filter (useRefFilter), removable apart from "clear".
+ * Data comes from the page's useListingFilters; texts, from its dictionaries.
  */
 defineProps({
   search: { type: String, default: '' },
@@ -130,7 +130,7 @@ const VIEWS = [
   gap: var(--spacing-md);
 }
 
-/* Busca à esquerda e selects à direita, todos com a mesma altura e alinhados pela base */
+/* Search on the left and selects on the right, all the same height and aligned at the bottom */
 .filters-row {
   display: flex;
   align-items: flex-end;

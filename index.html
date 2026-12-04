@@ -11,7 +11,7 @@
     />
     <meta name="author" content="Vitor" />
 
-    <!-- Prévia de link: padrão em inglês; no build, scripts/meta.mjs gera uma por rota -->
+    <!-- Link preview: English default; at build time scripts/meta.mjs writes one per route -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Vitor /// Software Engineering" />
     <meta
@@ -23,8 +23,8 @@
 
     <title>Vitor /// Software Engineering</title>
 
-    <!-- Tema e movimento antes do primeiro quadro (mesmas chaves do useTheme e do useSettings):
-         a tela de carregamento e o app já nascem no tema certo e com ou sem animação (n28) -->
+    <!-- Theme and motion before the first frame (same keys as useTheme and useSettings):
+         the loading screen and the app start in the right theme, with or without motion (n28) -->
     <script>
       try {
         var mode = localStorage.getItem('user-theme-preference');
@@ -34,7 +34,7 @@
             : 'dark';
         if (mode === 'light' || mode === 'dark')
           document.documentElement.setAttribute('data-theme', mode);
-        // A escolha feita no site vence o sistema; sem escolha, vale o sistema
+        // A choice made on the site wins over the system; with no choice, the system decides
         var animations = localStorage.getItem('user-animations-enabled');
         var motionOff =
           animations === null
@@ -44,9 +44,9 @@
       } catch (e) {}
     </script>
 
-    <!-- Tela de carregamento (n18): CSS puro, antes do JavaScript chegar. Fica dentro do
-         #app, e o Vue a substitui ao montar (o main.js só monta com a primeira página pronta).
-         Só aparece se a carga passar de 0,3s, para não piscar em conexão rápida -->
+    <!-- Loading screen (n18): plain CSS, before the JavaScript arrives. It sits inside #app
+         and Vue replaces it on mount (main.js mounts only once the first page is ready).
+         It shows only if loading takes over 0.3s, so it does not flash on a fast connection -->
     <style>
       .boot {
         --boot-bg: #080711;
@@ -70,7 +70,7 @@
       [data-theme='light'] body {
         background: #f8f9fe;
       }
-      /* O logo NEAT em 3x3, acendendo em sequência */
+      /* The 3x3 NEAT logo, lighting up in sequence */
       .boot-logo {
         display: grid;
         grid-template-columns: repeat(3, 18px);

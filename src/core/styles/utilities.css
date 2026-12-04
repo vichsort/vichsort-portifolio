@@ -1,4 +1,4 @@
-/* Painel de vidro: fundo translúcido com desfoque */
+/* Glass panel: translucent, blurred background */
 .glass-panel {
   background-color: var(--bg-glass);
   backdrop-filter: blur(12px);
@@ -6,8 +6,8 @@
   border: 1px solid var(--border-subtle);
 }
 
-/* Card Surface: estático por padrão; .interactive (card clicável ou item de
-   coleção) ganha o hover que sobe. Container de conteúdo não se mexe. */
+/* Card surface: static by default; .interactive (a clickable card or collection
+   item) gets the lifting hover. A content container does not move. */
 .surface-card {
   background-color: var(--bg-surface-1);
   border: 1px solid var(--border-subtle);
@@ -48,8 +48,8 @@
   border-color: var(--border-accent);
 }
 
-/* Sem movimento (html.motion-off, do useSettings): animações e transições quase instantâneas.
-   O sistema só decide na primeira visita; depois vale o interruptor do site (n28) */
+/* No motion (html.motion-off, from useSettings): animations and transitions almost instant.
+   The system decides only on the first visit; after that the animations switch wins (n28) */
 .motion-off *,
 .motion-off *::before,
 .motion-off *::after {
@@ -59,7 +59,7 @@
   scroll-behavior: auto !important;
 }
 
-/* Links dentro de textos renderizados de Markdown (corpo dos nós: projetos, fotos) */
+/* Links inside text rendered from Markdown (node bodies: projects, photos) */
 .markdown-content a {
   color: var(--text-primary);
   text-decoration: underline;
@@ -76,16 +76,16 @@
   text-decoration-color: currentColor;
 }
 
-/* Card destacado ao chegar por âncora (/certifications#id): ver core/router/scrollToHash.js */
-/* A classe fica ~1,6s; a transição de saída é a do próprio card */
+/* Card highlighted when reached by anchor (/certifications#id): see src/router/scrollToHash.ts */
+/* The class stays ~1.6s; the exit transition is the card's own */
 .is-flash {
   box-shadow:
     0 0 0 2px var(--primary),
     0 0 24px var(--primary-border) !important;
 }
 
-/* Wikilink de nó sem página (tech, tópico, cargo): abre o menu de nó em vez de navegar.
-   Pontilhado para não ser confundido com um link para outra página */
+/* Wikilink to a node without a page (tech, topic, role): opens the node menu instead of
+   navigating. Dotted so it is not mistaken for a link to another page */
 .markdown-content .node-ref {
   appearance: none;
   display: inline;
@@ -107,7 +107,7 @@
     background-color var(--transition-fast);
 }
 
-/* Hover ou menu aberto: o pontilhado vira linha contínua sobre um fundo suave */
+/* Hover or open menu: the dotted line turns solid over a soft background */
 .markdown-content .node-ref:hover,
 .markdown-content .node-ref[aria-expanded='true'] {
   text-decoration-style: solid;
@@ -119,7 +119,7 @@
   outline-offset: 2px;
 }
 
-/* Texto só para leitores de tela (rótulos de botões com ícone, títulos em arte ASCII) */
+/* Text for screen readers only (labels of icon buttons, titles drawn in ASCII art) */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -132,9 +132,9 @@
   border: 0;
 }
 
-/* Troca grade ↔ lista das listagens (n24, useListingView): durante a transição cada card
-   tem nome próprio; a caixa desliza e muda de tamanho, e o conteúdo velho e o novo trocam
-   em fade dentro dela, no tamanho real (sem esticar o snapshot de um formato para o outro) */
+/* Grid/list switch in listings (n24, useListingView): during the transition each card has
+   its own name; the box slides and resizes, and the old and new content fade inside it at
+   their real size (without stretching the snapshot from one layout to the other) */
 :root.listing-morph .listing-item {
   view-transition-name: var(--listing-vt);
 }
@@ -154,8 +154,8 @@
   object-position: left top;
 }
 
-/* Fade em sequência, não cruzado: o conteúdo velho some antes de o novo aparecer,
-   e os textos dos dois formatos não se sobrepõem */
+/* Sequential fade, not a crossfade: the old content is gone before the new one shows,
+   so the texts of both layouts never overlap */
 :root.listing-morph::view-transition-old(*) {
   animation: listing-fade-out 0.15s ease-out both;
 }
@@ -176,14 +176,14 @@
   }
 }
 
-/* A página em volta (cabeçalho, filtros) não pisca */
+/* The surrounding page (header, filters) does not flash */
 :root.listing-morph::view-transition-old(root),
 :root.listing-morph::view-transition-new(root) {
   animation: none;
 }
 
-/* Título das páginas internas: no celular, nunca mais largo que a tela (v-fit-title, n19).
-   No desktop vale o --text-page-title de sempre */
+/* Title of inner pages: on a phone, never wider than the screen (v-fit-title, n19).
+   On desktop the usual --text-page-title applies */
 .page-title {
   --text-page-title-fit: min(
     var(--text-page-title),

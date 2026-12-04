@@ -6,18 +6,18 @@ import { DEFAULT_LANG, isLang } from '@/core/i18n/languages';
 
 const isSidebarOpen = ref(false);
 const currentLang = useLocalStorage('user-lang', DEFAULT_LANG);
-// writeDefaults: false /// sem isso o valor padrão é gravado na hora e o initSettings
-// nunca percebe que é a primeira visita (e não aplica a preferência do sistema)
+// writeDefaults: false /// without it the default is stored at once and initSettings
+// never notices it is the first visit (and does not apply the system preference)
 const areAnimationsEnabled = useLocalStorage('user-animations-enabled', true, {
   writeDefaults: false,
 });
 const systemMotion = usePreferredReducedMotion();
 
-// O sistema só decide na primeira visita (initSettings, e o script do index.html);
-// depois vale o interruptor do site, inclusive para ligar as animações (n28)
+// The system decides only on the first visit (initSettings, and the script in index.html);
+// after that the animations switch wins, also to turn animations on (n28)
 const isMotionAllowed = computed(() => areAnimationsEnabled.value);
 const fontSizeLevel = useLocalStorage('user-font-size-level', 0);
-// Trocas seguidas de idioma: vale a última, mesmo que a anterior termine de baixar depois
+// Back-to-back language changes: the last one wins, even if an earlier one finishes downloading later
 let languageRequest = 0;
 
 export function useSettings() {
@@ -29,7 +29,7 @@ export function useSettings() {
     isSidebarOpen.value = false;
   };
 
-  // O idioma só muda quando o dicionário e os textos dele chegaram (a13)
+  // The language changes only once its dictionary and texts have arrived (a13)
   const setLanguage = async (value) => {
     const lang = isLang(value) ? value : DEFAULT_LANG;
     const request = ++languageRequest;
@@ -48,7 +48,7 @@ export function useSettings() {
     updateAnimationClass();
   };
 
-  // html.motion-off: a classe que o CSS inteiro consulta (utilities.css e componentes)
+  // html.motion-off: the class all CSS checks (utilities.css and components)
   const updateAnimationClass = () => {
     if (typeof document !== 'undefined') {
       document.documentElement.classList.toggle(
@@ -66,8 +66,8 @@ export function useSettings() {
 
   const applyFontSize = () => {
     if (typeof document !== 'undefined') {
-      // Em % do tamanho do navegador, não em px: quem já usa fonte maior no sistema
-      // continua com ela, e cada nível soma 12,5% (2px sobre a base de 16px)
+      // In % of the browser size, not px: whoever already uses a larger system font
+      // keeps it, and each level adds 12.5% (2px over the 16px base)
       document.documentElement.style.fontSize = `${100 + fontSizeLevel.value * 12.5}%`;
     }
   };

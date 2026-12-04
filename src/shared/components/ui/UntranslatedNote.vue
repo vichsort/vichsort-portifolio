@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n';
 import { Languages } from 'lucide-vue-next';
 
-// Idioma em que o texto está sendo mostrado no lugar do idioma ativo (ver useContent().fallback)
+// Language the text is shown in instead of the active one (see useContent().fallback)
 defineProps({
   lang: { type: String, default: null },
 });

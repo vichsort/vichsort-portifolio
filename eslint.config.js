@@ -36,7 +36,7 @@ export default tseslint.config(
   },
   {
     rules: {
-      // _ no começo marca o que é descartado de propósito (campo tirado de um objeto com ...resto)
+      // A leading _ marks what is discarded on purpose (a field pulled out of an object with ...rest)
       '@typescript-eslint/no-unused-vars': [
         'error',
         {
@@ -45,14 +45,14 @@ export default tseslint.config(
           ignoreRestSiblings: true,
         },
       ],
-      // Todo v-html do site é HTML que o build gera do vault (conteúdo próprio), não entrada de visitante
+      // Every v-html on the site is HTML the build renders from the vault (own content), not visitor input
       'vue/no-v-html': 'off',
     },
   },
 
-  // Camadas (a19): app (main, App, router) -> modules -> shared -> core. Cada uma só
-  // importa as de baixo; de outro módulo, só o index.ts. O router é a exceção que
-  // importa as views direto, para cada página virar um chunk próprio
+  // Layers (a19): app (main, App, router) -> modules -> shared -> core. Each imports
+  // only the ones below; from another module, only its index.ts. The router is the
+  // exception that imports views directly, so each page becomes its own chunk
   {
     files: ['src/**/*.{js,ts,vue}'],
     ignores: ['**/__tests__/**'],
@@ -122,7 +122,7 @@ export default tseslint.config(
     },
   },
 
-  // Texto da interface só pelos dicionários (a20)
+  // Interface text only through the dictionaries (a20)
   {
     files: ['src/**/*.vue'],
     plugins: { '@intlify/vue-i18n': vueI18n },
@@ -137,9 +137,9 @@ export default tseslint.config(
         'error',
         {
           attributes: { '/.+/': ['aria-label', 'title', 'alt', 'placeholder'] },
-          // Sem letra nenhuma (@, $, ↗, aspas, traços) não é texto a traduzir
+          // With no letter at all (@, $, ↗, quotes, dashes) it is not interface text
           ignorePattern: '^[^A-Za-zÀ-ÿ]*$',
-          // Marcas, iguais em todo idioma: o nome (NeatWordmark), o design system e o shell do terminal
+          // Brands, the same in every language: the name (NeatWordmark), the design system, the terminal shell
           ignoreText: ['VITOR', 'NEAT', 'VSH'],
         },
       ],

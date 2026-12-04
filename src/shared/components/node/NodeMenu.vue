@@ -4,21 +4,21 @@ import { useNodeMenu } from '@/core/content/useNodeMenu';
 import ContextMenu from '@/shared/components/ui/menu/ContextMenu.vue';
 
 /**
- * Menu de um nó do grafo (n4/n5): o slot é o gatilho e as opções são quem
- * aponta para o nó (projetos, pesquisas, certificados...).
+ * Menu of a graph node (n4/n5): the slot is the trigger and the options are what
+ * points to the node (projects, research, certifications...).
  *
- * Uso: <NodeMenu id="vue" placement="bottom" class="..."><img ... /></NodeMenu>
- * Atributos (class, aria-label) vão para o botão do gatilho.
- * Sem nenhuma opção, o slot aparece sozinho, sem botão.
+ * Usage: <NodeMenu id="vue" placement="bottom" class="..."><img ... /></NodeMenu>
+ * Attributes (class, aria-label) go to the trigger button.
+ * With no options, the slot shows on its own, without a button.
  */
 defineOptions({ inheritAttrs: false });
 
 const props = defineProps({
   id: { type: String, required: true },
-  // Tipos e ordem dos grupos; o padrão é NODE_MENU_TYPES (core/content/nodeMenu.ts)
+  // Group types and order; defaults to NODE_MENU_TYPES (core/content/nodeMenu.ts)
   types: { type: Array, default: undefined },
   placement: { type: String, default: 'bottom-start' },
-  // Nós que não entram no menu (ex.: a página em que o menu está)
+  // Nodes left out of the menu (e.g. the page the menu is on)
   exclude: { type: Array, default: () => [] },
 });
 

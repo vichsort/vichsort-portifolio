@@ -1,5 +1,5 @@
-// Cor só existe em tokens.css (DESIGN.md, seção 2): nenhum hex, nome de cor ou função de cor
-// literal no resto do CSS. Uma variação de token sai de color-mix(), que segue liberado
+// Color exists only in tokens.css (DESIGN.md, section 2): no hex, color name or literal color
+// function anywhere else. A token variant comes from color-mix(), which stays allowed
 export default {
   rules: {
     'color-no-hex': true,

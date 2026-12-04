@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Fumaça no navegador (a12): roda contra o build (npm run build), servido pelo vite preview
+// Browser smoke tests (a12): run against the build (npm run build), served by vite preview
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,

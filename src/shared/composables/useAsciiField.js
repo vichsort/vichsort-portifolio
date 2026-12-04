@@ -11,15 +11,15 @@ import { readPalette } from '@/shared/ascii/palette';
 import { useSettings } from '@/shared/composables/useSettings';
 
 /**
- * Liga um AsciiField ao ciclo de vida do componente.
+ * Ties an AsciiField to the component lifecycle.
  *
- * - Refaz a grade quando o container muda de tamanho ou as fontes terminam de carregar.
- * - Relê a paleta quando o tema (`data-theme` no <html>) muda.
- * - Pausa o loop fora da tela ou com a aba oculta.
- * - Congela o desenho (estático) quando as animações estão desligadas no site
- *   ou o sistema pede movimento reduzido.
+ * - Rebuilds the grid when the container resizes or the fonts finish loading.
+ * - Rereads the palette when the theme (`data-theme` on <html>) changes.
+ * - Pauses the loop off screen or with the tab hidden.
+ * - Freezes the drawing (static) when animations are off on the site
+ *   or the system asks for reduced motion.
  *
- * @param {import('vue').Ref<HTMLCanvasElement|null>} canvasRef - canvas dentro do container animado
+ * @param {import('vue').Ref<HTMLCanvasElement|null>} canvasRef - canvas inside the animated container
  * @param {{ createLayers: () => object[], tokens: object, options?: object }} config
  * @returns {{ active: import('vue').ComputedRef<boolean>, motion: import('vue').ComputedRef<boolean> }}
  */
@@ -58,7 +58,7 @@ export function useAsciiField(
     });
     syncLoop();
 
-    // As áreas protegidas mudam de tamanho quando as fontes web terminam de carregar
+    // Protected areas change size when the web fonts finish loading
     document.fonts?.ready.then(() => field?.setup());
   });
 
