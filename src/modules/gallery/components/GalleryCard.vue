@@ -5,7 +5,7 @@ import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue';
 
 const props = defineProps({
   photo: { type: Object, required: true },
-  // 'md' | 'lg' | 'xl': 3, 2 ou 1 foto por linha
+  // 'md' | 'lg' | 'xl': 3, 2 or 1 photo per row
   size: { type: String, default: 'md' },
 });
 
@@ -44,7 +44,7 @@ const meta = computed(() =>
 </template>
 
 <style scoped>
-/* Moldura de polaroid: borda fina em volta da foto e mais espaço embaixo, para a legenda */
+/* Polaroid frame: thin border around the photo and more room below for the caption */
 .polaroid {
   display: flex;
   flex-direction: column;
@@ -62,7 +62,7 @@ const meta = computed(() =>
     border-color var(--transition-base);
 }
 
-/* Inclinação leve ao passar o mouse, alternando o lado como fotos soltas numa mesa */
+/* Slight tilt on hover, alternating sides like loose photos on a table */
 .polaroid:hover {
   transform: translateY(-4px) rotate(-0.6deg);
   box-shadow: var(--shadow-card-hover);
@@ -85,7 +85,7 @@ const meta = computed(() =>
   background-color: var(--bg-surface-2);
 }
 
-/* Uma por linha: foto retangular */
+/* One per row: rectangular photo */
 .size-xl .photo-frame {
   aspect-ratio: 16 / 9;
 }
@@ -152,14 +152,14 @@ const meta = computed(() =>
   color: var(--text-secondary);
 }
 
-/* Foto pequena (duas por linha no celular): sem o nome da categoria no placeholder */
+/* Small photo (two per row on mobile): no category name in the placeholder */
 @media (max-width: 640px) {
   .size-md .photo-placeholder span {
     display: none;
   }
 }
 
-/* Três por linha: legenda curta, em até duas linhas */
+/* Three per row: short caption, up to two lines */
 .size-md .photo-caption {
   display: -webkit-box;
   -webkit-line-clamp: 2;

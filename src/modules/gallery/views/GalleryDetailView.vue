@@ -23,7 +23,7 @@ const photos = computed(() => allPhotos(locale.value));
 const index = computed(() => photos.value.findIndex((p) => p.id === props.id));
 const photo = computed(() => photos.value[index.value] || null);
 
-// Anterior e próxima na ordem da galeria (mais recente primeiro), dando a volta nas pontas
+// Previous and next in gallery order (newest first), wrapping around at the ends
 const adjacent = computed(() => {
   const list = photos.value;
   if (index.value === -1 || list.length < 2) return { prev: null, next: null };
@@ -166,7 +166,7 @@ const adjacent = computed(() => {
   color: var(--primary);
 }
 
-/* A mesma moldura de polaroid da grade, em tamanho de página */
+/* The same polaroid frame as the grid, at page size */
 .detail-polaroid {
   display: flex;
   flex-direction: column;
@@ -191,7 +191,7 @@ const adjacent = computed(() => {
   aspect-ratio: 16 / 9;
 }
 
-/* A foto inteira, sem corte, no formato original */
+/* The whole photo, uncropped, in its original format */
 .photo-img {
   max-width: 100%;
   max-height: 75vh;

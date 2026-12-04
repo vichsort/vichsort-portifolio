@@ -22,7 +22,7 @@ const { t } = useI18n();
     class="project-pagination"
     :aria-label="t('project_detail.pagination_label')"
   >
-    <!-- Slot Esquerdo (Anterior) -->
+    <!-- Left slot (previous) -->
     <div class="pagination-slot left-slot">
       <router-link
         v-if="prevProject"
@@ -43,7 +43,7 @@ const { t } = useI18n();
       </router-link>
     </div>
 
-    <!-- Slot Direito (Próximo) -->
+    <!-- Right slot (next) -->
     <div class="pagination-slot right-slot">
       <router-link
         v-if="nextProject"

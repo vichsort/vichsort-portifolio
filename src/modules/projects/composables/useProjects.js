@@ -5,7 +5,7 @@ import {
   featuredProjects,
 } from '@/core/content/projects';
 
-// 'AAAA-MM' → 'MM/AAAA'; 'AAAA' fica como está
+// 'YYYY-MM' → 'MM/YYYY'; 'YYYY' stays as is
 const formatDate = (value) => {
   const text = String(value || '').trim();
   const match = text.match(/^(\d{4})-(\d{2})$/);
@@ -29,7 +29,7 @@ export function useProjects() {
   const isLoading = ref(false);
   const error = ref(null);
 
-  // A API continua assíncrona para as views não dependerem de como o conteúdo é carregado
+  // The API stays async so views do not depend on how the content is loaded
   const loadProject = async (id, locale = 'pt') => {
     const project = projectView(id, locale);
     error.value = project ? null : new Error(`Project not found: ${id}`);
@@ -40,7 +40,7 @@ export function useProjects() {
     return allProjects(locale);
   };
 
-  // Destaques da home; sem nenhum marcado, mostra todos
+  // Home highlights; with none marked, shows all
   const loadFeaturedProjects = async (locale = 'pt') => {
     const featured = featuredProjects(locale);
     return featured.length ? featured : allProjects(locale);

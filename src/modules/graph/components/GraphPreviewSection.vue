@@ -4,8 +4,8 @@ import TechAdoptionChart from './TechAdoptionChart.vue';
 import { ArrowUpRight, Waypoints } from 'lucide-vue-next';
 
 /**
- * Prévia dos gráficos no Sobre (logo depois do stack): as techs mais usadas
- * no tempo e o caminho para a página completa (/graph).
+ * Chart preview on the overview page (right after the stack): the most used
+ * techs over time and the way to the full page (/graph).
  */
 const { t } = useI18n();
 </script>

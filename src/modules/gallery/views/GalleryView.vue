@@ -9,7 +9,7 @@ import GalleryCard from '../components/GalleryCard.vue';
 
 const { t, locale } = useI18n();
 
-// Tamanho → fotos por linha: médio 3, grande 2, extra grande 1
+// Size → photos per row: medium 3, large 2, extra large 1
 const SIZES = [
   { id: 'md', icon: Grid3x3 },
   { id: 'lg', icon: Grid2x2 },
@@ -170,7 +170,7 @@ const photos = computed(() => allPhotos(locale.value));
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-/* Uma por linha: largura de leitura, para a foto não esticar até a borda */
+/* One per row: reading width, so the photo does not stretch to the edge */
 .gallery-grid.size-xl {
   grid-template-columns: minmax(0, 1fr);
   max-width: 960px;
@@ -199,7 +199,7 @@ const photos = computed(() => allPhotos(locale.value));
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* No celular o seletor mostra só os ícones */
+  /* On mobile the selector shows only the icons */
   .size-label {
     display: none;
   }

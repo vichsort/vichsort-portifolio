@@ -9,15 +9,15 @@ import { usePeriod } from '../composables/usePeriod';
 import ChartTooltip from './ChartTooltip.vue';
 
 /**
- * Adoção de techs no tempo: uma linha por tech, uma barra fina por projeto
- * que a usa, no período do projeto. Barras sobrepostas escurecem: mais
- * projetos ao mesmo tempo. Tom único (--viz-accent): a identidade de cada
- * linha é o nome à esquerda, não a cor.
+ * Tech adoption over time: one row per tech, one thin bar per project that
+ * uses it, over the project's period. Overlapping bars get darker: more
+ * projects at the same time. Single hue (--viz-accent): each row is told
+ * apart by the name on the left, not by color.
  *
- * Linha focável: hover e foco mostram os projetos; clique ou Enter abre o menu do nó.
+ * Focusable row: hover and focus show the projects; click or Enter opens the node menu.
  */
 const props = defineProps({
-  // Mostra só as n techs mais usadas (null: todas)
+  // Show only the n most used techs (null: all)
   limit: { type: Number, default: null },
 });
 
@@ -65,13 +65,13 @@ const rows = computed(() =>
     bars: tech.projects.map((p) => ({
       id: p.id,
       x: x(p.start),
-      // Projeto de um mês só ainda aparece como uma marca legível
+      // A one-month project still shows up as a readable mark
       width: Math.max(x(p.end + 1) - x(p.start), 6),
     })),
   })),
 );
 
-// Tooltip: linha ativa (hover ou foco) e posição no contêiner
+// Tooltip: active row (hover or focus) and position in the container
 const active = ref(null);
 const tip = ref({ x: 0, y: 0, flip: false });
 
@@ -99,7 +99,7 @@ const openMenu = (row, event) => toggle(row.id, event.currentTarget);
       role="img"
       :aria-label="t('graph.adoption.aria')"
     >
-      <!-- Grade: um fio por ano -->
+      <!-- Grid: one line per year -->
       <g class="grid" aria-hidden="true">
         <line
           v-for="year in years"
@@ -187,10 +187,10 @@ const openMenu = (row, event) => toggle(row.id, event.currentTarget);
       </ul>
     </ChartTooltip>
 
-    <!-- Tabela: o mesmo conteúdo sem depender de hover nem de cor -->
+    <!-- Table: the same content without relying on hover or color -->
     <details class="table-view">
       <summary>{{ t('graph.table_view') }}</summary>
-      <!-- No celular, a tabela rola dentro do card em vez de alargar a página (n19) -->
+      <!-- On mobile the table scrolls inside the card instead of widening the page (n19) -->
       <div class="table-scroll">
         <table>
           <thead>

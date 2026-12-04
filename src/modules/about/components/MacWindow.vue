@@ -24,7 +24,7 @@ const isScrollLocked = useScrollLock(
   typeof document !== 'undefined' ? document.body : null,
 );
 
-// Vermelho e amarelo fazem o mesmo: recolhem a janela até a barra de título
+// Red and yellow do the same: collapse the window down to the title bar
 const toggleCollapse = () => {
   if (isMaximized.value) isMaximized.value = false;
   isCollapsed.value = !isCollapsed.value;
@@ -42,7 +42,7 @@ const collapseLabel = computed(() =>
 
 const toggleMaximize = () => {
   if (!isMaximized.value) {
-    // Reserva a altura atual para a seção não "pular" enquanto a janela está no overlay
+    // Holds the current height so the section does not "jump" while the window is in the overlay
     slotHeight.value = `${slotRef.value?.offsetHeight ?? 0}px`;
     isCollapsed.value = false;
   }
@@ -52,7 +52,7 @@ const toggleMaximize = () => {
 watch(isMaximized, async (maximized) => {
   isScrollLocked.value = maximized;
   if (!maximized) slotHeight.value = null;
-  // O Teleport move o nó no DOM e o foco se perde; devolve ao botão de tela cheia
+  // Teleport moves the node in the DOM and focus is lost; give it back to the fullscreen button
   await nextTick();
   frame.value?.focusMaximize();
 });
@@ -92,7 +92,7 @@ onKeyStroke('Escape', (e) => {
           @maximize="toggleMaximize"
           @titlebar-click="isCollapsed && expand()"
         >
-          <!-- grid 1fr -> 0fr anima a altura do conteúdo sem precisar medi-lo -->
+          <!-- grid 1fr -> 0fr animates the content height without measuring it -->
           <div class="mac-body" :inert="isCollapsed || undefined">
             <div class="mac-content">
               <slot />
@@ -110,7 +110,7 @@ onKeyStroke('Escape', (e) => {
   box-shadow: var(--shadow-card-hover);
 }
 
-/* Tela cheia: overlay acima da navbar (z-index 1000) */
+/* Fullscreen: overlay above the navbar (z-index 1000) */
 .mac-overlay {
   position: fixed;
   inset: 0;

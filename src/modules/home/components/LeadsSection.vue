@@ -10,7 +10,7 @@ const { ofType, text } = useContent();
 const projects = ofType('project');
 const researches = ofType('research');
 
-// Ano mais antigo entre projetos e pesquisas: date é 'AAAA', 'AAAA-MM' ou [início, fim]
+// Earliest year among projects and researches: date is 'YYYY', 'YYYY-MM' or [start, end]
 const firstYear = Math.min(
   ...[...projects, ...researches]
     .flatMap(({ data }) => [data.date].flat())
@@ -21,10 +21,10 @@ const yearsCoding = Number.isFinite(firstYear)
   ? new Date().getFullYear() - firstYear
   : 0;
 
-// Prêmio fica no texto (award); pt e en têm os mesmos campos, e es/it caem no inglês
+// The award lives in the text file (award); pt and en have the same fields, es/it fall back to English
 const awards = researches.filter(({ id }) => text(id).award).length;
 
-// Larguras na grade de 10 colunas, pelo número de cards visíveis
+// Widths in the 10-column grid, by the number of visible cards
 const LAYOUTS = {
   4: ['span-7', 'span-3', 'span-5', 'span-5'],
   3: ['span-4', 'span-3', 'span-3'],
@@ -67,7 +67,7 @@ const STATS = [
   },
 ];
 
-// Card com zero fica de fora (sem certificações, por exemplo, não aparece "0 Certificações")
+// Cards with zero are left out (with no certifications there is no "0 Certifications")
 const statsCards = computed(() => {
   const visible = STATS.filter((card) => card.value > 0);
   return visible.map((card, i) => ({
@@ -227,7 +227,7 @@ const statsCards = computed(() => {
   color: var(--text-primary);
   letter-spacing: -0.5px;
   margin: 0;
-  /* A fonte arcade é larga: com fonte ampliada no celular, "Publicados" não cabe inteira */
+  /* The arcade font is wide: with an enlarged font on mobile, "Publicados" does not fit */
   overflow-wrap: anywhere;
   hyphens: auto;
 }

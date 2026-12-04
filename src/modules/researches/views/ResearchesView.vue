@@ -26,7 +26,7 @@ const rawResearches = computed(() =>
       id: node.id,
       ...text(node.id),
       fallback: fallback(node.id),
-      // O primeiro tópico faz o papel da antiga categoria da pesquisa
+      // The first topic stands in for the old research category
       category: topics.length ? label(topics[0]) : '',
       authors: node.data.authors || '',
       year: String(node.data.date),
@@ -116,7 +116,7 @@ const toolbarFilters = computed(() => [
         />
       </header>
 
-      <!-- Grade: duas colunas com o resumo encurtado; lista: uma por linha, completa -->
+      <!-- Grid: two columns with a shortened abstract; list: one per row, in full -->
       <div
         v-if="filtered.length"
         class="researches-results"

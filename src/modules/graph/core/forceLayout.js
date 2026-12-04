@@ -1,9 +1,9 @@
 /**
- * Layout de forças simples para o grafo de conhecimento (poucas dezenas de nós).
+ * Simple force layout for the knowledge graph (a few dozen nodes).
  *
- * Determinístico: as posições iniciais saem de uma espiral na ordem dos nós,
- * então o mesmo grafo sempre gera o mesmo desenho. Roda inteiro de uma vez
- * (sem animação), e o resultado é esticado para caber em width x height.
+ * Deterministic: initial positions come from a spiral in node order, so the
+ * same graph always gives the same drawing. Runs in one go (no animation),
+ * and the result is stretched to fit width x height.
  *
  * @param {{ id: string, radius?: number }[]} nodes
  * @param {{ source: string, target: string }[]} edges
@@ -16,7 +16,7 @@ export function forceLayout(
   { width, height, padding = 24, iterations = 400 },
 ) {
   const points = nodes.map((node, i) => {
-    // Espiral de Fermat: espalha os nós sem sobreposição inicial
+    // Fermat spiral: spreads the nodes with no initial overlap
     const angle = i * 2.399963;
     const r = 10 * Math.sqrt(i + 1);
     return {
@@ -50,7 +50,7 @@ export function forceLayout(
         const dist2 = Math.max(dx * dx + dy * dy, 1);
         const dist = Math.sqrt(dist2);
         const minDist = a.radius + b.radius + 6;
-        // Repulsão de carga, mais um empurrão extra quando os círculos se tocam
+        // Charge repulsion, plus an extra push when the circles touch
         const force =
           repulsion / dist2 + (dist < minDist ? (minDist - dist) * 0.5 : 0);
         dx /= dist;
@@ -78,7 +78,7 @@ export function forceLayout(
     for (const p of points) {
       p.vx -= p.x * gravity;
       p.vy -= p.y * gravity;
-      // Limite de deslocamento por passo, que diminui ao longo da simulação
+      // Per-step displacement cap, which shrinks as the simulation goes on
       const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
       const max = 12 * cooling + 0.5;
       if (speed > max) {
@@ -92,8 +92,8 @@ export function forceLayout(
     }
   }
 
-  // Estica para a área disponível, cada eixo com a própria escala: o grafo
-  // ocupa a largura toda em vez de virar um círculo no meio de um retângulo
+  // Stretch to the available area, each axis with its own scale: the graph
+  // fills the whole width instead of becoming a circle inside a rectangle
   const minX = Math.min(...points.map((p) => p.x));
   const maxX = Math.max(...points.map((p) => p.x));
   const minY = Math.min(...points.map((p) => p.y));

@@ -8,13 +8,13 @@ const { t } = useI18n();
 
 <template>
   <section class="description-section">
-    <!-- O título ocupa a largura toda: na coluna da esquerda, "convencional" não cabia
-         na fonte pixel e ficava por baixo da janela do README -->
+    <!-- The title spans the full width: in the left column, "convencional" did not fit
+         in the pixel font and ended up under the README window -->
     <h2 class="section-title">
       {{ t('about_page.s3_readme.left_title') }}
     </h2>
 
-    <!-- Coluna Esquerda: Texto Autoral & Mentalidade -->
+    <!-- Left column: own text and mindset -->
     <div class="left-column">
       <div class="text-content">
         <p class="narrative-paragraph">
@@ -27,7 +27,7 @@ const { t } = useI18n();
       </div>
     </div>
 
-    <!-- Coluna Direita: Janela macOS com o README (Mais ampla) -->
+    <!-- Right column: macOS window with the README (wider) -->
     <div class="right-column">
       <MacWindow :title="t('about_page.s3_readme.window_title')">
         <GithubReadmeContent />
@@ -39,7 +39,7 @@ const { t } = useI18n();
 <style scoped>
 .description-section {
   display: grid;
-  /* minmax(0, …): o README largo não empurra a coluna para fora da tela */
+  /* minmax(0, ...): the wide README does not push the column off the screen */
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.45fr);
   grid-template-areas:
     'title title'
@@ -61,7 +61,7 @@ const { t } = useI18n();
 .section-title {
   grid-area: title;
   font-family: var(--font-heading);
-  /* mínimo em vw: a palavra mais longa precisa caber numa tela de 360px */
+  /* minimum in vw: the longest word has to fit on a 360px screen */
   font-size: clamp(min(2rem, 6vw), 3.5vw, 2.75rem);
   color: var(--text-primary);
   line-height: 1.15;

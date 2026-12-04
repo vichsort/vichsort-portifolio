@@ -13,7 +13,7 @@ import {
 
 const { t, locale } = useI18n();
 
-// As fotos mais recentes do grafo; a grade (bento) usa o formato de cada uma
+// The most recent photos in the graph; the bento grid uses the format of each one
 const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
 </script>
 
@@ -38,7 +38,7 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
       </router-link>
     </header>
 
-    <!-- Bento Grid (Opção 1: 3 Colunas x 2 Linhas) -->
+    <!-- Bento grid (option 1: 3 columns x 2 rows) -->
     <div class="bento-grid">
       <router-link
         v-for="item in galleryItems"
@@ -47,7 +47,7 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
         class="bento-card surface-card interactive"
         :class="`format-${item.format}`"
       >
-        <!-- Container de Imagem / Placeholder -->
+        <!-- Image or placeholder -->
         <div class="image-wrapper">
           <img
             v-if="item.image"
@@ -57,7 +57,7 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
             class="bento-img"
           />
 
-          <!-- Fallback visual quando a foto ainda não tem imagem -->
+          <!-- Visual fallback while the photo has no image yet -->
           <div
             v-if="!item.image"
             class="placeholder-pattern"
@@ -70,7 +70,7 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
           <div class="gradient-overlay" aria-hidden="true"></div>
         </div>
 
-        <!-- Conteúdo Textual Sobreposto -->
+        <!-- Overlaid text -->
         <div class="card-content">
           <div class="card-meta">
             <span v-if="item.category" class="category-pill">{{
@@ -170,11 +170,11 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
   box-shadow: var(--shadow-glow);
 }
 
-/* Grade bento */
+/* Bento grid */
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  /* rem e auto: a linha acompanha o tamanho de fonte das configurações e cresce se o texto pedir */
+  /* rem and auto: the row follows the font size from the settings and grows if the text needs it */
   grid-auto-rows: minmax(15rem, auto);
   gap: var(--spacing-md);
 }
@@ -196,7 +196,7 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
   box-shadow: var(--shadow-card-hover);
 }
 
-/* Variações de Tamanho do Bento Box */
+/* Bento box sizes */
 .format-portrait {
   grid-column: span 1;
   grid-row: span 2;
@@ -212,7 +212,7 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
   grid-row: span 1;
 }
 
-/* Imagem & Overlay */
+/* Image and overlay */
 .image-wrapper {
   position: absolute;
   inset: 0;
@@ -267,7 +267,7 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
   pointer-events: none;
 }
 
-/* Conteúdo Textual */
+/* Text content */
 .card-content {
   position: relative;
   z-index: 2;

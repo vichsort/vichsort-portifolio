@@ -19,7 +19,7 @@ import { FolderGit2, Mail, ArrowUpRight } from 'lucide-vue-next';
 const { t } = useI18n();
 const { ofType, node, text, fallback, label, linked } = useContent();
 
-// date é 'AAAA', 'AAAA-MM' ou [início, fim]; o marco fica no início
+// date is 'YYYY', 'YYYY-MM' or [start, end]; the milestone sits at the start
 const startDate = (date) => String([date].flat()[0] ?? '');
 
 const event = (item, fields) => {
@@ -39,8 +39,8 @@ const tagsOf = (id, ...fields) =>
   fields.flatMap((field) => linked(id, field)).map(label);
 
 /**
- * Marcos da linha do tempo, todos reais e vindos do grafo: os nós da timeline
- * (formação, trabalho), as pesquisas e os projetos em destaque.
+ * Timeline milestones, all real and taken from the graph: the timeline nodes
+ * (education, work), the researches and the featured projects.
  */
 const timelineEvents = computed(() => {
   const milestones = ofType('timeline').map((item) => {
@@ -99,25 +99,24 @@ const hasPhotos = allPhotos('pt').length > 0;
 <template>
   <main class="overview-page">
     <div class="page-container">
-      <!-- Cabeçalho Principal -->
       <header class="page-header">
         <h1 v-fit-title class="page-title">{{ t('about_page.title') }}</h1>
         <p class="page-subtitle">{{ t('about_page.subtitle') }}</p>
       </header>
 
-      <!-- s1: Perfil & Informações Básicas -->
+      <!-- s1: profile and basic info -->
       <ProfileSummarySection />
 
-      <!-- s2: Core Stack & Ecossistema -->
+      <!-- s2: core stack and ecosystem -->
       <CoreStackSection />
 
-      <!-- s2b: Stack em uso (prévia dos gráficos, módulo graph) -->
+      <!-- s2b: stack in use (chart preview, graph module) -->
       <GraphPreviewSection />
 
-      <!-- s3: Janela macOS + README GitHub -->
+      <!-- s3: macOS window + GitHub README -->
       <DescriptionSection />
 
-      <!-- s4: Linha do tempo (projetos em destaque, pesquisas e marcos) -->
+      <!-- s4: timeline (featured projects, researches and milestones) -->
       <TimelineSection
         v-if="totalCount > 0"
         :events-by-year="eventsByYear"
@@ -128,10 +127,9 @@ const hasPhotos = allPhotos('pt').length > 0;
         @toggle-sort="toggleSortOrder"
       />
 
-      <!-- s6: Galeria Bento Grid (Registros & Em Campo) -->
+      <!-- s6: bento grid gallery (records and fieldwork) -->
       <GallerySection v-if="hasPhotos" />
 
-      <!-- Bloco Final de CTA -->
       <section class="cta-section surface-card">
         <div class="cta-content">
           <h2 class="cta-title">{{ t('about_page.cta.title') }}</h2>

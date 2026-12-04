@@ -11,7 +11,7 @@ import {
 
 const { t } = useI18n();
 
-// Data de nascimento: 25/05/2008 (Mês 4 no JS Date pois é 0-indexed)
+// Birth date: 25/05/2008 (month 4, since JS Date months are 0-indexed)
 const birthDate = new Date(2008, 4, 25);
 
 const age = computed(() => {

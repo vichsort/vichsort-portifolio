@@ -8,7 +8,7 @@ const { t } = useI18n();
 
 const { collection } = useContent();
 
-// Os grupos organizam o vault; a home mostra a stack como uma grade única
+// Groups organize the vault; the home shows the stack as a single grid
 const techIds = computed(() =>
   collection('home-stack').flatMap(({ items }) => items.map((tech) => tech.id)),
 );

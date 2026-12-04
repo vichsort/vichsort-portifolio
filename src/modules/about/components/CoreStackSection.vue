@@ -8,7 +8,7 @@ import { Code2, Server, Terminal } from 'lucide-vue-next';
 const { t } = useI18n();
 const { collection, label } = useContent();
 
-// Ícones Lucide aceitos no campo `lucide` dos grupos
+// Lucide icons accepted in the `lucide` field of the groups
 const GROUP_ICONS = { 'code-2': Code2, server: Server, terminal: Terminal };
 
 const stackGroups = computed(() =>
@@ -128,7 +128,7 @@ const stackGroups = computed(() =>
   color: var(--text-primary);
 }
 
-/* Grid com 5 colunas rígidas para manter simetria perfeita sem quebrar 4+1 */
+/* 5 fixed columns keep the grid symmetric instead of breaking into 4+1 */
 .tech-items-row {
   display: grid;
   grid-template-columns: repeat(5, 1fr);

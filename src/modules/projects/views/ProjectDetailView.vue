@@ -89,8 +89,8 @@ watch(
             v-if="project.techs && project.techs.length > 0"
             class="tags-row"
           >
-            <!-- s7: cada tech abre o menu de nó (onde mais ela aparece), sem o próprio projeto;
-                 sem nada para mostrar, fica só o badge -->
+            <!-- s7: each tech opens the node menu (where else it shows up), minus this project;
+                 with nothing to show, only the badge stays -->
             <NodeMenu
               v-for="(tech, index) in project.techs"
               :id="project.techIds[index]"
@@ -226,7 +226,7 @@ watch(
   margin-bottom: var(--spacing-lg);
 }
 
-/* Badge de tech com menu: o gatilho é um <button> (NodeMenu) em volta do badge */
+/* Tech badge with a menu: the trigger is a <button> (NodeMenu) around the badge */
 .tech-trigger {
   border-radius: var(--radius-full);
 }
@@ -309,12 +309,12 @@ watch(
   margin-bottom: var(--spacing-2xl);
 }
 
-/* O padding do card já dá o respiro: o primeiro título não soma a margem dele */
+/* The card padding already gives the room: the first heading does not add its margin */
 .markdown-content > :deep(:first-child) {
   margin-top: 0;
 }
 
-/* Largura de leitura: texto em ~75 caracteres por linha; imagens e código usam o card todo */
+/* Reading width: text at ~75 characters per line; images and code use the whole card */
 .markdown-content > :deep(:where(p, ul, ol, blockquote, h2, h3, h4)) {
   max-width: 75ch;
 }

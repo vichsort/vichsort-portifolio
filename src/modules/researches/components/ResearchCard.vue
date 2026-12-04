@@ -16,7 +16,7 @@ const props = defineProps({
     type: Object,
     required: true,
   },
-  // Na grade (duas colunas): menos espaço e resumo encurtado
+  // In the grid (two columns): less spacing and a shortened abstract
   compact: {
     type: Boolean,
     default: false,
@@ -279,7 +279,7 @@ const tags = computed(() => {
   opacity: 0.8;
 }
 
-/* Grade: card mais enxuto, resumo em até quatro linhas */
+/* Grid: leaner card, abstract up to four lines */
 .is-compact {
   gap: var(--spacing-sm);
 }

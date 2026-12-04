@@ -14,10 +14,10 @@ import {
 } from 'lucide-vue-next';
 
 /**
- * Linha do tempo do Sobre (n23), na linguagem da AboutSection da home: à esquerda,
- * presa na tela, o rótulo, o título pixel, o ano ativo com a trilha de progresso e
- * os filtros; à direita, os marcos rolando normalmente, agrupados por ano.
- * Sem scroll lock: funciona igual com movimento reduzido e no celular (uma coluna).
+ * Overview page timeline (n23), styled like the home AboutSection: on the left, pinned
+ * to the screen, the label, the pixel title, the active year with the progress track
+ * and the filters; on the right, the milestones scroll normally, grouped by year.
+ * No scroll lock: works the same with reduced motion and on mobile (one column).
  */
 const props = defineProps({
   eventsByYear: { type: Array, required: true },
@@ -64,7 +64,7 @@ const sortLabel = computed(() =>
   ),
 );
 
-// Ano ativo: o grupo que cruza a faixa do meio da tela
+// Active year: the group crossing the band in the middle of the screen
 const groupEls = ref([]);
 const activeYear = ref(null);
 
@@ -77,7 +77,7 @@ useIntersectionObserver(
   { rootMargin: '-45% 0px -50% 0px' },
 );
 
-// Filtro ou ordem novos: o primeiro ano da lista volta a ser o ativo
+// New filter or order: the first year of the list becomes active again
 watch(
   () => props.eventsByYear.map((g) => g.year).join(),
   () => (activeYear.value = props.eventsByYear[0]?.year ?? null),
@@ -207,7 +207,7 @@ const goToYear = (year) => {
   margin: var(--spacing-2xl) 0;
 }
 
-/* Coluna presa: fica abaixo da navbar enquanto os marcos rolam */
+/* Pinned column: stays below the navbar while the milestones scroll */
 .timeline-aside {
   position: sticky;
   top: 6rem;
@@ -232,7 +232,7 @@ const goToYear = (year) => {
 
 .section-title {
   font-family: var(--font-heading);
-  /* mínimo em vw: "trajetória" precisa caber numa tela de 360px */
+  /* minimum in vw: "trajetória" has to fit on a 360px screen */
   font-size: clamp(min(2.25rem, 8vw), 3.5vw, 3rem);
   line-height: 1;
   text-transform: uppercase;
@@ -251,7 +251,7 @@ const goToYear = (year) => {
   max-width: 34ch;
 }
 
-/* Trilha com os anos, como a barra de progresso da AboutSection */
+/* Year track, like the AboutSection progress bar */
 .year-track {
   display: flex;
   gap: var(--spacing-lg);
@@ -361,7 +361,7 @@ const goToYear = (year) => {
   gap: var(--spacing-2xl);
 }
 
-/* Âncora do scrollIntoView: o ano não fica por baixo da navbar */
+/* scrollIntoView anchor: keeps the year from ending up under the navbar */
 .year-group {
   scroll-margin-top: 6rem;
 }
@@ -391,7 +391,7 @@ const goToYear = (year) => {
     gap: var(--spacing-xl);
   }
 
-  /* Uma coluna: a trilha de anos sai (os anos já aparecem nos grupos) e nada fica preso */
+  /* One column: the year track goes away (the groups already show the years) and nothing is pinned */
   .timeline-aside {
     position: static;
   }

@@ -3,16 +3,16 @@ import { computed, onBeforeUnmount, onMounted, watch } from 'vue';
 import { parseArt } from '@/shared/ascii/grid';
 
 /**
- * Título em ASCII art renderizado em DOM (entra no fluxo do layout e escala via CSS).
- * Um scanner varre as colunas: na primeira passada revela a arte, nas seguintes
- * faz uma passada de "glitch" sobre a arte já visível.
+ * ASCII art title rendered in the DOM (joins the layout flow and scales with CSS).
+ * A scanner sweeps the columns: the first pass reveals the art, the next ones
+ * run a "glitch" pass over the art already on screen.
  *
- * O estado de cada célula é aplicado direto no DOM (data-state / textContent) para
- * não disparar re-render do Vue a cada passo.
+ * Each cell state is applied straight to the DOM (data-state / textContent) so
+ * Vue does not re-render on every step.
  */
 const props = defineProps({
   art: { type: String, required: true },
-  // Arte anexada à direita, alinhada pela base e pintada com destaque (ex.: o ponto final)
+  // Art appended on the right, aligned to the bottom and painted as accent (e.g. the period)
   accent: { type: String, default: '' },
   gap: { type: Number, default: 2 },
   active: { type: Boolean, default: false },
@@ -151,8 +151,8 @@ watch(layout, paint, { flush: 'post' });
   display: block;
   font-family: var(--font-mono);
   font-weight: 700;
-  /* 41 colunas x ~0.6em por caractere: cabe em 343px no mobile e ~1000px no desktop */
-  /* O mínimo também cede ao vw: com fonte ampliada num celular, o desenho cabe na tela */
+  /* 41 columns x ~0.6em per character: fits 343px on mobile and ~1000px on desktop */
+  /* The minimum also yields to vw: with an enlarged font on a phone, the drawing fits */
   font-size: clamp(min(0.7rem, 3.4vw), 3.4vw, 2.6rem);
   line-height: 1;
   letter-spacing: 0;

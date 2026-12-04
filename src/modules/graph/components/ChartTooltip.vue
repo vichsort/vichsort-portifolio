@@ -1,9 +1,9 @@
 <script setup>
 /**
- * Tooltip dos gráficos: posicionado em coordenadas do contêiner do gráfico
- * (que precisa ser position: relative). Vira para a esquerda perto da borda direita.
+ * Chart tooltip: positioned in the coordinates of the chart container
+ * (which must be position: relative). Flips to the left near the right edge.
  *
- * O conteúdo vem pelo slot: o valor em destaque primeiro, o rótulo depois.
+ * Content comes through the slot: the highlighted value first, then the label.
  */
 defineProps({
   x: { type: Number, required: true },

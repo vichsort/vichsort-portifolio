@@ -9,7 +9,7 @@ import { Github, ExternalLink, ArrowRight, Calendar } from 'lucide-vue-next';
 
 const props = defineProps({
   project: { type: Object, required: true },
-  variant: { type: String, default: 'grid' }, // 'grid' | 'list' (listagem) | 'carousel' (home)
+  variant: { type: String, default: 'grid' }, // 'grid' | 'list' (listing) | 'carousel' (home)
 });
 
 const { t } = useI18n();
@@ -66,7 +66,7 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '');
         loading="lazy"
         class="card-img"
       />
-      <!-- Sem cover.jpg: o fundo do site com o logo, nas cores do tema (s11) -->
+      <!-- No cover.jpg: the site background with the logo, in the theme colors (s11) -->
       <div v-else class="placeholder-bg">
         <NeatLogo size="12px" />
       </div>
@@ -153,7 +153,7 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '');
   box-shadow: var(--shadow-card-hover);
 }
 
-/* Imagem */
+/* Image */
 .card-image-wrapper {
   position: relative;
   background-color: var(--bg-surface-2);
@@ -205,7 +205,7 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '');
   z-index: 2;
 }
 
-/* Corpo */
+/* Body */
 .card-body {
   padding: var(--spacing-lg);
   display: flex;
@@ -272,7 +272,7 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '');
   font-style: normal;
 }
 
-/* Rodapé */
+/* Footer */
 .card-footer {
   display: flex;
   justify-content: space-between;
@@ -334,7 +334,7 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '');
   transform: translateX(3px);
 }
 
-/* Variante grid: a listagem de projetos */
+/* grid variant: the project listing */
 .variant-grid {
   display: flex;
   flex-direction: column;
@@ -359,7 +359,7 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '');
   );
 }
 
-/* Variante list: a listagem no modo lista, uma linha com miniatura à esquerda */
+/* list variant: the listing in list mode, one row with a thumbnail on the left */
 .variant-list {
   display: flex;
   flex-direction: row;
@@ -408,14 +408,14 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '');
     padding: var(--spacing-sm) var(--spacing-md);
   }
 
-  /* Na tela estreita a linha mostra só a categoria, sem a lista de techs */
+  /* On a narrow screen the row shows only the category, without the tech list */
   .variant-list .tags-container .badge:not(.badge-accent),
   .variant-list .project-content {
     display: none;
   }
 }
 
-/* Variante carousel: a vitrine da home */
+/* carousel variant: the home showcase */
 .variant-carousel {
   width: 860px;
   max-width: 88vw;

@@ -35,7 +35,7 @@ const specs = [
       </p>
     </div>
 
-    <!-- Especificações Rápidas -->
+    <!-- Quick specs -->
     <div class="readme-section specs-section">
       <h4 class="sub-heading">
         <SlidersHorizontal :size="14" class="heading-icon" />
@@ -49,7 +49,7 @@ const specs = [
       </div>
     </div>
 
-    <!-- Filosofia de Engenharia -->
+    <!-- Engineering philosophy -->
     <div class="readme-section">
       <h4 class="sub-heading">
         <Sparkles :size="14" class="heading-icon" />
@@ -64,7 +64,7 @@ const specs = [
       </ul>
     </div>
 
-    <!-- Seção Now / Explorando agora -->
+    <!-- Now section: what I am exploring -->
     <div class="readme-section now-section">
       <h4 class="sub-heading">
         <Zap :size="14" class="heading-icon zap-icon" />

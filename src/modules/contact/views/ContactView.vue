@@ -8,7 +8,7 @@ import { EMAIL, SOCIALS } from '@/core/config/profile';
 const { t } = useI18n();
 const copied = ref(false);
 const email = EMAIL;
-// No celular, o endereço quebra antes do @ (n19)
+// On mobile the address breaks before the @ (n19)
 const [emailUser, emailDomain] = email.split('@');
 
 const copyToClipboard = () => {
@@ -157,7 +157,7 @@ const channels = SOCIALS.map((social) => ({
   font-family: var(--font-heading);
   font-size: var(--text-lg);
   color: var(--text-primary);
-  /* Quebra antes do @ (<wbr>); um endereço longo demais quebra em qualquer ponto em vez de sair do card (n19) */
+  /* Break before the @ (<wbr>); an address that is too long breaks anywhere instead of overflowing the card (n19) */
   overflow-wrap: anywhere;
 }
 

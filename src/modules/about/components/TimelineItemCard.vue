@@ -89,7 +89,7 @@ const linkLabel = computed(() => {
         <span>{{ event.award }}</span>
       </span>
 
-      <!-- No compacto (linha do tempo agrupada por ano) a data repetiria o ano do grupo -->
+      <!-- In compact mode (timeline grouped by year) the date would repeat the group's year -->
       <span v-if="!compact" class="date-badge">
         <Calendar :size="12" />
         <span>{{ event.year || event.date }}</span>

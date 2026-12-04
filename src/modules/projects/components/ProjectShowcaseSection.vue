@@ -140,8 +140,8 @@ const scrollRight = () => {
   display: flex;
   gap: var(--spacing-lg);
   overflow-x: auto;
-  /* Respiro para a subida e a sombra do card no hover: com overflow-x: auto o
-     eixo y também recorta. A margem negativa devolve o espaço ao layout. */
+  /* Room for the card's lift and shadow on hover: with overflow-x: auto the
+     y axis clips too. The negative margin gives the space back to the layout. */
   padding: 1.5rem max(var(--spacing-xl), calc((100vw - 1400px) / 2)) 3rem;
   margin: -1.5rem 0 -2rem;
   scroll-snap-type: x mandatory;

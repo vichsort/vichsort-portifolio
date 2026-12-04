@@ -1,2 +1,2 @@
-// API pública do módulo: o que as páginas de outros módulos podem montar (a19)
+// Public API of the module: what pages of other modules may mount (a19)
 export { default as ProjectShowcaseSection } from './components/ProjectShowcaseSection.vue';

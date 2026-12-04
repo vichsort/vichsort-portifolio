@@ -132,7 +132,7 @@ const tiles = computed(() => [
   border-radius: var(--radius-lg);
 }
 
-/* Cards de gráfico e de número não sobem no hover: o ponteiro está lendo, não escolhendo */
+/* Chart and number cards do not lift on hover: the pointer is reading, not choosing */
 .graph-section:hover,
 .stat-tile:hover {
   transform: none;

@@ -7,10 +7,10 @@ import { useNodeMenuHost } from '@/shared/composables/useNodeMenuHost';
 import { projectSpans, techUsage } from '@/core/content/graphData';
 
 /**
- * Matriz tech x projeto: linhas são techs (da mais à menos usada), colunas
- * são projetos (do mais antigo ao mais recente). Uma <table> de verdade, então
- * já é a própria versão acessível. Hover e foco destacam linha e coluna, e a
- * leitura aparece acima da matriz.
+ * Tech x project matrix: rows are techs (most to least used), columns are
+ * projects (oldest to newest). A real <table>, so it is already its own
+ * accessible version. Hover and focus highlight the row and column, and the
+ * reading shows above the matrix.
  */
 const { t } = useI18n();
 const { ofType, linked, node, label } = useContent();
@@ -128,10 +128,10 @@ const readout = computed(() => {
   color: var(--text-secondary);
 }
 
-/* Só a matriz rola na horizontal; a página nunca */
+/* Only the matrix scrolls horizontally, never the page */
 .matrix-scroll {
-  /* Bloco de referência dos .sr-only das células: sem ele, eles escapam do recorte
-     da rolagem e alargam a página no celular (n19) */
+  /* Containing block for the .sr-only of the cells: without it they escape the
+     scroll clipping and widen the page on mobile (n19) */
   position: relative;
   overflow-x: auto;
   max-width: 100%;

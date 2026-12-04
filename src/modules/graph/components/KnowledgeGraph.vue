@@ -11,13 +11,13 @@ import { forceLayout } from '../core/forceLayout';
 import ChartTooltip from './ChartTooltip.vue';
 
 /**
- * Grafo de conhecimento: projetos, pesquisas e as techs que os ligam.
+ * Knowledge graph: projects, researches and the techs that link them.
  *
- * Tipo de nó = cor (paleta categórica validada, --viz-*) + forma (círculo,
- * quadrado, losango), então a identidade não depende só da cor. Rótulos
- * seletivos: os projetos sempre; o resto aparece com o hover ou o foco, junto
- * com os vizinhos do nó. Clique leva à página (projeto, pesquisa) ou abre o
- * menu do nó (tech).
+ * Node type = color (validated categorical palette, --viz-*) + shape (circle,
+ * square, diamond), so identity does not rely on color alone. Selective
+ * labels: projects always; the rest show on hover or focus, along with the
+ * node's neighbors. Click goes to the page (project, research) or opens the
+ * node menu (tech).
  */
 const props = defineProps({
   graph: { type: Object, required: true },
@@ -71,7 +71,7 @@ const isLit = (id) =>
   !active.value ||
   id === active.value.id ||
   neighbors.value.get(active.value.id).has(id);
-// Em tela estreita não cabem rótulos fixos: só os do nó ativo e dos vizinhos
+// A narrow screen has no room for fixed labels: only the active node and its neighbors
 const showLabel = (n) =>
   active.value ? isLit(n.id) : !narrow.value && n.type === 'project';
 
@@ -109,7 +109,7 @@ const tip = computed(() => {
   };
 });
 
-// No toque não há hover: o primeiro toque seleciona (mostra nome e ligações), o segundo abre
+// Touch has no hover: the first tap selects (shows name and links), the second opens
 let pointerType = 'mouse';
 let selectedByTouch = null;
 
@@ -133,7 +133,7 @@ function open(n, event) {
   else toggle(n.id, event.currentTarget);
 }
 
-/** Losango com o mesmo "raio" visual de um círculo. */
+/** Diamond with the same visual "radius" as a circle. */
 const diamond = (r) =>
   `0,${-r * 1.25} ${r * 1.25},0 0,${r * 1.25} ${-r * 1.25},0`;
 </script>
@@ -320,7 +320,7 @@ svg {
   fill: transparent;
 }
 
-/* Anel na cor da superfície: o nó continua legível sobre as arestas */
+/* Ring in the surface color: the node stays readable over the edges */
 .mark {
   stroke: var(--bg-surface-1);
   stroke-width: 2;

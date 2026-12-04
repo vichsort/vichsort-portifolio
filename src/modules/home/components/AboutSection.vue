@@ -9,8 +9,8 @@ const { t } = useI18n();
 const containerRef = ref(null);
 const { progress } = useScrollProgress(containerRef);
 
-// Texto maior que a tela (celular, fonte ampliada): a seção cresce com ele, rola até
-// mostrar o fim e só então prende (top negativo), em vez de cortar o texto
+// Text taller than the screen (mobile, enlarged font): the section grows with it,
+// scrolls to the end and only then pins (negative top), instead of cutting the text
 const stickyRef = ref(null);
 const { height: stickyHeight } = useElementSize(stickyRef, undefined, {
   box: 'border-box',
@@ -218,7 +218,7 @@ const barHeight = computed(() => {
   margin-right: 40px;
   box-shadow: 0 20px 50px var(--accent-glow);
   opacity: 0.85;
-  /* Durações primas entre si: os ciclos quase nunca se alinham e o movimento não parece repetir */
+  /* Coprime durations: the cycles almost never line up and the motion does not look repeated */
   animation:
     circle-drift 9s ease-in-out infinite,
     circle-breathe 7s ease-in-out infinite;
@@ -240,7 +240,7 @@ const barHeight = computed(() => {
   }
 }
 
-/* Só translate e scale: rodam no compositor. Animar a box-shadow repintava a página a cada quadro */
+/* Only translate and scale: they run on the compositor. Animating box-shadow repainted the page every frame */
 @keyframes circle-breathe {
   0%,
   100% {

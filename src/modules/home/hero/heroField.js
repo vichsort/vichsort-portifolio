@@ -6,8 +6,8 @@ import {
 } from '@/shared/ascii/layers/satellitesLayer';
 
 /**
- * Camadas do fundo do hero, do fundo para a frente.
- * O piso vem primeiro para reservar sua área antes dos satélites ocuparem células.
+ * Layers of the hero background, back to front.
+ * The floor comes first to reserve its area before the satellites take cells.
  */
 export function createHeroLayers() {
   return [

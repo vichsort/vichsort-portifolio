@@ -307,7 +307,7 @@ const toolbarFilters = computed(() => [
   color: var(--primary);
 }
 
-/* Lista: uma linha por certificação /// nome e emissor | habilidades | credencial */
+/* List: one row per certification /// name and issuer | skills | credential */
 .view-list .cert-card {
   align-items: center;
   padding: var(--spacing-md) var(--spacing-lg);
@@ -362,7 +362,7 @@ const toolbarFilters = computed(() => [
     padding: 5rem var(--spacing-md) var(--spacing-xl) var(--spacing-md);
   }
 
-  /* minmax(0, ...): o card encolhe com a tela, e o emissor corta com reticências (n19) */
+  /* minmax(0, ...): the card shrinks with the screen and the issuer is cut with an ellipsis (n19) */
   .certifications-results.view-grid {
     grid-template-columns: minmax(0, 1fr);
   }

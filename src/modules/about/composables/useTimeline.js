@@ -1,18 +1,18 @@
 import { ref, computed, toValue } from 'vue';
 
 /**
- * Filtro e agrupamento da linha do tempo do Sobre.
+ * Filters and groups the timeline of the overview page.
  *
  * @param {import('vue').MaybeRefOrGetter<Array<{ id: string, date: string, type: string }>>} events
- *   marcos já no formato do card (TimelineItemCard); date é 'AAAA' ou 'AAAA-MM'
+ *   milestones already in the card format (TimelineItemCard); date is 'YYYY' or 'YYYY-MM'
  */
 export function useTimeline(events) {
-  const sortOrder = ref('desc'); // 'desc' = presente -> passado
+  const sortOrder = ref('desc'); // 'desc' = present -> past
   const selectedCategory = ref('ALL');
 
   const all = computed(() => toValue(events) || []);
 
-  // Só as categorias que existem nos dados, na ordem dos filtros
+  // Only the categories present in the data, in filter order
   const CATEGORY_ORDER = ['project', 'research', 'work', 'education'];
   const availableCategories = computed(() =>
     CATEGORY_ORDER.filter((type) => all.value.some((e) => e.type === type)),
@@ -29,7 +29,7 @@ export function useTimeline(events) {
     );
   });
 
-  // Grupos por ano, na ordem da lista
+  // Groups by year, in list order
   const eventsByYear = computed(() => {
     const groups = [];
     for (const event of filtered.value) {

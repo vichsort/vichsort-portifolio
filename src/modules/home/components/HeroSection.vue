@@ -12,14 +12,14 @@ import NodeMenu from '@/shared/components/node/NodeMenu.vue';
 import NeatWordmark from '@/shared/components/ui/NeatWordmark.vue';
 import vitorArt from '../ascii/vitor.txt?raw';
 
-// Ponto final do "VITOR." no estilo 4max
+// The period of "VITOR." in the 4max style
 const TITLE_DOT = 'db\nYP';
 
 const { t } = useI18n();
 const { collection, label } = useContent();
 
-// Cargos na ordem da coleção; a pontuação é da apresentação, não do conteúdo
-// (e fica fora do gatilho do menu do cargo)
+// Roles in collection order; the punctuation belongs to the presentation, not the content
+// (and stays outside the role menu trigger)
 const roles = computed(() => {
   const items = collection('hero-roles').flatMap((g) => g.items);
   return items.map((role, i) => ({
@@ -48,7 +48,7 @@ const { active, motion } = useAsciiField(fieldCanvas, {
   createLayers: createHeroLayers,
 });
 
-// Avisa a navbar enquanto o hero estiver atrás dela (faixa dos 5% do topo da tela)
+// Tells the navbar while the hero is behind it (the top 5% band of the screen)
 const heroSection = ref(null);
 const { setHeroActive } = useHeroPresence();
 useIntersectionObserver(
@@ -115,7 +115,7 @@ onBeforeUnmount(() => setHeroActive(false));
     linear-gradient(180deg, var(--hero-bg-top) 0%, var(--hero-bg-bottom) 100%);
 }
 
-/* Scanlines de CRT: acima do canvas, abaixo do conteúdo */
+/* CRT scanlines: above the canvas, below the content */
 .hero-container::after {
   content: '';
   position: absolute;
@@ -189,7 +189,7 @@ onBeforeUnmount(() => setHeroActive(false));
   margin-bottom: 0.2rem;
 }
 
-/* Cargo clicável (n5): sublinhado discreto, que acende no hover e com o menu aberto */
+/* Clickable role (n5): subtle underline that lights up on hover and while the menu is open */
 .role-line :deep(.role-trigger) {
   text-decoration: underline;
   text-decoration-color: transparent;
