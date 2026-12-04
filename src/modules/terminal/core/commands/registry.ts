@@ -1,8 +1,8 @@
 import type { Command } from '../types.ts';
 
 /**
- * Registro de comandos do Vitor Shell (vsh), por nome e por alias (sem diferenciar maiúsculas).
- * A lista dos comandos do site fica em index.ts: o registro não importa nenhum deles.
+ * Command registry of the Vitor Shell (vsh), by name and by alias (case-insensitive).
+ * The site's command list lives in index.ts: the registry imports none of them.
  */
 export class CommandRegistry {
   commands = new Map<string, Command>();
@@ -25,12 +25,12 @@ export class CommandRegistry {
     return this.commands.get(key) || this.aliases.get(key) || null;
   }
 
-  /** Comandos únicos (sem repetir por alias). */
+  /** Unique commands (no repeats per alias). */
   getAll(): Command[] {
     return [...this.commands.values()];
   }
 
-  /** Nomes primários e aliases, para sugestões e autocomplete. */
+  /** Primary names and aliases, for suggestions and autocomplete. */
   getAllNames(): string[] {
     return [...this.commands.keys(), ...this.aliases.keys()];
   }

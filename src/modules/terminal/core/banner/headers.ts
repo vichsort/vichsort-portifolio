@@ -1,5 +1,5 @@
-// Chamada direta: o Vite só reescreve import.meta.glob(...) literal, então um
-// "typeof import.meta.glob" no navegador dá undefined e esvaziava a lista
+// Direct call: Vite only rewrites a literal import.meta.glob(...), so a
+// "typeof import.meta.glob" in the browser gives undefined and emptied the list
 const headerModules = import.meta.glob<string>(
   '@/modules/terminal/ascii/header/*.txt',
   {

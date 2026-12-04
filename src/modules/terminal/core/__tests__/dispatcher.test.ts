@@ -9,7 +9,7 @@ const spied = async (line: string) =>
   JSON.parse(String((await dispatch(line, shell()))!.payload));
 
 describe('dispatch', () => {
-  it('nome e alias sem diferenciar maiúsculas, flags pelo contrato do comando', async () => {
+  it('case-insensitive name and alias, flags per the command contract', async () => {
     expect(await spied('SPY --stack vue -la "meu app"')).toEqual({
       args: ['meu app'],
       flags: { stack: 'vue', l: true, a: true },
@@ -19,12 +19,12 @@ describe('dispatch', () => {
     expect((await spied('sp x')).args).toEqual(['x']);
   });
 
-  it('linha vazia e comando sem saída', async () => {
+  it('empty line and command with no output', async () => {
     expect(await dispatch('   ', shell())).toBeNull();
     expect(await dispatch('quiet', shell())).toBeNull();
   });
 
-  it('comando desconhecido sugere o mais parecido', async () => {
+  it('unknown command suggests the closest one', async () => {
     const out = await dispatch('ehco hi', shell());
     expect(out).toEqual({
       type: 'error',
@@ -33,7 +33,7 @@ describe('dispatch', () => {
     });
   });
 
-  it('erro esperado leva o nome do comando; exceção vira falha na execução', async () => {
+  it('an expected error carries the command name; an exception becomes execution failed', async () => {
     expect((await dispatch('missing', shell()))!.payload).toBe(
       'vsh: terminal.errors.missing_arg {"arg":"id","cmd":"missing"}',
     );
@@ -44,7 +44,7 @@ describe('dispatch', () => {
 });
 
 describe('dispatchLine', () => {
-  it('pipe: a saída de um vira a entrada do outro', async () => {
+  it('pipe: the output of one becomes the input of the next', async () => {
     expect(await payloads('echo oi | upper')).toEqual([['text', 'OI']]);
     const [out] = await dispatchLine('echo a | spy', shell());
     expect(JSON.parse(String(out.payload))).toMatchObject({
@@ -55,7 +55,7 @@ describe('dispatchLine', () => {
     expect(String(first.payload)).toContain('"ISPIPED":TRUE');
   });
 
-  it('&&: uma saída por pipeline, parando no primeiro erro', async () => {
+  it('&&: one output per pipeline, stopping at the first error', async () => {
     expect(await payloads('echo a && quiet && echo b')).toEqual([
       ['text', 'a'],
       ['text', 'b'],
@@ -64,11 +64,11 @@ describe('dispatchLine', () => {
     expect(outs.map(([type]) => type)).toEqual(['text', 'error']);
   });
 
-  it('erro no meio do pipe é o que aparece', async () => {
+  it('an error midway through the pipe is what shows', async () => {
     expect((await payloads('missing | upper'))[0][0]).toBe('error');
   });
 
-  it('operador sem comando é erro de sintaxe', async () => {
+  it('an operator with no command is a syntax error', async () => {
     expect(await payloads('echo a |')).toEqual([
       ['error', 'vsh: terminal.errors.syntax_error {"token":"|"}'],
     ]);
@@ -78,13 +78,13 @@ describe('dispatchLine', () => {
 describe('completeLine', () => {
   const complete = (line: string) => completeLine(line, shell());
 
-  it('nome de comando no início e depois de | ou &&', () => {
+  it('command name at the start and after | or &&', () => {
     expect(complete('ech')).toEqual({ line: 'echo ' });
     expect(complete('echo a | up')).toEqual({ line: 'echo a | upper ' });
     expect(complete('quiet && mi')).toEqual({ line: 'quiet && missing ' });
   });
 
-  it('vários candidatos: avança até o prefixo comum, senão lista', () => {
+  it('several candidates: advances to the common prefix, otherwise lists', () => {
     expect(complete('s')).toEqual({ line: 'sp' });
     expect(complete('sp')).toEqual({ options: ['sp', 'spy'] });
     expect(complete('cat projects/pla')).toEqual({
@@ -92,7 +92,7 @@ describe('completeLine', () => {
     });
   });
 
-  it('caminhos do VFS: diretório fica aberto, arquivo ganha espaço', () => {
+  it('VFS paths: a directory stays open, a file gets a space', () => {
     expect(complete('cd proj')).toEqual({ line: 'cd projects/' });
     expect(complete('cat ab')).toEqual({ line: 'cat about.md ' });
     expect(complete('ls projects/plante')).toEqual({
@@ -100,12 +100,12 @@ describe('completeLine', () => {
     });
   });
 
-  it('o complete do comando substitui o do VFS', () => {
+  it('the command complete replaces the VFS one', () => {
     expect(complete('lang e')).toEqual({ options: ['en', 'es'] });
     expect(complete('lang p')).toEqual({ line: 'lang pt ' });
   });
 
-  it('nada a completar', () => {
+  it('nothing to complete', () => {
     expect(complete('cat zzz')).toBeNull();
   });
 });

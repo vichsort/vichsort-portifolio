@@ -1,6 +1,6 @@
 import type { Command } from '../../types.ts';
 
-/** O mesmo que Ctrl+L. */
+/** Same as Ctrl+L. */
 export const clearCommand: Command = {
   name: 'clear',
   aliases: ['cls'],

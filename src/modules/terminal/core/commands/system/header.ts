@@ -1,7 +1,7 @@
 import { getRandomHeader } from '../../banner/headers.ts';
 import type { Command } from '../../types.ts';
 
-/** Um dos banners ASCII do portfólio, sorteado, com gradiente de cor. */
+/** One of the portfolio's ASCII banners, picked at random, with a color gradient. */
 export const headerCommand: Command = {
   name: 'header',
   aliases: ['banner'],

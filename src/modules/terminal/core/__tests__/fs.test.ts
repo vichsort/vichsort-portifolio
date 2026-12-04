@@ -19,7 +19,7 @@ const FS = [
   treeCommand,
 ];
 
-/** Saída da linha, como a tela recebe. */
+/** Output of the line, as the screen gets it. */
 const run = async (line: string) =>
   (await dispatchLine(line, shell(FS))).map(({ type, payload, filename }) => ({
     type,
@@ -29,14 +29,14 @@ const run = async (line: string) =>
 const text = async (line: string) =>
   (await run(line)).map((o) => o.payload).join('\n---\n');
 
-describe('cd e pwd', () => {
-  it('navegam juntos numa linha', async () => {
+describe('cd and pwd', () => {
+  it('navigate together in one line', async () => {
     expect(await text('cd projects/plante && pwd && cd .. && pwd')).toBe(
       '/projects/plante\n---\n/projects',
     );
   });
 
-  it('cd para arquivo é erro do cd', async () => {
+  it('cd to a file is a cd error', async () => {
     expect(await text('cd about.md')).toBe(
       'vsh: terminal.errors.not_a_directory {"path":"about.md","cmd":"cd"}',
     );
@@ -44,11 +44,11 @@ describe('cd e pwd', () => {
 });
 
 describe('ls', () => {
-  it('pastas primeiro, depois arquivos', async () => {
+  it('folders first, then files', async () => {
     expect(await text('ls')).toBe('projects/  about.md  resume.pdf');
   });
 
-  it('-la: . e .., detalhes por linha', async () => {
+  it('-la: . and .., details per line', async () => {
     expect(await text('ls -la projects')).toBe(
       [
         'drwxr-xr-x  vitor  dir               ./',
@@ -60,7 +60,7 @@ describe('ls', () => {
     );
   });
 
-  it('num arquivo, só ele; num pipe, um nome por linha', async () => {
+  it('for a file, only itself; in a pipe, one name per line', async () => {
     expect(await text('ls -a about.md')).toBe('about.md');
     expect(await text('ls projects | grep plante')).toBe(
       'plante/\nplante-api/',
@@ -69,13 +69,13 @@ describe('ls', () => {
 });
 
 describe('cat', () => {
-  it('Markdown no idioma ativo, com o nome do arquivo', async () => {
+  it('Markdown in the active language, with the file name', async () => {
     expect(await run('cat projects/plante/README.md')).toEqual([
       { type: 'markdown', payload: 'plante (pt)', filename: 'README.md' },
     ]);
   });
 
-  it('PDF só avisa; diretório e argumento faltando são erros', async () => {
+  it('PDF only gets a notice; a directory and a missing argument are errors', async () => {
     expect(await text('cat resume.pdf')).toBe('terminal.output.cat.binary_pdf');
     expect(await text('cat projects')).toBe(
       'vsh: terminal.errors.is_a_directory {"path":"projects","cmd":"cat"}',
@@ -86,8 +86,8 @@ describe('cat', () => {
   });
 });
 
-describe('grep e find', () => {
-  it('grep nos arquivos: caminho, linha e texto; -i ignora maiúsculas', async () => {
+describe('grep and find', () => {
+  it('grep in files: path, line and text; -i ignores case', async () => {
     expect(await text('grep plante')).toBe(
       '/projects/plante/README.md:1: plante (pt)',
     );
@@ -97,11 +97,11 @@ describe('grep e find', () => {
     );
   });
 
-  it('grep na entrada do pipe', async () => {
+  it('grep on the pipe input', async () => {
     expect(await text('cat about.md | grep sobre')).toBe('sobre (pt)');
   });
 
-  it('find pelo nome, pastas com barra', async () => {
+  it('find by name, folders with a slash', async () => {
     expect(await text('find plante')).toBe(
       '/projects/plante/\n/projects/plante-api/',
     );
@@ -115,7 +115,7 @@ describe('grep e find', () => {
 });
 
 describe('tree', () => {
-  it('-L e --depth limitam a profundidade', async () => {
+  it('-L and --depth limit the depth', async () => {
     const one = '.\n├── about.md\n├── projects\n└── resume.pdf';
     expect(await text('tree -L 1')).toBe(one);
     expect(await text('tree --depth 1')).toBe(one);

@@ -1,4 +1,4 @@
-/** Distância de Levenshtein entre dois textos, sem diferenciar maiúsculas. */
+/** Case-insensitive Levenshtein distance between two strings. */
 export function levenshteinDistance(a: string, b: string): number {
   if (a === b) return 0;
   if (!a) return b ? b.length : 0;
@@ -21,9 +21,9 @@ export function levenshteinDistance(a: string, b: string): number {
     for (let j = 1; j <= len2; j++) {
       const cost = s1[i - 1] === s2[j - 1] ? 0 : 1;
       matrix[i][j] = Math.min(
-        matrix[i - 1][j] + 1, // Deleção
-        matrix[i][j - 1] + 1, // Inserção
-        matrix[i - 1][j - 1] + cost, // Substituição
+        matrix[i - 1][j] + 1, // Deletion
+        matrix[i][j - 1] + 1, // Insertion
+        matrix[i - 1][j - 1] + cost, // Substitution
       );
     }
   }
@@ -32,8 +32,8 @@ export function levenshteinDistance(a: string, b: string): number {
 }
 
 /**
- * O comando mais parecido com o que foi digitado, a até maxDistance edições, ou null.
- * No empate, fica o primeiro da lista.
+ * The command closest to what was typed, within maxDistance edits, or null.
+ * On a tie, the first in the list wins.
  */
 export function findClosestCommand(
   input: string,

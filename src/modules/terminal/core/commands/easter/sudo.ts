@@ -1,6 +1,6 @@
 import type { Command } from '../../types.ts';
 
-/** Nega sempre, com a mensagem do sudo de verdade. */
+/** Always refuses, with the real sudo message. */
 export const sudoCommand: Command = {
   name: 'sudo',
   aliases: ['su', 'admin'],

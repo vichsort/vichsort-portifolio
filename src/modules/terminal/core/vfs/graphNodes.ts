@@ -4,10 +4,10 @@ import { translator } from './connectors.ts';
 import type { NodesByType } from '../../../../core/content/queries.ts';
 import type { NodeType } from '../../../../core/content/types.ts';
 
-// [rótulo do tipo, nomes dos nós]
+// [type label, node names]
 type LinkRow = [string, string[]];
 
-// Tipos do grafo que viram pastas próprias no VFS, com um <id>.md por nó
+// Node types that get their own folder in the VFS, with one <id>.md per node
 export const GRAPH_DIR_TYPES: NodeType[] = [
   'tech',
   'topic',
@@ -16,7 +16,7 @@ export const GRAPH_DIR_TYPES: NodeType[] = [
 ];
 
 /**
- * Caminho no VFS onde o nó aparece, ou null se ele não tem arquivo.
+ * VFS path where the node shows up, or null if it has no file.
  */
 export function nodePath(id: string): string | null {
   const node = content.node(id);
@@ -30,7 +30,7 @@ export function nodePath(id: string): string | null {
 }
 
 /**
- * Ligações do nó nos dois sentidos, como [rótulo do tipo, nomes] na ordem dos tipos do schema.
+ * Links of the node in both directions, as [type label, names] in the schema's type order.
  */
 function linkGroups(
   id: string,
@@ -57,7 +57,7 @@ function linkGroups(
 }
 
 /**
- * Arquivo Markdown de um nó do grafo: nome, resumo, corpo e as ligações.
+ * Markdown file of a graph node: name, summary, body and links.
  */
 export function getNodeMarkdown(id: string, locale = 'pt'): string {
   const t = translator(locale);
@@ -98,7 +98,7 @@ export function getNodeMarkdown(id: string, locale = 'pt'): string {
 }
 
 /**
- * Saída em texto do comando links: para onde o nó aponta e quem aponta para ele.
+ * Text output of the links command: where the node points and what points to it.
  */
 export function getNodeLinksText(id: string, locale = 'pt'): string {
   const t = translator(locale);

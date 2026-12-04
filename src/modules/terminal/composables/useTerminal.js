@@ -16,12 +16,12 @@ import { completeLine } from '../core/input/completion.ts';
 const USER = 'vitor';
 const HOST = 'vichos';
 
-// Uma sessão só no site: a janela da home e a página /terminal mostram o mesmo terminal
+// One session per site: the home window and the /terminal page show the same terminal
 let session = null;
 
 /**
- * HTML das saídas markdown (cat *.md). O markdown-it só é baixado no primeiro arquivo
- * Markdown aberto, e não com o terminal: a seção da home não paga por ele (a13).
+ * HTML of the markdown outputs (cat *.md). markdown-it is only fetched with the first
+ * Markdown file opened, not with the terminal: the home section does not pay for it (a13).
  */
 async function renderMarkdownOutputs(outputs) {
   if (!outputs?.some((output) => output.type === 'markdown')) return outputs;
@@ -34,9 +34,9 @@ async function renderMarkdownOutputs(outputs) {
 }
 
 /**
- * A sessão do terminal: tela, prompt, histórico e execução. Criada na primeira
- * chamada e compartilhada por todas as telas que mostram o terminal. Só pode ser
- * chamada no setup de um componente: é lá que a sessão pega o router (useRouter).
+ * The terminal session: screen, prompt, history and execution. Created on the first
+ * call and shared by every screen that shows the terminal. Must be called from a
+ * component's setup: that is where the session gets the router (useRouter).
  */
 export function useTerminal() {
   session ??= createSession();
@@ -52,16 +52,16 @@ function createSession() {
 
   const input = ref('');
   const isExecuting = ref(false);
-  // Processo em primeiro plano (matrix, glitch do rm): ocupa a tela até acabar ou levar um Ctrl+C
+  // Foreground process (matrix, the rm glitch): holds the screen until it ends or gets Ctrl+C
   const running = ref(null);
-  // O que está na tela: cada entrada é uma linha digitada e as saídas dela
+  // What is on screen: each entry is a typed line and its outputs
   const history = ref([]);
   const commandHistory = new CommandHistory();
 
   let wasCleared = false;
   let nextEntryId = 0;
 
-  // Banner ASCII do topo: sorteado por sessão, para as duas telas mostrarem o mesmo
+  // ASCII banner on top: drawn once per session, so both screens show the same one
   const randomBanner = () => getRandomHeader()?.content || '';
   const banner = ref(randomBanner());
 
@@ -74,7 +74,7 @@ function createSession() {
     wasCleared = true;
   };
 
-  // Uma linha da tela: o comando digitado (null = só saídas) e as saídas de cada pipeline do &&
+  // A screen line: the typed command (null = outputs only) and the outputs of each && pipeline
   const pushEntry = (command, outputs = [], cwd = displayPath.value) => {
     history.value.push({
       id: nextEntryId++,
@@ -87,11 +87,11 @@ function createSession() {
   };
 
   /**
-   * Inicia um processo em primeiro plano. Resolve quando ele acaba: pelo tempo
-   * (duration, em ms) ou por kill(). O comando que chamou fica esperando,
-   * então o prompt continua ocupado enquanto isso.
+   * Starts a foreground process. Resolves when it ends: by time (duration,
+   * in ms) or by kill(). The calling command waits on it, so the prompt
+   * stays busy meanwhile.
    *
-   * @param {string} name - O que a tela mostra (ver TerminalWindow).
+   * @param {string} name - What the screen shows (see TerminalWindow).
    * @param {{ duration?: number }} [options]
    * @returns {Promise<{ interrupted: boolean }>}
    */
@@ -101,7 +101,7 @@ function createSession() {
       if (duration) setTimeout(() => kill(false), duration);
     });
 
-  /** Encerra o processo em primeiro plano; interrupted indica Ctrl+C (ou toque) do usuário. */
+  /** Ends the foreground process; interrupted means Ctrl+C (or a tap) from the visitor. */
   const kill = (interrupted = true) => {
     const current = running.value;
     if (!current) return;
@@ -109,7 +109,7 @@ function createSession() {
     current.resolve({ interrupted });
   };
 
-  // Troca de idioma feita pelo comando lang: ele mesmo responde, sem a linha de aviso
+  // Language change made by the lang command: it answers itself, without the notice line
   let localeFromCommand = false;
 
   const context = createCommandContext({
@@ -141,8 +141,8 @@ function createSession() {
     },
   });
 
-  // O que já está na tela fica no idioma em que rodou, como num terminal de verdade;
-  // trocar o idioma por fora (configurações) deixa uma linha marcando a troca
+  // What is already on screen stays in the language it ran in, as in a real terminal;
+  // changing the language from outside (settings) leaves a line marking the change
   watch(locale, (lang) => {
     if (localeFromCommand) {
       localeFromCommand = false;
@@ -163,7 +163,7 @@ function createSession() {
     const line = rawCommand.trim();
     input.value = '';
 
-    // Enter numa linha vazia só repete o prompt
+    // Enter on an empty line only repeats the prompt
     if (!line) {
       commandHistory.resetNavigation();
       pushEntry('');
@@ -174,13 +174,14 @@ function createSession() {
     wasCleared = false;
     commandHistory.push(line);
 
-    // A linha aparece no diretório em que foi digitada, mesmo que o comando seja um cd
+    // The line shows the directory it was typed in, even if the command is a cd
     const cwd = displayPath.value;
 
     let outputs;
     try {
-      // cat, grep e find leem o texto completo dos nós; na página /terminal o router já
-      // esperou os corpos, mas a seção da home só os baixa no primeiro comando
+      // cat, grep and find read the full text of the nodes; on the /terminal page the
+      // router already waited for the bodies, but the home section fetches them on
+      // the first command
       await requireBodies('plain', locale.value);
       outputs = await renderMarkdownOutputs(await dispatchLine(line, context));
     } catch (err) {
@@ -193,27 +194,27 @@ function createSession() {
         },
       ];
     } finally {
-      // Se um comando chamou clear(), a linha digitada some junto com a tela;
-      // o que veio depois dele (ex.: clear && ls) ainda aparece
+      // If a command called clear(), the typed line goes away with the screen;
+      // what came after it (e.g. clear && ls) still shows
       if (!wasCleared) pushEntry(line, outputs, cwd);
       else if (outputs?.length) pushEntry(null, outputs);
       isExecuting.value = false;
     }
   };
 
-  /** ↑: comando anterior. A linha que estava sendo digitada fica guardada para o ↓. */
+  /** ↑: previous command. The line being typed is kept for ↓. */
   const historyPrev = () => {
     const line = commandHistory.prev(input.value);
     if (line !== null) input.value = line;
   };
 
-  /** ↓: comando seguinte; depois do último, volta para a linha que estava sendo digitada. */
+  /** ↓: next command; past the last one, goes back to the line being typed. */
   const historyNext = () => {
     const line = commandHistory.next();
     if (line !== null) input.value = line;
   };
 
-  /** Tab: completa a linha ou lista as opções abaixo dela. */
+  /** Tab: completes the line or lists the options below it. */
   const complete = () => {
     const result = completeLine(input.value, context);
     if (result?.line !== undefined) input.value = result.line;
@@ -223,7 +224,7 @@ function createSession() {
       ]);
   };
 
-  /** Ctrl+C: encerra o processo em primeiro plano ou, sem processo, abandona a linha atual (que fica na tela com ^C). */
+  /** Ctrl+C: ends the foreground process or, with none, drops the current line (left on screen with ^C). */
   const interrupt = () => {
     if (running.value) {
       kill(true);
@@ -235,8 +236,8 @@ function createSession() {
   };
 
   /**
-   * Botão vermelho da janela: encerra a sessão. Tela, histórico de comandos e
-   * diretório voltam ao início, com um banner novo.
+   * Red button of the window: ends the session. Screen, command history and
+   * directory start over, with a new banner.
    */
   const reset = () => {
     kill(false);

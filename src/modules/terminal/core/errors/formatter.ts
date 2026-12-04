@@ -2,8 +2,8 @@ import { TerminalError, type TerminalErrorCode } from './codes.ts';
 import type { Translate } from '../types.ts';
 
 /**
- * Mensagem de erro pronta para a tela: "vsh: <texto traduzido>",
- * com a sugestão de comando parecido quando houver.
+ * Error message ready for the screen: "vsh: <localized text>",
+ * with the suggestion of a similar command when there is one.
  */
 export function formatError(
   code: TerminalErrorCode,

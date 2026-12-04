@@ -29,7 +29,7 @@ const baseName = (path: string) => path.split('/').pop() || '';
 const joinPath = (dir: string, name: string) =>
   dir === '/' ? `/${name}` : `${dir}/${name}`;
 
-/** Caminho absoluto, com '.', '..', '~' e barras repetidas resolvidos. '..' na raiz fica na raiz. */
+/** Absolute path, with '.', '..', '~' and repeated slashes resolved. '..' at the root stays at the root. */
 export function normalizePath(path: string, currentDir = '/'): string {
   if (!path || typeof path !== 'string') {
     return currentDir || '/';
@@ -55,7 +55,7 @@ export function normalizePath(path: string, currentDir = '/'): string {
   return '/' + stack.join('/');
 }
 
-/** Caminho como o prompt mostra: '/' vira '~', '/projects' vira '~/projects'. */
+/** Path as the prompt shows it: '/' becomes '~', '/projects' becomes '~/projects'. */
 export function formatDisplayPath(path: string): string {
   if (!path || path === '/') return '~';
   if (path.startsWith('/')) return '~' + path;
@@ -63,8 +63,8 @@ export function formatDisplayPath(path: string): string {
 }
 
 /**
- * Navegação e leitura do sistema de arquivos virtual do terminal. Erros de caminho
- * saem como CommandError, que o dispatcher formata.
+ * Navigation and reading of the terminal's VFS. Path errors are thrown as
+ * CommandError, which the dispatcher formats.
  */
 export class VfsEngine {
   manifest: VfsDir;
@@ -72,13 +72,13 @@ export class VfsEngine {
   previousPath: string;
   onChange: (path: string) => void;
 
-  /** manifest: a árvore do createVfsManifest. onChange: chamado a cada troca de diretório. */
+  /** manifest: the tree from createVfsManifest. onChange: called on every directory change. */
   constructor(
     manifest: VfsNode,
     options: { initialPath?: string; onChange?: (path: string) => void } = {},
   ) {
     if (!isDirNode(manifest)) {
-      throw new Error('Manifest inválido: a raiz deve ser um nó de diretório.');
+      throw new Error('Invalid manifest: the root must be a directory node.');
     }
 
     this.manifest = manifest;
@@ -91,7 +91,7 @@ export class VfsEngine {
     return this.currentPath;
   }
 
-  /** O nó do caminho; num caminho que não existe, node null e exists false, sem erro. */
+  /** The node at the path; for a path that does not exist, node null and exists false, no error. */
   resolveNode(targetPath: string): ResolvedNode {
     const path = normalizePath(targetPath, this.currentPath);
     let node: VfsNode = this.manifest;
@@ -114,14 +114,14 @@ export class VfsEngine {
     };
   }
 
-  /** Como resolveNode, mas um caminho inexistente é erro (no_such_file). */
+  /** Like resolveNode, but a missing path is an error (no_such_file). */
   resolveExisting(targetPath: string): ResolvedNode & { node: VfsNode } {
     const resolved = this.resolveNode(targetPath);
     if (!resolved.node) throw notFound(targetPath);
     return { ...resolved, node: resolved.node };
   }
 
-  /** Sem destino ou com `~`, vai à raiz; `-` volta ao diretório anterior. */
+  /** With no target or with `~`, goes to the root; `-` goes back to the previous directory. */
   cd(targetPath = '~'): string {
     const dest = targetPath === '-' ? this.previousPath : targetPath || '/';
     const resolved = this.resolveExisting(dest);
@@ -138,7 +138,7 @@ export class VfsEngine {
     return this.currentPath;
   }
 
-  /** Entradas de um diretório; num arquivo, só ele mesmo. */
+  /** Entries of a directory; for a file, only itself. */
   list(targetPath = '.'): VfsEntry[] {
     const { node, path } = this.resolveExisting(targetPath);
     const entry = (name: string, child: VfsNode): VfsEntry => ({
@@ -154,7 +154,7 @@ export class VfsEngine {
     );
   }
 
-  /** Tudo abaixo do caminho, em pré-ordem e sem ele mesmo; num arquivo, só o arquivo. */
+  /** Everything below the path, in pre-order and without itself; for a file, only the file. */
   walk(
     targetPath = '.',
   ): Array<{ path: string; name: string; type: VfsNode['type'] }> {
@@ -177,7 +177,7 @@ export class VfsEngine {
     return results;
   }
 
-  /** Conteúdo gerado no idioma pedido; arquivo binário (resume.pdf) vem vazio. */
+  /** Content built in the requested language; a binary file (resume.pdf) comes back empty. */
   async readFile(
     targetPath: string,
     locale: string,
@@ -220,7 +220,7 @@ export class VfsEngine {
     return lines.join('\n');
   }
 
-  /** Caminhos que completam o que foi digitado, no mesmo formato (relativo ou absoluto); pastas com '/'. */
+  /** Paths completing what was typed, in the same form (relative or absolute); folders end in '/'. */
   getCompletions(partial = ''): string[] {
     const lastSlashIdx = partial.lastIndexOf('/');
     let dirPath = '.';

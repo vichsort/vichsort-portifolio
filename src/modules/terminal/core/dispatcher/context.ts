@@ -18,9 +18,9 @@ type ContextOptions = Pick<
   >;
 
 /**
- * Contexto de execução injetado em todo comando (o terceiro parâmetro do execute).
- * Os campos estão descritos em CommandContext (../types.ts); os opcionais têm padrão:
- * sem router, usuário vitor@vichos, e clear/spawn/restart/shellHistory que não fazem nada.
+ * Execution context injected into every command (the third parameter of execute).
+ * The fields are described in CommandContext (../types.ts); the optional ones default to
+ * no router, user vitor@vichos, and clear/spawn/restart/shellHistory that do nothing.
  */
 export function createCommandContext({
   vfs,
@@ -50,7 +50,7 @@ export function createCommandContext({
     get locale() {
       return globalState.locale.value;
     },
-    // stdin e isPiped: preenchidos pelo dispatchLine a cada comando
+    // stdin and isPiped: filled in by dispatchLine for each command
     stdin: null,
     isPiped: false,
   };

@@ -9,11 +9,11 @@ import { useTerminal } from '../composables/useTerminal';
 import { navigateWithTransition } from '@/shared/composables/useViewTransition';
 
 /**
- * /terminal: só a janela, ocupando a tela (rota com meta.bare, sem navbar nem footer).
- * Vermelho encerra a sessão e volta à seção do terminal na home; amarelo volta
- * mantendo a sessão; verde alterna a tela cheia do navegador.
- * Tema e idioma mudam pelos comandos theme e lang.
- * No celular, o vídeo de demonstração e o caminho de volta ao site (t13).
+ * /terminal: only the window, filling the screen (route with meta.bare, no navbar or footer).
+ * Red ends the session and goes back to the terminal section on the home page; yellow
+ * goes back keeping the session; green toggles the browser's full screen.
+ * Theme and language change through the theme and lang commands.
+ * On phones, the demo video and the way back to the site (t13).
  */
 const { t } = useI18n();
 const router = useRouter();
@@ -21,7 +21,7 @@ const { reset } = useTerminal();
 const { isFullscreen, toggle: toggleFullscreen } = useFullscreen();
 const isMobile = useMediaQuery('(max-width: 768px)');
 
-// A janela "encolhe" de volta para o lugar dela na home
+// The window "shrinks" back to its place on the home page
 const backToHome = () =>
   navigateWithTransition(
     router,

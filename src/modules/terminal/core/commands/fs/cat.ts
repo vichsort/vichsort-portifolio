@@ -3,7 +3,7 @@ import { VfsMimeType } from '../../vfs/types.ts';
 import type { Command } from '../../types.ts';
 
 /**
- * Exibe o conteúdo de um arquivo: Markdown vai para o renderizador, PDF só avisa.
+ * Shows a file's content: Markdown goes to the renderer, PDF only gets a notice.
  */
 export const catCommand: Command = {
   name: 'cat',

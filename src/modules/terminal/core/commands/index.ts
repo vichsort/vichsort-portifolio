@@ -33,9 +33,9 @@ import { langCommand } from './settings/lang.ts';
 import { CommandRegistry } from './registry.ts';
 import type { Command } from '../types.ts';
 
-// Contrato de um comando: ver Command em ../types.ts
+// Command contract: see Command in ../types.ts
 const COMMANDS: Command[] = [
-  // Sistema
+  // System
   clearCommand,
   whoamiCommand,
   echoCommand,
@@ -53,7 +53,7 @@ const COMMANDS: Command[] = [
   treeCommand,
   findCommand,
   grepCommand,
-  // Portfólio
+  // Portfolio
   aboutCommand,
   skillsCommand,
   projectsCommand,
@@ -62,7 +62,7 @@ const COMMANDS: Command[] = [
   contactCommand,
   resumeCommand,
   linksCommand,
-  // Configurações do site (a página do terminal não tem navbar)
+  // Site settings (the terminal page has no navbar)
   themeCommand,
   langCommand,
   // Easter eggs
@@ -73,6 +73,6 @@ const COMMANDS: Command[] = [
   rmCommand,
 ];
 
-/** Catálogo com todos os comandos do terminal. */
+/** Registry with every terminal command. */
 export const createDefaultRegistry = (): CommandRegistry =>
   new CommandRegistry(COMMANDS);

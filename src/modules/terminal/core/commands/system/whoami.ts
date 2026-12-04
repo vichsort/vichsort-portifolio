@@ -1,7 +1,7 @@
 import type { Command } from '../../types.ts';
 
 /**
- * Usuário da sessão e o cargo do perfil (o mesmo do Sobre).
+ * Session user and the profile role (the same as the overview page).
  */
 export const whoamiCommand: Command = {
   name: 'whoami',

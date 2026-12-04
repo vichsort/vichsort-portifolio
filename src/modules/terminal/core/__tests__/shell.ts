@@ -7,8 +7,8 @@ import { VfsMimeType, VfsNodeType, type VfsNode } from '../vfs/types.ts';
 import type { Command, CommandContext } from '../types.ts';
 
 /**
- * Shell de exemplo para os testes: poucos comandos que expõem o que recebem,
- * e uma árvore pequena no VFS. Sem os comandos e os textos do site.
+ * Sample shell for the tests: a few commands that expose what they receive,
+ * and a small VFS tree. Without the site's commands and texts.
  */
 
 const file = (content: string): VfsNode => ({
@@ -40,7 +40,7 @@ const echo: Command = {
   }),
 };
 
-/** Devolve o que recebeu, para conferir o parse e o contexto. */
+/** Returns what it received, to check the parsing and the context. */
 const spy: Command = {
   name: 'spy',
   aliases: ['SP'],
@@ -82,11 +82,11 @@ const lang: Command = {
   execute: () => null,
 };
 
-/** Tradutor que mostra a chave e os parâmetros, para os testes lerem a mensagem. */
+/** A `t` that prints the key and the params, so the tests can read the message. */
 const t = (key: string, params?: Record<string, unknown> | number) =>
   params === undefined ? key : `${key} ${JSON.stringify(params)}`;
 
-/** O shell de exemplo, com comandos de verdade a mais (os de arquivo, por exemplo). */
+/** The sample shell, plus some real commands (the file ones, for example). */
 export function shell(extra: Command[] = []): CommandContext {
   return createCommandContext({
     vfs: new VfsEngine(tree()),

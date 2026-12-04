@@ -7,21 +7,21 @@ import GlitchOverlay from './screen/GlitchOverlay.vue';
 import { useTerminal } from '../composables/useTerminal';
 
 /**
- * O terminal dentro da janela do macOS, ligado à sessão única (useTerminal):
- * a janela da home e a da página /terminal mostram o mesmo terminal.
+ * The terminal inside the macOS window, bound to the single session (useTerminal):
+ * the home window and the /terminal page window show the same terminal.
  *
- * Os botões só são repassados (close, minimize, maximize), com os rótulos de
- * quem usa: o que cada um faz depende de onde a janela está.
- * O view-transition-name liga as duas janelas na troca animada de página.
+ * The buttons are only passed up (close, minimize, maximize), with labels from
+ * the parent: what each one does depends on where the window is.
+ * The view-transition-name links both windows in the animated page change.
  *
- * Processos em primeiro plano (session.running) cobrem a tela: a chuva do
- * matrix e o glitch do rm -rf /. Quando acabam, o foco volta para o prompt.
+ * Foreground processes (session.running) cover the screen: the matrix rain
+ * and the rm -rf / glitch. When they end, focus goes back to the prompt.
  */
 const props = defineProps({
   closeLabel: { type: String, required: true },
   minimizeLabel: { type: String, required: true },
   maximizeLabel: { type: String, required: true },
-  // Foca o prompt ao montar (na home fica desligado, para não rolar a página)
+  // Focuses the prompt on mount (off on the home page, so the page does not scroll)
   autofocus: { type: Boolean, default: true },
 });
 
@@ -44,8 +44,8 @@ const title = computed(() => `${user}@${host}: ${displayPath.value}`);
 
 const screen = ref(null);
 
-// Depois de um processo, o foco volta ao prompt; só quando o comando termina, porque
-// até lá o prompt está desabilitado e não aceita foco
+// After a process, focus goes back to the prompt; only once the command ends, because
+// until then the prompt is disabled and takes no focus
 let hadProcess = false;
 watch(running, (current) => {
   if (current) hadProcess = true;
@@ -118,7 +118,7 @@ defineExpose({ focus: () => screen.value?.focus() });
   min-height: 0;
 }
 
-/* rm -rf /: a tela treme e as cores se separam (só roda com movimento permitido) */
+/* rm -rf /: the screen shakes and the colors split (only runs with motion allowed) */
 .screen-stack.is-glitching {
   animation: glitch-shake 0.18s steps(2) infinite;
 }

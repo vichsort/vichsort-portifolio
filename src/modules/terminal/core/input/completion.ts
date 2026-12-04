@@ -1,11 +1,11 @@
 import type { CommandContext } from '../types.ts';
 
 /**
- * Tab: completa a última palavra da linha. No início da linha ou depois de
- * `|` / `&&`, completa nomes de comando; nos argumentos, o que o comando
- * sugerir (complete do contrato) ou, por padrão, caminhos do VFS.
- * Um candidato: completa. Vários: avança até o prefixo comum; se não houver
- * o que avançar, devolve os candidatos para listar abaixo da linha, como o bash.
+ * Tab: completes the last word of the line. At the start of the line or after
+ * `|` / `&&`, completes command names; in arguments, whatever the command
+ * suggests (complete in the contract) or, by default, VFS paths.
+ * One candidate: completes it. Several: advances to the common prefix; if there
+ * is nothing to advance, returns the candidates to list below the line, like bash.
  */
 export function completeLine(
   line: string,
@@ -32,14 +32,14 @@ export function completeLine(
 
   if (candidates.length === 1) {
     const [match] = candidates;
-    // Diretório continua aberto para o próximo nível; o resto ganha um espaço
+    // A directory stays open for the next level; anything else gets a space
     return { line: before + match + (match.endsWith('/') ? '' : ' ') };
   }
 
   const prefix = commonPrefix(candidates);
   if (prefix.length > word.length) return { line: before + prefix };
 
-  // Só o último segmento de cada caminho, como o bash mostra
+  // Only the last segment of each path, as bash shows it
   return {
     options: candidates.map(
       (c) =>

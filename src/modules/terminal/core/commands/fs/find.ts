@@ -2,7 +2,7 @@ import { TerminalError, CommandError } from '../../errors/codes.ts';
 import { VfsNodeType } from '../../vfs/types.ts';
 import type { Command } from '../../types.ts';
 
-/** Arquivos e pastas do VFS cujo nome contém o termo, em toda a árvore abaixo do caminho. */
+/** VFS files and folders whose name contains the term, in the whole tree below the path. */
 export const findCommand: Command = {
   name: 'find',
   aliases: ['search'],

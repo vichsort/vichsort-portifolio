@@ -9,11 +9,11 @@ import { useTerminal } from '../composables/useTerminal';
 import { navigateWithTransition } from '@/shared/composables/useViewTransition';
 
 /**
- * Seção do terminal no fim da home (âncora #terminal): a mesma sessão da
- * página /terminal, numa janela de altura fixa.
- * Vermelho encerra a sessão, amarelo recolhe a janela até a barra de título,
- * verde abre a página do terminal com a janela crescendo até a tela cheia.
- * No celular, o vídeo de demonstração no lugar da janela (t13).
+ * Terminal section at the end of the home page (anchor #terminal): the same session
+ * as the /terminal page, in a fixed-height window.
+ * Red ends the session, yellow collapses the window to its title bar,
+ * green opens the terminal page with the window growing to full screen.
+ * On phones, the demo video instead of the window (t13).
  */
 const { t } = useI18n();
 const router = useRouter();
@@ -108,7 +108,7 @@ const open = () =>
   color: var(--text-secondary);
 }
 
-/* Altura fixa; recolhida, sobra só a barra de título */
+/* Fixed height; collapsed, only the title bar is left */
 .window-slot {
   flex: 1.5;
   min-width: 0;

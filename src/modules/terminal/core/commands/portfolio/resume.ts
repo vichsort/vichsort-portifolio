@@ -2,7 +2,7 @@ import type { Command } from '../../types.ts';
 import { resumeFor } from '../../resume.ts';
 
 /**
- * Baixa o currículo em PDF no idioma ativo (ou no do fallback, se não houver).
+ * Downloads the PDF resume in the active language (or the fallback one, if missing).
  */
 export const resumeCommand: Command = {
   name: 'resume',

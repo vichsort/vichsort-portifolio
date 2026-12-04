@@ -1,7 +1,7 @@
 import type { Command } from '../../types.ts';
 
 /**
- * Linhas executadas na sessão, numeradas como no bash. `history -c` limpa.
+ * Lines run in the session, numbered as in bash. `history -c` clears them.
  */
 export const historyCommand: Command = {
   name: 'history',

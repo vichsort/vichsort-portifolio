@@ -4,12 +4,12 @@ import { content } from '@/core/content/index.ts';
 import { techUsage } from '@/core/content/graphData.js';
 import type { Command, CommandContext } from '../../types.ts';
 
-// Hora em que o site abriu: o "uptime" da máquina
+// Time the site opened: the machine's "uptime"
 const bootedAt = Date.now();
 
 /**
- * Linhas de informação do neofetch, com dados reais do site e do grafo.
- * Sem domínio (o Host do original): a resolução da janela no lugar.
+ * neofetch info lines, with real data from the site and the graph.
+ * No domain (the original's Host): the window resolution instead.
  */
 function systemInfo({
   t,
@@ -45,8 +45,8 @@ function systemInfo({
 }
 
 /**
- * Informações do "sistema" ao lado do logo em ASCII, como o original.
- * Num pipe sai como texto puro, uma linha "Chave: valor" por informação.
+ * "System" info next to the ASCII logo, like the original.
+ * In a pipe it comes out as plain text, one "Key: value" line per item.
  */
 export const neofetchCommand: Command = {
   name: 'neofetch',

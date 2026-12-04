@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { parseArgs, splitLine, tokenize } from '../parser/lexer.ts';
 
 describe('tokenize', () => {
-  it('separa por espaço, ignorando espaços repetidos', () => {
+  it('splits on spaces, ignoring repeated ones', () => {
     expect(tokenize('  ls   -la  projects ')).toEqual([
       'ls',
       '-la',
@@ -10,7 +10,7 @@ describe('tokenize', () => {
     ]);
   });
 
-  it('aspas juntam o argumento e somem do token', () => {
+  it('quotes group the argument and drop out of the token', () => {
     expect(tokenize('echo "meu app" \'outro app\'')).toEqual([
       'echo',
       'meu app',
@@ -19,11 +19,11 @@ describe('tokenize', () => {
     expect(tokenize('cat "a"b')).toEqual(['cat', 'ab']);
   });
 
-  it('aspas vazias são um argumento vazio', () => {
+  it('empty quotes are an empty argument', () => {
     expect(tokenize('echo ""')).toEqual(['echo', '']);
   });
 
-  it('barra escapa fora de aspas simples', () => {
+  it('backslash escapes outside single quotes', () => {
     expect(tokenize('echo meu\\ app "a\\"b"')).toEqual([
       'echo',
       'meu app',
@@ -32,21 +32,21 @@ describe('tokenize', () => {
     expect(tokenize("echo 'a\\b'")).toEqual(['echo', 'a\\b']);
   });
 
-  it('entrada vazia ou inválida', () => {
+  it('empty or invalid input', () => {
     expect(tokenize('')).toEqual([]);
     expect(tokenize(undefined as unknown as string)).toEqual([]);
   });
 });
 
 describe('parseArgs', () => {
-  it('o exemplo do contrato', () => {
+  it('the contract example', () => {
     expect(parseArgs(['--stack', 'vue', '-la', 'meu app'], ['stack'])).toEqual({
       args: ['meu app'],
       flags: { stack: 'vue', l: true, a: true },
     });
   });
 
-  it('flag longa com =, booleana, e o valor só no token seguinte se a flag recebe valor', () => {
+  it('long flag with =, boolean, and the value in the next token only if the flag takes one', () => {
     expect(parseArgs(['--stack=vue=3', '--featured', 'x'])).toEqual({
       args: ['x'],
       flags: { stack: 'vue=3', featured: true },
@@ -57,7 +57,7 @@ describe('parseArgs', () => {
     });
   });
 
-  it('flag curta com valor', () => {
+  it('short flag with value', () => {
     expect(parseArgs(['-L=2'])).toEqual({ args: [], flags: { L: '2' } });
     expect(parseArgs(['-L', '2'], ['L'])).toEqual({
       args: [],
@@ -69,37 +69,37 @@ describe('parseArgs', () => {
     });
   });
 
-  it('depois de --, tudo é posicional', () => {
+  it('after --, everything is positional', () => {
     expect(parseArgs(['-a', '--', '-b', '--c'])).toEqual({
       args: ['-b', '--c'],
       flags: { a: true },
     });
   });
 
-  it('- sozinho é posicional', () => {
+  it('a lone - is positional', () => {
     expect(parseArgs(['-'])).toEqual({ args: ['-'], flags: {} });
   });
 });
 
 describe('splitLine', () => {
-  it('o exemplo do contrato', () => {
+  it('the contract example', () => {
     expect(splitLine('ls && cat a.md | grep vue')).toEqual({
       chain: [['ls'], ['cat a.md', 'grep vue']],
     });
   });
 
-  it('operadores entre aspas ou escapados são texto', () => {
+  it('quoted or escaped operators are text', () => {
     expect(splitLine('echo "a | b && c"')).toEqual({
       chain: [['echo "a | b && c"']],
     });
     expect(splitLine('echo a \\| b')).toEqual({ chain: [['echo a \\| b']] });
   });
 
-  it('linha vazia é válida', () => {
+  it('an empty line is valid', () => {
     expect(splitLine('   ')).toEqual({ chain: [] });
   });
 
-  it('operador sem comando é erro', () => {
+  it('an operator with no command is an error', () => {
     expect(splitLine('ls |')).toEqual({ error: '|' });
     expect(splitLine('ls &&')).toEqual({ error: '&&' });
     expect(splitLine('| grep x')).toEqual({ error: '|' });

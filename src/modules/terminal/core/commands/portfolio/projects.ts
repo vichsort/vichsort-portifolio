@@ -9,7 +9,7 @@ import type { Command } from '../../types.ts';
 const WIDTH = 13;
 
 /**
- * Lista os projetos (só os destaques com --featured, filtrando por tecnologia com --stack) ou mostra a ficha de um projeto.
+ * Lists the projects (only the featured ones with --featured, filtered by tech with --stack) or shows one project's sheet.
  */
 export const projectsCommand: Command = {
   name: 'projects',
@@ -19,7 +19,7 @@ export const projectsCommand: Command = {
     const o = (key: string, params?: Record<string, unknown>) =>
       t(`terminal.output.projects.${key}`, params);
 
-    // Ficha de um projeto (ex: projects plante)
+    // One project's sheet (e.g. projects plante)
     if (args.length) {
       const slug = args[0].toLowerCase();
       const project = projectView(slug, locale);
@@ -47,7 +47,7 @@ export const projectsCommand: Command = {
       return { type: 'text', payload: lines.join('\n') };
     }
 
-    // Listagem: só os destaques com --featured, e filtro opcional por tecnologia (--stack=vue)
+    // Listing: only the featured ones with --featured, and an optional tech filter (--stack=vue)
     const stack =
       typeof flags.stack === 'string' ? flags.stack.toLowerCase() : null;
     const base = flags.featured

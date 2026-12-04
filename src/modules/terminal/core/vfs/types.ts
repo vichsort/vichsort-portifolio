@@ -1,7 +1,3 @@
-/**
- * Tipos e constantes do Virtual File System (VFS).
- */
-
 export const VfsNodeType = {
   DIR: 'dir',
   FILE: 'file',
@@ -19,7 +15,7 @@ export type VfsMime = (typeof VfsMimeType)[keyof typeof VfsMimeType];
 export interface VfsFile {
   type: typeof VfsNodeType.FILE;
   mime: VfsMime;
-  /** Conteúdo gerado no idioma pedido; sem ele, o arquivo é binário (resume.pdf). */
+  /** Content built in the requested language; without it, the file is binary (resume.pdf). */
   getContent?: (locale: string) => string | Promise<string>;
 }
 
@@ -30,14 +26,14 @@ export interface VfsDir {
 
 export type VfsNode = VfsFile | VfsDir;
 
-/** Se um nó do VFS é um diretório válido. */
+/** Whether a VFS node is a valid directory. */
 export function isDirNode(node: VfsNode | null | undefined): node is VfsDir {
   return Boolean(
     node && node.type === VfsNodeType.DIR && typeof node.children === 'object',
   );
 }
 
-/** Se um nó do VFS é um arquivo válido. */
+/** Whether a VFS node is a valid file. */
 export function isFileNode(node: VfsNode | null | undefined): node is VfsFile {
   return Boolean(node && node.type === VfsNodeType.FILE);
 }

@@ -1,7 +1,8 @@
 import { fallbackChain } from '../../../core/i18n/languages.js';
 
-// Currículos em src/assets/resume/resume.<idioma>.pdf (resume.pt.pdf, resume.en.pdf...).
-// O glob roda no build: sem nenhum PDF, o comando resume avisa e o VFS não lista o arquivo
+// Resumes in src/assets/resume/resume.<lang>.pdf (resume.pt.pdf, resume.en.pdf...).
+// The glob runs at build time: with no PDF, the resume command says so and the VFS
+// does not list the file
 const resumeModules = import.meta.glob<string>('@/assets/resume/resume.*.pdf', {
   query: '?url',
   import: 'default',
@@ -17,7 +18,7 @@ const RESUMES: Record<string, string> = Object.fromEntries(
 
 export const hasResume = Object.keys(RESUMES).length > 0;
 
-/** Currículo do idioma pedido; sem ele, segue a ordem de fallback do site (en, depois pt). */
+/** Resume in the requested language; without it, follows the site's fallback order (en, then pt). */
 export function resumeFor(
   locale: string,
 ): { lang: string; url: string } | null {

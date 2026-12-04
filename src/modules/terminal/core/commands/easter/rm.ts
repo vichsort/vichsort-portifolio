@@ -6,9 +6,9 @@ const GLITCH_MS = 2200;
 const isRoot = (path: string) => path === '/' || path === '/*';
 
 /**
- * O VFS é só leitura: qualquer remoção falha. A exceção é o clássico
- * `rm -rf /`, que "quebra" a janela por uns segundos e reinicia a sessão
- * (com movimento reduzido, reinicia direto, sem a animação).
+ * The VFS is read-only: any removal fails. The exception is the classic
+ * `rm -rf /`, which "breaks" the window for a few seconds and restarts the
+ * session (with reduced motion, it restarts right away, no animation).
  */
 export const rmCommand: Command = {
   name: 'rm',

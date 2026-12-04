@@ -5,11 +5,11 @@ import { useElementSize } from '@vueuse/core';
 import { useTheme } from '@/shared/composables/useTheme';
 
 /**
- * Chuva de caracteres do comando matrix, cobrindo a tela do terminal.
- * Sai com Ctrl+C, Esc, q ou um toque/clique (emite exit).
+ * Character rain of the matrix command, covering the terminal screen.
+ * Exits with Ctrl+C, Esc, q or a tap/click (emits exit).
  *
- * As cores vêm dos tokens do tema (--neon-cyan, --text-primary, --bg-canvas),
- * relidas quando o tema muda.
+ * Colors come from the theme tokens (--neon-cyan, --text-primary, --bg-canvas),
+ * read again when the theme changes.
  */
 const emit = defineEmits(['exit']);
 
@@ -30,7 +30,7 @@ let colors = { trail: '', glyph: '', head: '' };
 let frame = 0;
 let last = 0;
 
-/** Cor de um token como rgba com a opacidade pedida (aceita #rrggbb e rgb()/rgba()). */
+/** A token's color as rgba with the given opacity (takes #rrggbb and rgb()/rgba()). */
 function withAlpha(color, alpha) {
   const hex = color.match(/^#([0-9a-f]{6})$/i);
   if (hex) {
@@ -64,7 +64,7 @@ function resize() {
   const ctx = canvas.getContext('2d');
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   ctx.font = `${FONT_SIZE}px monospace`;
-  // Cada coluna começa numa altura diferente, acima da tela
+  // Each column starts at a different height, above the screen
   drops = Array.from(
     { length: Math.ceil(width.value / FONT_SIZE) },
     () => -Math.random() * (height.value / FONT_SIZE),
@@ -79,7 +79,7 @@ function draw(now) {
   const ctx = canvasRef.value?.getContext('2d');
   if (!ctx) return;
 
-  // Uma camada translúcida do fundo apaga aos poucos: o rastro
+  // A translucent background layer fades it out bit by bit: the trail
   ctx.fillStyle = colors.trail;
   ctx.fillRect(0, 0, width.value, height.value);
 

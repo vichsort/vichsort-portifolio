@@ -25,7 +25,7 @@ import { content } from '../../../../core/content/index.ts';
 import { TYPES } from '../../../../core/content/schema.ts';
 import { hasResume } from '../resume.ts';
 
-// Arquivo com conteúdo gerado no idioma pedido: getContent(locale) => string
+// File with content built in the requested language: getContent(locale) => string
 type GetContent = (locale: string) => string;
 
 const file = (mime: VfsMime, getContent: GetContent): VfsFile => ({
@@ -43,7 +43,7 @@ const dir = (children: Record<string, VfsNode>): VfsDir => ({
 });
 
 /**
- * Pasta de um tipo do grafo (techs/, topics/...): um <id>.md por nó, com texto e ligações.
+ * Folder of a graph node type (techs/, topics/...): one <id>.md per node, with text and links.
  */
 const graphDir = (type: NodeType) =>
   dir(
@@ -58,7 +58,7 @@ const graphDir = (type: NodeType) =>
   );
 
 /**
- * Pasta de um projeto no VFS: README.md (artigo) e info.json (metadados).
+ * Folder of a project in the VFS: README.md (article) and info.json (metadata).
  */
 const projectDir = (slug: string) =>
   dir({
@@ -68,7 +68,7 @@ const projectDir = (slug: string) =>
     ),
   });
 
-/** A árvore do VFS, a partir da raiz. O conteúdo de cada arquivo é gerado só quando lido. */
+/** The VFS tree, from the root. Each file's content is only built when read. */
 export function createVfsManifest(): VfsDir {
   return dir({
     about: dir({
@@ -87,7 +87,7 @@ export function createVfsManifest(): VfsDir {
       GRAPH_DIR_TYPES.map((type) => [TYPES[type].folder, graphDir(type)]),
     ),
     'contact.txt': text(getContact),
-    // Sem conteúdo: o cat avisa que é binário e aponta para o comando resume. Só aparece com algum PDF
+    // No content: cat says it is binary and points to the resume command. Only listed with some PDF
     ...(hasResume && {
       'resume.pdf': {
         type: VfsNodeType.FILE,

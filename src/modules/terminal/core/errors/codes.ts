@@ -1,5 +1,5 @@
 /**
- * Códigos de erro do Vitor Shell (vsh): cada um é uma chave em terminal.errors.*
+ * Error codes of the Vitor Shell (vsh): each one is a key in terminal.errors.*
  */
 export const TerminalError = {
   COMMAND_NOT_FOUND: 'command_not_found',
@@ -16,14 +16,14 @@ export type TerminalErrorCode =
   (typeof TerminalError)[keyof typeof TerminalError];
 
 /**
- * Erro esperado de um comando (arquivo inexistente, argumento faltando...).
- * O dispatcher o transforma na mensagem traduzida, com o nome do comando.
+ * Expected error of a command (missing file, missing argument...).
+ * The dispatcher turns it into the localized message, with the command name.
  */
 export class CommandError extends Error {
   code: TerminalErrorCode;
   params: Record<string, unknown>;
 
-  /** params: os da mensagem ({ path }, { arg }...). */
+  /** params: those of the message ({ path }, { arg }...). */
   constructor(code: TerminalErrorCode, params: Record<string, unknown> = {}) {
     super(code);
     this.name = 'CommandError';

@@ -5,15 +5,15 @@ import { useSettings } from '@/shared/composables/useSettings';
 import { Link, Share2, ArrowLeft, Check } from 'lucide-vue-next';
 
 /**
- * O terminal no celular (≤ 768px, t13): no lugar do shell, que pede teclado
- * físico, um vídeo de uma sessão gravada e o convite para abrir no computador.
+ * The terminal on phones (768px and below, t13): instead of the shell, which needs
+ * a physical keyboard, a video of a recorded session and an invite to open it on a computer.
  *
- * O vídeo toca sozinho, mudo e em loop; com movimento reduzido fica parado,
- * com os controles. Compartilhar usa a folha nativa do celular quando existe;
- * senão, copia o link.
+ * The video autoplays, muted and looping; with reduced motion it stays paused,
+ * with controls. Sharing uses the phone's native sheet when there is one;
+ * otherwise it copies the link.
  */
 const props = defineProps({
-  // Na página /terminal (sem navbar) aparece o "Voltar ao site"
+  // On the /terminal page (no navbar) the link back to the site shows
   showBack: { type: Boolean, default: false },
 });
 
@@ -26,8 +26,8 @@ const base = import.meta.env.BASE_URL;
 const canShare = typeof navigator !== 'undefined' && !!navigator.share;
 const copied = ref(false);
 
-// O Vue põe o muted como propriedade, não como atributo: alguns navegadores móveis
-// só deixam o autoplay rodar com o vídeo mudo de fato, então garante e dá o play
+// Vue sets muted as a property, not an attribute: some mobile browsers only allow
+// autoplay with the video actually muted, so set it and call play
 const video = useTemplateRef('video');
 onMounted(() => {
   if (!video.value) return;
@@ -38,7 +38,7 @@ onMounted(() => {
 const terminalUrl = computed(
   () => new URL(`${base}terminal`, window.location.origin).href,
 );
-// O endereço aparece no texto: mesmo sem copiar, dá para ler e digitar no computador
+// The address shows in the text: even without copying, it can be read and typed on a computer
 const shownUrl = computed(() => terminalUrl.value.replace(/^https?:\/\//, ''));
 
 async function share() {
@@ -46,7 +46,7 @@ async function share() {
     try {
       await navigator.share({ title: 'VSH', url: terminalUrl.value });
     } catch {
-      // Cancelado pelo usuário: nada a fazer
+      // Cancelled by the visitor: nothing to do
     }
     return;
   }
@@ -55,7 +55,7 @@ async function share() {
     copied.value = true;
     setTimeout(() => (copied.value = false), 2000);
   } catch {
-    // Sem permissão de área de transferência: o endereço continua visível no texto
+    // No clipboard permission: the address stays visible in the text
   }
 }
 </script>

@@ -2,9 +2,9 @@ import { LANGUAGES, isLang } from '@/core/i18n/languages';
 import type { Command } from '../../types.ts';
 
 /**
- * Lista os idiomas ou troca o idioma do site. A resposta já sai no idioma novo;
- * o que estava na tela continua no idioma em que rodou.
- * Uso: lang | lang en
+ * Lists the languages or changes the site language. The answer already comes in the
+ * new language; what was on screen stays in the language it ran in.
+ * Usage: lang | lang en
  */
 export const langCommand: Command = {
   name: 'lang',

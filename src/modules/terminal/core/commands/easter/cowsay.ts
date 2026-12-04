@@ -1,12 +1,7 @@
 import cowTemplate from '@/modules/terminal/ascii/cowsay.txt?raw';
 import type { Command } from '../../types.ts';
 
-/**
- * Quebra o texto em linhas de comprimento máximo com quebra por palavras.
- *
- * @param text - Texto bruto.
- * @param maxLen - Comprimento máximo da linha.
- */
+/** Wraps the text into lines of at most maxLen, breaking at words. */
 function wrapText(text: string, maxLen = 40): string[] {
   const words = text.trim().split(/\s+/);
   const lines: string[] = [];
@@ -30,12 +25,7 @@ function wrapText(text: string, maxLen = 40): string[] {
   return lines.length ? lines : ['Moo!'];
 }
 
-/**
- * Formata o balão de fala dinâmico e anexa o corpo ASCII da vaca vindo do arquivo cowsay.txt.
- *
- * @param message - Mensagem dita pela vaca.
- * @returns Arte ASCII completa com balão formatado.
- */
+/** Speech bubble sized to the message, followed by the cow from cowsay.txt. */
 export function formatCowsay(message: string): string {
   const lines = wrapText(
     message || "vsh: exploring Vitor's engineering portfolio!",
@@ -66,7 +56,7 @@ export function formatCowsay(message: string): string {
   return [topBorder, ...bubble, bottomBorder, cowBody].join('\n');
 }
 
-/** A vaca vem de ascii/cowsay.txt. */
+/** The cow comes from ascii/cowsay.txt. */
 export const cowsayCommand: Command = {
   name: 'cowsay',
   aliases: ['cow'],

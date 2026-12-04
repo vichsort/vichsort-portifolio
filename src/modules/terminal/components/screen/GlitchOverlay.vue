@@ -2,8 +2,8 @@
 import { useI18n } from 'vue-i18n';
 
 /**
- * O que aparece durante o `rm -rf /`: linhas de remoção surgindo uma a uma
- * e o kernel panic no fim. Só visual; o tremor da tela fica no TerminalWindow.
+ * What shows during `rm -rf /`: removal lines appearing one by one and the
+ * kernel panic at the end. Visual only; the screen shake lives in TerminalWindow.
  */
 const { t } = useI18n();
 

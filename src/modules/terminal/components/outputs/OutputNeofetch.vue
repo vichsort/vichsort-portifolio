@@ -2,17 +2,17 @@
 import { computed } from 'vue';
 
 /**
- * Saída do neofetch: logo em ASCII à esquerda, informações à direita e a
- * faixa de cores do tema embaixo. Em tela estreita o logo vai para cima.
+ * neofetch output: ASCII logo on the left, info on the right and the theme's
+ * color strip below. On a narrow screen the logo moves to the top.
  */
 const props = defineProps({
   content: { type: Object, required: true },
 });
 
-// Cada caractere do logo ganha a cor de um neon (como o logo colorido do neofetch)
+// Each logo character gets a neon color (like neofetch's colored logo)
 const COLORS = { ')': 'cyan', '<': 'magenta', '(': 'pink', '.': 'muted' };
 
-/** Linhas do logo em trechos da mesma cor, para não gerar um span por caractere. */
+/** Logo lines in runs of the same color, so there is not one span per character. */
 const logoLines = computed(() =>
   props.content.logo.split('\n').map((line) => {
     const runs = [];

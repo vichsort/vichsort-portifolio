@@ -15,7 +15,7 @@ const errorOutput = (
 });
 
 /**
- * Saída de "comando não encontrado", com a sugestão do comando mais parecido.
+ * "Command not found" output, with the suggestion of the closest command.
  */
 export function commandNotFound(
   name: string,
@@ -30,9 +30,9 @@ export function commandNotFound(
 }
 
 /**
- * Executa um comando cru (sem `|` nem `&&`).
- * Erros esperados (CommandError) viram a mensagem traduzida com o nome do comando;
- * qualquer outra exceção vira "falha na execução".
+ * Runs a raw command (no `|` or `&&`).
+ * Expected errors (CommandError) become the localized message with the command name;
+ * any other exception becomes "execution failed".
  */
 export async function dispatch(
   input: string,
@@ -64,13 +64,13 @@ export async function dispatch(
   }
 }
 
-// Saída de um comando como texto, para virar a entrada do próximo no pipe
+// A command's output as text, to become the input of the next one in the pipe
 const toText = (result: CommandOutput | null) =>
   result?.payload == null ? '' : String(result.payload);
 
 /**
- * Executa um pipeline: a saída de cada comando vira o `context.stdin` do seguinte.
- * Um erro no meio interrompe o pipeline e é o que aparece.
+ * Runs a pipeline: each command's output becomes the next one's `context.stdin`.
+ * An error midway stops the pipeline and is what shows.
  */
 async function runPipeline(
   commands: string[],
@@ -90,8 +90,8 @@ async function runPipeline(
 }
 
 /**
- * Executa uma linha completa, com `&&` e `|`, e devolve a saída de cada pipeline.
- * Como no shell, o `&&` só segue se o pipeline anterior não terminou em erro.
+ * Runs a full line, with `&&` and `|`, and returns the output of each pipeline.
+ * As in a shell, `&&` only goes on if the previous pipeline did not end in an error.
  */
 export async function dispatchLine(
   input: string,

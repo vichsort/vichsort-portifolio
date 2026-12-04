@@ -4,7 +4,7 @@ import {
   type ProjectView,
 } from '../../../../core/content/projects.ts';
 
-// Campos do projeto expostos no info.json do VFS
+// Project fields exposed in the VFS info.json
 const INFO_FIELDS: Array<keyof ProjectView> = [
   'title',
   'category',
@@ -21,8 +21,8 @@ export function getProjectSlugs(): string[] {
 }
 
 /**
- * Markdown do projeto para o terminal: título, resumo e corpo (com os wikilinks já
- * trocados pelo nome do nó, no build). O corpo chega com requireBodies (useTerminal).
+ * Project Markdown for the terminal: title, summary and body (wikilinks already
+ * replaced by the node name, at build time). The body arrives with requireBodies (useTerminal).
  */
 export function loadRawMarkdown(slug: string, locale = 'pt'): string | null {
   const project = projectView(slug, locale);
@@ -37,7 +37,7 @@ export function loadRawMarkdown(slug: string, locale = 'pt'): string | null {
     .join('\n\n');
 }
 
-/** info.json do projeto no VFS. */
+/** The project's info.json in the VFS. */
 export function getProjectMetadataJson(slug: string, locale = 'pt'): string {
   const project = projectView(slug, locale);
   if (!project) {

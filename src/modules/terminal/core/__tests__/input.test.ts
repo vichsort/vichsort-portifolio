@@ -6,7 +6,7 @@ import {
 } from '../dispatcher/similarity.ts';
 
 describe('CommandHistory', () => {
-  it('↑ volta, ↓ avança e devolve o rascunho depois da última', () => {
+  it('↑ goes back, ↓ goes forward and returns the draft after the last one', () => {
     const h = new CommandHistory();
     h.push('ls');
     h.push('pwd');
@@ -18,7 +18,7 @@ describe('CommandHistory', () => {
     expect(h.next()).toBeNull();
   });
 
-  it('não repete o comando anterior', () => {
+  it('does not repeat the previous command', () => {
     const h = new CommandHistory();
     h.push('ls');
     h.push('ls');
@@ -27,7 +27,7 @@ describe('CommandHistory', () => {
     expect(h.entries).toEqual(['ls', 'pwd', 'ls']);
   });
 
-  it('sem histórico, ↑ não faz nada; push sai da navegação', () => {
+  it('with no history, ↑ does nothing; push leaves browsing', () => {
     const h = new CommandHistory();
     expect(h.prev('x')).toBeNull();
     h.push('ls');
@@ -38,14 +38,14 @@ describe('CommandHistory', () => {
   });
 });
 
-describe('sugestão de comando', () => {
-  it('distância de edição, sem diferenciar maiúsculas', () => {
+describe('command suggestion', () => {
+  it('edit distance, case-insensitive', () => {
     expect(levenshteinDistance('kitten', 'sitting')).toBe(3);
     expect(levenshteinDistance('LS', 'ls')).toBe(0);
     expect(levenshteinDistance('', 'abc')).toBe(3);
   });
 
-  it('o mais próximo dentro do limite, ou nada', () => {
+  it('the closest within the limit, or nothing', () => {
     const names = ['ls', 'cat', 'clear', 'help', 'history'];
     expect(findClosestCommand('cler', names)).toBe('clear');
     expect(findClosestCommand('hlep', names)).toBe('help');

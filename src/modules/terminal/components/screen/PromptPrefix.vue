@@ -1,6 +1,6 @@
 <script setup>
 /**
- * O "user@host:cwd$" do prompt, igual na linha atual e nas linhas do histórico.
+ * The prompt's "user@host:cwd$", the same on the current line and on history lines.
  */
 defineProps({
   user: { type: String, required: true },

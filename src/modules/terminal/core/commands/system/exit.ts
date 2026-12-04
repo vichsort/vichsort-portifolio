@@ -5,7 +5,7 @@ import type { Command } from '../../types.ts';
 const onTerminalPage = (router: Router | null): router is Router =>
   router?.currentRoute.value.name === 'terminal';
 
-// Mesmo caminho dos botões da janela: a janela "encolhe" de volta para a seção da home
+// Same path as the window buttons: the window "shrinks" back into the home section
 const backToHome = (router: Router) =>
   navigateWithTransition(
     router,
@@ -14,15 +14,15 @@ const backToHome = (router: Router) =>
   );
 
 /**
- * Encerra a sessão, como o botão vermelho: tela, histórico e diretório voltam
- * ao início. Na página /terminal, também volta para a home.
+ * Ends the session, like the red button: screen, history and directory start
+ * over. On the /terminal page, also goes back home.
  */
 export const exitCommand: Command = {
   name: 'exit',
   aliases: ['logout'],
   async execute(args, flags, { restart, clear, router }) {
     restart();
-    // A linha "exit" some junto com a sessão encerrada
+    // The "exit" line goes away with the ended session
     clear();
     if (onTerminalPage(router)) backToHome(router);
     return null;
@@ -30,8 +30,8 @@ export const exitCommand: Command = {
 };
 
 /**
- * Volta para a interface gráfica mantendo a sessão, como o botão amarelo.
- * Na home o terminal já está dentro da interface: só avisa.
+ * Back to the graphical interface keeping the session, like the yellow button.
+ * On the home page the terminal is already inside the interface: it only says so.
  */
 export const guiCommand: Command = {
   name: 'gui',

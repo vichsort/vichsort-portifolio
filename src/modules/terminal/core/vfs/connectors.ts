@@ -5,14 +5,14 @@ import { RULE, row } from '../format.ts';
 import type { Translate } from '../types.ts';
 
 /**
- * Tradução num idioma explícito (o VFS recebe o idioma por parâmetro).
+ * `t` bound to an explicit language (the VFS gets the language as a parameter).
  */
 export function translator(locale: string): Translate {
   return (key, params = {}) =>
     i18n.global.t(key, params as Record<string, unknown>, { locale });
 }
 
-// Nomes das techs e tópicos ligados a um nó, separados por vírgula
+// Names of the techs and topics linked to a node, comma-separated
 function linkedLabels(id: string, locale: string): string {
   return [...content.linked(id, 'techs'), ...content.linked(id, 'topics')]
     .map((target) => content.label(target, locale))
@@ -47,7 +47,7 @@ export function getAboutProfile(locale = 'pt') {
   ].join('\n');
 }
 
-/** about/stack.txt: a coleção about-stack do grafo, a mesma do Sobre. */
+/** about/stack.txt: the about-stack collection of the graph, the same as the overview page. */
 export function getAboutStack(locale = 'pt') {
   const t = translator(locale);
   const lines = [RULE, t('terminal.output.stack.title'), RULE];

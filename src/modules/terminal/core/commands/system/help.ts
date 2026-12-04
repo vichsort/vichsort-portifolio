@@ -1,14 +1,14 @@
 import { commandNotFound } from '../../dispatcher/dispatcher.ts';
 import type { Command, Translate } from '../../types.ts';
 
-// Textos de um comando, por convenção em terminal.commands.<nome>
+// A command's texts, by convention in terminal.commands.<name>
 const usageOf = (cmd: Command, t: Translate) =>
   t(`terminal.commands.${cmd.name}.usage`);
 const descriptionOf = (cmd: Command, t: Translate) =>
   t(`terminal.commands.${cmd.name}.description`);
 
 /**
- * Sem argumento, lista os comandos; com um nome, mostra o manual dele.
+ * With no argument, lists the commands; with a name, shows its manual.
  */
 export const helpCommand: Command = {
   name: 'help',
@@ -36,7 +36,7 @@ export const helpCommand: Command = {
       return { type: 'text', payload: lines.join('\n') };
     }
 
-    // Duas colunas: uso alinhado e descrição
+    // Two columns: aligned usage and description
     const commands = registry
       .getAll()
       .sort((a, b) => a.name.localeCompare(b.name));

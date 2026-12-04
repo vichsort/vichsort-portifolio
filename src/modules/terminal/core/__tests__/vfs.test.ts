@@ -12,11 +12,11 @@ describe('normalizePath', () => {
     ['~/projects', '/', '/projects'],
     ['/../..', '/projects', '/'],
     ['', '/projects', '/projects'],
-  ])('%s em %s → %s', (path, cwd, expected) => {
+  ])('%s in %s → %s', (path, cwd, expected) => {
     expect(normalizePath(path, cwd)).toBe(expected);
   });
 
-  it('caminho no prompt', () => {
+  it('path in the prompt', () => {
     expect(formatDisplayPath('/')).toBe('~');
     expect(formatDisplayPath('/projects')).toBe('~/projects');
   });
@@ -25,11 +25,11 @@ describe('normalizePath', () => {
 describe('VfsEngine', () => {
   const engine = () => new VfsEngine(tree());
 
-  it('raiz precisa ser diretório', () => {
+  it('root must be a directory', () => {
     expect(() => new VfsEngine({ type: 'file', mime: 'text/plain' })).toThrow();
   });
 
-  it('cd, cd - e cd sem destino', () => {
+  it('cd, cd - and cd with no target', () => {
     const vfs = engine();
     const changes: string[] = [];
     vfs.onChange = (path) => changes.push(path);
@@ -45,7 +45,7 @@ describe('VfsEngine', () => {
     ]);
   });
 
-  it('cd para arquivo ou caminho inexistente é erro esperado', () => {
+  it('cd to a file or a missing path is an expected error', () => {
     const vfs = engine();
     expect(() => vfs.cd('about.md')).toThrow(
       expect.objectContaining({ code: 'not_a_directory' }),
@@ -54,7 +54,7 @@ describe('VfsEngine', () => {
     expect(vfs.pwd()).toBe('/');
   });
 
-  it('list: entradas do diretório; num arquivo, só ele', () => {
+  it('list: directory entries; for a file, only itself', () => {
     const vfs = engine();
     expect(vfs.list().map((e) => [e.name, e.type])).toEqual([
       ['about.md', 'file'],
@@ -64,7 +64,7 @@ describe('VfsEngine', () => {
     expect(vfs.list('about.md').map((e) => e.name)).toEqual(['about.md']);
   });
 
-  it('walk em pré-ordem, sem o ponto de partida', () => {
+  it('walk in pre-order, without the starting point', () => {
     expect(
       engine()
         .walk('projects')
@@ -77,7 +77,7 @@ describe('VfsEngine', () => {
     ]);
   });
 
-  it('readFile no idioma pedido; arquivo binário vem vazio', async () => {
+  it('readFile in the requested language; a binary file comes back empty', async () => {
     const vfs = engine();
     expect(await vfs.readFile('projects/plante/README.md', 'en')).toEqual({
       content: 'plante (en)',
@@ -90,7 +90,7 @@ describe('VfsEngine', () => {
     });
   });
 
-  it('tree com limite de profundidade', () => {
+  it('tree with a depth limit', () => {
     const vfs = engine();
     expect(vfs.tree('projects')).toBe(
       [
@@ -106,7 +106,7 @@ describe('VfsEngine', () => {
     );
   });
 
-  it('completions relativas e absolutas', () => {
+  it('relative and absolute completions', () => {
     const vfs = engine();
     expect(vfs.getCompletions('pro')).toEqual(['projects/']);
     expect(vfs.getCompletions('/projects/p')).toEqual([

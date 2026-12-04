@@ -2,14 +2,14 @@
 import { computed } from 'vue';
 
 /**
- * Markdown no terminal (cat *.md), no estilo do glow: renderizado e legível,
- * mas com cara de terminal. Sem card; títulos em caixa alta com separadores,
- * • nas listas, blocos de código com barra lateral.
+ * Markdown in the terminal (cat *.md), in the style of glow: rendered and readable,
+ * but looking like a terminal. No card; uppercase headings with rules, bullets in
+ * lists, code blocks with a side bar.
  *
- * Links externos abrem em nova aba (marcados com ↗); os internos navegam no site.
+ * External links open in a new tab (marked with an arrow); internal ones navigate the site.
  */
 const props = defineProps({
-  // Já renderizado pelo useTerminal (renderMarkdownOutputs)
+  // Already rendered by useTerminal (renderMarkdownOutputs)
   html: {
     type: String,
     default: '',
@@ -76,7 +76,7 @@ const renderedHtml = computed(() =>
   word-break: break-word;
 }
 
-/* Títulos: caixa alta nos neons, com régua embaixo (═ no h1, ─ no h2) */
+/* Headings: uppercase in the neons, with a rule below (double line on h1, single on h2) */
 .markdown-body :deep(h1),
 .markdown-body :deep(h2),
 .markdown-body :deep(h3),
@@ -123,7 +123,7 @@ const renderedHtml = computed(() =>
   margin: 0 0 0.75rem;
 }
 
-/* Listas: • neon no lugar do marcador do navegador */
+/* Lists: a neon bullet instead of the browser marker */
 .markdown-body :deep(ul) {
   list-style: none;
   margin: 0 0 0.75rem;
@@ -167,11 +167,11 @@ const renderedHtml = computed(() =>
   border-radius: 4px;
   background: var(--bg-surface-2);
   color: var(--neon-pink);
-  /* em, não token: o código inline acompanha o texto em volta (parágrafo ou título) */
+  /* em, not a token: inline code follows the surrounding text (paragraph or heading) */
   font-size: 0.92em;
 }
 
-/* Bloco de código: barra lateral, como o glow */
+/* Code block: side bar, like glow */
 .markdown-body :deep(pre) {
   margin: 0.75rem 0;
   padding: 0.6rem 0.9rem;

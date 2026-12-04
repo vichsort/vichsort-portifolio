@@ -3,7 +3,7 @@ import { TerminalError, CommandError } from '../../errors/codes.ts';
 import { getNodeLinksText } from '../../vfs/graphNodes.ts';
 import type { Command } from '../../types.ts';
 
-// Aceita o id, um alias ou o caminho do arquivo no VFS (techs/vue.md, projects/plante/README.md)
+// Takes the id, an alias or the file path in the VFS (techs/vue.md, projects/plante/README.md)
 const toNodeKey = (arg: string) =>
   arg
     .replace(/\/README\.md$/i, '')
@@ -13,12 +13,12 @@ const toNodeKey = (arg: string) =>
     ?.replace(/\.md$/i, '') || '';
 
 /**
- * Mostra para onde um nó do grafo aponta e quem aponta para ele.
+ * Shows where a graph node points and what points to it.
  */
 export const linksCommand: Command = {
   name: 'links',
   aliases: ['backlinks'],
-  // O Tab completa ids de nós, não caminhos
+  // Tab completes node ids, not paths
   complete: (word) =>
     [...graph.nodes.keys()].filter((id) => id.startsWith(word)),
   async execute(args, flags, { t, locale }) {

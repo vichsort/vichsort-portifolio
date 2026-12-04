@@ -1,9 +1,9 @@
 import type { Command } from '../../types.ts';
 
 /**
- * Chuva de caracteres ocupando a janela inteira, até um Ctrl+C (ou toque).
- * É um processo em primeiro plano: o prompt espera ele acabar.
- * Com movimento reduzido, não anima: só avisa.
+ * Character rain over the whole window, until a Ctrl+C (or a tap).
+ * It is a foreground process: the prompt waits for it to end.
+ * With reduced motion, it does not animate: it only says so.
  */
 export const matrixCommand: Command = {
   name: 'matrix',

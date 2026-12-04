@@ -33,12 +33,12 @@ const props = defineProps({
     type: String,
     default: '',
   },
-  // Banner ASCII do topo (sorteado pela sessão)
+  // ASCII banner on top (drawn by the session)
   banner: {
     type: String,
     default: '',
   },
-  // Foca o prompt ao montar; desligado na janela da home, para não rolar a página até ela
+  // Focuses the prompt on mount; off in the home window, so the page does not scroll to it
   autofocus: {
     type: Boolean,
     default: true,
@@ -67,7 +67,7 @@ const scrollToBottom = () => {
 };
 
 const handleScreenClick = () => {
-  // Clicar para selecionar texto não pode devolver o foco ao prompt
+  // Clicking to select text must not return focus to the prompt
   const selection = window.getSelection();
   if (selection && selection.toString().length > 0) {
     return;

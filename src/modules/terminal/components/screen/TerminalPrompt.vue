@@ -43,7 +43,7 @@ const emit = defineEmits([
 const { t } = useI18n();
 const inputRef = ref(null);
 
-// preventScroll: focar não pode arrastar a página até o terminal
+// preventScroll: focusing must not drag the page to the terminal
 const focus = () => {
   inputRef.value?.focus({ preventScroll: true });
 };
@@ -58,7 +58,7 @@ const handlePaste = (event) => {
   const text = clipboardData ? clipboardData.getData('text') : '';
   if (!text) return;
 
-  // Colar várias linhas não executa nada: viram uma linha só
+  // Pasting several lines runs nothing: they become a single line
   const sanitized = text.replace(/[\r\n]+/g, ' ');
   const input = inputRef.value;
   if (!input) {
@@ -81,7 +81,7 @@ const handlePaste = (event) => {
   });
 };
 
-// Texto selecionado no campo ou, se não houver, na tela
+// Text selected in the field or, if none, on the screen
 const selectedText = () => {
   const input = inputRef.value;
   if (input && input.selectionStart !== input.selectionEnd) {
@@ -112,7 +112,7 @@ const handleKeydown = (event) => {
     !event.shiftKey &&
     !event.altKey
   ) {
-    // Como no bash: Ctrl+A vai para o início da linha, Ctrl+E para o fim (no input, Ctrl+A selecionaria tudo)
+    // As in bash: Ctrl+A goes to the start of the line, Ctrl+E to the end (in an input, Ctrl+A would select all)
     event.preventDefault();
     const input = inputRef.value;
     const position = key === 'a' ? 0 : input.value.length;
@@ -121,7 +121,7 @@ const handleKeydown = (event) => {
     event.preventDefault();
     emit('clear-screen');
   } else if (key === 'c' && event.ctrlKey && !event.altKey) {
-    // Como num terminal Linux: Ctrl+C interrompe; copiar é Ctrl+Shift+C
+    // As in a Linux terminal: Ctrl+C interrupts; copy is Ctrl+Shift+C
     event.preventDefault();
     if (!event.shiftKey) {
       emit('interrupt');
@@ -130,7 +130,7 @@ const handleKeydown = (event) => {
     const text = selectedText();
     if (text) navigator.clipboard?.writeText(text).catch(() => {});
   } else if (key === 'v' && event.ctrlKey && !event.shiftKey && !event.altKey) {
-    // Colar é Ctrl+Shift+V (o navegador cola sozinho e cai no handlePaste)
+    // Paste is Ctrl+Shift+V (the browser pastes by itself and lands in handlePaste)
     event.preventDefault();
   }
 };

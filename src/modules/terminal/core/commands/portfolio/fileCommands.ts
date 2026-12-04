@@ -1,8 +1,8 @@
 import type { Command } from '../../types.ts';
 
 /**
- * Comandos que só mostram um arquivo do VFS: atalhos para `cat <caminho>`.
- * path: o arquivo exibido.
+ * Commands that only show a VFS file: shortcuts for `cat <path>`.
+ * path: the file shown.
  */
 const fileCommand = (
   name: string,

@@ -1,10 +1,10 @@
 /**
- * Peças das saídas em texto do terminal (fichas de projeto, listas do VFS).
+ * Pieces of the terminal's text outputs (project sheets, VFS listings).
  */
 
-// Linha que abre e fecha os blocos
+// Line that opens and closes the blocks
 export const RULE = '='.repeat(80);
 
-/** "Rótulo:" numa coluna de `width` caracteres (com os dois-pontos), seguido do valor. */
+/** "Label:" in a column `width` characters wide (colon included), then the value. */
 export const row = (label: string, value: unknown, width = 14): string =>
   `${`${label}:`.padEnd(width)} ${value}`;

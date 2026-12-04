@@ -1,13 +1,13 @@
 import type { Flags } from '../types.ts';
 
 /**
- * Leitura da linha do vsh, em três passos: splitLine separa os comandos (`&&` e `|`),
- * tokenize quebra cada um em palavras e parseArgs separa argumentos e flags.
+ * Reading a vsh line, in three steps: splitLine splits the commands (`&&` and `|`),
+ * tokenize breaks each one into words and parseArgs separates arguments and flags.
  */
 
 /**
- * Palavras de um comando, como no shell: aspas juntam o argumento e somem do token,
- * e a barra escapa o caractere seguinte (menos dentro de aspas simples).
+ * Words of a command, as in a shell: quotes group the argument and drop out of the
+ * token, and the backslash escapes the next character (except inside single quotes).
  */
 export function tokenize(input: string): string[] {
   if (!input || typeof input !== 'string') {
@@ -16,7 +16,7 @@ export function tokenize(input: string): string[] {
 
   const tokens: string[] = [];
   let current = '';
-  let inQuote: string | null = null; // a aspa aberta, ou null
+  let inQuote: string | null = null; // the open quote, or null
   let isEscaped = false;
   let tokenStarted = false;
 
@@ -68,12 +68,12 @@ export function tokenize(input: string): string[] {
 }
 
 /**
- * Separa os argumentos de um comando (os tokens depois do nome) em posicionais e flags.
- * Flags longas (--stack=vue, --featured), curtas combinadas (-la) e com valor (-L=2).
- * As flags listadas em valueFlags também aceitam o valor no token seguinte (--stack vue, -L 2).
- * Depois de `--`, tudo é posicional.
+ * Splits a command's arguments (the tokens after the name) into positionals and flags.
+ * Long flags (--stack=vue, --featured), combined short ones (-la) and with value (-L=2).
+ * Flags listed in valueFlags also take the value in the next token (--stack vue, -L 2).
+ * After `--`, everything is positional.
  *
- * valueFlags vem do contrato do comando.
+ * valueFlags comes from the command contract.
  *
  *   parseArgs(['--stack', 'vue', '-la', 'meu app'], ['stack'])
  *   => { args: ['meu app'], flags: { stack: 'vue', l: true, a: true } }
@@ -84,7 +84,7 @@ export function parseArgs(
 ): { args: string[]; flags: Flags } {
   const args: string[] = [];
   const flags: Flags = {};
-  // Valor no token seguinte, se a flag recebe valor e ele não é outra flag
+  // Value in the next token, if the flag takes one and it is not another flag
   const nextValue = (name: string, i: number) =>
     valueFlags.includes(name) &&
     i + 1 < tokens.length &&
@@ -98,7 +98,7 @@ export function parseArgs(
       break;
     }
 
-    // Flag longa: --nome, --nome=valor ou --nome valor
+    // Long flag: --name, --name=value or --name value
     if (token.startsWith('--') && token.length > 2) {
       const [name, ...value] = token.slice(2).split('=');
       if (value.length) flags[name] = value.join('=');
@@ -107,7 +107,7 @@ export function parseArgs(
       continue;
     }
 
-    // Flag curta: -a, combinadas (-la), com valor (-L=2 ou -L 2)
+    // Short flag: -a, combined (-la), with value (-L=2 or -L 2)
     if (token.startsWith('-') && token.length > 1) {
       const [letters, ...value] = token.slice(1).split('=');
       for (const letter of letters) flags[letter] = true;
@@ -126,11 +126,11 @@ export function parseArgs(
 }
 
 /**
- * Divide uma linha em comandos ligados por `&&` e `|`, respeitando aspas e escapes
- * (um `|` entre aspas é texto). Cada comando segue cru, para o dispatch.
+ * Splits a line into commands joined by `&&` and `|`, honoring quotes and escapes
+ * (a quoted `|` is text). Each command goes on raw, to the dispatch.
  *
- * chain traz os pipelines na ordem do `&&`, cada um com os comandos do `|`; error, o
- * operador ao qual falta um comando ('ls |').
+ * chain holds the pipelines in `&&` order, each with its `|` commands; error, the
+ * operator missing a command ('ls |').
  *
  *   splitLine('ls && cat a.md | grep vue')
  *   => { chain: [['ls'], ['cat a.md', 'grep vue']] }
@@ -147,7 +147,7 @@ export function splitLine(
   let isEscaped = false;
   let lastOp: string | null = null;
 
-  // Fecha o comando atual; devolve false se ele estiver vazio
+  // Closes the current command; returns false if it is empty
   const closeCommand = () => {
     const text = current.trim();
     current = '';
@@ -165,7 +165,7 @@ export function splitLine(
       continue;
     }
 
-    // Escape e aspas ficam no texto: quem os interpreta é o tokenize
+    // Escapes and quotes stay in the text: tokenize is the one that reads them
     if (char === '\\' && inQuote !== "'") {
       current += char;
       isEscaped = true;
@@ -202,7 +202,7 @@ export function splitLine(
   }
 
   if (!closeCommand()) {
-    // Linha vazia é válida; operador sem comando depois, não
+    // An empty line is valid; an operator with no command after it is not
     if (lastOp) return { error: lastOp };
     return { chain: [] };
   }

@@ -2,14 +2,14 @@ import { VfsNodeType } from '../../vfs/types.ts';
 import type { VfsEntry } from '../../vfs/engine.ts';
 import type { Command } from '../../types.ts';
 
-// Uma linha do ls: as entradas . e .. não têm nó por trás
+// An ls line: the . and .. entries have no node behind them
 type LsEntry = Pick<VfsEntry, 'name' | 'type' | 'mime'>;
 
 const isDir = (entry: LsEntry) => entry.type === VfsNodeType.DIR;
 const displayName = (entry: LsEntry) =>
   isDir(entry) ? `${entry.name}/` : entry.name;
 
-// Uma linha do ls -l
+// An ls -l line
 const longLine = (entry: LsEntry) => {
   const perm = isDir(entry) ? 'drwxr-xr-x' : '-rw-r--r--';
   const info = isDir(entry) ? 'dir ' : entry.mime || 'file';
@@ -17,7 +17,7 @@ const longLine = (entry: LsEntry) => {
 };
 
 /**
- * Lista arquivos e diretórios do VFS (pastas primeiro), com -l (detalhes) e -a (. e ..).
+ * Lists VFS files and directories (folders first), with -l (details) and -a (. and ..).
  */
 export const lsCommand: Command = {
   name: 'ls',
@@ -26,7 +26,7 @@ export const lsCommand: Command = {
     const target = args[0] || '.';
     const entries: LsEntry[] = vfs.list(target);
 
-    // Num arquivo, o ls mostra só ele, sem . e ..
+    // For a file, ls shows only it, without . and ..
     if (!vfs.resolveNode(target).isFile) {
       entries.sort((a, b) =>
         a.type !== b.type ? (isDir(a) ? -1 : 1) : a.name.localeCompare(b.name),
@@ -41,7 +41,7 @@ export const lsCommand: Command = {
     if (flags.l)
       return { type: 'text', payload: entries.map(longLine).join('\n') };
 
-    // Dentro de um pipe, um nome por linha (como o ls fora de um terminal), para o grep filtrar
+    // Inside a pipe, one name per line (like ls outside a terminal), for grep to filter
     return {
       type: 'text',
       payload: entries.map(displayName).join(isPiped ? '\n' : '  '),

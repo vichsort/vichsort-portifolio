@@ -1,6 +1,6 @@
 import type { Command } from '../../types.ts';
 
-/** Silencioso quando dá certo, como no bash. */
+/** Silent on success, as in bash. */
 export const cdCommand: Command = {
   name: 'cd',
   aliases: ['chdir'],

@@ -3,8 +3,8 @@ import { VfsNodeType } from '../../vfs/types.ts';
 import type { Command } from '../../types.ts';
 
 /**
- * Busca um termo nas linhas dos arquivos do VFS, ou na entrada de um pipe.
- * Como o grep de verdade, diferencia maiúsculas; -i ignora.
+ * Searches a term in the lines of VFS files, or in a pipe's input.
+ * Like the real grep, it is case-sensitive; -i ignores case.
  */
 export const grepCommand: Command = {
   name: 'grep',
@@ -21,7 +21,7 @@ export const grepCommand: Command = {
 
     let matches: string[];
     if (stdin != null && !targetPath) {
-      // Num pipe sem caminho (ex.: cat a.md | grep vue), filtra as linhas da entrada
+      // In a pipe with no path (e.g. cat a.md | grep vue), filters the input lines
       matches = stdin.split('\n').filter(matchesTerm);
     } else {
       matches = [];
