@@ -10,7 +10,9 @@ export const catCommand: Command = {
   aliases: ['type'],
   async execute(args, flags, { vfs, locale, t }) {
     if (!args.length)
-      throw new CommandError(TerminalError.MISSING_ARG, { arg: '<arquivo>' });
+      throw new CommandError(TerminalError.MISSING_ARG, {
+        arg: t('terminal.args.file'),
+      });
 
     const file = await vfs.readFile(args[0], locale);
 

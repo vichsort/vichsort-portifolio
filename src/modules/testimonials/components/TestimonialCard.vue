@@ -17,7 +17,7 @@ const { rt } = useI18n();
     </div>
 
     <div class="card-body">
-      <p class="quote-text">“{{ rt(testimonial.text) }}”</p>
+      <p class="quote-text">{{ rt(testimonial.text) }}</p>
     </div>
 
     <div class="quote-watermark" aria-hidden="true">

@@ -10,7 +10,9 @@ export const grepCommand: Command = {
   name: 'grep',
   async execute(args, flags, { vfs, locale, t, stdin }) {
     if (!args.length)
-      throw new CommandError(TerminalError.MISSING_ARG, { arg: '<termo>' });
+      throw new CommandError(TerminalError.MISSING_ARG, {
+        arg: t('terminal.args.term'),
+      });
 
     const [term, targetPath] = args;
     const fold = flags.i

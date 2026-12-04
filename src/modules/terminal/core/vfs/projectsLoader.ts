@@ -40,13 +40,7 @@ export function loadRawMarkdown(slug: string, locale = 'pt'): string | null {
 /** The project's info.json in the VFS. */
 export function getProjectMetadataJson(slug: string, locale = 'pt'): string {
   const project = projectView(slug, locale);
-  if (!project) {
-    return JSON.stringify(
-      { error: `Projeto '${slug}' não encontrado.` },
-      null,
-      2,
-    );
-  }
+  if (!project) return '';
 
   const info: Record<string, unknown> = { id: slug };
   for (const field of INFO_FIELDS) info[field] = project[field];

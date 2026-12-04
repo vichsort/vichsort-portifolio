@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useClipboard } from '@vueuse/core';
 import {
   ArrowUp,
+  ArrowUpRight,
   Check,
   Copy,
   Github,
@@ -151,7 +152,11 @@ function backToTop() {
               >
                 <component :is="SOCIAL_ICONS[social.id]" :size="15" />
                 <span>{{ social.label }}</span>
-                <span class="external-mark" aria-hidden="true">↗</span>
+                <ArrowUpRight
+                  class="external-mark"
+                  :size="12"
+                  aria-hidden="true"
+                />
               </a>
             </li>
             <!-- n25: the terminal is another way to see the site, not a contact channel, so it stands apart -->
@@ -315,7 +320,6 @@ function backToTop() {
 }
 
 .external-mark {
-  font-size: var(--text-xs);
   opacity: 0.6;
 }
 

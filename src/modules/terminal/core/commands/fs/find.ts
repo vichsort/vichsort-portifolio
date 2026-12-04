@@ -8,7 +8,9 @@ export const findCommand: Command = {
   aliases: ['search'],
   async execute(args, flags, { vfs, t }) {
     if (!args.length)
-      throw new CommandError(TerminalError.MISSING_ARG, { arg: '<termo>' });
+      throw new CommandError(TerminalError.MISSING_ARG, {
+        arg: t('terminal.args.term'),
+      });
 
     const [term, startPath = '.'] = args;
     const query = term.toLowerCase();

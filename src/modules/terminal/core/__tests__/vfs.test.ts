@@ -95,14 +95,14 @@ describe('VfsEngine', () => {
     expect(vfs.tree('projects')).toBe(
       [
         'projects',
-        '├── plante',
-        '│   └── README.md',
-        '├── plante-api',
-        '└── pixel',
+        '|-- plante',
+        '|   `-- README.md',
+        '|-- plante-api',
+        '`-- pixel',
       ].join('\n'),
     );
     expect(vfs.tree('/', 1)).toBe(
-      ['.', '├── about.md', '├── projects', '└── resume.pdf'].join('\n'),
+      ['.', '|-- about.md', '|-- projects', '`-- resume.pdf'].join('\n'),
     );
   });
 

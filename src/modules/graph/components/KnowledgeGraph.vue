@@ -235,7 +235,7 @@ const diamond = (r) =>
           {{ t('graph.network.links', neighbors.get(active.id).size) }}
         </p>
         <p>
-          {{ active.name }} · {{ t(`graph.network.legend.${active.type}`) }}
+          {{ active.name }} /// {{ t(`graph.network.legend.${active.type}`) }}
         </p>
       </ChartTooltip>
     </div>

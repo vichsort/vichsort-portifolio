@@ -70,7 +70,7 @@ export function getNodeMarkdown(id: string, locale = 'pt'): string {
     text.organization,
   ]
     .filter(Boolean)
-    .join(' · ');
+    .join(', ');
   const { outgoing, incoming } = linkGroups(id, locale);
 
   const section = (title: string, rows: LinkRow[]) =>
@@ -120,8 +120,8 @@ export function getNodeLinksText(id: string, locale = 'pt'): string {
   return [
     `${content.label(id, locale)}${path ? `  (${path})` : ''}`,
     '',
-    ...block('→', t('terminal.output.links.outgoing'), outgoing),
+    ...block('->', t('terminal.output.links.outgoing'), outgoing),
     '',
-    ...block('←', t('terminal.output.links.incoming'), incoming),
+    ...block('<-', t('terminal.output.links.incoming'), incoming),
   ].join('\n');
 }

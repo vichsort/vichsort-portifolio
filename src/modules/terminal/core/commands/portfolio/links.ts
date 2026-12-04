@@ -23,7 +23,9 @@ export const linksCommand: Command = {
     [...graph.nodes.keys()].filter((id) => id.startsWith(word)),
   async execute(args, flags, { t, locale }) {
     if (!args.length)
-      throw new CommandError(TerminalError.MISSING_ARG, { arg: '<id>' });
+      throw new CommandError(TerminalError.MISSING_ARG, {
+        arg: t('terminal.args.id'),
+      });
 
     const id = content.resolve(toNodeKey(args[0]));
     if (!id)

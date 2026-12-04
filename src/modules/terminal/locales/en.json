@@ -142,6 +142,11 @@
       "internal": "vsh: internal error: {message}",
       "read_only": "{cmd}: cannot remove '{path}': Read-only file system"
     },
+    "args": {
+      "file": "<file>",
+      "term": "<term>",
+      "id": "<id>"
+    },
     "output": {
       "help": {
         "title": "Available commands:",
@@ -248,7 +253,7 @@
         "exit_hint": "Ctrl+C or tap to exit"
       },
       "rm": {
-        "restored": "System restored from backup. Just kidding: the VFS is read-only, nothing was deleted. 😉",
+        "restored": "System restored from backup. Just kidding: the VFS is read-only, nothing was deleted.",
         "panic": "kernel panic: unable to mount root",
         "removed": "removed '{path}'"
       },

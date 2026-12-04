@@ -105,7 +105,7 @@ const openTerminal = () => {
                   :class="{ active: currentLang === lang.code }"
                   @click="setLanguage(lang.code)"
                 >
-                  <span class="flag">{{ lang.flag }}</span>
+                  <span class="lang-code">{{ lang.code }}</span>
                   <span class="lang-name">{{ lang.label }}</span>
                 </button>
               </div>
@@ -335,8 +335,10 @@ const openTerminal = () => {
   border-color: var(--primary);
 }
 
-.flag {
-  font-size: var(--text-xl);
+.lang-code {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  text-transform: uppercase;
 }
 
 .lang-name {

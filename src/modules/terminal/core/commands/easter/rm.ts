@@ -14,7 +14,9 @@ export const rmCommand: Command = {
   name: 'rm',
   async execute(args, flags, { spawn, restart, t, globalState }) {
     if (!args.length)
-      throw new CommandError(TerminalError.MISSING_ARG, { arg: 'file' });
+      throw new CommandError(TerminalError.MISSING_ARG, {
+        arg: t('terminal.args.file'),
+      });
 
     const recursive = flags.r || flags.R || flags.recursive;
     const force = flags.f || flags.force;

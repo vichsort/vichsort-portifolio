@@ -81,7 +81,7 @@ describe('cat', () => {
       'vsh: terminal.errors.is_a_directory {"path":"projects","cmd":"cat"}',
     );
     expect(await text('cat')).toBe(
-      'vsh: terminal.errors.missing_arg {"arg":"<arquivo>","cmd":"cat"}',
+      'vsh: terminal.errors.missing_arg {"arg":"terminal.args.file","cmd":"cat"}',
     );
   });
 });
@@ -116,11 +116,11 @@ describe('grep and find', () => {
 
 describe('tree', () => {
   it('-L and --depth limit the depth', async () => {
-    const one = '.\n├── about.md\n├── projects\n└── resume.pdf';
+    const one = '.\n|-- about.md\n|-- projects\n`-- resume.pdf';
     expect(await text('tree -L 1')).toBe(one);
     expect(await text('tree --depth 1')).toBe(one);
     expect(await text('tree projects')).toBe(
-      'projects\n├── plante\n│   └── README.md\n├── plante-api\n└── pixel',
+      'projects\n|-- plante\n|   `-- README.md\n|-- plante-api\n`-- pixel',
     );
   });
 });

@@ -33,7 +33,7 @@ const renderedHtml = computed(() =>
 <template>
   <div class="output-markdown">
     <p v-if="filename" class="file-rule">
-      <span class="rule" aria-hidden="true">───</span>
+      <span class="rule" aria-hidden="true">---</span>
       <span class="filename">{{ filename }}</span>
       <span class="rule rule-fill" aria-hidden="true" />
     </p>
@@ -115,7 +115,7 @@ const renderedHtml = computed(() =>
 
 .markdown-body :deep(h3)::before,
 .markdown-body :deep(h4)::before {
-  content: '▍';
+  content: '#';
   margin-right: 0.35rem;
 }
 
@@ -137,7 +137,7 @@ const renderedHtml = computed(() =>
 }
 
 .markdown-body :deep(ul > li)::before {
-  content: '•';
+  content: '-';
   position: absolute;
   left: 0.4rem;
   color: var(--neon-yellow);
@@ -194,12 +194,6 @@ const renderedHtml = computed(() =>
 
 .markdown-body :deep(a:hover) {
   color: var(--neon-magenta);
-}
-
-.markdown-body :deep(a[target='_blank'])::after {
-  content: ' ↗';
-  text-decoration: none;
-  display: inline-block;
 }
 
 .markdown-body :deep(blockquote) {

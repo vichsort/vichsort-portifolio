@@ -142,6 +142,11 @@
       "internal": "vsh: errore interno: {message}",
       "read_only": "{cmd}: impossibile rimuovere '{path}': File system di sola lettura"
     },
+    "args": {
+      "file": "<file>",
+      "term": "<termine>",
+      "id": "<id>"
+    },
     "output": {
       "help": {
         "title": "Comandi disponibili:",
@@ -248,7 +253,7 @@
         "exit_hint": "Ctrl+C o tocca per uscire"
       },
       "rm": {
-        "restored": "Sistema ripristinato dal backup. Scherzo: il VFS è in sola lettura, non è stato cancellato nulla. 😉",
+        "restored": "Sistema ripristinato dal backup. Scherzo: il VFS è in sola lettura, non è stato cancellato nulla.",
         "panic": "kernel panic: impossibile montare la radice",
         "removed": "rimosso '{path}'"
       },

@@ -177,7 +177,7 @@ const openMenu = (row, event) => toggle(row.id, event.currentTarget);
         {{ t('graph.projects_count', active.projects.length) }}
       </p>
       <p class="tip-label">
-        {{ active.name }} · {{ period(active.first, active.last) }}
+        {{ active.name }} /// {{ period(active.first, active.last) }}
       </p>
       <ul class="tip-list">
         <li v-for="p in active.projects" :key="p.id">

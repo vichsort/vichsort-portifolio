@@ -210,9 +210,9 @@ export class VfsEngine {
       keys.forEach((key, index) => {
         const isLast = index === keys.length - 1;
         const child = dirNode.children[key];
-        lines.push(`${prefix}${isLast ? '└── ' : '├── '}${key}`);
+        lines.push(`${prefix}${isLast ? '`-- ' : '|-- '}${key}`);
         if (isDirNode(child))
-          buildTree(child, prefix + (isLast ? '    ' : '│   '), depth + 1);
+          buildTree(child, prefix + (isLast ? '    ' : '|   '), depth + 1);
       });
     };
 

@@ -37,12 +37,12 @@ export function getAboutProfile(locale = 'pt') {
     p('bio_short'),
     '',
     `${o('environment')}:`,
-    `• ${r('spec_os')}`,
-    `• ${r('spec_editor')}`,
-    `• ${r('spec_focus')}`,
+    `- ${r('spec_os')}`,
+    `- ${r('spec_editor')}`,
+    `- ${r('spec_focus')}`,
     '',
     `${o('philosophy')}:`,
-    ...[1, 2, 3, 4].map((n) => `• ${r(`readme_pillar_${n}`)}`),
+    ...[1, 2, 3, 4].map((n) => `- ${r(`readme_pillar_${n}`)}`),
     RULE,
   ].join('\n');
 }
@@ -56,7 +56,7 @@ export function getAboutStack(locale = 'pt') {
     if (i > 0) lines.push('');
     if (group) lines.push(`[${content.label(group.id, locale)}]`);
     for (const tech of items)
-      lines.push(`  • ${content.label(tech.id, locale)}`);
+      lines.push(`  - ${content.label(tech.id, locale)}`);
   });
 
   lines.push(RULE);
@@ -94,7 +94,7 @@ export function getCertificationsList(locale = 'pt') {
     const skills = linkedLabels(cert.id, locale);
     const url = cert.data.credential_url || '';
 
-    lines.push(`• ${name} (${cert.data.date})`);
+    lines.push(`- ${name} (${cert.data.date})`);
     lines.push(`  ${row(o('issuer'), cert.data.issuer)}`);
     if (skills) lines.push(`  ${row(o('skills'), skills)}`);
     if (url) lines.push(`  ${row(o('credential'), url)}`);
@@ -124,7 +124,7 @@ export function getResearchesList(locale = 'pt') {
     if (text.institution)
       lines.push(`  ${row(o('institution'), text.institution)}`);
     if (r.data.authors) lines.push(`  ${row(o('authors'), r.data.authors)}`);
-    if (text.award) lines.push(`  🏆 ${row(o('award'), text.award, 11)}`);
+    if (text.award) lines.push(`  ${row(o('award'), text.award)}`);
     if (text.description)
       lines.push(`  ${row(o('summary'), text.description)}`);
     if (tags) lines.push(`  ${row('Tags', tags)}`);

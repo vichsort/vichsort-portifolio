@@ -10,7 +10,7 @@ const props = defineProps({
 });
 
 const meta = computed(() =>
-  [props.photo.date, props.photo.location].filter(Boolean).join(' · '),
+  [props.photo.date, props.photo.location].filter(Boolean).join(' /// '),
 );
 </script>
 

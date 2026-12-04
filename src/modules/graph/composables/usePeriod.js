@@ -19,7 +19,7 @@ export function usePeriod() {
   };
 
   const period = (start, end) =>
-    start === end ? month(start) : `${month(start)} – ${month(end)}`;
+    start === end ? month(start) : `${month(start)} /// ${month(end)}`;
 
   return { month, period };
 }

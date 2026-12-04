@@ -142,6 +142,11 @@
       "internal": "vsh: error interno: {message}",
       "read_only": "{cmd}: no se puede eliminar '{path}': Sistema de archivos de solo lectura"
     },
+    "args": {
+      "file": "<archivo>",
+      "term": "<término>",
+      "id": "<id>"
+    },
     "output": {
       "help": {
         "title": "Comandos disponibles:",
@@ -248,7 +253,7 @@
         "exit_hint": "Ctrl+C o toca para salir"
       },
       "rm": {
-        "restored": "Sistema restaurado desde la copia de seguridad. Es broma: el VFS es de solo lectura, no se borró nada. 😉",
+        "restored": "Sistema restaurado desde la copia de seguridad. Es broma: el VFS es de solo lectura, no se borró nada.",
         "panic": "kernel panic: no se puede montar la raíz",
         "removed": "eliminado '{path}'"
       },
