@@ -1,155 +1,88 @@
-# Arquitetura do Projeto /// vichsort-portifolio
+# Architecture /// vichsort-portifolio
 
-Este documento detalha os princípios arquiteturais, a organização de diretórios e o fluxo de dados da aplicação **vichsort-portifolio**, estruturada sob o paradigma de **Arquitetura Modular Orientada a Domínios (Domain-Driven Modular Architecture)** em **Vue 3 + Vite**.
+How the code is laid out and which rules hold it together. The visual system is in [DESIGN.md](DESIGN.md), the content graph in [GRAPH.md](GRAPH.md), and the reasons behind each rule in [docs/adr/](docs/adr/).
 
----
+## Bird's eye view
 
-## 1. Visão Geral & Princípios Norteadores
+A personal portfolio: a single-page app in Vue 3 and Vite, in four languages (pt, en, es, it).
 
-A arquitetura foi desenhada para resolver os problemas de escalabilidade, coesão e acoplamento comuns em SPAs crescentes:
+Everything the site says about its owner (projects, researches, certifications, timeline, photos, techs) is a graph of notes in `src/content/`, an Obsidian vault. A Vite plugin reads the vault at build time and hands the site ready modules: the structure in the main bundle, texts and bodies per language, on demand. Pages, the node menus, the graph page and the terminal (a shell whose file system is the same graph) all query that graph.
 
-1. **Separação por Camadas e Domínios**:
-   - **`core/`**: Infraestrutura transversal, configuração de roteamento, motor de tradução e design tokens.
-   - **`shared/`**: Componentes de layout e composables utilitários agnósticos de domínio de negócio.
-   - **`modules/`**: Módulos de domínio independentes e auto-suficientes contendo suas próprias views, componentes, composables e arquivos de tradução (`locales/`). O conteúdo (projetos, pesquisas etc.) fica no grafo em `src/content/`.
-2. **SPA Multi-Route com Code Splitting**:
-   - Roteamento nativo via `vue-router` com carregamento sob demanda (*lazy-loading*) por rota.
-   - Transições de página suaves preservando o estado global (tema, configurações e acessibilidade).
-3. **Locales Descentralizados com Deep Merge Automático**:
-   - Dicionários i18n residem no próprio módulo que os consome. O motor central compila e mescla automaticamente todos os arquivos `locales/<idioma>.json` sem necessidade de registro manual.
-4. **CSS Tokens-First Fatiado**:
-   - Estilos globais divididos por responsabilidade única (`tokens`, `fonts`, `reset`, `utilities`).
-   - Componentes utilizam estritamente `<style scoped>` consumindo as variáveis dos tokens.
-5. **TypeScript onde o código é núcleo**:
-   - `core/content/` (o grafo) e `modules/terminal/core/` (o shell) são TypeScript estrito; o resto migra aos poucos, quando for mexido (`allowJs` deixa os dois conviverem). `npm run typecheck` roda o `vue-tsc`.
-   - Só sintaxe que pode ser apagada (`erasableSyntaxOnly`, sem `enum` nem `namespace`) e imports com a extensão `.ts`: os scripts do vault (`scripts/content.mjs`, `scripts/meta.mjs`) importam o `core/content/` e roda direto no Node, que remove os tipos sozinho.
-   - Os tipos do grafo ficam em `core/content/types.ts`; o contrato de comando, o contexto e as saídas do terminal, em `modules/terminal/core/types.ts`.
+The build also writes one `index.html` per route with its own title, description and image, so link previews work without JavaScript. The site is served by Cloudflare Pages from `master`.
 
----
-
-## 2. Mapa Estrutural do Código (`src/`)
+## Code map
 
 ```
 src/
-├── App.vue                         # Shell: navbar, configurações, RouterView e footer (rotas com meta.bare, como o /terminal, ficam sem navbar e footer)
-├── main.js                         # Entry point: estilos, router e i18n
-├── router/                         # Acima das camadas, com o main.js e o App.vue: conhece as páginas de todos os módulos
-│   ├── index.ts                    # Componente de cada página (lazy-loading), rolagem e título da aba
-│   └── scrollToHash.ts             # Rota com âncora (/certifications#id): rola até o card e o destaca
-│
-├── content/                        # Vault de conteúdo (um nó por pasta; ícones e capas junto). Ver GRAPH.md
-│
-├── assets/
-│   └── fonts/                      # Fontes locais (Arcade Gamer, Montserrat)
-│
-├── core/                           # Infraestrutura transversal
-│   ├── config/
-│   │   ├── pages.js                # Tabela de páginas, JS puro: caminho, título, prévia, navegação (router, navbar, footer, meta.mjs)
-│   │   └── profile.js              # E-mail, redes, endereço do site e capa padrão (navbar, footer, contato, terminal)
-│   ├── content/                    # Grafo de conteúdo: o vault é lido no build (scripts/contentPlugin.mjs); aqui, a estrutura e os textos por idioma (GRAPH.md, seção 7)
-│   ├── i18n/
-│   │   ├── languages.js            # Idiomas suportados, obrigatórios e cadeia de fallback
-│   │   ├── index.js                # Dicionários de core e dos módulos, um arquivo por idioma; loadLocale baixa o do idioma e os textos do conteúdo
-│   │   └── locales/                # Dicionários globais: <idioma>.json (nav, settings, common, footer)
-│   └── styles/                     # tokens, fonts, reset, utilities e o agregador index.css
-│
-├── shared/                         # Reutilizáveis sem domínio
-│   ├── ascii/                      # Motor dos campos ASCII em canvas (hero, footer): grid, camadas, paleta
-│   ├── components/
-│   │   ├── layout/                 # TheNavbar, SettingsSidebar, TheFooter
-│   │   ├── node/                   # NodeMenu: menu de um nó do grafo (n4/n5), sobre o ContextMenu;
-│   │   │                           # TechIcon: ícone de tech dos stacks, com hover e menu;
-│   │   │                           # NodeMenuHost: menu único dos wikilinks nos textos (n10), no App.vue
-│   │   └── ui/                     # BaseSearchInput, BaseSelect, ListingToolbar, ListingEmpty, UntranslatedNote,
-│   │                               # MacWindowFrame (moldura de janela do macOS: README do Sobre e terminal),
-│   │                               # NeatLogo e NeatWordmark (o logo e o "VITOR." do NEAT: navbar, footer, hero, cards sem capa)
-│   │       └── menu/               # Menu de contexto estilo macOS: ContextMenu (gatilho <button>) sobre o
-│   │                               # ContextMenuPanel (ancorado em qualquer elemento), MenuList (um nível), useMenuState
-│   │                               # (aberto, submenu, trava por clique), useMenuPosition (@floating-ui),
-│   │                               # useSubmenuAim (tolerância diagonal), useMenuKeyboard (setas, Esc)
-│   ├── composables/                # useTheme, useSettings, useNavigation, useSmartScroll,
-│   │                               # useDraggableScroll, useScrollProgress, useAsciiField, useHeroPresence,
-│   │                               # useListingFilters (busca e filtros), useListingView (grade/lista),
-│   │                               # useRefFilter (?ref=<id>: só os itens que apontam para um nó),
-│   │                               # useNodeMenuHost (estado do menu dos wikilinks),
-│   │                               # useViewTransition (troca de página animada: a janela do terminal cresce e encolhe)
-│   ├── directives/                 # v-content-links: no HTML de v-html, links internos navegam pelo router
-│   │                               # e wikilinks de nós sem página abrem o menu de nó
-│   └── views/
-│       └── NotFoundView.vue        # 404
-│
-└── modules/                        # Módulos de domínio: views, components, composables e locales/ próprios
-    ├── home/                       # Landing: hero ASCII, sobre, leads, stack
-    ├── about/                      # /overview: perfil, stack, README, timeline, galeria
-    ├── projects/                   # /projects e /projects/:slug
-    ├── researches/                 # /researches
-    ├── certifications/             # /certifications
-    ├── contact/                    # /contact
-    ├── gallery/                    # /gallery e /gallery/:id: grade de polaroids (3, 2 ou 1 por linha) e página da foto
-    ├── graph/                      # /graph: contagens, mapa de conhecimento, adoção de techs e matriz; prévia no Sobre
-    ├── testimonials/               # Seção de depoimentos (usada pela home)
-    └── terminal/                   # Shell (parser, dispatcher, comandos) e VFS sobre o grafo; sessão única (useTerminal)
-                                    # mostrada na seção do fim da home (TerminalSection) e em /terminal
+├── main.js                  # entry: styles, router, i18n with every module's dictionaries; mounts once the first page and language are loaded
+├── App.vue                  # shell: navbar, settings, RouterView, footer (pages with `bare` get none)
+├── router/                  # the router: knows every module's pages, so it sits above the layers
+├── content/                 # the vault: one node per folder, with its icon and cover (GRAPH.md)
+├── assets/fonts/            # local fonts
+├── core/                    # infrastructure, knows no module
+│   ├── config/              # page table (pages.js) and profile (e-mail, social links, site URL)
+│   ├── content/             # the graph: schema, validation, queries, rendering, useContent
+│   ├── i18n/                # languages, fallback chain, dictionary loading per language
+│   └── styles/              # tokens, fonts, reset, utilities
+├── shared/                  # reusable, no domain
+│   ├── ascii/               # canvas engine for the ASCII fields (hero, footer)
+│   ├── components/layout/   # navbar, footer, settings sidebar
+│   ├── components/node/     # menu of a graph node and tech icons with that menu
+│   ├── components/ui/       # inputs, listing toolbar, window frame, NEAT logo and wordmark, notices
+│   ├── components/ui/menu/  # macOS-style context menu: panel, positioning, submenus, keyboard
+│   ├── composables/         # theme, settings, listings and filters, scrolling, page transitions
+│   ├── directives/          # v-fit-title (page titles), v-content-links (links inside rendered HTML)
+│   └── views/               # 404
+└── modules/                 # one folder per area: views, components, composables, locales
+    ├── home/                # landing: ASCII hero, about, leads, stack; composes other modules' sections
+    ├── about/               # /overview: profile, stack, README, timeline, gallery preview
+    ├── projects/            # /projects and project detail; exports the home showcase
+    ├── researches/          # /researches
+    ├── certifications/      # /certifications
+    ├── gallery/             # /gallery and photo detail
+    ├── graph/               # /graph: counts, knowledge map, tech adoption, matrix; exports the preview
+    ├── contact/             # /contact
+    ├── testimonials/        # testimonials section, used by home
+    └── terminal/            # the shell: parser, dispatcher, commands, file system over the graph; /terminal
+scripts/                     # vault plugin, content CLI, link previews (meta.mjs), build check, OG image
+e2e/                         # Playwright: overflow at 390px, motion switch, text selection
+public/                      # served as is: images, default link preview image
+docs/adr/                    # architecture decision records
 ```
 
-Cada módulo com dados próprios de interface tem `locales/<idioma>.json`. Os dados de conteúdo (projetos, pesquisas, certificações, timeline, techs, fotos da galeria) não ficam nos módulos: vêm do grafo em `src/content/`.
+## Invariants
 
-**Camadas.** De cima para baixo: o app (`main.js`, `App.vue`, `router/`), `modules/`, `shared/` e `core/`. Cada camada só importa as de baixo, e `core/` só importa `core/`. Por isso os dicionários dos módulos chegam ao i18n pelo `main.js` (`addLocaleFiles`), e quem precisa do router o recebe pelo Vue (seção das páginas, abaixo).
+Rules marked _checked_ fail `npm run check`, which CI runs on every pull request.
 
-**API pública dos módulos.** Um módulo importa de outro só pelo `index.ts` dele, nunca de dentro da pasta. Hoje: `projects` (`ProjectShowcaseSection`), `testimonials` (`TestimonialsSection`), `terminal` (`TerminalSection`) e `graph` (`GraphPreviewSection`); módulo sem `index.ts` não exporta nada. A `home` e o `about` são módulos de página: montam as seções dos módulos de área, e o contrário não vale. A exceção é o router, que conhece as páginas e importa as `views/` de cada módulo direto, para cada uma virar um chunk próprio. Cálculo sobre o grafo que mais de um módulo usa fica em `core/content/` (o `graphData.js`, da página do grafo e do `neofetch`).
+- **Layers.** App (`main.js`, `App.vue`, `router/`) → `modules/` → `shared/` → `core/`. Each imports only the layers below; `core` imports only `core`. _Checked._ ([0005](docs/adr/0005-layers-and-module-public-api.md))
+- **Public API.** A module imports another only through its `index.ts`. The router is the one exception: it imports every module's `views/` directly. _Checked._ ([0005](docs/adr/0005-layers-and-module-public-api.md))
+- **Only `main.js` imports the router.** Components use `useRouter()`; anything else receives the router from its caller. ([0004](docs/adr/0004-router-outside-core.md))
+- **Content lives in the graph.** Never in a module, a component or a dictionary. Dictionaries hold interface text only. ([0002](docs/adr/0002-content-as-obsidian-vault.md))
+- **Content queries are synchronous.** Texts arrive per language before they are read: the app mounts after `loadLocale`, and a page that shows bodies declares `bodies` in `pages.js`. ([0003](docs/adr/0003-vault-read-at-build-time.md))
+- **Text comes from dictionaries**, in the four languages, `aria-label`, `title` and `alt` included, and so does terminal output (`terminal.output.*`). _Checked_ in templates.
+- **Color exists only in `tokens.css`.** _Checked._ ([0006](docs/adr/0006-color-only-in-tokens.md))
+- **Motion goes through `html.motion-off`** in CSS and `isMotionAllowed` in JavaScript, never `prefers-reduced-motion` directly. E2e checks the switch against the system setting. ([0007](docs/adr/0007-motion-switch-wins-over-system.md))
+- **Page titles** are `<h1 v-fit-title class="page-title">`, so the longest word fits on a phone.
+- **Nothing scrolls sideways at 390px**, in any language. Sizes with text inside are in `rem`. _Checked_ by e2e. (DESIGN.md)
+- **TypeScript where code is core.** `core/content/` and `modules/terminal/core/` are strict TypeScript with erasable syntax only and `.ts` import extensions, because the scripts in `scripts/` import them and run them in Node directly. _Checked._
+- **Comments and documents are written in English.** ([0009](docs/adr/0009-code-and-docs-in-english.md))
 
----
+## Recipes
 
-## 3. Fluxo de Dados & Integração
+**A page.** A row in `core/config/pages.js` (path, `titleKey`, `preview` if it gets its own link preview, `nav` if it shows in the navbar); the view in the module's `views/`; the component in `VIEWS` in `src/router/index.ts`; the title key in the dictionaries.
 
-### A. Idiomas e dicionários (i18n)
+**A module.** A folder in `src/modules/` with `views/`, `components/`, `composables/` as needed and `locales/<language>.json` for the four languages, which `main.js` picks up by itself. An `index.ts` only when another module needs something from it.
 
-`src/core/i18n/languages.js` é a fonte única dos idiomas: **pt, en, es, it**. É JavaScript puro, usado pelo i18n da interface, pelo grafo de conteúdo e pelo script do vault.
+**A component.** Used by one module: in that module's `components/`. Used by several and free of domain: in `shared/components/`. `<style scoped>`, colors and sizes from tokens, text from dictionaries.
 
-- **Interface:** `src/core/i18n/index.js` lê `core/i18n/locales/*.json` e recebe os `modules/**/locales/*.json` do `main.js`, identifica o idioma pelo nome do arquivo e mescla tudo por idioma (*deep merge*). Um arquivo com idioma fora da lista é ignorado (com aviso em dev). Fallback da interface: en, depois pt.
-- **Conteúdo:** pt e en são obrigatórios em todo nó com texto; es e it são opcionais. Sem o texto do idioma ativo, o grafo usa o primeiro da cadeia *ativo → en → pt*, e as telas mostram o selo `UntranslatedNote`. Detalhes no [GRAPH.md](GRAPH.md), seção 6.
-- **Terminal:** os textos fixos das saídas ficam em `terminal.output.*` dos dicionários do módulo, nunca no código.
+**A node type.** The type in `core/content/types.ts` and its definition in `TYPES` (`core/content/schema.ts`): folder, required fields, links. Templates in `src/content/_templates/` (`<type>.md` and `<type>.texto.md`). If it has a page, its route in `core/content/routes.ts`. Document it in GRAPH.md, section 4.
 
-Para adicionar um idioma: incluí-lo em `languages.js`, criar o `<idioma>.json` em `core/i18n/locales/` e em cada módulo, e as chaves `languages.<idioma>` nos dicionários globais.
+**A language.** An entry in `core/i18n/languages.js`; `<code>.json` in `core/i18n/locales/` and in every module's `locales/`; a `languages.<code>` key in the global dictionaries. Content texts are optional for languages outside `REQUIRED_LANGS`: they fall back with a notice.
 
-### B. Grafo de Conteúdo (`src/content/`)
+**A terminal command.** A file in `modules/terminal/core/commands/<group>/` exporting a `Command` (`modules/terminal/core/types.ts`); an entry in `COMMANDS` (`commands/index.ts`); its description and usage in `terminal.commands.<name>`, and its output text in `terminal.output.*`.
 
-Projetos, certificações, pesquisas, timeline, fotos da galeria, techs, tópicos, cargos do hero e stacks vivem em `src/content/`, um nó por pasta, num formato compatível com o Obsidian (frontmatter YAML + wikilinks). O núcleo em [`src/core/content/`](src/core/content/) monta o grafo com backlinks; as views leem dele via `useContent()` e o terminal via `content`.
+## Build and deploy
 
-Formato, regras e API completos em [GRAPH.md](GRAPH.md). Validação: `npm run check:content`.
+`npm run build` runs `vite build`, then `scripts/meta.mjs`, which writes an `index.html` per route (fixed pages, projects, photos) with title, description and image in English: what LinkedIn, WhatsApp and search engines read. `check:dist` verifies those previews. The absolute URL comes from `SITE_URL` (`core/config/profile.js` or an environment variable).
 
-### C. Gestão de Estado & Acessibilidade
-
-- O tema é persistido e sincronizado via `@vueuse/core` (`useColorMode`), com `data-theme="dark"` ou `data-theme="light"` na raiz `<html>`.
-- Idioma, tamanho de fonte e animações ficam em `localStorage` (`useSettings`). Animações seguem `prefers-reduced-motion` até o visitante escolher no site (`html.motion-off`, aplicada também pelo script do `index.html`, antes do primeiro quadro); o idioma ativo vai para o atributo `lang` do `<html>`.
-
----
-
-## 4. Roteamento da Aplicação
-
-| Rota | View | Módulo | Descrição |
-| :--- | :--- | :--- | :--- |
-| `/` | `HomeView` | `home` | Landing page com hero, sobre, leads, stack, projetos e depoimentos |
-| `/overview` | `OverviewView` | `about` | Perfil, stack, README, timeline e galeria |
-| `/projects` | `ProjectsListView` | `projects` | Listagem com busca e filtros |
-| `/projects/:slug` | `ProjectDetailView` | `projects` | Artigo do projeto em Markdown |
-| `/researches` | `ResearchesView` | `researches` | Artigos acadêmicos e premiações |
-| `/certifications` | `CertificationsView` | `certifications` | Credenciais e certificações |
-| `/gallery` | `GalleryView` | `gallery` | Fotos em polaroid, com tamanho médio, grande ou extra grande |
-| `/gallery/:id` | `GalleryDetailView` | `gallery` | Foto inteira, história, ligações e navegação entre fotos |
-| `/graph` | `GraphView` | `graph` | Gráficos a partir do grafo de conteúdo |
-| `/contact` | `ContactView` | `contact` | Canais de contato e redes sociais |
-| `/terminal` | `TerminalView` | `terminal` | Shell interativo sobre o grafo, só a janela (sem navbar nem footer) |
-| `/*` | `NotFoundView` | `shared` | Página 404 |
-
-As páginas vivem numa tabela só, [`core/config/pages.js`](src/core/config/pages.js) (caminho, `titleKey`, descrição e se tem prévia de link, lugar na navbar), lida pelo router, pela navbar, pelo footer e pelo `scripts/meta.mjs`. Página nova: uma linha na tabela e o componente em `VIEWS` (`src/router/index.ts`). Fora do `src/router/` e do `main.js`, ninguém importa o router: componentes usam `useRouter()`, e quem não é componente recebe o router de quem chama (o `navigateWithTransition`, os comandos do terminal pelo contexto, a diretiva `contentLinks` pela instância). Na navbar, as páginas `nav: 'main'` ficam na pílula; as `nav: 'more'` (Galeria, Grafo e Terminal) ficam na segunda página dela, atrás da seta. As rotas de detalhe são irmãs da listagem, não filhas: a aba ativa é decidida por prefixo do caminho.
-
----
-
-## 5. Build e Publicação
-
-`npm run build` roda `vite build` e depois `scripts/meta.mjs`, que grava um `index.html` por rota (páginas, projetos e fotos) com título, descrição e imagem próprios, em inglês: é o que LinkedIn, WhatsApp e buscadores leem, sem rodar JavaScript. A imagem é a capa do nó ou o logo NEAT sobre o fundo do site (`public/images/og-default.png`, gerada por `npm run og-image`); a URL absoluta vem de `SITE_URL` (`core/config/profile.js` ou variável de ambiente).
-
-O site é publicado no Cloudflare Pages (`vichsort.com`): ele serve a pasta da rota (`/projects/plante/index.html`) e, para o resto, o `index.html` da raiz, onde o router resolve.
-
-Antes de publicar conteúdo: `npm run check:content` (grafo válido) e `npm run typecheck`.
+Cloudflare Pages serves the route's folder (`/projects/plante/index.html`) and, for everything else, the root `index.html`, where the router takes over.
