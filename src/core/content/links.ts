@@ -1,18 +1,18 @@
 /**
- * Leitura de wikilinks no formato do Obsidian.
+ * Wikilinks in the Obsidian format.
  *
- * Aceita "[[id]]", "[[id|rótulo]]" e "[[id#seção]]". Também aceita o id
- * puro ("python") e a forma sem aspas que o YAML transforma em lista
- * aninhada ([["python"]]).
+ * Accepts "[[id]]", "[[id|label]]" and "[[id#section]]". Also accepts the
+ * bare id ("python") and the unquoted form that YAML turns into a nested
+ * list ([["python"]]).
  */
 
 const WIKILINK = /^\[\[([^\]|#]+)(?:[#|][^\]]*)?\]\]$/;
 
-// Captura [[alvo|rótulo]] no corpo, ignorando embeds (![[...]])
+// Captures [[target|label]] in the body, skipping embeds (![[...]])
 const BODY_WIKILINK = /(!?)\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g;
 
 /**
- * Alvo de um valor de ligação do frontmatter, como escrito (sem colchetes), ou null se vazio.
+ * Target of a frontmatter link value, as written (without brackets), or null if empty.
  */
 export function parseLink(value: unknown): string | null {
   let v = value;
@@ -27,7 +27,7 @@ export function parseLink(value: unknown): string | null {
 }
 
 /**
- * Alvos de um campo de ligação múltipla; aceita valor único e ignora os vazios.
+ * Targets of a multi-link field; accepts a single value and skips empty ones.
  */
 export function parseLinkList(value: unknown): string[] {
   if (value === undefined || value === null || value === '') return [];
@@ -38,7 +38,7 @@ export function parseLinkList(value: unknown): string[] {
 }
 
 /**
- * Alvos dos wikilinks de um corpo Markdown, como escritos, sem os embeds.
+ * Wikilink targets of a Markdown body, as written, without embeds.
  */
 export function extractBodyLinks(body: string): string[] {
   const targets: string[] = [];
@@ -50,7 +50,7 @@ export function extractBodyLinks(body: string): string[] {
 }
 
 /**
- * Troca cada wikilink do corpo pelo que o replacer devolver (embeds inclusive).
+ * Swaps each wikilink in the body for what the replacer returns (embeds included).
  */
 export function replaceBodyLinks(
   body: string,

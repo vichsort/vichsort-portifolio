@@ -1,13 +1,13 @@
 /**
- * Esquema do grafo de conteúdo (ver GRAPH.md, seção 4).
+ * Schema of the content graph (see GRAPH.md, section 4).
  *
- * Cada tipo declara:
- * - folder: pasta em src/content/
- * - required: campos obrigatórios na estrutura (<id>.md)
- * - requiredText: campos obrigatórios em cada idioma (<id>.<lang>.md)
- * - links: campos de ligação múltipla aceitos → tipo de destino
- * - single: campos de ligação única aceitos → tipo de destino ('*' = qualquer)
- * - enums: valores aceitos por campo
+ * Each type declares:
+ * - folder: folder in src/content/
+ * - required: required fields in the structure file (<id>.md)
+ * - requiredText: required fields in each language (<id>.<lang>.md)
+ * - links: accepted multi-link fields → target type
+ * - single: accepted single-link fields → target type ('*' = any)
+ * - enums: accepted values per field
  */
 
 import { LANGS, REQUIRED_LANGS } from '../i18n/languages.js';
@@ -82,7 +82,7 @@ export const TYPES: Record<NodeType, TypeDef> = {
     requiredText: ['title'],
     links: CONTENT_LINKS,
     single: { link: '*' },
-    // Formato na grade do Sobre (bento); a página da galeria usa o tamanho escolhido
+    // Shape in the overview page grid (bento); the gallery page uses the chosen size
     enums: { format: ['portrait', 'landscape', 'square'] },
   },
   collection: {
@@ -91,16 +91,16 @@ export const TYPES: Record<NodeType, TypeDef> = {
   },
 };
 
-// Origem do conteúdo de um nó (campo `source`, opcional em qualquer tipo).
-// placeholder: texto provisório; auto-generated: gerado por IA a partir do GitHub.
+// Source of a node's content (`source` field, optional in any type).
+// placeholder: provisional text; auto-generated: drafted automatically from GitHub.
 export const SOURCES: string[] = ['placeholder', 'auto-generated'];
 
 export const TYPE_BY_FOLDER: Record<string, NodeType> = Object.fromEntries(
   Object.entries(TYPES).map(([type, def]) => [def.folder, type as NodeType]),
 );
 
-// Todo campo que, em qualquer tipo, carrega ligações. Usado para acusar
-// ligações em tipos que não as aceitam.
+// Every field that carries links in any type. Used to flag links in types
+// that do not accept them.
 export const LINK_FIELDS: string[] = [
   'techs',
   'topics',

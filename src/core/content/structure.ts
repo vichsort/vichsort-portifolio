@@ -2,26 +2,26 @@ import { LINK_FIELDS } from './schema.ts';
 import type { ContentNode, Edge, GraphStructure } from './types.ts';
 
 /**
- * Remonta o grafo a partir da estrutura serializada no build (virtual:content/structure).
- * Sem parser de YAML nem de Markdown: o site recebe os dados prontos.
+ * Rebuilds the graph from the structure serialized at build time (virtual:content/structure).
+ * No YAML or Markdown parser: the site gets the data ready.
  */
 
-/** Nó como sai do build: sem os textos, que vêm por idioma. */
+/** Node as it leaves the build: without the texts, which load per language. */
 export type SerializedNode = Omit<ContentNode, 'texts'>;
 
-/** Só os nós: as arestas saem das ligações de cada um (edgesOf), sem ir no arquivo. */
+/** Nodes only: edges come from each node's links (edgesOf) and stay out of the file. */
 export interface SerializedGraph {
   nodes: SerializedNode[];
 }
 
-/** Marca de um arquivo do vault no conteúdo gerado: o índice na lista de URLs da estrutura. */
+/** Mark for a vault file in the built content: its index in the structure's URL list. */
 const ASSET_MARK = /@@asset:(\d+)@@/g;
 
-/** Troca as marcas de arquivo pela URL final (com o hash do build). */
+/** Swaps the file marks for the final URL (with the build hash). */
 export const resolveAssets = (text: string, urls: string[]): string =>
   text.replace(ASSET_MARK, (_, i) => urls[Number(i)] ?? '');
 
-/** Arestas agrupadas pelo destino. */
+/** Edges grouped by target. */
 export function backlinksOf(edges: Edge[]): Map<string, Edge[]> {
   const backlinks = new Map<string, Edge[]>();
   for (const edge of edges) {
@@ -36,9 +36,9 @@ export function backlinksOf(edges: Edge[]): Map<string, Edge[]> {
 }
 
 /**
- * Arestas a partir das ligações já resolvidas dos nós, no build (graph.ts) e no site:
- * campos na ordem de LINK_FIELDS (numa coleção, o grupo e depois os itens de cada grupo)
- * e, por último, as citações no corpo de cada idioma.
+ * Edges from the nodes' resolved links, in the build (graph.ts) and on the site:
+ * fields in LINK_FIELDS order (in a collection, the group and then the items of each group)
+ * and, last, the body citations of each language.
  */
 export function edgesOf(nodes: SerializedNode[]): Edge[] {
   const edges: Edge[] = [];
@@ -84,8 +84,8 @@ export function hydrateGraph(
     ]),
   );
 
-  // Mesma regra do build (graph.ts): id ou alias, sem diferenciar maiúsculas; num conflito,
-  // que a validação já aponta, fica quem chegou primeiro (os ids, depois os aliases)
+  // Same rule as the build (graph.ts): id or alias, case-insensitive; on a conflict,
+  // which validation already reports, the first one wins (ids, then aliases)
   const lookup = new Map<string, string>();
   for (const n of nodes) lookup.set(n.id.toLowerCase(), n.id);
   for (const n of nodes) {

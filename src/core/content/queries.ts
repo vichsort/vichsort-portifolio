@@ -8,44 +8,44 @@ import type {
 const startDate = (node: ContentNode) =>
   String([node.data.date].flat()[0] ?? '');
 
-/** Nós agrupados pelo tipo (resultado de backlinks e outlinks). */
+/** Nodes grouped by type (result of backlinks and outlinks). */
 export type NodesByType = Partial<Record<NodeType, ContentNode[]>>;
 
 /**
- * De onde vêm os textos dos nós. No build (render.ts), do vault inteiro; no site
- * (index.ts), dos módulos de cada idioma, baixados sob demanda.
+ * Where node texts come from. In the build (render.ts), the whole vault; on the
+ * site (index.ts), the per-language modules, loaded on demand.
  */
 export interface TextSource {
-  /** Idioma em que o texto do nó será mostrado: o pedido ou o primeiro da cadeia de fallback. */
+  /** Language the node text will be shown in: the one asked for or the first in the fallback chain. */
   textLang(id: string, lang: string): string | null;
-  /** Campos do texto (sem o corpo), já no idioma de textLang. */
+  /** Text fields (without the body), already in the textLang language. */
   text(id: string, lang: string): Partial<NodeText>;
-  /** Corpo renderizado em HTML, com os wikilinks resolvidos no idioma pedido. */
+  /** Body rendered as HTML, with wikilinks resolved in the language asked for. */
   html(id: string, lang: string): string;
-  /** Corpo em Markdown com os wikilinks trocados pelo nome do nó e sem embeds (terminal). */
+  /** Body as Markdown with wikilinks swapped for the node name and no embeds (terminal). */
   plain(id: string, lang: string): string;
 }
 
 /**
- * Consultas sobre o grafo, com o idioma passado explicitamente.
- * O composable useContent envolve estas funções com o idioma ativo.
+ * Queries on the graph, with the language passed explicitly.
+ * The useContent composable wraps them with the active language.
  */
 export function createQueries(graph: GraphStructure, texts: TextSource) {
   const node = (id: string | null | undefined): ContentNode | null =>
     id ? graph.nodes.get(id) || null : null;
 
-  // Os ids que vêm de ligações já resolvidas sempre existem no grafo
+  // Ids from links already resolved always exist in the graph
   const existing = (id: string): ContentNode => graph.nodes.get(id)!;
 
   const { textLang, text, html, plain } = texts;
 
-  /** Idioma substituto quando o nó não tem texto no idioma pedido; null se não precisou. */
+  /** Fallback language when the node has no text in the one asked for; null if not needed. */
   const fallback = (id: string, lang: string): string | null => {
     const used = textLang(id, lang);
     return used && used !== lang ? used : null;
   };
 
-  /** Nome de exibição: nome próprio da estrutura, ou nome/título traduzido. */
+  /** Display name: the proper name from the structure, or the name/title in the language. */
   const label = (id: string, lang: string): string => {
     const n = node(id);
     if (!n) return id;
@@ -54,8 +54,8 @@ export function createQueries(graph: GraphStructure, texts: TextSource) {
   };
 
   /**
-   * Nós de um tipo, em ordem de id; com { recent: true }, do mais recente
-   * para o mais antigo pelo campo date (início do período), depois por id.
+   * Nodes of a type, in id order; with { recent: true }, newest to oldest by
+   * the date field (start of the period), then by id.
    */
   const ofType = (
     type: NodeType,
@@ -67,7 +67,7 @@ export function createQueries(graph: GraphStructure, texts: TextSource) {
     return list;
   };
 
-  /** Ids ligados por um campo (sempre lista, mesmo para ligação única). */
+  /** Ids linked by a field (always a list, even for a single link). */
   const linked = (id: string, field: string): string[] => {
     const value = node(id)?.links[field];
     if (!value) return [];
@@ -75,10 +75,10 @@ export function createQueries(graph: GraphStructure, texts: TextSource) {
   };
 
   /**
-   * Quem aponta para o nó, agrupado por tipo.
-   * Coleções ficam de fora por padrão: listar um nó num stack não é "usá-lo".
+   * Who points to the node, grouped by type.
+   * Collections are left out by default: listing a node in a stack is not "using" it.
    *
-   * lang: considera wikilinks do corpo só do texto que será mostrado nesse idioma
+   * lang: counts body wikilinks only from the text that will be shown in that language
    */
   const backlinks = (
     id: string,
@@ -102,8 +102,8 @@ export function createQueries(graph: GraphStructure, texts: TextSource) {
   };
 
   /**
-   * Para onde o nó aponta (estrutura e corpo), agrupado por tipo do destino.
-   * O inverso de backlinks, com a mesma regra de idioma para o corpo.
+   * Where the node points to (structure and body), grouped by target type.
+   * The reverse of backlinks, with the same language rule for the body.
    */
   const outlinks = (
     id: string,
@@ -122,8 +122,8 @@ export function createQueries(graph: GraphStructure, texts: TextSource) {
   };
 
   /**
-   * Techs relacionadas pelo campo techs, nos dois sentidos: o Vue lista o
-   * JavaScript, e o JavaScript tem o Vue como relacionada. Citações no corpo não contam.
+   * Techs related through the techs field, both ways: Vue lists JavaScript,
+   * and JavaScript gets Vue as related. Body citations do not count.
    */
   const relatedTechs = (id: string): ContentNode[] => {
     const ids = new Set(linked(id, 'techs'));
@@ -135,7 +135,7 @@ export function createQueries(graph: GraphStructure, texts: TextSource) {
     return [...ids].map(existing).filter((n) => n.type === 'tech');
   };
 
-  /** Nós que compartilham ligações de estrutura, do mais ao menos parecido. */
+  /** Nodes that share structure links, most similar first. */
   const related = (
     id: string,
   ): Array<{ node: ContentNode; shared: number }> => {
@@ -162,7 +162,7 @@ export function createQueries(graph: GraphStructure, texts: TextSource) {
       .map(([from, shared]) => ({ node: existing(from), shared }));
   };
 
-  /** Grupos de uma coleção, com os nós já resolvidos e na ordem declarada. */
+  /** Groups of a collection, with nodes resolved and in declared order. */
   const collection = (
     id: string,
   ): Array<{ group: ContentNode | null; items: ContentNode[] }> =>
@@ -180,7 +180,7 @@ export function createQueries(graph: GraphStructure, texts: TextSource) {
     return file ? assets[file] : '';
   };
 
-  // resolve: id de um alvo de wikilink (id ou alias, sem diferenciar maiúsculas), ou null
+  // resolve: id of a wikilink target (id or alias, case-insensitive), or null
   const queries = {
     resolve: graph.resolve,
     node,
@@ -204,5 +204,5 @@ export function createQueries(graph: GraphStructure, texts: TextSource) {
   return queries;
 }
 
-/** As consultas sobre o grafo (o objeto `content` e o que o useContent envolve). */
+/** The graph queries (the `content` object and what useContent wraps). */
 export type Queries = ReturnType<typeof createQueries>;

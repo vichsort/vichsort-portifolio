@@ -16,7 +16,7 @@ export interface NodeMenuGroup {
   more: string | null;
 }
 
-/** Ordem padrão dos grupos do menu de nó. */
+/** Default order of the node menu groups. */
 export const NODE_MENU_TYPES: NodeType[] = [
   'project',
   'research',
@@ -33,18 +33,18 @@ const byRecent = (a: ContentNode, b: ContentNode) =>
   startDate(b).localeCompare(startDate(a)) || a.id.localeCompare(b.id);
 
 /**
- * Grupos do menu de um nó (n4/n5): quem aponta para ele, por tipo.
- * Só o modelo: os títulos dos grupos e o visual ficam com quem desenha o menu.
+ * Node menu groups (n4/n5): who points to the node, by type.
+ * Model only: group titles and looks belong to whoever draws the menu.
  *
- * Cada grupo traz no máximo `limit` itens, do mais recente para o mais antigo.
- * Se passar disso e o tipo tiver listagem com filtro, `more` leva a ela;
- * sem listagem, o grupo mostra todos os itens.
- * Techs entram só pela relação do campo techs (relatedTechs) e não têm destino.
+ * Each group brings at most `limit` items, newest first.
+ * Past that, if the type has a filtered listing, `more` leads to it;
+ * without a listing, the group shows every item.
+ * Techs come in only through the techs field (relatedTechs) and have no target.
  *
- * Recebe as consultas do grafo em vez de importá-las: assim o próprio queries.js
- * usa esta regra para saber se um wikilink do corpo abre menu (sem import circular).
+ * Takes the graph queries instead of importing them, so render.ts can use this
+ * rule to tell whether a body wikilink opens a menu (no circular import).
  *
- * exclude: nós que não entram (ex.: o nó em cujo texto o wikilink está)
+ * exclude: nodes left out (e.g. the node whose text holds the wikilink)
  */
 export function buildNodeMenu(
   queries: Queries,

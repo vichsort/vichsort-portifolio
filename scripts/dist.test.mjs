@@ -34,46 +34,46 @@ const check = (html, files = ['/og/projects/plante.jpg']) =>
   });
 
 describe('checkPage', () => {
-  it('prévia completa passa', () => {
+  it('a complete preview passes', () => {
     expect(check(head())).toEqual([]);
   });
 
   it.each([
-    ['título vazio', { title: '' }, 'title: ""'],
+    ['empty title', { title: '' }, 'title: ""'],
     [
-      'undefined no título',
+      'undefined in the title',
       { 'og:title': 'undefined | Vitor' },
       'og:title: "undefined | Vitor"',
     ],
-    ['sem título', { title: null }, 'title: 0 tags, esperado 1'],
+    ['no title', { title: null }, 'title: 0 tags, expected 1'],
     [
-      'imagem relativa',
+      'relative image',
       { 'og:image': '/og/projects/plante.jpg' },
-      'og:image relativa: "/og/projects/plante.jpg"',
+      'og:image is relative: "/og/projects/plante.jpg"',
     ],
     [
-      'imagem de outro site',
+      'image from another site',
       { 'og:image': 'https://cdn.x/plante.jpg' },
-      'og:image fora do site: "https://cdn.x/plante.jpg"',
+      'og:image outside the site: "https://cdn.x/plante.jpg"',
     ],
     [
-      'url de outra rota',
+      'url of another route',
       { 'og:url': `${SITE}/projects` },
-      `og:url diferente de ${SITE}/projects/plante`,
+      `og:url differs from ${SITE}/projects/plante`,
     ],
   ])('%s', (_, tags, problem) => {
     expect(check(head(tags))).toContain(problem);
   });
 
-  it('imagem sem o arquivo no dist', () => {
+  it('image without the file in dist', () => {
     expect(check(head(), [])).toEqual([
-      'og:image sem o arquivo no dist: /og/projects/plante.jpg',
+      'og:image not found in dist: /og/projects/plante.jpg',
     ]);
   });
 
-  it('título repetido', () => {
+  it('repeated title', () => {
     expect(check(`<title>Outro</title>\n${head()}`)).toContain(
-      'title: 2 tags, esperado 1',
+      'title: 2 tags, expected 1',
     );
   });
 });

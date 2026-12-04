@@ -13,7 +13,7 @@ import {
   yearDomain,
 } from '../graphData.js';
 
-// Três projetos em períodos diferentes, uma pesquisa real que cita o alpha e uma provisória
+// Three projects in different periods, a real research that cites alpha and a placeholder one
 const q = createBuildQueries(
   buildGraph(
     vault({
@@ -36,8 +36,8 @@ const q = createBuildQueries(
 
 const month = (year: number, m: number) => year * 12 + m - 1;
 
-describe('meses', () => {
-  it('ano solto vale janeiro, ou dezembro no fim do período', () => {
+describe('months', () => {
+  it('a bare year counts as January, or December at the end of the period', () => {
     expect(monthIndex('2025-10')).toBe(month(2025, 10));
     expect(monthIndex(2023)).toBe(month(2023, 1));
     expect(monthIndex(2023, true)).toBe(month(2023, 12));
@@ -46,10 +46,10 @@ describe('meses', () => {
   });
 });
 
-describe('projectSpans e techUsage', () => {
+describe('projectSpans and techUsage', () => {
   const spans = projectSpans(q);
 
-  it('períodos do mais antigo ao mais recente', () => {
+  it('spans from oldest to newest', () => {
     expect(spans).toEqual([
       {
         id: 'gamma',
@@ -72,7 +72,7 @@ describe('projectSpans e techUsage', () => {
     ]);
   });
 
-  it('uso de cada tech: projetos, primeiro e último mês', () => {
+  it('usage of each tech: projects, first and last month', () => {
     expect(
       techUsage(q).map(({ id, projects, first, last }) => [
         id,
@@ -86,13 +86,13 @@ describe('projectSpans e techUsage', () => {
     ]);
   });
 
-  it('topTechs: empate desfeito pelo primeiro uso, mantendo a ordem', () => {
+  it('topTechs: ties broken by first use, keeping the order', () => {
     expect(topTechs(techUsage(q), 1).map((t: { id: string }) => t.id)).toEqual([
       'python',
     ]);
   });
 
-  it('yearDomain arredonda para anos inteiros', () => {
+  it('yearDomain rounds to whole years', () => {
     expect(yearDomain(spans)).toEqual({
       start: month(2023, 1),
       end: month(2026, 1),
@@ -100,10 +100,10 @@ describe('projectSpans e techUsage', () => {
   });
 });
 
-describe('knowledgeGraph e graphStats', () => {
+describe('knowledgeGraph and graphStats', () => {
   const graph = knowledgeGraph(q);
 
-  it('projetos, pesquisas reais e as techs que usam; pesquisa → projeto citado', () => {
+  it('projects, real research and the techs they use; research → cited project', () => {
     const edges = graph.edges.map(
       (e: { source: string; target: string }) => `${e.source}→${e.target}`,
     );
@@ -117,7 +117,7 @@ describe('knowledgeGraph e graphStats', () => {
     ]);
   });
 
-  it('grau de cada nó; a pesquisa provisória fica de fora', () => {
+  it('degree of each node; the placeholder research stays out', () => {
     const degrees = Object.fromEntries(
       graph.nodes.map((n: { id: string; degree: number }) => [n.id, n.degree]),
     );
@@ -131,7 +131,7 @@ describe('knowledgeGraph e graphStats', () => {
     });
   });
 
-  it('contagens do cabeçalho', () => {
+  it('header counts', () => {
     expect(graphStats(q, graph)).toEqual({
       projects: 3,
       techs: 2,

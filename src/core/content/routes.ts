@@ -1,11 +1,11 @@
 /**
- * Página do site de cada tipo de nó. Tipos sem página (techs, tópicos, cargos...)
- * ficam de fora: um wikilink para eles abre o menu de nó (ver markdown.js).
+ * Site page of each node type. Types without a page (techs, topics, roles...)
+ * are left out: a wikilink to them opens the node menu (see markdown.js).
  *
- * Tipos listados numa tela só (certificações, pesquisas, timeline) levam ao card
- * pela âncora: o id do nó é o id do card na tela (ver src/router/scrollToHash.ts).
+ * Types listed on a single screen (certifications, research, timeline) lead to
+ * the card by anchor: the node id is the card id (see src/router/scrollToHash.ts).
  *
- * JavaScript puro, sem depender do grafo carregado: recebe o nó já resolvido.
+ * Does not depend on the loaded graph: it takes the node already resolved.
  */
 import type { NodeType } from './types.ts';
 
@@ -17,7 +17,7 @@ const ROUTES: Partial<Record<NodeType, (id: string) => string>> = {
   timeline: (id) => `/overview#${id}`,
 };
 
-/** Listagens que aceitam o filtro ?ref=<id> (ver shared/composables/useRefFilter.js). */
+/** Listings that accept the ?ref=<id> filter (see shared/composables/useRefFilter.js). */
 const LISTINGS: Partial<Record<NodeType, string>> = {
   project: '/projects',
   research: '/researches',
@@ -25,7 +25,7 @@ const LISTINGS: Partial<Record<NodeType, string>> = {
 };
 
 /**
- * Caminho da página do nó, ou null se o tipo não tem página.
+ * Path of the node page, or null if the type has no page.
  *
  */
 export function nodeRoute(
@@ -36,8 +36,8 @@ export function nodeRoute(
 }
 
 /**
- * Listagem de um tipo filtrada pelos nós que apontam para refId, ou null se o
- * tipo não tem listagem com esse filtro.
+ * Listing of a type filtered by the nodes that point to refId, or null if the
+ * type has no listing with that filter.
  *
  */
 export function listingRoute(type: NodeType, refId: string): string | null {

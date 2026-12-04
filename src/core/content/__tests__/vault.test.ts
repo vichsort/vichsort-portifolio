@@ -9,7 +9,7 @@ import {
 import { buildGraph } from '../graph.ts';
 import { ICONS, vault } from './vault.ts';
 
-/** O que o plugin de conteúdo manda para o site: os nós sem os textos, em JSON. */
+/** What the content plugin sends to the site: the nodes without texts, as JSON. */
 const serialize = (
   nodes: Iterable<SerializedNode & { texts?: unknown }>,
 ): SerializedNode[] =>
@@ -17,32 +17,32 @@ const serialize = (
     JSON.stringify([...nodes].map(({ texts: _texts, ...node }) => node)),
   );
 
-describe('estrutura no site (hydrateGraph)', () => {
-  it('remonta as mesmas arestas, na mesma ordem do build', () => {
+describe('structure on the site (hydrateGraph)', () => {
+  it('rebuilds the same edges, in the same order as the build', () => {
     const graph = buildGraph(vault(), ICONS);
     const site = hydrateGraph({ nodes: serialize(graph.nodes.values()) }, []);
     expect(site.edges).toEqual(graph.edges);
     expect(site.resolve('Py')).toBe('python');
   });
 
-  it('troca as marcas de arquivo pela URL do build', () => {
+  it('swaps the file marks for the build URL', () => {
     expect(resolveAssets('<img src="@@asset:1@@">', ['/a.svg', '/b.jpg'])).toBe(
       '<img src="/b.jpg">',
     );
   });
 });
 
-describe('vault real (src/content)', async () => {
+describe('real vault (src/content)', async () => {
   const graph = await load();
 
-  it('não tem erros', () => {
+  it('has no errors', () => {
     const errors = [...graph.issues, ...validateGraph(graph)].filter(
       (i) => i.level === 'error',
     );
     expect(errors).toEqual([]);
   });
 
-  it('a estrutura serializada remonta as mesmas arestas', () => {
+  it('the serialized structure rebuilds the same edges', () => {
     const site = hydrateGraph({ nodes: serialize(graph.nodes.values()) }, []);
     expect(site.edges).toEqual(graph.edges);
   });

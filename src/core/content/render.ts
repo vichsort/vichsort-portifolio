@@ -7,10 +7,10 @@ import { createQueries, type Queries, type TextSource } from './queries.ts';
 import type { ContentGraph } from './types.ts';
 
 /**
- * Consultas com os textos do vault inteiro, para o build: o plugin de conteúdo
- * (scripts/contentPlugin.mjs) gera daqui os módulos que o site baixa, e o
- * scripts/meta.mjs, as prévias de link. Só roda no Node: o site não recebe o
- * parser de Markdown.
+ * Queries with the texts of the whole vault, for the build: the content plugin
+ * (scripts/contentPlugin.mjs) builds from here the modules the site loads, and
+ * scripts/meta.mjs the link previews. Runs only in Node: the site does not get
+ * the Markdown parser.
  */
 export function createBuildQueries(graph: ContentGraph): Queries {
   const htmlCache = new Map<string, string>();
@@ -47,12 +47,12 @@ export function createBuildQueries(graph: ContentGraph): Queries {
       const rendered = renderBody(fullText(id, lang)?.body || '', {
         assets: node(id)?.assets,
         label: (target) => label(target, lang),
-        // Um link para a própria página do nó não leva a lugar nenhum: fica como texto
+        // A link to the node's own page leads nowhere: it stays as text
         href: (target) => {
           const path = nodeRoute(queries.node(graph.resolve(target)));
           return path && path !== nodeRoute(queries.node(id)) ? path : null;
         },
-        // Sem página: abre o menu do nó, se houver o que mostrar além deste próprio nó
+        // No page: opens the node menu, if there is something to show besides this node
         menu: (target) => {
           const resolved = graph.resolve(target);
           if (!resolved || resolved === id) return null;

@@ -1,11 +1,11 @@
 /**
- * Vault de exemplo para os testes: poucos nós, um de cada situação que as regras
- * do GRAPH.md cobrem, e nenhum erro ou aviso. Cada teste parte daqui e muda só o que precisa.
+ * Sample vault for the tests: a few nodes, one for each case the GRAPH.md rules
+ * cover, and no errors or warnings. Each test starts here and changes only what it needs.
  */
 
 export type VaultFiles = Record<string, string>;
 
-/** Arquivo Markdown com frontmatter (YAML já escrito) e corpo. */
+/** Markdown file with frontmatter (YAML already written) and body. */
 export const md = (yaml: string, body = ''): string =>
   `---\n${yaml.trim()}\n---\n${body}`;
 
@@ -52,7 +52,7 @@ export const BASE: VaultFiles = {
   ),
 };
 
-/** O vault de exemplo com arquivos trocados (string) ou removidos (null). */
+/** The sample vault with files replaced (string) or removed (null). */
 export function vault(
   changes: Record<string, string | null> = {},
 ): Array<{ path: string; raw: string }> {
@@ -64,7 +64,7 @@ export function vault(
   return Object.entries(files).map(([path, raw]) => ({ path, raw }));
 }
 
-/** Ícones das techs da coleção: sem eles, a validação acusa missing-icon. */
+/** Icons of the collection techs: without them, validation reports missing-icon. */
 export const ICONS = ['vue', 'javascript', 'python'].map((id) => ({
   path: `techs/${id}/icon.svg`,
   url: `/icons/${id}.svg`,

@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 /**
- * Prévias de link (s10): roda depois do `vite build`.
+ * Link previews (s10): runs after `vite build`.
  *
- * Quem monta a prévia (LinkedIn, WhatsApp, Slack, Google) lê só o <head> do
- * HTML, sem rodar JavaScript. Por isso, para cada rota, este script grava uma
- * cópia do dist/index.html com título, descrição e imagem próprios:
- * dist/projects/plante/index.html etc. O app sobe igual em todas.
+ * Whoever builds the preview (LinkedIn, WhatsApp, Slack, Google) reads only the
+ * <head> of the HTML, without running JavaScript. So for each route this script
+ * writes a copy of dist/index.html with its own title, description and image:
+ * dist/projects/plante/index.html etc. The app boots the same in all of them.
  *
- * - Idioma: inglês (os robôs não dizem o idioma; conteúdo sem en cai no pt).
- * - Imagem: a capa do nó, copiada para dist/og/; sem capa, o logo
- *   (public/images/og-default.png, gerada por scripts/og-image.mjs).
- * - URL absoluta: SITE_URL do ambiente ou de core/config/profile.js.
+ * - Language: English (bots do not send a language; content without en falls back to pt).
+ * - Image: the node cover, copied to dist/og/; without a cover, the logo
+ *   (public/images/og-default.png, made by scripts/og-image.mjs).
+ * - Absolute URL: SITE_URL from the environment or from core/config/profile.js.
  */
 import {
   copyFile,
@@ -38,12 +38,12 @@ const SRC = fileURLToPath(new URL('../src/', import.meta.url));
 const SITE_DESCRIPTION =
   'Portfolio of Vitor Mignoni: web and app development, data science and software architecture.';
 
-// Páginas fixas com prévia própria (preview na tabela de páginas); as de detalhe saem do grafo
+// Fixed pages with their own preview (preview in the pages table); detail pages come from the graph
 const PAGES = ROUTES.filter((page) => page.preview);
 
 const siteUrl = (process.env.SITE_URL || SITE_URL || '').replace(/\/$/, '');
 
-/** Dicionário de interface em inglês: core + módulos, mesclados como no i18n do app. */
+/** English UI dictionary: core + modules, merged as in the app's i18n. */
 async function messages() {
   const merge = (target, source) => {
     for (const [key, value] of Object.entries(source)) {
@@ -64,7 +64,7 @@ async function messages() {
   return (key) => key?.split('.').reduce((node, part) => node?.[part], dict);
 }
 
-/** Copia a capa do nó para dist/og/<pasta>/<id>.<ext> e devolve o caminho público. */
+/** Copies the node cover to dist/og/<folder>/<id>.<ext> and returns the public path. */
 async function coverImage(content, id, folder) {
   const cover = content.cover(id);
   if (!cover) return DEFAULT_OG_IMAGE;
@@ -101,7 +101,7 @@ function headTags({ path, title, description, image }) {
   ].join('\n    ');
 }
 
-// Tags que o script reescreve: as do index.html saem e as da rota entram no lugar
+// Tags the script rewrites: the ones in index.html go out and the route's go in
 const SEO_TAG =
   /^[ \t]*(<title>.*<\/title>|<meta (name|property)="(description|og:[^"]+|twitter:[^"]+)"[^>]*>|<link rel="canonical"[^>]*>)\s*\n/gm;
 
@@ -149,8 +149,8 @@ for (const node of content.ofType('photo')) {
 
 for (const page of pages) await writePage(template, page);
 
-console.log(`meta: ${pages.length} páginas com prévia de link`);
+console.log(`meta: ${pages.length} pages with link preview`);
 if (!siteUrl)
   console.warn(
-    'meta: SITE_URL vazio; og:image e og:url saem relativos, e várias plataformas ignoram a imagem assim',
+    'meta: SITE_URL is empty; og:image and og:url come out relative, and many platforms then ignore the image',
   );

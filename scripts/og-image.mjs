@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * Gera a imagem padrão das prévias de link (s11): public/images/og-default.png.
+ * Draws the default link preview image (s11): public/images/og-default.png.
  *
- * Sem texto, para servir aos quatro idiomas: o fundo escuro do site (o tema padrão)
- * com o logo NEAT no centro, maior que nos cards do site, para não parecer imagem
- * quebrada numa prévia pequena. Centralizado, sobrevive ao corte quadrado do WhatsApp.
- * As cores são as do tema escuro (core/styles/tokens.css), como no index.html.
+ * No text, so it works for all four languages: the site's dark background (the default
+ * theme) with the NEAT logo in the center, larger than on the site cards, so it does not
+ * look like a broken image in a small preview. Centered, it survives WhatsApp's square crop.
+ * Colors are the dark theme ones (core/styles/tokens.css), as in index.html.
  *
- *   node scripts/og-image.mjs     (depois de npx playwright install chromium)
+ *   node scripts/og-image.mjs     (after npx playwright install chromium)
  */
 import { chromium } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
@@ -19,7 +19,7 @@ const WIDTH = 1200;
 const HEIGHT = 630;
 const CELL = 56;
 
-// p (roxo), b (azul), k (tinta), vazio: o mesmo desenho do NeatLogo.vue
+// p (purple), b (blue), k (ink), empty: the same drawing as NeatLogo.vue
 const CELLS = ['', 'p', 'k', 'k', '', 'k', 'p', 'b', ''];
 
 const html = `<!doctype html>

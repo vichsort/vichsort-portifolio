@@ -1,17 +1,18 @@
 #!/usr/bin/env node
 /**
- * Confere as prévias de link do build (a12): roda depois do `npm run build`.
+ * Checks the link previews of the build (a12): runs after `npm run build`.
  *
- * O meta.mjs grava um index.html por rota, e quem monta a prévia (LinkedIn,
- * WhatsApp) só lê o <head>. Um título vazio, uma imagem relativa ou uma capa
- * que não foi copiada não quebram o site, só a prévia: ninguém vê. Por rota:
+ * meta.mjs writes one index.html per route, and whoever builds the preview
+ * (LinkedIn, WhatsApp) reads only the <head>. An empty title, a relative image or
+ * a cover that was not copied break only the preview, not the site: nobody sees it.
+ * Per route:
  *
- * - a página existe (as fixas com preview e uma por projeto e por foto);
- * - um <title>, uma descrição e um og:title, sem "undefined" nem vazio;
- * - og:url e canonical iguais ao endereço da rota;
- * - og:image com URL absoluta, e o arquivo dentro do dist/.
+ * - the page exists (the fixed ones with preview, and one per project and per photo);
+ * - one <title>, one description and one og:title, not "undefined" nor empty;
+ * - og:url and canonical equal to the route address;
+ * - og:image with an absolute URL, and the file inside dist/.
  *
- * Sai com código 1 se algo falhar.
+ * Exits with code 1 if anything fails.
  */
 import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -30,7 +31,7 @@ const unescape = (value) =>
     .replace(/&lt;/g, '<')
     .replace(/&amp;/g, '&');
 
-/** Valores de uma tag no <head>: <title> ou o content de um meta/link. */
+/** Values of a tag in the <head>: <title> or the content of a meta/link. */
 function tagValues(html, name) {
   if (name === 'title')
     return [...html.matchAll(/<title>(.*?)<\/title>/g)].map((m) =>
@@ -48,13 +49,13 @@ function tagValues(html, name) {
   ].map((m) => unescape(m[1]));
 }
 
-/** Problemas da prévia de uma rota, ou lista vazia. */
+/** Preview problems of a route, or an empty list. */
 export function checkPage(html, path, { site, exists }) {
   const problems = [];
   const one = (name) => {
     const values = tagValues(html, name);
     if (values.length !== 1)
-      problems.push(`${name}: ${values.length} tags, esperado 1`);
+      problems.push(`${name}: ${values.length} tags, expected 1`);
     const [value = ''] = values;
     if (!value.trim() || /\b(undefined|null)\b/.test(value))
       problems.push(`${name}: "${value}"`);
@@ -67,25 +68,25 @@ export function checkPage(html, path, { site, exists }) {
   one('og:description');
 
   const url = `${site}${path}`;
-  if (one('og:url') !== url) problems.push(`og:url diferente de ${url}`);
-  if (one('canonical') !== url) problems.push(`canonical diferente de ${url}`);
+  if (one('og:url') !== url) problems.push(`og:url differs from ${url}`);
+  if (one('canonical') !== url) problems.push(`canonical differs from ${url}`);
 
   const image = one('og:image');
   if (!/^https?:\/\//.test(image))
-    problems.push(`og:image relativa: "${image}"`);
+    problems.push(`og:image is relative: "${image}"`);
   else if (!image.startsWith(`${site}/`))
-    problems.push(`og:image fora do site: "${image}"`);
+    problems.push(`og:image outside the site: "${image}"`);
   else if (!exists(image.slice(site.length)))
-    problems.push(
-      `og:image sem o arquivo no dist: ${image.slice(site.length)}`,
-    );
+    problems.push(`og:image not found in dist: ${image.slice(site.length)}`);
 
   return problems;
 }
 
 async function main() {
   if (!siteUrl) {
-    console.log('ERRO  SITE_URL vazio: as prévias saem com URL relativa');
+    console.log(
+      'ERROR  SITE_URL is empty: previews come out with relative URLs',
+    );
     process.exit(1);
   }
 
@@ -107,12 +108,12 @@ async function main() {
           site: siteUrl,
           exists,
         })
-      : ['página não gerada'];
-    for (const problem of problems) console.log(`ERRO  ${path}: ${problem}`);
+      : ['page not built'];
+    for (const problem of problems) console.log(`ERROR  ${path}: ${problem}`);
     errors += problems.length;
   }
 
-  console.log(`dist: ${paths.length} páginas com prévia · ${errors} erro(s)`);
+  console.log(`dist: ${paths.length} pages with preview; ${errors} error(s)`);
   process.exit(errors ? 1 : 0);
 }
 

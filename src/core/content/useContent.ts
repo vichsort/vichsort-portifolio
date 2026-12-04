@@ -2,10 +2,10 @@ import { useI18n } from 'vue-i18n';
 import { content } from './index.ts';
 
 /**
- * Acesso ao grafo de conteúdo no idioma ativo.
+ * The content graph in the active language.
  *
- * As funções leem o idioma na hora da chamada, então são reativas quando
- * usadas dentro de computed ou do template.
+ * The functions read the language at call time, so they are reactive when
+ * used inside computed or the template.
  */
 export function useContent() {
   const { locale } = useI18n();

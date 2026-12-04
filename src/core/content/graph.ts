@@ -33,13 +33,13 @@ type Link = (
 ) => string | null;
 
 /**
- * Monta o grafo de conteúdo a partir dos arquivos do vault.
+ * Builds the content graph from the vault files.
  *
- * Não depende do Vite: recebe os arquivos já lidos, para ser usado tanto
- * pelo site (import.meta.glob) quanto pelo script de validação (fs).
+ * Does not depend on Vite: it takes the files already read from disk by
+ * scripts/vault.mjs, which the Vite plugin and the scripts share.
  *
- * @param files Markdown, com caminho relativo a src/content (ex.: 'techs/python/python.md').
- * @param assets Demais arquivos das pastas dos nós (ícones, capas, imagens).
+ * @param files Markdown, with a path relative to src/content (e.g. 'techs/python/python.md').
+ * @param assets Other files in the node folders (icons, covers, images).
  */
 export function buildGraph(
   files: Array<{ path: string; raw: string }>,
@@ -52,18 +52,18 @@ export function buildGraph(
   const nodes = new Map<string, ContentNode>();
   const folders = new Map<string, FolderEntry>(); // 'techs/python' → { type, id, structure, texts }
 
-  // 1. Agrupa os arquivos por pasta de nó
+  // 1. Groups the files by node folder
   for (const { path, raw } of files) {
     const parts = path.split('/');
-    if (parts.length === 1) continue; // index.md e outras notas na raiz do vault
-    if (parts[0].startsWith('_')) continue; // pastas de apoio, como _templates
+    if (parts.length === 1) continue; // index.md and other notes at the vault root
+    if (parts[0].startsWith('_')) continue; // support folders, like _templates
 
     if (parts.length !== 3) {
       report(
         'error',
         'bad-path',
         path,
-        'arquivos devem ficar em <tipo>/<id>/<arquivo>.md',
+        'files must be in <type>/<id>/<file>.md',
       );
       continue;
     }
@@ -71,12 +71,7 @@ export function buildGraph(
     const [folder, id, file] = parts;
     const type = TYPE_BY_FOLDER[folder];
     if (!type) {
-      report(
-        'error',
-        'unknown-type',
-        path,
-        `pasta de tipo desconhecida: ${folder}/`,
-      );
+      report('error', 'unknown-type', path, `unknown type folder: ${folder}/`);
       continue;
     }
 
@@ -103,19 +98,19 @@ export function buildGraph(
         'warning',
         'stray-file',
         path,
-        `arquivo ignorado: esperado ${id}.md ou ${id}.<idioma>.md`,
+        `ignored file: expected ${id}.md or ${id}.<lang>.md`,
       );
     }
   }
 
-  // 2. Cria os nós
+  // 2. Creates the nodes
   for (const [key, entry] of folders) {
     if (!entry.structure) {
       report(
         'error',
         'missing-structure',
         key,
-        `falta o arquivo principal ${key}/${entry.id}.md`,
+        `missing structure file ${key}/${entry.id}.md`,
       );
       continue;
     }
@@ -126,7 +121,7 @@ export function buildGraph(
         'error',
         'duplicate-id',
         key,
-        `id "${entry.id}" já usado em ${existing.path}`,
+        `id "${entry.id}" already used in ${existing.path}`,
       );
       continue;
     }
@@ -145,13 +140,13 @@ export function buildGraph(
       aliases: parseAliases(aliases),
       texts,
       assets: {},
-      links: {}, // campo → [ids resolvidos]
-      bodyLinks: {}, // idioma → [ids resolvidos]
-      groups: null, // só em coleções
+      links: {}, // field → [resolved ids]
+      bodyLinks: {}, // language → [resolved ids]
+      groups: null, // collections only
     });
   }
 
-  // 3. Liga os arquivos extras aos nós
+  // 3. Attaches the extra files to the nodes
   for (const { path, url } of assets) {
     const parts = path.split('/');
     if (parts.length !== 3) continue;
@@ -160,7 +155,7 @@ export function buildGraph(
       node.assets[parts[2]] = url;
   }
 
-  // 4. Resolve as ligações
+  // 4. Resolves the links
   const lookup = new Map<string, string>();
   for (const node of nodes.values()) {
     lookup.set(node.id.toLowerCase(), node.id);
@@ -174,7 +169,7 @@ export function buildGraph(
           'error',
           'duplicate-alias',
           node.path,
-          `alias "${alias}" já resolve para "${taken}"`,
+          `alias "${alias}" already resolves to "${taken}"`,
         );
         continue;
       }
@@ -192,7 +187,7 @@ export function buildGraph(
         'error',
         'broken-link',
         where(node, lang),
-        `[[${target}]] (${field}) não existe`,
+        `[[${target}]] (${field}) does not exist`,
       );
       return null;
     }
@@ -202,7 +197,7 @@ export function buildGraph(
         'error',
         'wrong-link-type',
         where(node, lang),
-        `[[${target}]] em "${field}" é ${targetType}, esperado ${expectedType}`,
+        `[[${target}]] in "${field}" is ${targetType}, expected ${expectedType}`,
       );
       return null;
     }
@@ -235,7 +230,7 @@ export function buildGraph(
           'error',
           'field-not-allowed',
           node.path,
-          `o tipo ${node.type} não aceita o campo de ligação "${field}"`,
+          `type ${node.type} does not accept the link field "${field}"`,
         );
       }
     }
@@ -249,8 +244,8 @@ export function buildGraph(
     }
   }
 
-  // As arestas saem das ligações já resolvidas, como no site (structure.ts): um nó citado
-  // duas vezes no mesmo texto é uma ligação só
+  // Edges come from the links already resolved, as on the site (structure.ts): a node cited
+  // twice in the same text is a single link
   const edges = edgesOf([...nodes.values()]);
   return { nodes, edges, backlinks: backlinksOf(edges), resolve, issues };
 }
@@ -270,7 +265,7 @@ function parseFrontMatter(
       'error',
       'bad-yaml',
       path,
-      `frontmatter inválido: ${e instanceof Error ? e.message : String(e)}`,
+      `invalid frontmatter: ${e instanceof Error ? e.message : String(e)}`,
     );
     return null;
   }
@@ -289,9 +284,9 @@ const isGroupEntry = (
   Boolean(entry) && typeof entry === 'object' && !Array.isArray(entry);
 
 /**
- * Coleções aceitam uma lista de links ou uma lista de grupos
- * ({ group: "[[id]]", items: [...] }). Sempre devolve grupos;
- * uma lista simples vira um único grupo sem nó.
+ * Collections accept a list of links or a list of groups
+ * ({ group: "[[id]]", items: [...] }). Always returns groups;
+ * a plain list becomes a single group with no node.
  */
 function resolveItems(
   node: ContentNode,
@@ -319,7 +314,7 @@ function resolveItems(
         'error',
         'bad-collection',
         node.path,
-        `item ${i + 1}: misture de grupos e links soltos`,
+        `item ${i + 1}: mix of groups and loose links`,
       );
       return { group: null, items: [] };
     }

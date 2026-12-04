@@ -8,8 +8,8 @@ const md = new MarkdownIt({
   typographer: true,
 });
 
-// Imagens relativas (![](screenshot.png)) apontam para os arquivos da pasta do nó.
-// O markdown-it codifica o caminho: "Pasted image.png", como o Obsidian salva, chega como "Pasted%20image.png"
+// Relative images (![](screenshot.png)) point to the files in the node folder.
+// markdown-it encodes the path: "Pasted image.png", as Obsidian saves it, arrives as "Pasted%20image.png"
 const defaultImage = md.renderer.rules.image!;
 md.renderer.rules.image = (tokens, idx, options, env, self) => {
   const token = tokens[idx];
@@ -37,12 +37,12 @@ const safeDecode = (path: string) => {
   }
 };
 
-// Colchetes no texto do link fechariam o [rótulo] antes da hora
+// Brackets in the link text would close the [label] too early
 const escapeLinkText = (text: string) => text.replace(/[[\]]/g, '\\$&');
 
 /**
- * Gatilho do menu de nó no meio do texto (n10). O clique é tratado pela diretiva
- * v-content-links (shared/directives/contentLinks.js), que abre o NodeMenuHost.
+ * Node menu trigger inside the text (n10). The click is handled by the
+ * v-content-links directive (shared/directives/contentLinks.js), which opens NodeMenuHost.
  */
 const nodeTrigger = (id: string, text: string, source: string | undefined) => {
   const from = source ? ` data-from="${md.utils.escapeHtml(source)}"` : '';
@@ -50,17 +50,15 @@ const nodeTrigger = (id: string, text: string, source: string | undefined) => {
 };
 
 /**
- * Renderiza o corpo de um nó.
+ * Wikilinks become links to the page of the cited node. If it has no page but
+ * has a menu (techs, topics, roles with uses), they become the node menu trigger;
+ * otherwise only the label text (or the node name) is left. Embeds (![[file.png]])
+ * become Markdown images.
  *
- * Wikilinks viram links para a página do nó citado. Se ele não tem página mas
- * tem menu (techs, tópicos, cargos com usos), viram o gatilho do menu de nó;
- * senão, fica só o texto do rótulo (ou o nome do nó). Embeds (![[arquivo.png]])
- * viram imagens Markdown.
- *
- * Opções:
- * - href: caminho da página do alvo, ou null
- * - menu: id do nó, se o alvo (sem página) abre o menu de nó; ou null
- * - source: id do nó dono do texto, que o menu aberto daqui deixa de fora
+ * Options:
+ * - href: path of the target page, or null
+ * - menu: node id, if the target (without a page) opens the node menu; or null
+ * - source: id of the node that owns the text, which a menu opened from here leaves out
  */
 export function renderBody(
   body: string,
@@ -85,7 +83,7 @@ export function renderBody(
 }
 
 /**
- * Renderiza Markdown solto, fora de um nó (resumos, saída do terminal).
+ * Markdown outside a node (summaries, terminal output).
  */
 export function renderMarkdown(text: string): string {
   return text ? md.render(text) : '';

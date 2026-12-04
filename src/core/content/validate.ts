@@ -4,8 +4,8 @@ import type { ContentGraph, ContentNode, Issue, Report } from './types.ts';
 const DATE = /^\d{4}(-\d{2})?$/;
 
 /**
- * Regras de conteúdo do GRAPH.md (seção 6) que dependem do grafo já montado.
- * Os erros de leitura e de ligação vêm do próprio buildGraph.
+ * Content rules from GRAPH.md (section 6) that need the graph already built.
+ * Read and link errors come from buildGraph itself.
  *
  */
 export function validateGraph(graph: ContentGraph): Issue[] {
@@ -34,7 +34,7 @@ export function validateGraph(graph: ContentGraph): Issue[] {
           'error',
           'missing-field',
           file,
-          `campo obrigatório ausente: ${field}`,
+          `missing required field: ${field}`,
         );
       }
     }
@@ -46,7 +46,7 @@ export function validateGraph(graph: ContentGraph): Issue[] {
           'error',
           'bad-enum',
           file,
-          `${field}: "${value}" não é um de ${allowed.join(', ')}`,
+          `${field}: "${value}" is not one of ${allowed.join(', ')}`,
         );
       }
     }
@@ -57,7 +57,7 @@ export function validateGraph(graph: ContentGraph): Issue[] {
         'error',
         'bad-enum',
         file,
-        `source: "${source}" não é um de ${SOURCES.join(', ')}`,
+        `source: "${source}" is not one of ${SOURCES.join(', ')}`,
       );
     }
 
@@ -71,12 +71,12 @@ export function validateGraph(graph: ContentGraph): Issue[] {
             'error',
             'bad-date',
             file,
-            `data "${d}" fora do formato AAAA ou AAAA-MM`,
+            `date "${d}" is not in the YYYY or YYYY-MM format`,
           );
       }
     }
 
-    // Idiomas opcionais só são cobrados quando o arquivo existe
+    // Optional languages are only checked when the file exists
     for (const lang of LANGS) {
       const text = node.texts[lang];
       if (!text && !REQUIRED_LANGS.includes(lang)) continue;
@@ -86,7 +86,7 @@ export function validateGraph(graph: ContentGraph): Issue[] {
             'error',
             'missing-text',
             `${node.path}/${node.id}.${lang}.md`,
-            `campo obrigatório ausente: ${field}`,
+            `missing required field: ${field}`,
           );
         }
       }
@@ -103,11 +103,11 @@ export function validateGraph(graph: ContentGraph): Issue[] {
         'warning',
         'uncollected-tech',
         file,
-        'tech com ícone fora de qualquer coleção',
+        'tech with an icon outside any collection',
       );
     }
 
-    // As stacks (home e Sobre) mostram só o ícone: sem ele, aparece uma imagem quebrada
+    // The stacks (home and overview page) show only the icon: without it the image is broken
     if (
       node.type === 'tech' &&
       !node.assets['icon.svg'] &&
@@ -117,7 +117,7 @@ export function validateGraph(graph: ContentGraph): Issue[] {
         'error',
         'missing-icon',
         file,
-        'tech numa coleção (stack) sem icon.svg na pasta',
+        'tech in a collection (stack) without icon.svg in its folder',
       );
     }
   }
@@ -125,8 +125,8 @@ export function validateGraph(graph: ContentGraph): Issue[] {
   return issues;
 }
 
-// Campos opcionais e wikilinks do corpo presentes num idioma e não em outro.
-// Compara o idioma base com cada um dos outros (os opcionais, só se existirem).
+// Optional fields and body wikilinks present in one language and not in another.
+// Compares the base language with each of the others (optional ones only if they exist).
 function checkAsymmetry(node: ContentNode, required: string[], report: Report) {
   const [base] = REQUIRED_LANGS;
   const others = LANGS.filter(
@@ -147,7 +147,7 @@ function compareTexts(
   const fields = new Set([...Object.keys(ta), ...Object.keys(tb)]);
 
   for (const field of fields) {
-    if (required.includes(field)) continue; // já acusado como erro
+    if (required.includes(field)) continue; // already reported as an error
     const inA = !isEmpty(ta[field]);
     const inB = !isEmpty(tb[field]);
     if (inA !== inB) {
@@ -156,7 +156,7 @@ function compareTexts(
         'warning',
         'missing-translation',
         `${node.path}/${node.id}.${lacks}.md`,
-        `"${field}" existe em ${has} e não em ${lacks}`,
+        `"${field}" exists in ${has} but not in ${lacks}`,
       );
     }
   }
@@ -169,7 +169,7 @@ function compareTexts(
         'warning',
         'body-link-asymmetry',
         `${node.path}/${node.id}.${b}.md`,
-        `[[${id}]] é citado em ${a} e não em ${b}`,
+        `[[${id}]] is cited in ${a} but not in ${b}`,
       );
   }
   for (const id of lb) {
@@ -178,7 +178,7 @@ function compareTexts(
         'warning',
         'body-link-asymmetry',
         `${node.path}/${node.id}.${a}.md`,
-        `[[${id}]] é citado em ${b} e não em ${a}`,
+        `[[${id}]] is cited in ${b} but not in ${a}`,
       );
   }
 }

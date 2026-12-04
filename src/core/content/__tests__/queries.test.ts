@@ -4,7 +4,7 @@ import { createBuildQueries } from '../render.ts';
 import { buildNodeMenu } from '../nodeMenu.ts';
 import { ICONS, md, vault } from './vault.ts';
 
-// O alpha ganha texto em espanhol, sem a citação do [[web]]; o beta passa a ser o mais recente
+// alpha gets a Spanish text without the [[web]] citation; beta becomes the most recent
 const graph = buildGraph(
   vault({
     'projects/alpha/alpha.es.md': md(
@@ -21,20 +21,20 @@ const q = createBuildQueries(graph);
 const ids = (nodes: Array<{ id: string }> = []) =>
   nodes.map((n) => n.id).sort();
 
-describe('idioma e fallback', () => {
-  it('usa o idioma pedido, depois inglês, depois português', () => {
+describe('language and fallback', () => {
+  it('uses the language asked for, then English, then Portuguese', () => {
     expect(q.textLang('alpha', 'es')).toBe('es');
     expect(q.textLang('beta', 'es')).toBe('en');
     expect(q.textLang('vue', 'pt')).toBeNull();
   });
 
-  it('fallback só aparece quando o idioma foi trocado', () => {
+  it('fallback shows up only when the language was swapped', () => {
     expect(q.fallback('alpha', 'es')).toBeNull();
     expect(q.fallback('beta', 'it')).toBe('en');
     expect(q.fallback('vue', 'pt')).toBeNull();
   });
 
-  it('label: nome da estrutura, senão nome ou título traduzido, senão o id', () => {
+  it('label: structure name, else name or title in the language, else the id', () => {
     expect(q.label('vue', 'pt')).toBe('Vue');
     expect(q.label('app', 'pt')).toBe('Aplicativo');
     expect(q.label('app', 'it')).toBe('App');
@@ -42,13 +42,13 @@ describe('idioma e fallback', () => {
     expect(q.label('nada', 'pt')).toBe('nada');
   });
 
-  it('text não leva o corpo', () => {
+  it('text leaves out the body', () => {
     expect(q.text('alpha', 'pt')).toEqual({ title: 'Alfa', summary: 'Resumo' });
   });
 });
 
-describe('consultas', () => {
-  it('ofType ordena por id ou pelo início do período', () => {
+describe('queries', () => {
+  it('ofType sorts by id or by the start of the period', () => {
     expect(q.ofType('project').map((n) => n.id)).toEqual(['alpha', 'beta']);
     expect(q.ofType('project', { recent: true }).map((n) => n.id)).toEqual([
       'beta',
@@ -56,12 +56,12 @@ describe('consultas', () => {
     ]);
   });
 
-  it('linked devolve lista mesmo para ligação única', () => {
+  it('linked returns a list even for a single link', () => {
     expect(q.linked('alpha', 'category')).toEqual(['app']);
     expect(q.linked('alpha', 'topics')).toEqual([]);
   });
 
-  it('backlinks deixa as coleções de fora, a não ser que peça', () => {
+  it('backlinks leaves collections out unless asked', () => {
     expect(ids(q.backlinks('vue').project)).toEqual(['alpha', 'beta']);
     expect(q.backlinks('vue').collection).toBeUndefined();
     expect(
@@ -69,7 +69,7 @@ describe('consultas', () => {
     ).toEqual(['stack']);
   });
 
-  it('backlinks e outlinks contam o corpo só do texto que será mostrado', () => {
+  it('backlinks and outlinks count the body only from the text that will be shown', () => {
     expect(ids(q.backlinks('web', { lang: 'pt' }).project)).toEqual([
       'alpha',
       'beta',
@@ -79,18 +79,18 @@ describe('consultas', () => {
     expect(q.outlinks('alpha', { lang: 'es' }).topic).toBeUndefined();
   });
 
-  it('relatedTechs vale nos dois sentidos do campo techs', () => {
+  it('relatedTechs works both ways of the techs field', () => {
     expect(ids(q.relatedTechs('vue'))).toEqual(['javascript']);
     expect(ids(q.relatedTechs('javascript'))).toEqual(['vue']);
   });
 
-  it('related conta as ligações de estrutura em comum', () => {
+  it('related counts the structure links in common', () => {
     expect(
       q.related('alpha').map(({ node, shared }) => [node.id, shared]),
     ).toEqual([['beta', 2]]);
   });
 
-  it('collection resolve os grupos na ordem declarada', () => {
+  it('collection resolves the groups in declared order', () => {
     const groups = q
       .collection('stack')
       .map(({ group, items }) => [group?.id, items.map((n) => n.id)]);
@@ -100,26 +100,26 @@ describe('consultas', () => {
     ]);
   });
 
-  it('arquivos do nó', () => {
+  it('node files', () => {
     expect(q.icon('vue')).toBe('/icons/vue.svg');
     expect(q.cover('alpha')).toBe('/covers/alpha.jpg');
     expect(q.cover('beta')).toBe('');
   });
 });
 
-describe('corpos', () => {
-  it('plain troca os wikilinks pelo rótulo ou nome e tira os embeds', () => {
+describe('bodies', () => {
+  it('plain swaps wikilinks for the label or name and drops embeds', () => {
     expect(q.plain('alpha', 'pt').trim()).toBe('Feito para a internet.');
     expect(q.plain('alpha', 'en').trim()).toBe('Built for the Web.');
   });
 
-  it('html: nó sem página vira gatilho do menu, se houver o que mostrar', () => {
+  it('html: a node without a page becomes the menu trigger, if there is something to show', () => {
     expect(q.html('alpha', 'pt')).toContain('data-node="web"');
   });
 });
 
 describe('buildNodeMenu', () => {
-  it('agrupa quem aponta para o nó, do mais recente ao mais antigo', () => {
+  it('groups who points to the node, newest first', () => {
     expect(buildNodeMenu(q, 'vue', { lang: 'pt' })).toEqual([
       {
         type: 'project',
@@ -139,13 +139,13 @@ describe('buildNodeMenu', () => {
     ]);
   });
 
-  it('passando do limite, leva à listagem filtrada', () => {
+  it('past the limit, leads to the filtered listing', () => {
     const [projects] = buildNodeMenu(q, 'vue', { limit: 1 });
     expect(projects.items.map((i) => i.id)).toEqual(['beta']);
     expect(projects.more).toBe('/projects?ref=vue');
   });
 
-  it('exclude e nó inexistente', () => {
+  it('exclude and a missing node', () => {
     expect(
       buildNodeMenu(q, 'vue', {
         exclude: ['beta'],

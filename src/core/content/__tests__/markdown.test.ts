@@ -11,7 +11,7 @@ const options = {
 };
 
 describe('renderBody', () => {
-  it('nó com página vira link, com o nome do nó ou o rótulo', () => {
+  it('a node with a page becomes a link, with the node name or the label', () => {
     expect(renderBody('Veja o [[plante]].', options)).toBe(
       '<p>Veja o <a href="/projects/plante">PlantE</a>.</p>\n',
     );
@@ -20,32 +20,32 @@ describe('renderBody', () => {
     );
   });
 
-  it('nó sem página e com menu vira o gatilho do menu', () => {
+  it('a node without a page but with a menu becomes the menu trigger', () => {
     expect(renderBody('Feito em [[vue]].', options)).toContain(
       '<button type="button" class="node-ref" data-node="vue" data-from="alpha" aria-haspopup="menu" aria-expanded="false">Vue</button>',
     );
   });
 
-  it('nó sem página nem menu fica só o texto', () => {
+  it('a node with neither page nor menu leaves only the text', () => {
     expect(renderBody('Sobre [[sql|bancos]].', options)).toBe(
       '<p>Sobre bancos.</p>\n',
     );
   });
 
-  it('colchetes no nome do nó não quebram o link', () => {
+  it('brackets in the node name do not break the link', () => {
     const label = () => '[beta] PlantE';
     expect(renderBody('[[plante]]', { ...options, label })).toContain(
       '<a href="/projects/plante">[beta] PlantE</a>',
     );
   });
 
-  it('rótulo vai escapado no gatilho do menu', () => {
+  it('the label is escaped in the menu trigger', () => {
     expect(renderBody('[[web|<b>x</b>]]', options)).toContain(
       '>&lt;b&gt;x&lt;/b&gt;</button>',
     );
   });
 
-  it('embeds e imagens relativas apontam para os arquivos da pasta do nó', () => {
+  it('embeds and relative images point to the files in the node folder', () => {
     const assets = {
       'shot.png': '/assets/shot-123.png',
       'a b.png': '/assets/ab.png',
@@ -53,7 +53,7 @@ describe('renderBody', () => {
     expect(renderBody('![[shot.png]]', { assets })).toContain(
       '<img src="/assets/shot-123.png" alt="">',
     );
-    // Nome com espaço, como o Obsidian salva uma imagem colada
+    // Name with a space, as Obsidian saves a pasted image
     expect(renderBody('![[a b.png]]', { assets })).toContain(
       'src="/assets/ab.png"',
     );
@@ -65,7 +65,7 @@ describe('renderBody', () => {
     );
   });
 
-  it('quebras de linha e links soltos', () => {
+  it('line breaks and bare links', () => {
     expect(renderBody('a\nb')).toBe('<p>a<br>\nb</p>\n');
     expect(renderBody('https://planteai.org')).toContain(
       '<a href="https://planteai.org">',
@@ -74,7 +74,7 @@ describe('renderBody', () => {
 });
 
 describe('renderMarkdown', () => {
-  it('texto vazio não vira parágrafo', () => {
+  it('empty text does not become a paragraph', () => {
     expect(renderMarkdown('')).toBe('');
     expect(renderMarkdown('**oi**')).toBe('<p><strong>oi</strong></p>\n');
   });

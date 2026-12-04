@@ -2,7 +2,7 @@ import { content } from './index.ts';
 import { nodeRoute } from './routes.ts';
 import type { NodeType } from './types.ts';
 
-/** Foto da galeria no formato que as telas consomem. */
+/** Gallery photo in the shape the screens use. */
 export interface PhotoView {
   id: string;
   title: string;
@@ -12,7 +12,7 @@ export interface PhotoView {
   date: string;
   format: string;
   image: string;
-  /** O primeiro tópico serve de categoria (como nas pesquisas). */
+  /** The first topic acts as the category (as in research). */
   category: string;
   tags: string[];
   related: { title: string; type: NodeType; to: string } | null;
@@ -20,7 +20,7 @@ export interface PhotoView {
 }
 
 /**
- * Foto da galeria no formato que as telas consomem, montada a partir do nó do grafo.
+ * Gallery photo in the shape the screens use, built from the graph node.
  */
 export function photoView(id: string, lang = 'pt'): PhotoView | null {
   const node = content.node(id);
@@ -57,7 +57,7 @@ export function photoView(id: string, lang = 'pt'): PhotoView | null {
   };
 }
 
-/** Todas as fotos, da mais recente para a mais antiga. */
+/** All photos, newest first. */
 export const allPhotos = (lang = 'pt'): PhotoView[] =>
   content
     .ofType('photo', { recent: true })

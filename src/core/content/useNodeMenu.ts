@@ -9,7 +9,7 @@ import { content } from './index.ts';
 import { buildNodeMenu, type NodeMenuGroup } from './nodeMenu.ts';
 import type { NodeType } from './types.ts';
 
-/** Item do ContextMenu genérico (shared/components/ui/menu). */
+/** Item of the generic ContextMenu (shared/components/ui/menu). */
 export interface MenuItem {
   key: string;
   label: string;
@@ -19,15 +19,15 @@ export interface MenuItem {
 }
 
 /**
- * Itens do ContextMenu para um nó, no idioma ativo: a ponte entre o modelo
- * (buildNodeMenu) e o menu genérico (shared/components/ui/menu).
+ * ContextMenu items for a node, in the active language: the bridge between the
+ * model (buildNodeMenu) and the generic menu (shared/components/ui/menu).
  *
- * - O título do grupo vem do dicionário (node_menu.<tipo>), no singular ou plural.
- * - Grupo com um item só: a linha já é o link para ele.
- * - Grupo com mais: submenu com os itens e, se cortado, "Ver todos" no fim.
- * - Itens sem destino (techs relacionadas) ficam no submenu como informação.
+ * - The group title comes from the dictionary (node_menu.<type>), singular or plural.
+ * - Group with a single item: the row itself links to it.
+ * - Group with more: a submenu with the items and, if cut, "see all" at the end.
+ * - Items without a target (related techs) stay in the submenu as information.
  *
- * As opções são repassadas ao buildNodeMenu.
+ * Options are passed on to buildNodeMenu.
  */
 export function useNodeMenu(
   id: MaybeRefOrGetter<string>,

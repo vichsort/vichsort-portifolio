@@ -9,7 +9,7 @@ const codes = (changes: Record<string, string | null> = {}, assets = ICONS) =>
   issues(changes, assets).map((i) => `${i.level}:${i.code}`);
 
 describe('validateGraph', () => {
-  it('o vault de exemplo passa limpo', () => {
+  it('the sample vault passes clean', () => {
     expect(issues()).toEqual([]);
   });
 
@@ -54,11 +54,11 @@ describe('validateGraph', () => {
     expect(codes(changes)).toContain(code);
   });
 
-  it('idioma opcional só é cobrado quando o arquivo existe', () => {
+  it('an optional language is only checked when the file exists', () => {
     expect(codes()).not.toContain('error:missing-text');
   });
 
-  it('tech de uma stack sem ícone é erro; ícone fora de stack é aviso', () => {
+  it('a stack tech without an icon is an error; an icon outside a stack is a warning', () => {
     expect(
       codes(
         {},
@@ -80,7 +80,7 @@ describe('validateGraph', () => {
     ).toEqual(['warning:uncollected-tech']);
   });
 
-  it('aponta o arquivo do idioma que falta', () => {
+  it('points to the file of the missing language', () => {
     const [issue] = issues({
       'projects/beta/beta.pt.md': md(
         'title: Beta\nsummary: Resumo',

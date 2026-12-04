@@ -5,24 +5,24 @@ import { createQueries, type TextSource } from './queries.ts';
 import type { NodeText } from './types.ts';
 
 /**
- * O grafo de conteúdo no site (a13). O vault é lido no build (scripts/contentPlugin.mjs):
- * aqui chegam a estrutura, no arquivo principal, e os textos de cada idioma, baixados
- * só quando usados.
+ * The content graph on the site (a13). The vault is read at build time (scripts/contentPlugin.mjs):
+ * what arrives here is the structure, in the main bundle, and the texts of each language,
+ * loaded only when used.
  *
- * - textos (títulos, resumos, legendas): loadLanguage, antes da primeira tela e de cada
- *   troca de idioma (core/i18n);
- * - corpos, com requireBodies: 'html' para as páginas de detalhe (projeto, foto) e
- *   'plain' para o terminal. Depois do primeiro pedido, a troca de idioma também baixa
- *   os corpos daquele tipo no novo idioma.
+ * - texts (titles, summaries, captions): loadLanguage, before the first screen and on each
+ *   language change (core/i18n);
+ * - bodies, with requireBodies: 'html' for the detail pages (project, photo) and
+ *   'plain' for the terminal. After the first request, a language change also loads
+ *   the bodies of that kind in the new language.
  *
- * As consultas são síncronas: quem pede um texto antes de ele chegar recebe vazio.
+ * Queries are synchronous: asking for a text before it arrives returns empty.
  */
 
 export type BodyKind = 'html' | 'plain';
 
 interface LangTexts {
   text: Record<string, Partial<NodeText>>;
-  /** Idioma do texto de cada nó (o pedido ou o da cadeia de fallback). */
+  /** Text language of each node (the one asked for or one from the fallback chain). */
   used: Record<string, string>;
 }
 
@@ -36,7 +36,7 @@ const bodies: Record<BodyKind, Record<string, Record<string, string>>> = {
 const wanted = new Set<BodyKind>();
 const pending = new Map<string, Promise<void>>();
 
-// Uma busca por módulo, mesmo com pedidos simultâneos
+// One fetch per module, even with concurrent requests
 function once(key: string, fetch: () => Promise<void>): Promise<void> {
   let promise = pending.get(key);
   if (!promise) {
@@ -57,7 +57,7 @@ const loadTexts = (lang: string) =>
 const loadBodies = (kind: BodyKind, lang: string) =>
   once(`${kind}/${lang}`, async () => {
     const loaded = (await loaders[kind][lang]()).default;
-    // O HTML aponta para as imagens da pasta do nó pela marca do build
+    // The HTML points to the node folder images through the build mark
     bodies[kind][lang] = Object.fromEntries(
       Object.entries(loaded).map(([id, body]) => [
         id,
@@ -66,7 +66,7 @@ const loadBodies = (kind: BodyKind, lang: string) =>
     );
   });
 
-/** Textos do idioma, e os corpos que alguma página já pediu. */
+/** Texts of the language, plus the bodies some page has already asked for. */
 export async function loadLanguage(lang: string): Promise<void> {
   await Promise.all([
     loadTexts(lang),
@@ -74,7 +74,7 @@ export async function loadLanguage(lang: string): Promise<void> {
   ]);
 }
 
-/** Corpos do idioma, para as páginas que mostram o texto completo. */
+/** Bodies of the language, for the pages that show the full text. */
 export function requireBodies(kind: BodyKind, lang: string): Promise<void> {
   wanted.add(kind);
   return loadBodies(kind, lang);

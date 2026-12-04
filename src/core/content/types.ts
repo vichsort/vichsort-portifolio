@@ -1,8 +1,8 @@
 /**
- * Tipos do grafo de conteúdo (ver GRAPH.md).
+ * Types of the content graph (see GRAPH.md).
  *
- * Os campos vêm do frontmatter YAML, então só os conhecidos ganham tipo
- * próprio; o resto fica como unknown e precisa ser checado antes do uso.
+ * Fields come from YAML frontmatter, so only the known ones get their own
+ * type; the rest stay unknown and must be checked before use.
  */
 
 export type NodeType =
@@ -18,10 +18,10 @@ export type NodeType =
   | 'photo'
   | 'collection';
 
-/** Data no formato AAAA ou AAAA-MM; o YAML pode entregar o ano como número. */
+/** Date as YYYY or YYYY-MM; YAML may hand over the year as a number. */
 export type DateValue = string | number;
 
-/** Campos da estrutura (<id>.md) que não são ligações, depois que o grafo tira as ligações. */
+/** Structure file (<id>.md) fields that are not links, once the graph has taken the links out. */
 export interface NodeData {
   source?: string;
   name?: string;
@@ -39,7 +39,7 @@ export interface NodeData {
   [field: string]: unknown;
 }
 
-/** Texto de um idioma (<id>.<lang>.md): frontmatter + corpo. */
+/** Text of one language (<id>.<lang>.md): frontmatter + body. */
 export interface NodeText {
   body: string;
   name?: string;
@@ -64,28 +64,28 @@ export interface CollectionGroup {
 export interface ContentNode {
   id: string;
   type: NodeType;
-  /** Pasta do nó, relativa a src/content (ex.: 'techs/python'). */
+  /** Node folder, relative to src/content (e.g. 'techs/python'). */
   path: string;
   data: NodeData;
   aliases: string[];
-  /** Idioma → texto. Só no build: no site fica vazio, e os textos vêm por idioma (index.ts). */
+  /** Language → text. Build only: on the site it stays empty, texts load per language (index.ts). */
   texts: Record<string, NodeText>;
-  /** Arquivos extras da pasta: nome → URL. */
+  /** Extra files in the folder: name → URL. */
   assets: Record<string, string>;
-  /** Campo de ligação → ids resolvidos (lista) ou id (ligação única, ou null). */
+  /** Link field → resolved ids (list) or id (single link, or null). */
   links: Record<string, string[] | string | null>;
-  /** Idioma → ids citados no corpo. */
+  /** Language → ids cited in the body. */
   bodyLinks: Record<string, string[]>;
-  /** Só em coleções. */
+  /** Collections only. */
   groups: CollectionGroup[] | null;
 }
 
 export interface Edge {
   from: string;
   to: string;
-  /** Campo da estrutura, ou 'body' para citações no texto. */
+  /** Structure field, or 'body' for citations in the text. */
   field: string;
-  /** Idioma do corpo (citações no texto), ou null para ligações de estrutura. */
+  /** Body language (citations in the text), or null for structure links. */
   lang: string | null;
 }
 
@@ -105,12 +105,12 @@ export type Report = (
   message: string,
 ) => void;
 
-/** O grafo sem os textos: o que o site recebe no arquivo principal. */
+/** The graph without the texts: what the site gets in the main bundle. */
 export interface GraphStructure {
   nodes: Map<string, ContentNode>;
   edges: Edge[];
   backlinks: Map<string, Edge[]>;
-  /** Id de um alvo de wikilink (id ou alias, sem diferenciar maiúsculas), ou null. */
+  /** Id of a wikilink target (id or alias, case-insensitive), or null. */
   resolve: (target: unknown) => string | null;
 }
 
@@ -118,7 +118,7 @@ export interface ContentGraph extends GraphStructure {
   issues: Issue[];
 }
 
-/** Definição de um tipo de nó no esquema. */
+/** A node type in the schema. */
 export interface TypeDef {
   folder: string;
   required?: string[];

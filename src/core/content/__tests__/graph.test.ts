@@ -8,7 +8,7 @@ const codes = (changes: Record<string, string | null> = {}) =>
 describe('buildGraph', () => {
   const graph = buildGraph(vault(), ICONS);
 
-  it('monta um nó por pasta, ignorando a raiz e as pastas de apoio', () => {
+  it('builds one node per folder, skipping the root and the support folders', () => {
     expect(graph.issues).toEqual([]);
     expect([...graph.nodes.keys()].sort()).toEqual([
       'alpha',
@@ -27,26 +27,26 @@ describe('buildGraph', () => {
     });
   });
 
-  it('tira as ligações dos dados e guarda os ids resolvidos', () => {
+  it('takes the links out of the data and keeps the resolved ids', () => {
     const alpha = graph.nodes.get('alpha')!;
     expect(alpha.data).toEqual({ date: '2025-03' });
     expect(alpha.links).toEqual({ techs: ['python', 'vue'], category: 'app' });
   });
 
-  it('resolve id e alias sem diferenciar maiúsculas', () => {
+  it('resolves id and alias case-insensitively', () => {
     expect(graph.resolve('PYTHON')).toBe('python');
     expect(graph.resolve('py')).toBe('python');
     expect(graph.resolve('nada')).toBeNull();
   });
 
-  it('separa os textos por idioma e as citações do corpo, sem os embeds', () => {
+  it('splits texts by language and body citations, without embeds', () => {
     const alpha = graph.nodes.get('alpha')!;
     expect(Object.keys(alpha.texts)).toEqual(['pt', 'en']);
     expect(alpha.texts.pt).toMatchObject({ title: 'Alfa', summary: 'Resumo' });
     expect(alpha.bodyLinks).toEqual({ pt: ['web'], en: ['web'] });
   });
 
-  it('cria uma aresta por ligação, com o campo e o idioma do corpo', () => {
+  it('creates one edge per link, with the field and the body language', () => {
     const fromAlpha = graph.edges.filter((e) => e.from === 'alpha');
     expect(fromAlpha).toEqual([
       { from: 'alpha', to: 'python', field: 'techs', lang: null },
@@ -62,14 +62,14 @@ describe('buildGraph', () => {
     ]);
   });
 
-  it('coleção em grupos', () => {
+  it('collection in groups', () => {
     expect(graph.nodes.get('stack')!.groups).toEqual([
       { group: 'frontend', items: ['vue', 'javascript'] },
       { group: 'frontend', items: ['python'] },
     ]);
   });
 
-  it('coleção em lista simples vira um grupo sem nó', () => {
+  it('collection as a plain list becomes a group with no node', () => {
     const flat = buildGraph(
       vault({
         'collections/stack/stack.md': md(
@@ -82,14 +82,14 @@ describe('buildGraph', () => {
     ]);
   });
 
-  it('liga os arquivos da pasta ao nó', () => {
+  it('attaches the folder files to the node', () => {
     expect(graph.nodes.get('vue')!.assets).toEqual({
       'icon.svg': '/icons/vue.svg',
     });
   });
 });
 
-describe('buildGraph: erros de leitura e de ligação', () => {
+describe('buildGraph: read and link errors', () => {
   it.each([
     ['bad-path', { 'techs/rust.md': md('name: Rust') }],
     ['unknown-type', { 'tools/git/git.md': md('name: Git') }],
@@ -146,7 +146,7 @@ describe('buildGraph: erros de leitura e de ligação', () => {
     expect(codes(changes)).toContain(code);
   });
 
-  it('uma ligação quebrada não vira aresta', () => {
+  it('a broken link does not become an edge', () => {
     const graph = buildGraph(
       vault({
         'techs/vue/vue.md': md(

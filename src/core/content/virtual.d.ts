@@ -1,8 +1,8 @@
-// Módulos gerados pelo plugin de conteúdo (scripts/contentPlugin.mjs)
+// Virtual modules from the content plugin (scripts/contentPlugin.mjs)
 
 declare module 'virtual:content/structure' {
   const structure: import('@/core/content/structure.ts').SerializedGraph;
-  /** URL final de cada arquivo do vault; as marcas @@asset:<i>@@ apontam para esta lista. */
+  /** Final URL of each vault file; the @@asset:<i>@@ marks point into this list. */
   export const assets: string[];
   export default structure;
 }
@@ -14,7 +14,7 @@ declare module 'virtual:content/loaders' {
     text: Record<string, Partial<NodeText>>;
     used: Record<string, string>;
   }>;
-  /** Id do nó → corpo. */
+  /** Node id → body. */
   export const html: Loaders<Record<string, string>>;
   export const plain: Loaders<Record<string, string>>;
 }

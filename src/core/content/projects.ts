@@ -1,19 +1,19 @@
 import { content } from './index.ts';
 import type { DateValue } from './types.ts';
 
-/** Projeto no formato que as telas e o terminal consomem. */
+/** Project in the shape the screens and the terminal use. */
 export interface ProjectView {
   id: string;
   title: string;
-  /** Idioma do texto quando o pedido não existe (selo "não traduzido"), ou null. */
+  /** Text language when the one asked for is missing (the UntranslatedNote badge), or null. */
   fallback: string | null;
   summary: string;
-  /** O resumo em HTML (renderizado no build, como Markdown). */
+  /** The summary as HTML (rendered as Markdown at build time). */
   summaryHtml: string;
-  /** Nome de exibição da categoria; o id fica em categoryId. */
+  /** Display name of the category; the id is in categoryId. */
   category: string;
   categoryId: string;
-  /** Nomes de exibição das techs; os ids ficam em techIds. */
+  /** Display names of the techs; the ids are in techIds. */
   techs: string[];
   techIds: string[];
   date: DateValue | DateValue[];
@@ -21,13 +21,13 @@ export interface ProjectView {
   github: string;
   live: string;
   featured: boolean;
-  /** Corpo em HTML; vazio até os corpos do idioma chegarem (requireBodies). */
+  /** Body as HTML; empty until the bodies of the language arrive (requireBodies). */
   html: string;
 }
 
 /**
- * Projeto no formato que as telas e o terminal consomem, montado a partir do nó do grafo.
- * Techs e categoria vêm como nomes de exibição; os ids ficam em techIds/categoryId.
+ * Project in the shape the screens and the terminal use, built from the graph node.
+ * Techs and category come as display names; the ids are in techIds/categoryId.
  */
 export function projectView(id: string, lang = 'pt'): ProjectView | null {
   const node = content.node(id);
@@ -48,7 +48,7 @@ export function projectView(id: string, lang = 'pt'): ProjectView | null {
     techs: techIds.map((t) => content.label(t, lang)),
     techIds,
     date: node.data.date || [],
-    // Sem cover.jpg na pasta, vazio: o card desenha o logo (s11) e o detalhe fica sem capa
+    // Empty without cover.jpg in the folder: the card draws the logo (s11), the detail page has no cover
     image: content.cover(id),
     github: node.data.github || '',
     live: node.data.live || '',
@@ -57,15 +57,15 @@ export function projectView(id: string, lang = 'pt'): ProjectView | null {
   };
 }
 
-// Os ids vêm do próprio grafo, então o projeto sempre existe
+// The ids come from the graph itself, so the project always exists
 const view = (lang: string) => (node: { id: string }) =>
   projectView(node.id, lang)!;
 
-/** Todos os projetos, em ordem de id. */
+/** All projects, in id order. */
 export const allProjects = (lang = 'pt'): ProjectView[] =>
   content.ofType('project').map(view(lang));
 
-/** Projetos em destaque (featured: true), do mais recente para o mais antigo. */
+/** Featured projects (featured: true), newest first. */
 export const featuredProjects = (lang = 'pt'): ProjectView[] =>
   content
     .ofType('project', { recent: true })

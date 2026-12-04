@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Ferramentas do vault de conteúdo (src/content).
+ * Tools for the content vault (src/content).
  *
- *   node scripts/content.mjs check   valida o grafo; sai com código 1 se houver erro
- *   node scripts/content.mjs index   regenera src/content/index.md
- *   node scripts/content.mjs new <tipo> <id>
- *                                    cria a pasta do nó a partir de _templates/
+ *   node scripts/content.mjs check   validates the graph; exits with code 1 on error
+ *   node scripts/content.mjs index   rewrites src/content/index.md
+ *   node scripts/content.mjs new <type> <id>
+ *                                    creates the node folder from _templates/
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -56,18 +56,18 @@ async function scaffold(typeArg, id) {
   const type = TYPES[typeArg] ? typeArg : TYPE_BY_FOLDER[typeArg];
   if (!type || !id) {
     console.log(
-      `uso: npm run content:new -- <tipo> <id>\ntipos: ${Object.keys(TYPES).join(', ')}`,
+      `usage: npm run content:new -- <type> <id>\ntypes: ${Object.keys(TYPES).join(', ')}`,
     );
     process.exit(2);
   }
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) {
-    console.log(`id inválido: "${id}" (use kebab-case minúsculo, sem acento)`);
+    console.log(`invalid id: "${id}" (use lowercase kebab-case, no accents)`);
     process.exit(2);
   }
 
   const dir = join(ROOT, TYPES[type].folder, id);
   if (existsSync(dir)) {
-    console.log(`já existe: ${relative(process.cwd(), dir)}`);
+    console.log(`already exists: ${relative(process.cwd(), dir)}`);
     process.exit(1);
   }
 
@@ -77,19 +77,19 @@ async function scaffold(typeArg, id) {
     await readFile(join(TEMPLATES, `${type}.md`), 'utf-8'),
   );
   const text = await readFile(join(TEMPLATES, `${type}.texto.md`), 'utf-8');
-  // Só os idiomas obrigatórios: um arquivo opcional esquecido com o texto de exemplo
-  // apareceria como tradução; sem o arquivo, o site mostra o fallback com aviso
+  // Required languages only: a forgotten optional file with the sample text would
+  // pass for real content; without the file, the site shows the fallback with a notice
   for (const lang of REQUIRED_LANGS)
     await writeFile(join(dir, `${id}.${lang}.md`), text);
 
-  console.log(`criado: ${relative(process.cwd(), dir)}/`);
+  console.log(`created: ${relative(process.cwd(), dir)}/`);
   const optional = LANGS.filter((l) => !REQUIRED_LANGS.includes(l));
   console.log(
-    'troque os valores de exemplo e rode npm run check:content e npm run content:index',
+    'replace the sample values, then run npm run check:content and npm run content:index',
   );
   if (optional.length)
     console.log(
-      `traduções opcionais: copie um texto para ${optional.map((l) => `${id}.${l}.md`).join(', ')}`,
+      `optional languages: copy a text to ${optional.map((l) => `${id}.${l}.md`).join(', ')}`,
     );
 }
 
@@ -104,7 +104,7 @@ const graph = await load();
 
 if (command === 'index') {
   await writeFile(INDEX, renderIndex(graph));
-  console.log(`index.md: ${graph.nodes.size} nós`);
+  console.log(`index.md: ${graph.nodes.size} nodes`);
 } else if (command === 'check') {
   const issues = [...graph.issues, ...validateGraph(graph)];
   if ((await readIndex()) !== renderIndex(graph)) {
@@ -112,23 +112,23 @@ if (command === 'index') {
       level: 'warning',
       code: 'stale-index',
       where: 'index.md',
-      message: 'desatualizado; rode npm run content:index',
+      message: 'out of date; run npm run content:index',
     });
   }
 
   for (const { level, where, message } of issues) {
     console.log(
-      `${level === 'error' ? 'ERRO ' : 'aviso'}  ${where}: ${message}`,
+      `${level === 'error' ? 'ERROR' : 'warn '}  ${where}: ${message}`,
     );
   }
 
   const errors = issues.filter((i) => i.level === 'error').length;
   const warnings = issues.length - errors;
   console.log(
-    `\n${graph.nodes.size} nós, ${graph.edges.length} ligações · ${errors} erro(s), ${warnings} aviso(s)`,
+    `\n${graph.nodes.size} nodes, ${graph.edges.length} links; ${errors} error(s), ${warnings} warning(s)`,
   );
   process.exit(errors ? 1 : 0);
 } else {
-  console.log('uso: node scripts/content.mjs <check|index|new>');
+  console.log('usage: node scripts/content.mjs <check|index|new>');
   process.exit(2);
 }

@@ -1,8 +1,9 @@
 /**
- * Leitura do vault (src/content) no Node, sem o Vite: monta o grafo a partir
- * do disco. Usado por content.mjs (validação, índice) e meta.mjs (prévias de link).
+ * Reads the vault (src/content) in Node, without Vite: builds the graph from
+ * disk. Used by contentPlugin.mjs (the site's build), content.mjs (validation,
+ * index), meta.mjs (link previews) and dist.mjs.
  *
- * Os assets ficam com o caminho relativo ao vault como url (ex.: projects/cicc/cover.jpg).
+ * Assets keep their path relative to the vault as url (e.g. projects/cicc/cover.jpg).
  */
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';

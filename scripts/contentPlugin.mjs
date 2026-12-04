@@ -1,17 +1,17 @@
 /**
- * Plugin do Vite que entrega o vault (src/content) pronto para o site (a13).
+ * Vite plugin that hands the vault (src/content) to the site ready to use (a13).
  *
- * O YAML e o Markdown são lidos aqui, no build; o navegador não recebe nenhum dos
- * dois parsers. Módulos gerados:
+ * YAML and Markdown are read here, at build time; the browser gets neither
+ * parser. Modules it serves:
  *
- * - virtual:content/structure      nós, ligações e arquivos (vai no arquivo principal)
- * - virtual:content/texts/<idioma> campos de texto de cada nó, já com o fallback de idioma
- * - virtual:content/html/<idioma>  corpos em HTML (detalhe do projeto e da foto)
- * - virtual:content/plain/<idioma> corpos em Markdown simples, sem wikilinks (terminal)
- * - virtual:content/loaders        import() de cada um, para o site baixar só o que usa
+ * - virtual:content/structure      nodes, links and files (goes in the main bundle)
+ * - virtual:content/texts/<lang>   text fields of each node, with the language fallback applied
+ * - virtual:content/html/<lang>    bodies as HTML (project and photo detail)
+ * - virtual:content/plain/<lang>   bodies as plain Markdown, without wikilinks (terminal)
+ * - virtual:content/loaders        import() of each, so the site loads only what it uses
  *
- * Os textos de um idioma são baixados antes da primeira tela e a cada troca de idioma;
- * os corpos, só quando uma página precisa deles (core/content/index.ts).
+ * The texts of a language load before the first screen and on each language change;
+ * the bodies, only when a page needs them (core/content/index.ts).
  */
 import { relative } from 'node:path';
 import { load, ROOT } from './vault.mjs';
@@ -24,15 +24,15 @@ const PREFIX = 'virtual:content/';
 const KINDS = ['texts', 'html', 'plain'];
 const RESOLVED = '\0' + PREFIX;
 
-// Marca de um arquivo do vault no conteúdo gerado: o índice na lista `assets` da estrutura
+// Mark for a vault file in the built content: its index in the structure's `assets` list
 // (core/content/structure.ts, ASSET_MARK)
 const ASSET = (i) => `@@asset:${i}@@`;
 
 /**
- * A estrutura importa a URL (com hash) de todos os arquivos do vault e os exporta numa
- * lista; os outros módulos só levam a marca, trocada pela URL quando chegam. Assim os
- * imports dos arquivos ficam no arquivo principal, e não no primeiro módulo de corpos
- * que o Rollup encontrar (o que fazia toda página baixar os corpos de um idioma).
+ * The structure imports the URL (with hash) of every vault file and exports them in a
+ * list; the other modules carry only the mark, swapped for the URL when they arrive. This
+ * keeps the file imports in the main bundle, not in the first body module Rollup comes
+ * across (which made every page load the bodies of a language).
  */
 function structureModule(structure, assetPaths) {
   const imports = assetPaths.map(
@@ -48,7 +48,7 @@ async function buildContent() {
   const issues = [...graph.issues, ...validateGraph(graph)];
   const queries = createBuildQueries(graph);
 
-  // vault.mjs entrega os arquivos com o caminho relativo ao vault como url
+  // vault.mjs hands over the files with their path relative to the vault as url
   const assetPaths = [];
   const assetRef = (path) => {
     let i = assetPaths.indexOf(path);
@@ -65,7 +65,7 @@ async function buildContent() {
     }),
   );
 
-  // O HTML dos corpos aponta para as imagens da pasta do nó pelo caminho no vault
+  // The body HTML points to the node folder images by their path in the vault
   const vaultFiles = new Set(
     [...graph.nodes.values()].flatMap((n) => Object.values(n.assets)),
   );
@@ -88,7 +88,7 @@ async function buildContent() {
       if (!from) continue;
       used[node.id] = from;
       text[node.id] = queries.text(node.id, lang);
-      // O resumo do card de projeto também passa pelo Markdown (aspas e apóstrofos tipográficos)
+      // The project card summary also goes through Markdown (typographic quotes and apostrophes)
       if (node.type === 'project' && text[node.id].summary)
         text[node.id].summaryHtml = renderMarkdown(
           String(text[node.id].summary),
@@ -150,7 +150,7 @@ export function contentPlugin() {
         return `export default ${JSON.stringify(modules[kind][lang])}\n`;
     },
 
-    // No dev, qualquer arquivo do vault refaz o conteúdo e recarrega a página
+    // In dev, any vault file rebuilds the content and reloads the page
     configureServer(devServer) {
       server = devServer;
       devServer.watcher.add(ROOT);
