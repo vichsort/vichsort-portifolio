@@ -47,7 +47,6 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
         class="bento-card surface-card interactive"
         :class="`format-${item.format}`"
       >
-        <!-- Image or placeholder -->
         <div class="image-wrapper">
           <img
             v-if="item.image"
@@ -70,7 +69,6 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
           <div class="gradient-overlay" aria-hidden="true"></div>
         </div>
 
-        <!-- Overlaid text -->
         <div class="card-content">
           <div class="card-meta">
             <span v-if="item.category" class="category-pill">{{

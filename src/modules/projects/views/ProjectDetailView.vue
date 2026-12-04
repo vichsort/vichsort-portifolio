@@ -141,7 +141,6 @@ watch(
           v-html="project.html"
         ></section>
 
-        <!-- Next / Previous Navigation Component -->
         <ProjectPagination
           :prev-project="prevProject"
           :next-project="nextProject"

@@ -1,10 +1,8 @@
 # Content graph /// vichsort-portifolio
 
-> **Status: migration done.** The vault is in `src/content/` and every page and the terminal read from it. Not done yet: the test in Obsidian (section 10). All data are examples (the current portfolio content is fictional).
+> **Status: in use.** The vault is in `src/content/` and every page and the terminal read from it. Still open: checking the links in Obsidian (section 9) and reviewing the nodes marked `source: placeholder` or `auto-generated` (`c3` in [PENDENCIAS.md](PENDENCIAS.md)).
 
 This document defines how the portfolio content (techs, topics, roles, categories, projects, certifications, researches, timeline events and collections) becomes a **graph of linked notes**, in the Obsidian model: each thing is a node, nodes cite each other by `id`, and the reverse links (_backlinks_) are computed.
-
-It settles discussion `d1` in [PENDENCIAS.md](PENDENCIAS.md) and is a prerequisite for `n4` (clickable techs) and `n5` (clickable hero roles).
 
 ## 1. Principles
 
@@ -244,7 +242,7 @@ A collection says **which nodes appear in a place on the site, and in what order
 | :--- | :--- |
 | `items`* /// links, or groups of links (see 5.4) | `title` |
 
-Planned collections: `home-stack`, `about-stack`, `hero-roles`.
+Collections in use: `home-stack` (the home stack), `about-stack` (the overview page stack and the terminal's `about/stack.txt`) and `hero-roles` (the hero roles).
 
 ## 5. Full examples
 
@@ -453,6 +451,8 @@ src/core/content/
 ├── queries.ts       # queries with an explicit language, over a text source (TextSource)
 ├── projects.ts      # project shape used by the pages and the terminal (projectView, allProjects)
 ├── photos.ts        # gallery photo shape (photoView, allPhotos)
+├── types.ts         # node, text, edge and validation types
+├── virtual.d.ts     # types of the virtual:content/* modules
 ├── graphData.js     # computations over the graph: project periods, tech usage, nodes and edges (graph page, neofetch)
 ├── routes.ts        # target of each node (nodeRoute) and listing filtered by ?ref= (listingRoute)
 ├── nodeMenu.ts      # node menu groups (n4/n5): backlinks by type, up to 6 items, "see all"
@@ -468,7 +468,7 @@ scripts/meta.mjs     # after vite build: one index.html per route with the link 
 API for components:
 
 ```js
-const { node, text, fallback, label, ofType, linked, collection, backlinks, outlinks, related, icon, cover, html } = useContent()
+const { node, text, fallback, label, ofType, linked, collection, backlinks, outlinks, relatedTechs, related, icon, cover, html } = useContent()
 
 node('python')                     // { id, type, data, aliases, assets, links } (texts stays empty on the site)
 text('python')                     // { definition, note } in the active language (or the fallback one), or {}
@@ -489,32 +489,11 @@ Outside components (terminal), `content` from `@/core/content` has the same func
 
 For `n4` and `n5`, `<NodeMenu id="...">trigger</NodeMenu>` (`shared/components/node/`) builds the menu of any node on top of the generic `ContextMenu` (`shared/components/ui/menu/`); `TechIcon` is the stacks' tech icon with the menu already attached.
 
-## 8. What changed in the code
+## 8. Out of scope (later gains)
 
-| Before | Now |
-| :--- | :--- |
-| `projects/content/*.{pt,en}.md` with duplicated frontmatter | `content/projects/<id>/` |
-| project `category` as text (`App`, `CLI`, `Website`) | `content/categories/` |
-| `certifications_page.list` in `certifications/locales/*.json` | `content/certifications/` |
-| `researches_page.list` in `researches/locales/*.json` | `content/researches/` |
-| `tags` of researches and timeline (free text) | `techs` + `topics` |
-| `s5_timeline.events` in `about/locales/*.json` | `content/timeline/` |
-| fixed lists in `TechStackSection.vue` and `CoreStackSection.vue` | `collections/home-stack` and `collections/about-stack` |
-| `hero.roles` in `home/locales/*.json` | `content/roles/` + `collections/hero-roles` |
-| `src/assets/techs/*.svg` | `icon.svg` in each tech's folder |
-| fixed stack text in `terminal/core/vfs/connectors.js` | built from `collections/about-stack` |
+- **Testimonials** (`modules/testimonials`) stay outside the graph, in the module's dictionaries. They can become a type later, linked to the project the person worked on.
+- **An Obsidian-style map on the graph page** is `n21`, with a draft in [docs/n21-grafo.md](docs/n21-grafo.md).
 
-The `locales/*.json` files keep interface text only: labels, buttons, placeholders.
+## 9. Open questions
 
-Since the content is fictional, the migration means rewriting examples, not converting data.
-
-## 9. Out of scope (later gains)
-
-- **Testimonials** (`modules/testimonials`) and the **gallery** (`about/GallerySection.vue`) stay as they are. They can become graph types later: a testimonial linked to the project the person worked on, a photo linked to a timeline event.
-- **Graph view on the site**, Obsidian style (maybe in ASCII, with the `AsciiField` engine).
-- **Graph navigation from the terminal** (`ls /techs/python` listing backlinks).
-
-## 10. Open questions
-
-1. **Loading.** Implemented as "all at once": the whole vault goes into the initial JavaScript. If the content grows, the long bodies can move to on-demand loading without changing the `useContent` API.
-2. **Confirm in Obsidian** that links in properties show up in the graph, with a test vault of 2 or 3 nodes, before migrating.
+1. **Confirm in Obsidian** that links in properties show up in the graph (`c4` in [PENDENCIAS.md](PENDENCIAS.md)).

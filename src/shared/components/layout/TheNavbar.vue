@@ -235,7 +235,6 @@ onKeyStroke('Escape', (e) => {
       </div>
     </div>
 
-    <!-- Mobile menu -->
     <transition name="mobile-sheet">
       <div
         v-if="isMobileNavOpen"

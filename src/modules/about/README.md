@@ -4,11 +4,11 @@ The overview page (`/overview`): profile, development stack, engineering approac
 
 ## How it works
 
-- Each section of the page (`s1` to `s6`) is its own component and can be tested on its own.
-- The timeline (`s4`, `TimelineSection`) keeps the left column fixed on screen (title, year track and filters) while the milestones scroll on the right, grouped by year; the active year follows the scroll (`IntersectionObserver`). No scroll lock: it behaves the same with reduced motion, and becomes a single column on a phone.
+- Each section of the page is its own component, in the order of `OverviewView`: profile, stack, chart preview, description, timeline and gallery.
+- The timeline (`TimelineSection`) keeps the left column fixed on screen (title, year track and filters) while the milestones scroll on the right, grouped by year; the active year follows the scroll (`IntersectionObserver`). No scroll lock: it behaves the same with reduced motion, and becomes a single column on a phone.
 - The milestones are all real and come from the graph: timeline nodes (education, work), researches and featured projects (`featured: true`), put together in `OverviewView`.
-- The gallery (`s6`, only when there are photos) is a 3x2 bento grid with photos in mixed shapes (portrait, landscape and square), visual placeholders and a link to the full gallery (`/gallery`, `gallery` module).
-- Right after the stack (`s2b`) comes a preview of the charts (`GraphPreviewSection`, from the [graph](../graph/README.md) module), with the link to `/graph`.
+- The gallery (`GallerySection`, only when there are photos) is a 3x2 bento grid with photos in mixed shapes (portrait, landscape and square), visual placeholders and a link to the full gallery (`/gallery`, `gallery` module).
+- Right after the stack comes a preview of the charts (`GraphPreviewSection`, from the [graph](../graph/README.md) module), with the link to `/graph`.
 - Data sources: the timeline milestones (`src/content/timeline/`, researches and featured projects) and the stack come from the content graph (the `about-stack` collection, see [GRAPH.md](../../../GRAPH.md)). The gallery photos come from `src/content/gallery/`. The profile and the README texts are in `src/modules/about/locales/`, one file per language.
 
 ## Files
@@ -16,14 +16,14 @@ The overview page (`/overview`): profile, development stack, engineering approac
 ```
 src/modules/about/
 ├── components/
-│   ├── ProfileSummarySection.vue    # s1: profile, studies at UFSM, status and contact
-│   ├── CoreStackSection.vue         # s2: main stack and everyday tools
-│   ├── DescriptionSection.vue       # s3: grid with the personal narrative and a macOS window
+│   ├── ProfileSummarySection.vue    # profile, studies at UFSM, status and contact
+│   ├── CoreStackSection.vue         # main stack and everyday tools
+│   ├── DescriptionSection.vue       # grid with the personal narrative and a macOS window
 │   ├── MacWindow.vue                # frame with macOS window controls
 │   ├── GithubReadmeContent.vue      # content styled as GitHub Markdown
-│   ├── TimelineSection.vue          # s4: timeline: fixed column (years, filters) and milestones by year
+│   ├── TimelineSection.vue          # timeline: fixed column (years, filters) and milestones by year
 │   ├── TimelineItemCard.vue         # card for a timeline event, reused
-│   └── GallerySection.vue           # s6: bento grid gallery of field and behind-the-scenes photos
+│   └── GallerySection.vue           # bento grid gallery of field and behind-the-scenes photos
 ├── composables/
 │   └── useTimeline.js               # filter by category, ordering and grouping by year
 ├── locales/
@@ -35,7 +35,7 @@ src/modules/about/
 
 ## Gallery photos
 
-Photos are content graph nodes, in `src/content/gallery/<id>/` (type `photo`): the image sits in the folder as `cover.*`, and each language has a title, a caption and a location. Section `s6` shows the four most recent; the full page is in the `gallery` module (`/gallery`).
+Photos are content graph nodes, in `src/content/gallery/<id>/` (type `photo`): the image sits in the folder as `cover.*`, and each language has a title, a caption and a location. The overview page shows the four most recent; the full page is in the `gallery` module (`/gallery`).
 
 ```
 npm run content:new -- photo minha-foto
@@ -50,5 +50,5 @@ The `format` field of the structure sets how the photo fits the overview page gr
 ## Maintenance
 
 1. Keep the keys in sync across every language file in `locales/`.
-2. When an image does not exist yet in `public/`, the card renders a geometric pattern and a placeholder icon without breaking the layout.
+2. When a photo node has no `cover.*` yet, the card renders a geometric pattern and a placeholder icon without breaking the layout.
 3. Titles use `Montserrat` (`var(--font-body)`); the arcade font is only for section headings.

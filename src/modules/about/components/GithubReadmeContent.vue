@@ -25,7 +25,6 @@ const specs = [
 
 <template>
   <div class="readme-body">
-    <!-- Header Markdown -->
     <div class="readme-header">
       <h3 class="greeting-heading">
         {{ t('about_page.s3_readme.readme_header') }}
@@ -35,7 +34,6 @@ const specs = [
       </p>
     </div>
 
-    <!-- Quick specs -->
     <div class="readme-section specs-section">
       <h4 class="sub-heading">
         <SlidersHorizontal :size="14" class="heading-icon" />
@@ -49,7 +47,6 @@ const specs = [
       </div>
     </div>
 
-    <!-- Engineering philosophy -->
     <div class="readme-section">
       <h4 class="sub-heading">
         <Sparkles :size="14" class="heading-icon" />

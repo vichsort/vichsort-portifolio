@@ -136,7 +136,6 @@ const toolbarFilters = computed(() => [
             <h2 class="cert-name">{{ cert.name }}</h2>
             <UntranslatedNote :lang="cert.fallback" />
 
-            <!-- Skills Badges -->
             <div
               v-if="cert.skills && cert.skills.length > 0"
               class="skills-container"

@@ -104,19 +104,14 @@ const hasPhotos = allPhotos('pt').length > 0;
         <p class="page-subtitle">{{ t('about_page.subtitle') }}</p>
       </header>
 
-      <!-- s1: profile and basic info -->
       <ProfileSummarySection />
 
-      <!-- s2: core stack and ecosystem -->
       <CoreStackSection />
 
-      <!-- s2b: stack in use (chart preview, graph module) -->
       <GraphPreviewSection />
 
-      <!-- s3: macOS window + GitHub README -->
       <DescriptionSection />
 
-      <!-- s4: timeline (featured projects, researches and milestones) -->
       <TimelineSection
         v-if="totalCount > 0"
         :events-by-year="eventsByYear"
@@ -127,7 +122,6 @@ const hasPhotos = allPhotos('pt').length > 0;
         @toggle-sort="toggleSortOrder"
       />
 
-      <!-- s6: bento grid gallery (records and fieldwork) -->
       <GallerySection v-if="hasPhotos" />
 
       <section class="cta-section surface-card">

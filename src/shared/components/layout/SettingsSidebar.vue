@@ -68,7 +68,6 @@ const openTerminal = () => {
           </header>
 
           <div class="sidebar-content">
-            <!-- Appearance / Theme -->
             <div class="setting-group">
               <label class="group-label">{{
                 t('settings.appearance.label')
@@ -94,7 +93,6 @@ const openTerminal = () => {
 
             <hr class="divider" />
 
-            <!-- Language -->
             <div class="setting-group">
               <label class="group-label">{{ t('settings.language') }}</label>
               <div class="lang-grid">
@@ -113,7 +111,6 @@ const openTerminal = () => {
 
             <hr class="divider" />
 
-            <!-- Accessibility -->
             <div class="setting-group">
               <label class="group-label">{{
                 t('settings.accessibility.label')
@@ -165,7 +162,6 @@ const openTerminal = () => {
 
             <hr class="divider" />
 
-            <!-- Terminal -->
             <div class="setting-group">
               <label class="group-label">{{
                 t('settings.terminal.label')
