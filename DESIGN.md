@@ -134,6 +134,7 @@ An animation that never stops (`infinite`) uses only `transform` (or `translate`
 
 ### D. Accessibility and reduced motion
 
+- Every route meets WCAG 2.2 AA (contrast included) in both themes: `npm run test:e2e` runs axe on each one. A rule the site still fails stays switched off in `e2e/a11y.spec.ts` only until its item in PENDENCIAS.md is done.
 - Motion: the system setting (`prefers-reduced-motion`) decides only on the first visit; after that the animations switch in the settings wins, and it can turn animations on even when the system asks for reduced motion. All CSS checks a single class, `html.motion-off` (in a component, `:global(.motion-off) .x`), never the media query; JavaScript checks `isMotionAllowed`. `npm run test:e2e` checks both directions.
 - Font size (settings): no text may be cut or cause horizontal scrolling at -1, 0 and +3. Heights with text inside are in `rem` or grow (`minmax(15rem, auto)`, `min-height`), never a fixed `height` in `px`. A section stuck while scrolling (`sticky`) grows with the text and scrolls to its end before it sticks (see `AboutSection`).
 - Navbar: it turns into the mobile menu when the pill does not fit between the logo and the actions, which depends on the language (in Spanish it is much wider) and on the font size, not only on a fixed screen width.

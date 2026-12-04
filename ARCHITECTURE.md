@@ -45,7 +45,7 @@ src/
     ├── testimonials/        # testimonials section, used by home
     └── terminal/            # the shell: parser, dispatcher, commands, file system over the graph; /terminal
 scripts/                     # vault plugin, content CLI, link previews (meta.mjs), build check, OG image
-e2e/                         # Playwright: overflow at 390px, motion switch, text selection
+e2e/                         # Playwright: overflow at 390px, motion switch, text selection, axe
 public/                      # served as is: images, default link preview image
 docs/adr/                    # architecture decision records
 ```
@@ -64,6 +64,7 @@ Rules marked _checked_ fail `npm run check`, which CI runs on every pull request
 - **Motion goes through `html.motion-off`** in CSS and `isMotionAllowed` in JavaScript, never `prefers-reduced-motion` directly. E2e checks the switch against the system setting. ([0007](docs/adr/0007-motion-switch-wins-over-system.md))
 - **Page titles** are `<h1 v-fit-title class="page-title">`, so the longest word fits on a phone.
 - **Nothing scrolls sideways at 390px**, in any language. Sizes with text inside are in `rem`. _Checked_ by e2e. (DESIGN.md)
+- **WCAG 2.2 AA on every route**, in both themes, on a phone and on a desktop. _Checked_ by axe in e2e; the rules the site still fails are listed in `e2e/a11y.spec.ts`, each with its item in PENDENCIAS.md.
 - **TypeScript where code is core.** `core/content/` and `modules/terminal/core/` are strict TypeScript with erasable syntax only and `.ts` import extensions, because the scripts in `scripts/` import them and run them in Node directly. _Checked._
 - **Comments and documents are written in English.** ([0009](docs/adr/0009-code-and-docs-in-english.md))
 
