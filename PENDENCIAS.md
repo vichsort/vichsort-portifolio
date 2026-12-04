@@ -9,7 +9,13 @@ O `master` (o que está no ar) ainda é a página "em construção".
 - **`c1`** Contato e redes reais em `core/config/profile.js`. *Depende do Vitor.*
 - **`c8`** Revisar os textos do Sobre gerados por IA (perfil, README, slides da home), nos 4 idiomas. *Depende do Vitor.*
 - **`a15`** README do repositório: o que é o site, print, stack, como rodar, badge da CI, links para ARCHITECTURE, DESIGN e GRAPH, e uma seção de licença (o que pode e o que não pode, apontando para `LICENSE` e `CONTRIBUTING.md`).
-- **`a26`** Com os três acima prontos: PR do `develop` para o `master` e conferir o site no ar.
+- **`a29`** Painel da Cloudflare, no domínio do site. *Depende do Vitor.*
+  - SSL/TLS > Edge Certificates: Always Use HTTPS, HSTS (6 meses; subdomínios só se todos tiverem HTTPS) e TLS mínimo 1.2.
+  - DNS: ligar o DNSSEC. Se o domínio não manda e-mail: SPF `v=spf1 -all`, DMARC `v=DMARC1; p=reject;` e MX nulo. Se manda (o e-mail do `c1`), os registros do provedor.
+  - Security Center > `security.txt`, com o e-mail real do `c1`.
+  - Deixar o *managed robots.txt* desligado: o `robots.txt` do build já declara `search=yes, ai-train=no`; ligado, a Cloudflare põe as regras dela na frente.
+  - Pages > variáveis: `SITE_URL` com o domínio final, se não for o de `profile.js`.
+- **`a26`** Com os quatro acima prontos: PR do `develop` para o `master`, conferir o site no ar (`curl -I` numa rota sem barra devolve 200, numa inexistente devolve 404) e enviar o `sitemap.xml` ao Search Console.
 
 ## 2. Próximo
 
