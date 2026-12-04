@@ -22,15 +22,16 @@ Ordem: `c9` → documento de desenho → `n21`.
 
 ### Fundação técnica
 
-O `a22` primeiro; o `a24` e o `a25` entram a qualquer momento.
+O `a24` e o `a25` entram a qualquer momento.
 
-- **`a22`** Comentários e documentação em inglês. O site continua nos 4 idiomas; o PENDENCIAS continua em português.
 - **`a24`** Acessibilidade com o axe no Playwright, uma auditoria por rota.
 - **`a25`** CI em jobs separados e Dependabot.
+- **`a27`** Documentos desatualizados desde o `a13`: no GRAPH.md, a seção 9 (a galeria já é o tipo `photo`), a 10.1 (o vault não vai mais inteiro no JavaScript inicial) e a 4.10 (coleções ainda "planejadas"); no README do about, o placeholder de imagem em `public/` e a seção `s5`, que não existe. Junto, os comentários em inglês que só repetem o código (`GithubReadmeContent`, `CertificationsView`, `ProjectDetailView`).
 
 ### Interface
 
 - **`n7`** Redesenhar a tela de contato na identidade do hero e do footer.
+- **`n30`** Texto do terminal fora dos dicionários: `Projeto '${slug}' não encontrado.` (`projectsLoader.ts`) e os placeholders `<arquivo>`/`<termo>` de `cat`, `find` e `grep` (o `rm` usa `file`). Junto, os símbolos na saída: 🏆 na lista de pesquisas e `•` em `connectors.ts`, `·` em `graphNodes.ts`. Decidir também o `–` dos períodos (`usePeriod.js`) e as aspas curvas dos depoimentos.
 
 ## 3. Esperando material
 
