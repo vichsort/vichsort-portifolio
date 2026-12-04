@@ -5,12 +5,22 @@
  * Whoever builds the preview (LinkedIn, WhatsApp, Slack, Google) reads only the
  * <head> of the HTML, without running JavaScript. So for each route this script
  * writes a copy of dist/index.html with its own title, description and image:
- * dist/projects/plante/index.html etc. The app boots the same in all of them.
+ * dist/projects/plante.html etc. The app boots the same in all of them.
+ *
+ * A file per route, not a folder with index.html: Cloudflare Pages serves
+ * projects/plante/index.html at /projects/plante/ and answers /projects/plante
+ * with a 308 to it, so every canonical and sitemap URL would be a redirect.
+ * plante.html is served at /projects/plante, the URL the router uses.
  *
  * - Language: English (bots do not send a language; content without en falls back to pt).
  * - Image: the node cover, copied to dist/og/; without a cover, the logo
  *   (public/images/og-default.png, made by scripts/og-image.mjs).
  * - Absolute URL: SITE_URL from the environment or from core/config/profile.js.
+ *
+ * It also writes what crawlers read besides the pages (a28): robots.txt, sitemap.xml
+ * and 404.html. With 404.html in the build, Cloudflare Pages stops answering every
+ * unknown path with the home page and a 200; since every real route has its own
+ * file, only a missing one falls through to it.
  */
 import {
   copyFile,
@@ -30,6 +40,7 @@ import {
   pageTitle,
 } from '../src/core/config/pages.js';
 import { ROOT, load } from './vault.mjs';
+import { robotsTxt, sitemapXml } from './crawlers.mjs';
 
 const LANG = 'en';
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -112,7 +123,7 @@ async function writePage(template, page) {
   const file =
     page.path === '/'
       ? join(DIST, 'index.html')
-      : join(DIST, page.path, 'index.html');
+      : join(DIST, `${page.path}.html`);
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, html);
 }
@@ -149,8 +160,31 @@ for (const node of content.ofType('photo')) {
 
 for (const page of pages) await writePage(template, page);
 
+// The app boots on it too and the router shows its own not-found page
+const notFound = [
+  `<title>${escape(pageTitle(t('not_found.subtitle')))}</title>`,
+  '<meta name="robots" content="noindex" />',
+].join('\n    ');
+await writeFile(
+  join(DIST, '404.html'),
+  template
+    .replace(SEO_TAG, '')
+    .replace(/[ \t]*<\/head>/, `    ${notFound}\n  </head>`),
+);
+
+if (siteUrl) {
+  await writeFile(join(DIST, 'robots.txt'), robotsTxt(siteUrl));
+  await writeFile(
+    join(DIST, 'sitemap.xml'),
+    sitemapXml(
+      siteUrl,
+      pages.map((page) => page.path),
+    ),
+  );
+}
+
 console.log(`meta: ${pages.length} pages with link preview`);
 if (!siteUrl)
   console.warn(
-    'meta: SITE_URL is empty; og:image and og:url come out relative, and many platforms then ignore the image',
+    'meta: SITE_URL is empty; og:image and og:url come out relative, and many platforms then ignore the image; no robots.txt or sitemap.xml',
   );

@@ -462,7 +462,7 @@ src/core/content/
 scripts/contentPlugin.mjs  # Vite plugin: the virtual:content/* modules (table above)
 scripts/content.mjs  # npm run check:content / content:index / content:new
 scripts/vault.mjs    # reads the vault from disk in Node (without Vite), for the scripts and the plugin
-scripts/meta.mjs     # after vite build: one index.html per route with the link preview (s10)
+scripts/meta.mjs     # after vite build: one HTML file per route with the link preview (s10), robots.txt, sitemap.xml, 404.html
 ```
 
 API for components:

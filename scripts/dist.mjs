@@ -2,7 +2,7 @@
 /**
  * Checks the link previews of the build (a12): runs after `npm run build`.
  *
- * meta.mjs writes one index.html per route, and whoever builds the preview
+ * meta.mjs writes one HTML file per route, and whoever builds the preview
  * (LinkedIn, WhatsApp) reads only the <head>. An empty title, a relative image or
  * a cover that was not copied break only the preview, not the site: nobody sees it.
  * Per route:
@@ -11,6 +11,9 @@
  * - one <title>, one description and one og:title, not "undefined" nor empty;
  * - og:url and canonical equal to the route address;
  * - og:image with an absolute URL, and the file inside dist/.
+ *
+ * And for crawlers (a28): robots.txt pointing to the sitemap, sitemap.xml with
+ * exactly those routes, 404.html marked noindex, and _headers.
  *
  * Exits with code 1 if anything fails.
  */
@@ -21,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE_URL } from '../src/core/config/profile.js';
 import { PAGES } from '../src/core/config/pages.js';
 import { load } from './vault.mjs';
+import { checkRobots, checkSitemap } from './crawlers.mjs';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const siteUrl = (process.env.SITE_URL || SITE_URL || '').replace(/\/$/, '');
@@ -102,7 +106,8 @@ async function main() {
   const exists = (path) => existsSync(join(DIST, decodeURI(path)));
   let errors = 0;
   for (const path of paths) {
-    const file = join(DIST, path, 'index.html');
+    const file =
+      path === '/' ? join(DIST, 'index.html') : join(DIST, `${path}.html`);
     const problems = existsSync(file)
       ? checkPage(await readFile(file, 'utf-8'), path, {
           site: siteUrl,
@@ -110,6 +115,24 @@ async function main() {
         })
       : ['page not built'];
     for (const problem of problems) console.log(`ERROR  ${path}: ${problem}`);
+    errors += problems.length;
+  }
+
+  const read = async (file) =>
+    existsSync(join(DIST, file)) ? readFile(join(DIST, file), 'utf-8') : null;
+  const fileProblems = {
+    'robots.txt': (text) => checkRobots(text, siteUrl),
+    'sitemap.xml': (text) => checkSitemap(text, siteUrl, paths),
+    '404.html': (html) =>
+      html.includes('<meta name="robots" content="noindex" />')
+        ? []
+        : ['not marked noindex'],
+    _headers: () => [],
+  };
+  for (const [file, check] of Object.entries(fileProblems)) {
+    const text = await read(file);
+    const problems = text === null ? ['not built'] : check(text);
+    for (const problem of problems) console.log(`ERROR  ${file}: ${problem}`);
     errors += problems.length;
   }
 

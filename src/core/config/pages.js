@@ -5,7 +5,7 @@
  * - name / path: the route; the component lives in the router (src/router/index.ts), by name
  * - titleKey: title of the tab and of the link preview
  * - descriptionKey: link preview description (without it, the site description)
- * - preview: meta.mjs writes an index.html with the page's own link preview
+ * - preview: meta.mjs writes an HTML file with the page's own link preview
  *   (detail pages come from the graph, one per node)
  * - nav: 'main' (navbar pill and footer) or 'more' (second page of the pill,
  *   behind the arrow, and end of the mobile menu); navKey is the menu label

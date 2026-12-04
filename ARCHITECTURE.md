@@ -8,7 +8,7 @@ A personal portfolio: a single-page app in Vue 3 and Vite, in four languages (pt
 
 Everything the site says about its owner (projects, researches, certifications, timeline, photos, techs) is a graph of notes in `src/content/`, an Obsidian vault. A Vite plugin reads the vault at build time and hands the site ready modules: the structure in the main bundle, texts and bodies per language, on demand. Pages, the node menus, the graph page and the terminal (a shell whose file system is the same graph) all query that graph.
 
-The build also writes one `index.html` per route with its own title, description and image, so link previews work without JavaScript. The site is served by Cloudflare Pages from `master`.
+The build also writes one HTML file per route with its own title, description and image, so link previews work without JavaScript. The site is served by Cloudflare Pages from `master`.
 
 ## Code map
 
@@ -83,6 +83,6 @@ Rules marked _checked_ fail `npm run check`, which CI runs on every pull request
 
 ## Build and deploy
 
-`npm run build` runs `vite build`, then `scripts/meta.mjs`, which writes an `index.html` per route (fixed pages, projects, photos) with title, description and image in English: what LinkedIn, WhatsApp and search engines read. `check:dist` verifies those previews. The absolute URL comes from `SITE_URL` (`core/config/profile.js` or an environment variable).
+`npm run build` runs `vite build`, then `scripts/meta.mjs`, which writes an HTML file per route (fixed pages, projects, photos) with title, description and image in English: what LinkedIn, WhatsApp and search engines read. It also writes `robots.txt`, `sitemap.xml` and `404.html` (`scripts/crawlers.mjs`). `check:dist` verifies all of it. The absolute URL comes from `SITE_URL` (`core/config/profile.js` or an environment variable); without it there is no `robots.txt` or `sitemap.xml`.
 
-Cloudflare Pages serves the route's folder (`/projects/plante/index.html`) and, for everything else, the root `index.html`, where the router takes over.
+Cloudflare Pages serves the route's file (`/projects/plante.html` at `/projects/plante`, the URL the router uses: a folder with `index.html` would answer with a redirect to `/projects/plante/`). An unknown path gets `404.html` with a 404 status, and the router shows its own not-found page. `public/_headers` sets the security headers and a year of cache for `/assets/*`, whose names carry a hash. HSTS, HTTPS and TLS settings live in the Cloudflare dashboard, not in the repository.
