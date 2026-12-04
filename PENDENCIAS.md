@@ -8,7 +8,7 @@ O `master` (o que está no ar) ainda é a página "em construção".
 
 - **`c1`** Contato e redes reais em `core/config/profile.js`. *Depende do Vitor.*
 - **`c8`** Revisar os textos do Sobre gerados por IA (perfil, README, slides da home), nos 4 idiomas. *Depende do Vitor.*
-- **`a15`** README do repositório: o que é o site, print, stack, como rodar, badge da CI, links para ARCHITECTURE, DESIGN e GRAPH.
+- **`a15`** README do repositório: o que é o site, print, stack, como rodar, badge da CI, links para ARCHITECTURE, DESIGN e GRAPH, e uma seção de licença (o que pode e o que não pode, apontando para `LICENSE` e `CONTRIBUTING.md`).
 - **`a26`** Com os três acima prontos: PR do `develop` para o `master` e conferir o site no ar.
 
 ## 2. Próximo
@@ -22,10 +22,9 @@ Ordem: `c9` → documento de desenho → `n21`.
 
 ### Fundação técnica
 
-Ordem: `a22` → `a23` com `a15`. O `a24` e o `a25` entram a qualquer momento.
+O `a22` primeiro; o `a24` e o `a25` entram a qualquer momento.
 
 - **`a22`** Comentários e documentação em inglês. O site continua nos 4 idiomas; o PENDENCIAS continua em português.
-- **`a23`** Licença: todos os direitos reservados, com permissão para estudar e usar partes do código e do NEAT (inclusive comercialmente) com crédito; proibido republicar o site ou usá-lo como portfólio. Identidade, conteúdo, imagens e textos pessoais ficam de fora. Um `CONTRIBUTING.md` curto: não aceita PRs, issues são bem-vindas.
 - **`a24`** Acessibilidade com o axe no Playwright, uma auditoria por rota.
 - **`a25`** CI em jobs separados e Dependabot.
 

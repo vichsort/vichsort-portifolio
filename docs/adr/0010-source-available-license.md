@@ -21,4 +21,4 @@ The project does not accept pull requests; a short `CONTRIBUTING.md` says so and
 
 - The repository is source-available, not open source.
 - The license gives grounds to ask for a copy to be taken down; it does not stop anyone from cloning a public repository.
-- `LICENSE`, `CONTRIBUTING.md` and the explanation in the README are item `a23`.
+- `LICENSE` and `CONTRIBUTING.md` are item `a23`; the explanation in the README comes with the new README (`a15`).

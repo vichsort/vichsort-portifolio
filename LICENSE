@@ -1,0 +1,64 @@
+Copyright (c) 2026 Vitor Mignoni. All rights reserved.
+
+This repository is public so that its code can be read and learned from. It is
+source-available, not open source: nothing in it is licensed except what this
+file grants below.
+
+1. Reading and running
+
+   You may read, clone, build and run this repository to study how it works.
+
+2. Reusing code
+
+   You may copy, modify and use parts of the code in your own projects,
+   commercial ones included. This covers NEAT, the design system of this site:
+   the tokens and styles in src/core/styles/ and the interface components in
+   src/shared/components/.
+
+   In return, credit Vitor Mignoni and link to
+   https://github.com/vichsort/vichsort-portifolio, either in a comment next to
+   the code you reused or in your project's documentation.
+
+3. What you may not do
+
+   - Publish this site or this repository, whole or adapted, as a site or
+     repository of your own.
+   - Use this site, or anything derived from it, as your own portfolio or
+     personal site.
+   - Present this work as your own.
+
+4. What is not covered
+
+   The permissions above do not extend to the following, which stay all rights
+   reserved:
+
+   - The identity: the NEAT logo and the "VITOR." wordmark (the NeatLogo and
+     NeatWordmark components and the same drawings in index.html and
+     scripts/og-image.mjs), the "///" signature and the name Vitor Mignoni.
+   - The content: everything in src/content/.
+   - The images and videos in public/.
+   - The personal texts: src/core/config/profile.js, the dictionaries of the
+     about, home and testimonials modules (src/modules/*/locales/), and any
+     other text about Vitor Mignoni's life or work.
+
+5. Third-party material
+
+   Dependencies and the fonts in src/assets/fonts/ keep their own licenses.
+   This file does not change them.
+
+6. Ending
+
+   If you break these terms, the permissions above end for you, and you must
+   stop using what you took under them.
+
+7. No warranty
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+   ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+   WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+For any use not granted here, ask first by opening an issue at
+https://github.com/vichsort/vichsort-portifolio/issues.
