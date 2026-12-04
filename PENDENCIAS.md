@@ -28,14 +28,28 @@ Ordem: `c9` → documento de desenho → `n21`.
 
 ### Fundação técnica
 
-O `a24` e o `a25` entram a qualquer momento.
+O `a25` entra a qualquer momento.
 
-- **`a24`** Acessibilidade com o axe no Playwright, uma auditoria por rota.
 - **`a25`** CI em jobs separados e Dependabot.
 
 ### Interface
 
 - **`n7`** Redesenhar a tela de contato na identidade do hero e do footer.
+
+### Acessibilidade
+
+O que o axe já achava quando entrou (`a24`). Cada item tem a sua linha em `KNOWN`, no `e2e/a11y.spec.ts`: ao concluir, apagar a linha, para a regra voltar a valer.
+
+- **`n31`** Contraste de texto, nos dois temas. *A decisão sobre os badges depende do Vitor.*
+  - Badges e textos na cor da marca no tema escuro: `#3a31d8` (`--primary`) e `#5d1de7` (`--accent`) sobre o fundo escuro dão cerca de 2,2:1, e o mínimo é 4,5:1. Opções: (A) um tom mais claro da marca só para texto (algo como `#8b85f0`), mantendo o `--primary` em fundos, bordas e brilhos (recomendada); (B) badge com fundo sólido na cor da marca e texto branco; (C) tirar os badges da auditoria (não recomendada: carregam informação).
+  - `--text-muted` no tema claro (`#94a3b8`): cerca de 2,4:1. Escurecer para algo como `#64748b`.
+  - Cinza secundário no tema escuro (`#797984` e `#74747b`): 4,3:1, falta um ajuste mínimo.
+  - `.prompt-user` do terminal no tema claro (`--neon-cyan` `#0086a3`): 4,0:1.
+- **`n32`** O `aria-label="Início"` do link do logo não contém o texto visível dele: incluir o texto visível no nome acessível.
+- **`n33`** Carrossel da home e do Sobre (`.carousel-track`): rola, mas não recebe foco pelo teclado.
+- **`n34`** SVG do grafo (Sobre e Grafo): controles interativos um dentro do outro.
+- **`n35`** Alvos de toque menores que 24px: as bolinhas de janela (`.close-dot`) e os nós do grafo no celular.
+- **`n36`** Títulos: os cards de projetos pulam do h1 para o h3; o terminal no celular não tem h1.
 
 ## 3. Esperando material
 
