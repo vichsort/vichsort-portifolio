@@ -95,6 +95,17 @@
     -2px 0 rgba(0, 229, 255, 0.5), 2px 0 rgba(197, 27, 255, 0.55),
     0 0 24px rgba(8, 7, 17, 0.9);
 
+  /* Progress indicators (timeline): the gradient of the About section track,
+     from the theme's brand and neon tokens (darker neons in the light theme) */
+  --progress-fill: linear-gradient(
+    to bottom,
+    var(--primary),
+    var(--neon-magenta),
+    var(--neon-cyan)
+  );
+  --progress-glow: 0 0 12px
+    color-mix(in srgb, var(--neon-magenta) 60%, transparent);
+
   /* Translucent black: dims what sits behind an open panel and makes the shadows
      that work in both themes */
   --backdrop: rgba(0, 0, 0, 0.65);

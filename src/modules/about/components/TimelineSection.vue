@@ -268,9 +268,9 @@ const goToYear = (year) => {
 .progress-fill {
   position: absolute;
   inset: 0 0 auto 0;
-  background-color: var(--primary);
+  background: var(--progress-fill);
   border-radius: var(--radius-full);
-  box-shadow: 0 0 10px var(--primary);
+  box-shadow: var(--progress-glow);
   transition: height var(--transition-base);
 }
 

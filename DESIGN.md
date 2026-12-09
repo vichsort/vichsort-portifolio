@@ -44,6 +44,7 @@ The visual principles, the tokens, the surface layers and the component patterns
 | `--aura-bg` / `--aura-cold` / `--aura-mid` / `--aura-warm` / `--aura-hot` | `#080711` / `#22105c` / `#3a31d8` / `#c51bff` / `#00e5ff` | same | Thermal ramp of the aura (`AuraSurface`), cold to hot. A dark island in both themes, so it does not change with the theme |
 | `--aura-text` / `--aura-text-secondary` / `--aura-text-muted` / `--aura-highlight` | `#f8fafc` / `rgba(248, 250, 252, 0.8)` / `0.62` / `#a29dff` | same | Text on an aura island (the island is dark in the light theme too) |
 | `--aura-line` / `--aura-border` / `--aura-title-shadow` | `rgba(255, 255, 255, 0.14)` / `rgba(94, 86, 240, 0.28)` / cyan and magenta split | same | Track, island edge and the RGB split of titles on the island |
+| `--progress-fill` / `--progress-glow` | `--primary` → `--neon-magenta` → `--neon-cyan` | same, with the light-theme neons | Fill and glow of progress tracks (timeline), the gradient of the About section track |
 | `--backdrop` | `rgba(0, 0, 0, 0.65)` | same | Darkens the page behind an open panel (settings, mobile menu, full-screen window) |
 | `--danger` | `#f87171` | `#dc2626` | Errors and destructive states |
 | `--neon-cyan` | `#00e5ff` | `#0086a3` | Neon: ASCII fields, prompt and terminal links |
