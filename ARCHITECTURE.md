@@ -26,6 +26,7 @@ src/
 │   └── styles/              # tokens, fonts, reset, utilities
 ├── shared/                  # reusable, no domain
 │   ├── ascii/               # canvas engine for the ASCII fields (hero, footer)
+│   ├── aura/                # WebGL shader of the aura islands (AuraSurface)
 │   ├── components/layout/   # navbar, footer, settings sidebar
 │   ├── components/node/     # menu of a graph node and tech icons with that menu
 │   ├── components/ui/       # inputs, listing toolbar, window frame, NEAT logo and wordmark, notices

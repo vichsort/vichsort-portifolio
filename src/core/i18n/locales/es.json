@@ -89,5 +89,9 @@
     "message": "El sitio aún no está traducido por completo al español: algunos textos aparecen en inglés.",
     "dismiss": "Entendido",
     "close": "Cerrar aviso"
+  },
+  "aura": {
+    "help_label": "¿Por qué el fondo está quieto?",
+    "help_text": "Este fondo tiene una versión animada en WebGL, que está desactivada en este navegador. Activa la aceleración por hardware en la configuración del navegador y recarga la página para verla."
   }
 }

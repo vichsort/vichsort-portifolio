@@ -78,6 +78,23 @@
     rgba(8, 7, 17, 0.1) 100%
   );
 
+  /* Aura (AuraSurface): a dark island in both themes, so its ramp and its text
+     do not change with the theme. Thermal ramp, cold to hot */
+  --aura-bg: #080711;
+  --aura-cold: #22105c;
+  --aura-mid: var(--logo-blue);
+  --aura-warm: #c51bff;
+  --aura-hot: #00e5ff;
+  --aura-text: #f8fafc;
+  --aura-text-secondary: rgba(248, 250, 252, 0.8);
+  --aura-text-muted: rgba(248, 250, 252, 0.62);
+  --aura-highlight: #a29dff;
+  --aura-line: rgba(255, 255, 255, 0.14);
+  --aura-border: rgba(94, 86, 240, 0.28);
+  --aura-title-shadow:
+    -2px 0 rgba(0, 229, 255, 0.5), 2px 0 rgba(197, 27, 255, 0.55),
+    0 0 24px rgba(8, 7, 17, 0.9);
+
   /* Translucent black: dims what sits behind an open panel and makes the shadows
      that work in both themes */
   --backdrop: rgba(0, 0, 0, 0.65);

@@ -34,7 +34,8 @@ O `a25` entra a qualquer momento.
 
 ### Interface
 
-- **`n7`** Redesenhar a tela de contato na identidade do hero e do footer.
+- **`n7`** Redesenhar a tela de contato na identidade do hero e do footer. Candidata: uma ilha de aura (`AuraSurface`, DESIGN.md 4.E), junto com o resto do redesenho.
+- **`n37`** Piloto da aura (Sobre da home e 404): decidir se a ilha escura no tema claro fica. Se ficar, avaliar outras seções; se não, criar a versão clara da rampa (tokens `--aura-*` por tema).
 
 ### Acessibilidade
 

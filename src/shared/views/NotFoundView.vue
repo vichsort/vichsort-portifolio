@@ -1,18 +1,27 @@
 <script setup>
 import { useI18n } from 'vue-i18n';
 import { ArrowLeft } from 'lucide-vue-next';
+import AuraSurface from '@/shared/components/ui/AuraSurface.vue';
 
 const { t } = useI18n();
 </script>
 
 <template>
   <main class="not-found-page">
-    <div class="not-found-card surface-card">
-      <div class="glitch-title">{{ t('not_found.title') }}</div>
-      <h1 class="error-heading">{{ t('not_found.subtitle') }}</h1>
-      <p class="error-description">{{ t('not_found.description') }}</p>
+    <!-- Aura island (DESIGN.md, 4.E): the rings start at the 404 -->
+    <div class="not-found-card">
+      <AuraSurface />
+      <div class="glitch-title" data-aura-core data-aura-safe>
+        {{ t('not_found.title') }}
+      </div>
+      <h1 class="error-heading" data-aura-safe>
+        {{ t('not_found.subtitle') }}
+      </h1>
+      <p class="error-description" data-aura-safe>
+        {{ t('not_found.description') }}
+      </p>
 
-      <router-link to="/" class="home-btn">
+      <router-link to="/" class="home-btn" data-aura-safe>
         <ArrowLeft :size="18" />
         <span>{{ t('not_found.back_home') }}</span>
       </router-link>
@@ -30,7 +39,10 @@ const { t } = useI18n();
 }
 
 .not-found-card {
-  max-width: 520px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: 640px;
   width: 100%;
   padding: var(--spacing-2xl) var(--spacing-xl);
   text-align: center;
@@ -38,26 +50,29 @@ const { t } = useI18n();
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-md);
+  border: 1px solid var(--aura-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--aura-bg);
 }
 
 .glitch-title {
   font-family: var(--font-heading);
   font-size: clamp(5rem, 12vw, 8rem);
   line-height: 0.9;
-  color: var(--primary);
+  color: var(--aura-highlight);
   letter-spacing: -2px;
-  text-shadow: 0 0 30px var(--primary-glow);
+  text-shadow: var(--aura-title-shadow);
 }
 
 .error-heading {
   font-family: var(--font-heading);
   font-size: var(--text-2xl);
-  color: var(--text-primary);
+  color: var(--aura-text);
 }
 
 .error-description {
   font-size: var(--text-base);
-  color: var(--text-secondary);
+  color: var(--aura-text-secondary);
   line-height: 1.6;
 }
 
@@ -81,5 +96,15 @@ const { t } = useI18n();
 .home-btn:hover {
   background-color: var(--primary-hover);
   transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .not-found-page {
+    padding: var(--spacing-md);
+  }
+
+  .not-found-card {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
 }
 </style>

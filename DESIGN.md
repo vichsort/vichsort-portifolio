@@ -41,6 +41,9 @@ The visual principles, the tokens, the surface layers and the component patterns
 | `--mac-close` / `--mac-minimize` / `--mac-maximize` | `#ff5f56` / `#ffbd2e` / `#27c93f` | same | Window buttons (`MacWindowFrame`), in the macOS colors; the glow is the same color at 40% (`color-mix`) |
 | `--on-photo-text` / `--on-photo-text-secondary` / `--on-photo-text-muted` | `#ffffff` / `rgba(248, 250, 252, 0.8)` / `rgba(248, 250, 252, 0.6)` | same | Text on a photo (gallery cards on the overview page): the photo does not change with the theme |
 | `--on-photo-scrim` / `--on-photo-pill` | gradient from `rgba(8, 7, 17, 0.95)` to `0.1` / `rgba(8, 7, 17, 0.7)` | same | Gradient that keeps text readable on the photo / background of the date on the photo |
+| `--aura-bg` / `--aura-cold` / `--aura-mid` / `--aura-warm` / `--aura-hot` | `#080711` / `#22105c` / `#3a31d8` / `#c51bff` / `#00e5ff` | same | Thermal ramp of the aura (`AuraSurface`), cold to hot. A dark island in both themes, so it does not change with the theme |
+| `--aura-text` / `--aura-text-secondary` / `--aura-text-muted` / `--aura-highlight` | `#f8fafc` / `rgba(248, 250, 252, 0.8)` / `0.62` / `#a29dff` | same | Text on an aura island (the island is dark in the light theme too) |
+| `--aura-line` / `--aura-border` / `--aura-title-shadow` | `rgba(255, 255, 255, 0.14)` / `rgba(94, 86, 240, 0.28)` / cyan and magenta split | same | Track, island edge and the RGB split of titles on the island |
 | `--backdrop` | `rgba(0, 0, 0, 0.65)` | same | Darkens the page behind an open panel (settings, mobile menu, full-screen window) |
 | `--danger` | `#f87171` | `#dc2626` | Errors and destructive states |
 | `--neon-cyan` | `#00e5ff` | `#0086a3` | Neon: ASCII fields, prompt and terminal links |
@@ -140,6 +143,16 @@ An animation that never stops (`infinite`) uses only `transform` (or `translate`
 - Navbar: it turns into the mobile menu when the pill does not fit between the logo and the actions, which depends on the language (in Spanish it is much wider) and on the font size, not only on a fixed screen width.
 - Every `aria-label`, `title` and `alt` comes from the dictionaries, never written in the component.
 - Text selection: controls do not select (buttons, filters, `nav`, `.badge`: rule in `reset.css`); content does, titles and the e-mail included. The selection is cyan (`--neon-cyan`) with the text in the background color, in both themes. A component that drags (carousel) or a window frame turns selection off in its own CSS.
+
+### E. Aura islands (`AuraSurface`)
+
+A dark panel with a thermal glow and topographic contours that travel outward like sound waves, with a chromatic split on the contours and a grain on top. Used where a section needs a stage (the About section of the home page, the 404 page); not on every section, or it stops standing out.
+
+- **Same in both themes**: the island is dark in the light theme too (a pilot: see `n37` in PENDENCIAS.md). Text on it uses the `--aura-text*` tokens, never `--text-*`.
+- **Markup**: the island is `position: relative; isolation: isolate`, with `background-color: var(--aura-bg)` (axe reads the contrast from it) and `<AuraSurface />` inside. `data-aura-core` marks where the rings start (the title); `data-aura-safe` marks text the aura fades away from (at most 4). With no core, the rings rise from the bottom edge.
+- **Rendering**: a WebGL2 shader (`shared/aura/`), at 30 fps and below screen density, paused off screen and with the tab hidden. Without WebGL2 (or when the GPU drops the context), a still CSS version with the same composition, and a small `?` in the bottom right corner that explains how to get the animated one (hardware acceleration in the browser). The `?` stays muted on purpose and needs the island padding to be free in that corner. With animations off, a still frame of the shader.
+- **Scroll**: `progress` (0..1) opens the rings as the section scrolls; ignored with animations off.
+- **WebGL contexts are capped per page**: one aura per screen. For several small panels (cards), use the CSS version, not one shader each.
 
 ## 5. SVG and tech stack
 
