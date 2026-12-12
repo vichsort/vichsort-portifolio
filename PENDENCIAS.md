@@ -19,7 +19,7 @@ O `master` (o que está no ar) ainda é a página "em construção".
 
 ### Grafo
 
-- **`n21`** Página do Grafo como mapa interativo no estilo Obsidian, com a adoção no tempo embaixo. Desenho aprovado em [docs/n21-grafo.md](docs/n21-grafo.md); o primeiro passo é agrupar as techs por família, a partir das ligações que já existem.
+- **`n21`** Página do Grafo como mapa interativo no estilo Obsidian, com a adoção no tempo embaixo. Desenho aprovado em [docs/n21-grafo.md](docs/n21-grafo.md); as famílias de techs já estão prontas; o próximo passo é a biblioteca do mapa.
 
 ### Fundação técnica
 

@@ -55,6 +55,7 @@ The adoption chart groups techs by **family**, derived from the links that alrea
 
 - **The family is the root**: the tech reached at the top of the chain. `python`, `javascript`, `postgresql`, `php`, `dart`, `aws`, `linux`, `scratch`, `git` and `google-cloud` are roots today.
 - **Two parents**: the first one listed wins (`celery` → `python`, not `redis`; `mblock` → `scratch`, not `arduino`).
+- **A cycle** (none today) has no top: the whole cycle goes to its lowest id.
 - **Alone**: a family of one tech (tailwindcss, mysql, sqlite, openapi...; also `redis` and `arduino`, whose only child goes to its other parent) goes to a last group, "Tools and infra".
 - Computed in `core/content` with the other graph data, and tested there.
 
@@ -69,7 +70,7 @@ It stays in this repository, in an isolated folder, while the API changes; once 
 ## Steps, in this order
 
 1. ~~Vault audit (`c9`)~~: done.
-2. **Tech families** in `core/content`, with tests.
+2. ~~Tech families in `core/content`, with tests~~: done (`techFamilies` and `usageByFamily` in `graphData.js`).
 3. **The map library**, with tests.
 4. **The page:** map and side panel, then the adoption chart grouped by family, then the matrix fixes.
 

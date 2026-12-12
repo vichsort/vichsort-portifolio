@@ -162,3 +162,63 @@ export function graphStats(queries, graph) {
     links: graph.edges.length,
   };
 }
+
+/** The tech a tech is built on: the first tech in its techs field, or null. */
+const parentTech = (queries, id) =>
+  queries.linked(id, 'techs').find((t) => queries.node(t)?.type === 'tech') ??
+  null;
+
+/**
+ * Family of each tech (n21): the root reached by following the techs field
+ * up, the first parent winning when there are two (a cycle goes to its lowest
+ * id). A family of a single tech
+ * (no children, or children that went to another parent) has no family: null.
+ *
+ * @returns {Map<string, string | null>} tech id → root id, or null
+ */
+export function techFamilies(queries) {
+  const roots = new Map();
+  for (const tech of queries.ofType('tech')) {
+    const path = [tech.id];
+    let up = parentTech(queries, tech.id);
+    while (up && !path.includes(up)) {
+      path.push(up);
+      up = parentTech(queries, up);
+    }
+    // A cycle has no top: all of it goes to its lowest id, the same from any entry
+    roots.set(
+      tech.id,
+      up ? path.slice(path.indexOf(up)).sort()[0] : path.at(-1),
+    );
+  }
+
+  const size = new Map();
+  for (const root of roots.values()) size.set(root, (size.get(root) || 0) + 1);
+
+  return new Map(
+    [...roots].map(([id, root]) => [id, size.get(root) > 1 ? root : null]),
+  );
+}
+
+/**
+ * Adoption rows (techUsage) grouped by family, families in order of first
+ * use; techs with no family go to a last group, family null. Inside a group,
+ * the techUsage order is kept.
+ *
+ * @template {{ id: string }} T
+ * @param {T[]} usage
+ * @param {Map<string, string | null>} families
+ * @returns {{ family: string | null, techs: T[] }[]}
+ */
+export function usageByFamily(usage, families) {
+  const groups = new Map();
+  for (const tech of usage) {
+    const family = families.get(tech.id) ?? null;
+    if (!groups.has(family)) groups.set(family, []);
+    groups.get(family).push(tech);
+  }
+  const loose = groups.get(null);
+  groups.delete(null);
+  const ordered = [...groups].map(([family, techs]) => ({ family, techs }));
+  return loose ? [...ordered, { family: null, techs: loose }] : ordered;
+}

@@ -8,8 +8,10 @@ import {
   knowledgeGraph,
   monthIndex,
   projectSpans,
+  techFamilies,
   techUsage,
   topTechs,
+  usageByFamily,
   yearDomain,
 } from '../graphData.js';
 
@@ -138,5 +140,74 @@ describe('knowledgeGraph and graphStats', () => {
       researches: 1,
       links: 6,
     });
+  });
+});
+
+describe('techFamilies and usageByFamily', () => {
+  const tech = (id: string, ...parents: string[]) => ({
+    [`techs/${id}/${id}.md`]: md(
+      `name: ${id}` +
+        (parents.length
+          ? `\ntechs:\n${parents.map((p) => `  - "[[${p}]]"`).join('\n')}`
+          : ''),
+    ),
+  });
+  const project = (id: string, date: string, techs: string[]) => ({
+    [`projects/${id}/${id}.md`]: md(
+      `category: "[[app]]"\ndate: ${date}\ntechs:\n${techs.map((t) => `  - "[[${t}]]"`).join('\n')}`,
+    ),
+    [`projects/${id}/${id}.pt.md`]: md(`title: ${id}\nsummary: Resumo`),
+    [`projects/${id}/${id}.en.md`]: md(`title: ${id}\nsummary: Summary`),
+  });
+
+  // javascript ← typescript ← angular (and vue, from the sample vault);
+  // python ← flask; celery under python and redis (the first wins);
+  // redis and sqlite alone; a and b point to each other
+  const families = createBuildQueries(
+    buildGraph(
+      vault({
+        ...tech('typescript', 'javascript'),
+        ...tech('angular', 'typescript'),
+        ...tech('flask', 'python'),
+        ...tech('redis'),
+        ...tech('celery', 'python', 'redis'),
+        ...tech('sqlite'),
+        ...tech('a', 'b'),
+        ...tech('b', 'a'),
+        ...project('gamma', '2023', ['sqlite', 'flask']),
+        ...project('delta', '2024-03', ['angular', 'redis']),
+      }),
+    ),
+  );
+  const roots = techFamilies(families);
+
+  it('the root at the top of the chain, the first parent winning', () => {
+    expect(roots.get('angular')).toBe('javascript');
+    expect(roots.get('typescript')).toBe('javascript');
+    expect(roots.get('vue')).toBe('javascript');
+    expect(roots.get('javascript')).toBe('javascript');
+    expect(roots.get('flask')).toBe('python');
+    expect(roots.get('celery')).toBe('python');
+  });
+
+  it('a family of one is no family', () => {
+    expect(roots.get('sqlite')).toBeNull();
+    expect(roots.get('redis')).toBeNull();
+  });
+
+  it('a cycle is one family, rooted at its lowest id', () => {
+    expect(roots.get('a')).toBe('a');
+    expect(roots.get('b')).toBe('a');
+  });
+
+  it('adoption rows grouped by family, in order of first use, loose techs last', () => {
+    const groups = usageByFamily(techUsage(families), roots).map(
+      ({ family, techs }) => [family, techs.map((t) => t.id)],
+    );
+    expect(groups).toEqual([
+      ['python', ['flask', 'python']],
+      ['javascript', ['vue', 'angular']],
+      [null, ['sqlite', 'redis']],
+    ]);
   });
 });
