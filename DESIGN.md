@@ -150,7 +150,7 @@ An animation that never stops (`infinite`) uses only `transform` (or `translate`
 
 A dark panel with a thermal glow and topographic contours that travel outward like sound waves, with a chromatic split on the contours and a grain on top. Used where a section needs a stage (the About section of the home page, the 404 page); not on every section, or it stops standing out.
 
-- **Same in both themes**: the island is dark in the light theme too (a pilot: see `n37` in PENDENCIAS.md). Text on it uses the `--aura-text*` tokens, never `--text-*`.
+- **Same in both themes**: the island is dark in the light theme too (decided in `n37`). Text on it uses the `--aura-text*` tokens, never `--text-*`.
 - **Markup**: the island is `position: relative; isolation: isolate`, with `background-color: var(--aura-bg)` (axe reads the contrast from it) and `<AuraSurface />` inside. `data-aura-core` marks where the rings start (the title); `data-aura-safe` marks text the aura fades away from (at most 4). With no core, the rings rise from the bottom edge.
 - **Rendering**: a WebGL2 shader (`shared/aura/`), at 30 fps and below screen density, paused off screen and with the tab hidden. Without WebGL2 (or when the GPU drops the context), a still CSS version with the same composition, and a small `?` in the bottom right corner that explains how to get the animated one (hardware acceleration in the browser). The `?` stays muted on purpose and needs the island padding to be free in that corner. With animations off, a still frame of the shader.
 - **Scroll**: `progress` (0..1) opens the rings as the section scrolls; ignored with animations off.
