@@ -2,11 +2,9 @@
  * Profile data, in one place.
  * Read by the navbar, the footer, the contact page and the terminal.
  * Pages and navigation items sit next door, in pages.js.
- *
- * TODO: replace the placeholders with the real data.
  */
 
-export const EMAIL = 'vitor@example.com';
+export const EMAIL = 'vichsort@proton.me';
 
 /**
  * Public address of the site, without a trailing slash (e.g. https://vitor.dev).
@@ -26,20 +24,14 @@ export const SOCIALS = [
   {
     id: 'github',
     label: 'GitHub',
-    handle: 'github.com/vitor',
-    url: 'https://github.com/vitor',
+    handle: 'github.com/vichsort',
+    url: 'https://github.com/vichsort',
   },
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    handle: 'linkedin.com/in/vitor',
-    url: 'https://linkedin.com/in/vitor',
-  },
-  {
-    id: 'telegram',
-    label: 'Telegram',
-    handle: '@vitor',
-    url: 'https://t.me/vitor',
+    handle: 'linkedin.com/in/vitormignoni',
+    url: 'https://www.linkedin.com/in/vitormignoni/',
   },
 ];
 

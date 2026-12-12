@@ -144,13 +144,7 @@ export function getContact(locale = 'pt') {
     t('terminal.output.contact.title'),
     RULE,
     row('E-mail', EMAIL, 9),
-    ...SOCIALS.map((social) =>
-      row(
-        social.label,
-        social.id === 'telegram' ? social.handle : social.url,
-        9,
-      ),
-    ),
+    ...SOCIALS.map((social) => row(social.label, social.url, 9)),
     '',
     t('terminal.output.contact.closing'),
     RULE,

@@ -2,7 +2,7 @@
 import { vFitTitle } from '@/shared/directives/fitTitle';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Mail, Github, Linkedin, Send, Copy, Check } from 'lucide-vue-next';
+import { Mail, Github, Linkedin, Copy, Check } from 'lucide-vue-next';
 import { EMAIL, SOCIALS } from '@/core/config/profile';
 
 const { t } = useI18n();
@@ -21,7 +21,7 @@ const copyToClipboard = () => {
   }
 };
 
-const CHANNEL_ICONS = { github: Github, linkedin: Linkedin, telegram: Send };
+const CHANNEL_ICONS = { github: Github, linkedin: Linkedin };
 
 const channels = SOCIALS.map((social) => ({
   icon: CHANNEL_ICONS[social.id],

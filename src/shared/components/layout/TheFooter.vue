@@ -10,7 +10,6 @@ import {
   Github,
   Linkedin,
   Mail,
-  Send,
   SquareTerminal,
 } from 'lucide-vue-next';
 import { EMAIL, SOCIALS } from '@/core/config/profile';
@@ -30,7 +29,7 @@ const ROAD_HEIGHT = 140;
 // Time for the "back to top" comet to show before the page starts scrolling
 const LAUNCH_LEAD_MS = 350;
 
-const SOCIAL_ICONS = { github: Github, linkedin: Linkedin, telegram: Send };
+const SOCIAL_ICONS = { github: Github, linkedin: Linkedin };
 
 const { t } = useI18n();
 const { theme } = useTheme();
