@@ -24,10 +24,11 @@ async function open(
   await expect(page.locator('.loading-screen')).toHaveCount(0);
 }
 
-// Transition duration of a card: 0.01ms (1e-05s) when motion is off
+// Transition duration of a channel row: 0.01ms (1e-05s) when motion is off
 const cardTransition = (page: Page) =>
   page
-    .locator('.email-card')
+    .locator('.index-link')
+    .first()
     .evaluate((el) => getComputedStyle(el).transitionDuration);
 
 const motionOff = (page: Page) =>

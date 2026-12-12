@@ -6,6 +6,9 @@
 
 export const EMAIL = 'vichsort@proton.me';
 
+/** Formspree endpoint for the contact form (n7). */
+export const FORM_ENDPOINT = 'https://formspree.io/f/xbgrqaod';
+
 /**
  * Public address of the site, without a trailing slash (e.g. https://vitor.dev).
  * Link previews (scripts/meta.mjs) need it for the absolute image URL;

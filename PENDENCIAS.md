@@ -32,7 +32,6 @@ O `a25` entra a qualquer momento.
 
 ### Interface
 
-- **`n7`** Redesenhar a tela de contato na identidade do hero e do footer. Candidata: uma ilha de aura (`AuraSurface`, DESIGN.md 4.E), junto com o resto do redesenho.
 - **`n38`** O padrão `:global(.motion-off) .x` do DESIGN.md e da ADR-0007 não funciona: em CSS scoped o Vue compila para só `.motion-off` e descarta o resto. Está em `KnowledgeGraph`, `TheNavbar` e `NeatLogo`: as regras de "sem animação" deles nunca valeram (a regra global do `utilities.css` disfarça). Trocar por `.motion-off .x` (o escopo vai só no último seletor) e corrigir o DESIGN.md e a ADR-0007.
 
 ### Acessibilidade
