@@ -7,7 +7,7 @@ featured: true                  # opcional: destaque no carrossel da home e no p
 techs:                          # opcional: techs ligadas
   - "[[python]]"
 topics:                         # opcional: tópicos ligados
-  - "[[gis]]"
+  - "[[open-data]]"
 roles:                          # opcional: cargos do hero em que isto aparece
   - "[[web-development]]"
 ---

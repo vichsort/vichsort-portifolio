@@ -13,6 +13,8 @@ techs:
   - "[[typescript]]"
   - "[[tailwindcss]]"
   - "[[javascript]]"
+  - "[[docker]]"
+  - "[[github-actions]]"
 topics:
   - "[[algorithms]]"
 roles:

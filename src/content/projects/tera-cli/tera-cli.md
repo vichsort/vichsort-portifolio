@@ -15,6 +15,7 @@ techs:
   - "[[git]]"
   - "[[pytest]]"
   - "[[github-actions]]"
+  - "[[pyright]]"
 topics:
   - "[[developer-tools]]"
 roles:

@@ -19,9 +19,8 @@ O `master` (o que está no ar) ainda é a página "em construção".
 
 ### Grafo
 
-Ordem: `c9` → documento de desenho → `n21`.
+Ordem: documento de desenho → `n21`.
 
-- **`c9`** Auditoria do vault: as ligações dos projetos com techs e cargos (ex.: o PlantE não aponta para techs de ML; pytorch, databricks, qgis e outras sem projeto). Junto com o `c3`. *Depende do Vitor.*
 - **`n21`** Página do Grafo como mapa interativo no estilo Obsidian, com análises de rede embaixo. Rascunho em [docs/n21-grafo.md](docs/n21-grafo.md).
 
 ### Fundação técnica

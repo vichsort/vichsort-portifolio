@@ -22,10 +22,13 @@ techs:
   - "[[cloudflare]]"
   - "[[flutter]]"
   - "[[flask]]"
+  - "[[pytest]]"
+  - "[[github-actions]]"
 topics:
   - "[[computer-vision]]"
   - "[[open-data]]"
   - "[[sustainability]]"
+  - "[[generative-ai]]"
 roles:
   - "[[software-architecture]]"
   - "[[web-development]]"
