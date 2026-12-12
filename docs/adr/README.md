@@ -15,6 +15,7 @@ One decision per file: the context that forced it, what was decided and what fol
 | [0009](0009-code-and-docs-in-english.md)          | Code and documentation in English                 | Accepted |
 | [0010](0010-source-available-license.md)          | Source-available license                          | Accepted |
 | [0011](0011-tooling-left-out.md)                  | No pre-commit hooks, Lighthouse CI or coverage target | Accepted |
+| [0012](0012-libraries-in-src-lib.md)              | Libraries live in `src/lib/`, apart from the layers | Accepted |
 
 ## Writing a new one
 

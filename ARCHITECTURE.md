@@ -24,6 +24,8 @@ src/
 │   ├── content/             # the graph: schema, validation, queries, rendering, useContent
 │   ├── i18n/                # languages, fallback chain, dictionary loading per language
 │   └── styles/              # tokens, fonts, reset, utilities
+├── lib/                     # code written as a library, to leave the repository one day (ADR 0012)
+│   └── forcemap/            # interactive force-directed graph on a canvas (the /graph map)
 ├── shared/                  # reusable, no domain
 │   ├── ascii/               # canvas engine for the ASCII fields (hero, footer)
 │   ├── aura/                # WebGL shader of the aura islands (AuraSurface)
@@ -57,6 +59,7 @@ Rules marked _checked_ fail `npm run check`, which CI runs on every pull request
 
 - **Layers.** App (`main.js`, `App.vue`, `router/`) → `modules/` → `shared/` → `core/`. Each imports only the layers below; `core` imports only `core`. _Checked._ ([0005](docs/adr/0005-layers-and-module-public-api.md))
 - **Public API.** A module imports another only through its `index.ts`. The router is the one exception: it imports every module's `views/` directly. _Checked._ ([0005](docs/adr/0005-layers-and-module-public-api.md))
+- **Libraries stand alone.** `src/lib/<name>/` imports only itself, never Vue or the site; the rest of the code reaches it only through its `index.ts`. _Checked._ ([0012](docs/adr/0012-libraries-in-src-lib.md))
 - **Only `main.js` imports the router.** Components use `useRouter()`; anything else receives the router from its caller. ([0004](docs/adr/0004-router-outside-core.md))
 - **Content lives in the graph.** Never in a module, a component or a dictionary. Dictionaries hold interface text only. ([0002](docs/adr/0002-content-as-obsidian-vault.md))
 - **Content queries are synchronous.** Texts arrive per language before they are read: the app mounts after `loadLocale`, and a page that shows bodies declares `bodies` in `pages.js`. ([0003](docs/adr/0003-vault-read-at-build-time.md))

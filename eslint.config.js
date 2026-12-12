@@ -6,6 +6,9 @@ import vueI18n from '@intlify/eslint-plugin-vue-i18n';
 import prettier from 'eslint-config-prettier';
 import globals from 'globals';
 
+/** Another layer reaches a library only through its index.ts. */
+const LIB_API = { element: { type: 'lib', fileInternalPath: 'index.ts' } };
+
 export default tseslint.config(
   {
     ignores: [
@@ -52,7 +55,9 @@ export default tseslint.config(
 
   // Layers (a19): app (main, App, router) -> modules -> shared -> core. Each imports
   // only the ones below; from another module, only its index.ts. The router is the
-  // exception that imports views directly, so each page becomes its own chunk
+  // exception that imports views directly, so each page becomes its own chunk.
+  // Libraries (src/lib/*, ADR 0012) sit apart: anyone imports them through their
+  // index.ts, and they import nothing from the site
   {
     files: ['src/**/*.{js,ts,vue}'],
     ignores: ['**/__tests__/**'],
@@ -68,6 +73,12 @@ export default tseslint.config(
         },
         { type: 'shared', pattern: 'src/shared', partialMatch: false },
         { type: 'core', pattern: 'src/core', partialMatch: false },
+        {
+          type: 'lib',
+          pattern: 'src/lib/*',
+          partialMatch: false,
+          capture: ['lib'],
+        },
       ],
       'boundaries/files': [
         { pattern: 'src/main.js', category: 'app' },
@@ -96,6 +107,7 @@ export default tseslint.config(
                       fileInternalPath: ['index.ts', 'views/*.vue'],
                     },
                   },
+                  LIB_API,
                 ],
               },
             },
@@ -105,19 +117,41 @@ export default tseslint.config(
                 to: [
                   { element: { type: 'module', fileInternalPath: 'index.ts' } },
                   { element: { type: ['shared', 'core'] } },
+                  LIB_API,
                 ],
               },
             },
             {
               from: { element: { type: 'shared' } },
-              allow: { to: { element: { type: ['shared', 'core'] } } },
+              allow: {
+                to: [{ element: { type: ['shared', 'core'] } }, LIB_API],
+              },
             },
             {
               from: { element: { type: 'core' } },
-              allow: { to: { element: { type: 'core' } } },
+              allow: { to: [{ element: { type: 'core' } }, LIB_API] },
+            },
+            {
+              from: { element: { type: 'lib' } },
+              allow: {
+                to: {
+                  element: { type: 'lib', captured: { lib: '{{from.lib}}' } },
+                },
+              },
             },
           ],
         },
+      ],
+    },
+  },
+
+  // A library knows no framework and no site code (ADR 0012)
+  {
+    files: ['src/lib/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { patterns: ['vue', 'vue-*', '@vueuse/*', '@/*', '../../*'] },
       ],
     },
   },

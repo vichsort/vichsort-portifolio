@@ -29,6 +29,7 @@
   "dependencies": {
     "@floating-ui/vue": "^2.0.1",
     "@vueuse/core": "^14.4.0",
+    "d3-force": "^3.0.1",
     "front-matter": "^4.0.2",
     "lucide-vue-next": "^1.0.0",
     "markdown-it": "^14.1.0",
@@ -42,6 +43,7 @@
     "@intlify/eslint-plugin-vue-i18n": "^4.5.1",
     "@intlify/unplugin-vue-i18n": "^11.0.3",
     "@playwright/test": "^1.63.0",
+    "@types/d3-force": "^3.0.10",
     "@types/markdown-it": "^14.2.0",
     "@types/node": "^26.6.4",
     "@vitejs/plugin-vue": "^6.0.1",

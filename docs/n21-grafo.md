@@ -71,7 +71,7 @@ It stays in this repository, in an isolated folder, while the API changes; once 
 
 1. ~~Vault audit (`c9`)~~: done.
 2. ~~Tech families in `core/content`, with tests~~: done (`techFamilies` and `usageByFamily` in `graphData.js`).
-3. **The map library**, with tests.
+3. ~~The map library, with tests~~: done (`src/lib/forcemap/`, [ADR 0012](adr/0012-libraries-in-src-lib.md)).
 4. **The page:** map and side panel, then the adoption chart grouped by family, then the matrix fixes.
 
 ## Out of scope
