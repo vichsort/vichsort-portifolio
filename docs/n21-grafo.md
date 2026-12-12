@@ -1,49 +1,80 @@
-# n21 /// Graph page: draft of the design document
+# n21 /// Graph page: design document
 
-Starting point for the `n21` design document, to be approved before any code. Still open: what matters most to show (it sets the hierarchy) and which analyses are most "Vitor".
+The `/graph` page rebuilt as an interactive map in the Obsidian style, with the stack's evolution over time right below it. This document is the reference for `n21`; what is not here is out of scope.
 
-## Goal
+## Decisions
 
-The page does not only show what was done: it shows that Vitor thinks outside the box, as in Obsidian. It has to be a data source and impress. Three layers on the same page:
+Taken with Vitor on 2026-12-12.
 
-- **art**: the live map, in the site's identity (neon, the ASCII look of the hero);
-- **source**: everything navigable down to the node;
-- **science**: analyses that reveal what you do not see reading the projects one by one, with the method in view.
+- **Audience: a recruiter.** Short texts, no method on display, everything readable without technical background.
+- **What the visitor should get, in this order:**
+  1. **evolution**: how the stack changed over time;
+  2. **breadth**: the areas worked in and how they connect;
+  3. **depth**: the strongest projects;
+  4. **way of thinking**: left to the map itself; no section of its own.
+- **Layout: sections apart.** The map on top, the adoption over time right below as its own section. The map does not change with time: there is no period slider tied to it.
+- **No network analyses.** Communities, centrality, project similarity, stack eras and the co-authorship network are out. The page shows the data; it does not compute conclusions about it.
+- **First person.** Every text on the page speaks as Vitor ("my projects"), never in the third person.
 
-## Problems today
+## The page, top to bottom
 
-- A click goes to the page when the node has one and opens the menu when it does not (tech, topic): the user cannot predict it.
-- The layout is computed once and drawn still, with no zoom, drag or movement: it looks frozen.
-- Everything depends on hover and does not work on touch.
-- In the tech x project matrix, the columns rotate and cut names ("Cemitério Caboclo" becomes "Cemitério") and, on a phone, it only fits by scrolling sideways.
-- Adoption over time has 39 rows with no grouping.
-- The charts do not talk to each other.
+### 1. Header and numbers
 
-## Interaction, Obsidian style
+Title, a one-line subtitle and the four stat tiles of today (projects, techs, researches, links), unchanged.
 
-- Left click selects (highlights the neighbors and opens a side panel with a summary, links and "open"), never navigates directly.
-- Double click or the panel button opens the page.
-- Right click opens the site's node menu.
-- The wheel zooms, dragging the background pans the view, dragging a node moves it and the simulation reacts and settles.
-- Local graph: the node and its neighbors 1 or 2 levels out.
-- On touch: tap selects, pinch zooms, press and hold opens the menu.
+### 2. The map
+
+Full width, with a side panel for the selected node.
+
+- **Breadth:** the physics does it. Linked nodes pull together, so what is Python gathers around Python and what is JavaScript around JavaScript. Colors stay by node type, as today: one color per tech family would be too many to tell apart.
+- **Depth:** `featured` projects are drawn larger, with their name always visible; the rest show the name on hover or selection.
+- **Interaction, Obsidian style:**
+  - left click selects: highlights the neighbors and opens the side panel (summary, links, an "open" button); it never navigates by itself;
+  - double click or the panel button opens the node's page;
+  - right click opens the site's node menu;
+  - the wheel zooms, dragging the background pans, dragging a node moves it and the simulation reacts and settles;
+  - local graph: the selected node and its neighbors one or two levels out;
+  - on touch: tap selects, pinch zooms, press and hold opens the menu.
+- **Mobile:** the map keeps its height and the side panel becomes a sheet at the bottom.
+
+### 3. Adoption over time
+
+Today's chart (one row per tech, one bar per project over its period), fixed:
+
+- rows **grouped by tech family** (see "Tech families" below), with a header per family, instead of 39 loose rows;
+- families ordered by when they first appear, so the chart reads as a story from the oldest to the newest; the "Tools and infra" group goes last;
+- selecting a tech on the map highlights its row, and the other way round.
+
+### 4. Tech × project matrix
+
+Kept, with today's problems fixed: project names are not cut ("Cemitério Caboclo" stays whole) and, on a phone, it switches to a list per project instead of scrolling sideways.
+
+## Tech families
+
+The adoption chart groups techs by **family**, derived from the links that already exist: a tech's `techs` field points to what it is built on (`flask` → `python`, `angular` → `typescript` → `javascript`). Following those links up to a tech with no parent gives the family. No new field.
+
+- **The family is the root**: the tech reached at the top of the chain. `python`, `javascript`, `postgresql`, `php`, `dart`, `aws`, `linux`, `scratch`, `git` and `google-cloud` are roots today.
+- **Two parents**: the first one listed wins (`celery` → `python`, not `redis`; `mblock` → `scratch`, not `arduino`).
+- **Alone**: a family of one tech (tailwindcss, mysql, sqlite, openapi...; also `redis` and `arduino`, whose only child goes to its other parent) goes to a last group, "Tools and infra".
+- Computed in `core/content` with the other graph data, and tested there.
+
+The links that were true and missing are already written (`vite` → `javascript`, `github-actions` → `git`, `firebase` → `google-cloud`, `docker` → `linux`, `raspberry-pi` → `linux`). A new tech joins a family by declaring its parent, as the vault already asks.
 
 ## Map library
 
-Plain TS, with no Vue and no imports from the site (physics, canvas, zoom and drag, events), written as if it were a library already. Proposal: physics from `d3-force` (small, no DOM) and the rest by hand (canvas, zoom, events, touch), which is the part that shows the work; the Vue component only wraps it.
+Plain TS, with no Vue and no imports from the site (physics, canvas, zoom and drag, events), written as if it were a library already. Physics from `d3-force` (small, no DOM); the canvas, zoom, events and touch by hand. The Vue component only wraps it.
 
-It stays in this repository, in an isolated folder, while the API changes; it moves to its own repository (and gets published) once it settles, and becomes a portfolio project on its own. A full Obsidian clone (editor, vault, plugins) is out: that is another product.
+It stays in this repository, in an isolated folder, while the API changes; once it settles it can move to its own repository and become a portfolio project. A full Obsidian clone (editor, vault, plugins) is out.
 
 ## Steps, in this order
 
-1. **Vault audit** (`c9`): the analyses are only worth something if the links are right.
-2. **Analyses at build time**, delivered and tested before the new page exists. The content plugin (`scripts/contentPlugin.mjs`) computes them and hands over a ready module (`virtual:content/analytics`): light in the browser, reproducible and up to date with the content. Each analysis answers a question someone would ask about Vitor and carries a "how it was computed" note. The data is descriptive (about 140 nodes, 18 projects), not statistical; it suits network analysis well. Candidates, from strongest to simplest:
-   - communities: the algorithm finds the areas of work by itself, to compare with the manual topics;
-   - betweenness centrality: the techs and themes that bridge areas (Python between web and data, maybe);
-   - stack eras: when each tech comes in and goes out, projects in parallel (peak of 9 in Oct 2025);
-   - project similarity (Jaccard over the links), projected in 2D: the map of look-alikes;
-   - co-authorship network: 32 co-authors in 9 researches.
-
-   Communities and centrality also draw the map: communities become regions and centrality, the node size.
+1. ~~Vault audit (`c9`)~~: done.
+2. **Tech families** in `core/content`, with tests.
 3. **The map library**, with tests.
-4. **The page.** The interactive map as the lead, full width, with the side panel; below it, the analyses, which filter along with the selection on the map. Period and type as filters; techs grouped by area, in the stack colors.
+4. **The page:** map and side panel, then the adoption chart grouped by family, then the matrix fixes.
+
+## Out of scope
+
+- Network analyses of any kind (see "Decisions").
+- A period slider or any time filter on the map.
+- Editing the vault from the site.
