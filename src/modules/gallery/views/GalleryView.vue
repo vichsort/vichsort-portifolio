@@ -78,7 +78,7 @@ const photos = computed(() => allPhotos(locale.value));
 <style scoped>
 .gallery-page {
   min-height: 100vh;
-  padding: 6rem var(--spacing-xl) var(--spacing-2xl) var(--spacing-xl);
+  padding: var(--page-top) var(--spacing-xl) var(--spacing-2xl) var(--spacing-xl);
   max-width: calc(var(--page-width) + 2 * var(--spacing-xl));
   margin: 0 auto;
 }
@@ -192,7 +192,7 @@ const photos = computed(() => allPhotos(locale.value));
 
 @media (max-width: 640px) {
   .gallery-page {
-    padding: 5rem var(--spacing-md) var(--spacing-xl) var(--spacing-md);
+    padding: var(--page-top-compact) var(--spacing-md) var(--spacing-xl) var(--spacing-md);
   }
 
   .gallery-grid.size-lg {
