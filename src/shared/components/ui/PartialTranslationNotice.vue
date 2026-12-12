@@ -64,7 +64,7 @@ const dismiss = () => {
 .notice-icon {
   flex-shrink: 0;
   margin-top: 0.15rem;
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .notice-text {

@@ -218,7 +218,7 @@ const selectOption = (value) => {
 }
 
 .has-selection .select-trigger {
-  color: var(--primary);
+  color: var(--primary-text);
   font-weight: 600;
 }
 
@@ -242,7 +242,7 @@ const selectOption = (value) => {
 
 .chevron-icon.rotate {
   transform: rotate(180deg);
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 /* Panel */

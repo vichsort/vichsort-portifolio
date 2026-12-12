@@ -22,7 +22,7 @@ The visual principles, the tokens, the surface layers and the component patterns
 | `--bg-surface-2` | `#191632` | `#f0f2fa` | Inner surfaces for hover, inputs and tags |
 | `--bg-glass` | `rgba(17, 15, 34, 0.7)` | `rgba(255, 255, 255, 0.8)` | Blurred panels (`.glass-panel`) |
 | `--bg-surface-elevated` | `rgba(17, 15, 34, 0.85)` | `rgba(255, 255, 255, 0.9)` | Floating navbar, modals and drawers |
-| `--primary` | `#3a31d8` | `#2f27ce` | Primary color for buttons, highlights and focus |
+| `--primary` | `#3a31d8` | `#2f27ce` | Primary color for buttons, highlights and focus. Not for text: use `--primary-text` |
 | `--primary-subtle` | `rgba(58, 49, 216, 0.15)` | `rgba(47, 39, 206, 0.08)` | Background of tags, pills and soft selections |
 | `--primary-hover` | `#4f46e5` | `#261fa8` | Primary button on hover |
 | `--primary-border` | `rgba(94, 86, 240, 0.35)` | `rgba(47, 39, 206, 0.2)` | Border of badges and of cards on hover |
@@ -30,9 +30,10 @@ The visual principles, the tokens, the surface layers and the component patterns
 | `--accent` | `#5d1de7` | `#5818e2` | Accent color for secondary interactions |
 | `--accent-hover` / `--accent-glow` | `#7433ff` / `rgba(93, 29, 231, 0.35)` | `#4812be` / `rgba(88, 24, 226, 0.2)` | Accent on hover and accent glow |
 | `--accent-subtle` | `rgba(93, 29, 231, 0.15)` | `rgba(88, 24, 226, 0.08)` | Background of accent badges |
+| `--primary-text` / `--accent-text` | `#958ff2` / `#ad86f7` | `--primary` / `--accent` | Brand as text color (badges, links, highlights). In the dark theme `--primary` and `--accent` give ~2.2:1 on the surfaces; these tints pass 4.5:1 |
 | `--text-primary` | `#f8fafc` | `#0f172a` | High-emphasis text (titles and main content) |
 | `--text-secondary` | `rgba(248, 250, 252, 0.75)` | `#475569` | Medium-emphasis text (descriptions and captions) |
-| `--text-muted` | `rgba(248, 250, 252, 0.45)` | `#94a3b8` | Low-emphasis text (dates and footers) |
+| `--text-muted` | `rgba(248, 250, 252, 0.55)` | `#5b6779` | Low-emphasis text (dates and footers) |
 | `--border-subtle` | `rgba(255, 255, 255, 0.08)` | `rgba(15, 23, 42, 0.08)` | Thin borders of cards and dividers |
 | `--border-medium` | `rgba(255, 255, 255, 0.15)` | `rgba(15, 23, 42, 0.15)` | Borders of buttons and inputs |
 | `--border-accent` | `rgba(93, 29, 231, 0.4)` | `rgba(88, 24, 226, 0.3)` | Border highlights on hover |
@@ -47,7 +48,7 @@ The visual principles, the tokens, the surface layers and the component patterns
 | `--progress-fill` / `--progress-glow` | `--primary` → `--neon-magenta` → `--neon-cyan` | same, with the light-theme neons | Fill and glow of progress tracks (timeline), the gradient of the About section track |
 | `--backdrop` | `rgba(0, 0, 0, 0.65)` | same | Darkens the page behind an open panel (settings, mobile menu, full-screen window) |
 | `--danger` | `#f87171` | `#dc2626` | Errors and destructive states |
-| `--neon-cyan` | `#00e5ff` | `#0086a3` | Neon: ASCII fields, prompt and terminal links |
+| `--neon-cyan` | `#00e5ff` | `#007590` | Neon: ASCII fields, prompt and terminal links |
 | `--neon-magenta` | `#c51bff` | `#8a12d6` | Neon: ASCII fields, prompt directory and terminal emphasis |
 | `--neon-pink` / `--neon-yellow` / `--neon-orange` | `#ff2e97` / `#ffd23f` / `#ff7a1a` | `#d1006b` / `#b97700` / `#d9480f` | Neon: ASCII fields; `--neon-pink` also for inline code in the terminal |
 | `--viz-accent` | `#7a72f0` | `#2f27ce` | Charts: single-hue mark (adoption, matrix). In the dark theme it is lighter than `--primary`, which falls below 3:1 on the surface |

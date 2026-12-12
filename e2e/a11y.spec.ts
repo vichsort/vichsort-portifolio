@@ -27,7 +27,6 @@ const TAGS = [
 // Failures the site already had when the audit came in, each with its item in
 // PENDENCIAS.md. Delete the line when the item is done, so the rule guards again.
 const KNOWN: Record<string, string> = {
-  'color-contrast': 'n31',
   'label-content-name-mismatch': 'n32',
   'scrollable-region-focusable': 'n33',
   'nested-interactive': 'n34',

@@ -175,19 +175,19 @@ const linkLabel = computed(() => {
 .badge-work {
   background-color: var(--primary-subtle);
   border: 1px solid var(--primary-border);
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .badge-project {
   background-color: var(--accent-subtle);
   border: 1px solid var(--border-accent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .badge-research {
   background-color: var(--primary-subtle);
   border: 1px solid var(--primary-border);
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .badge-education {
@@ -204,7 +204,7 @@ const linkLabel = computed(() => {
   border-radius: var(--radius-full);
   background-color: var(--accent-subtle);
   border: 1px solid var(--border-accent);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--text-xs);
   font-weight: 700;
 }
@@ -247,7 +247,7 @@ const linkLabel = computed(() => {
 }
 
 .org-icon {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .event-desc {
@@ -287,7 +287,7 @@ const linkLabel = computed(() => {
   gap: 0.35rem;
   font-size: var(--text-xs);
   font-weight: 700;
-  color: var(--primary);
+  color: var(--primary-text);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   text-decoration: none;

@@ -76,7 +76,7 @@ const techIds = computed(() =>
 }
 
 .highlight {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .tech-grid {

@@ -76,7 +76,7 @@ const { t } = useI18n();
 
 .explore-link:hover {
   border-color: var(--primary);
-  color: var(--primary);
+  color: var(--primary-text);
   transform: translateY(-2px);
 }
 

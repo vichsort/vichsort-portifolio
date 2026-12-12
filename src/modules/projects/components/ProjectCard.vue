@@ -248,7 +248,7 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '');
 }
 
 .project-card:hover .project-name {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .project-content {
@@ -268,7 +268,7 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '');
 }
 
 .project-content :deep(em) {
-  color: var(--primary);
+  color: var(--primary-text);
   font-style: normal;
 }
 
@@ -299,7 +299,7 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '');
 }
 
 .icon-btn:hover {
-  color: var(--primary);
+  color: var(--primary-text);
   background-color: var(--primary-subtle);
   transform: translateY(-2px);
 }

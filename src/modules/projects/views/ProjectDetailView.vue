@@ -180,7 +180,7 @@ watch(
 }
 
 .back-link:hover {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .detail-header {
@@ -390,7 +390,7 @@ watch(
 }
 
 .pagination-card:hover .pagination-title {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .loading-state,

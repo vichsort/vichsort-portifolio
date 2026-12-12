@@ -125,7 +125,7 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
   gap: 0.35rem;
   font-family: var(--font-heading);
   font-size: var(--text-xs);
-  color: var(--primary);
+  color: var(--primary-text);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   width: fit-content;
@@ -248,7 +248,7 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
 }
 
 .placeholder-icon {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .placeholder-label {
@@ -289,7 +289,7 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: var(--primary);
+  color: var(--primary-text);
   background-color: var(--bg-surface-elevated);
   padding: 0.2rem 0.6rem;
   border-radius: var(--radius-full);
@@ -348,7 +348,7 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
 }
 
 .loc-icon {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 @media (max-width: 900px) {

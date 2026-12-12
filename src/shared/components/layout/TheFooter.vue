@@ -315,7 +315,7 @@ function backToTop() {
 }
 
 .footer-link:hover {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .external-mark {
@@ -341,7 +341,7 @@ function backToTop() {
 }
 
 .copy-btn:hover {
-  color: var(--primary);
+  color: var(--primary-text);
   background-color: var(--primary-subtle);
 }
 

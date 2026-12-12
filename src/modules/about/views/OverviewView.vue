@@ -263,7 +263,7 @@ const hasPhotos = allPhotos('pt').length > 0;
 
 .btn-secondary:hover {
   border-color: var(--primary);
-  color: var(--primary);
+  color: var(--primary-text);
   transform: translateY(-2px);
 }
 

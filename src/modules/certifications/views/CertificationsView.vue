@@ -234,7 +234,7 @@ const toolbarFilters = computed(() => [
   height: 44px;
   border-radius: var(--radius-md);
   background-color: var(--primary-subtle);
-  color: var(--primary);
+  color: var(--primary-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -259,7 +259,7 @@ const toolbarFilters = computed(() => [
 
 .issuer {
   font-weight: 700;
-  color: var(--primary);
+  color: var(--primary-text);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   white-space: nowrap;
@@ -303,7 +303,7 @@ const toolbarFilters = computed(() => [
 }
 
 .credential-link:hover {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 /* List: one row per certification /// name and issuer | skills | credential */

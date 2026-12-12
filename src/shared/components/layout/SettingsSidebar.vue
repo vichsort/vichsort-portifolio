@@ -242,7 +242,7 @@ const openTerminal = () => {
 }
 
 .close-btn:hover {
-  color: var(--primary);
+  color: var(--primary-text);
   background-color: var(--primary-subtle);
   transform: rotate(90deg);
 }
@@ -296,7 +296,7 @@ const openTerminal = () => {
 }
 
 .theme-icon {
-  color: var(--primary);
+  color: var(--primary-text);
   display: flex;
   align-items: center;
 }
@@ -374,7 +374,7 @@ const openTerminal = () => {
 
 .stepper button:hover:not(:disabled) {
   background-color: var(--primary-subtle);
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .stepper button:disabled {
@@ -421,7 +421,7 @@ const openTerminal = () => {
 
 .copyright a {
   font-weight: bold;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* Transitions */

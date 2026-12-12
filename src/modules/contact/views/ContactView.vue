@@ -131,7 +131,7 @@ const channels = SOCIALS.map((social) => ({
   height: 56px;
   border-radius: var(--radius-md);
   background-color: var(--primary-subtle);
-  color: var(--primary);
+  color: var(--primary-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -196,7 +196,7 @@ const channels = SOCIALS.map((social) => ({
 }
 
 .social-icon {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .social-details {
@@ -223,7 +223,7 @@ const channels = SOCIALS.map((social) => ({
 }
 
 .social-card:hover .arrow-indicator {
-  color: var(--primary);
+  color: var(--primary-text);
   transform: translateX(4px);
 }
 

@@ -544,7 +544,7 @@ onKeyStroke('Escape', (e) => {
 }
 
 .icon-btn:hover {
-  color: var(--primary);
+  color: var(--primary-text);
   background-color: var(--primary-subtle);
   transform: translateY(-1px);
 }
@@ -650,7 +650,7 @@ onKeyStroke('Escape', (e) => {
 }
 
 .mobile-social-link:hover {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .mobile-copyright {

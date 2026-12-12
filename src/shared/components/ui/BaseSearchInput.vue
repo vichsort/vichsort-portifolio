@@ -110,7 +110,7 @@ const handleKeydown = (event) => {
 }
 
 .base-search-input:focus-within .search-icon {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .input-field {

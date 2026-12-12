@@ -193,7 +193,7 @@ const scrollRight = () => {
   height: 48px;
   border-radius: var(--radius-full);
   background-color: var(--primary-subtle);
-  color: var(--primary);
+  color: var(--primary-text);
   display: flex;
   align-items: center;
   justify-content: center;

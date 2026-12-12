@@ -175,7 +175,7 @@ const VIEWS = [
   border-radius: var(--radius-full);
   background-color: var(--primary-subtle);
   border: 1px solid var(--primary-border);
-  color: var(--primary);
+  color: var(--primary-text);
   font-size: var(--text-xs);
   font-weight: 600;
 }
@@ -211,7 +211,7 @@ const VIEWS = [
 }
 
 .count-icon {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .meta-actions {

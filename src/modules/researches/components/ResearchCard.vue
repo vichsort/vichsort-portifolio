@@ -172,7 +172,7 @@ const tags = computed(() => {
 .category-badge {
   background: var(--primary-subtle);
   border: 1px solid var(--primary-border);
-  color: var(--primary);
+  color: var(--primary-text);
   cursor: pointer;
   transition:
     background-color var(--transition-fast),
@@ -217,7 +217,7 @@ const tags = computed(() => {
 }
 
 .meta-icon {
-  color: var(--primary);
+  color: var(--primary-text);
   flex-shrink: 0;
 }
 
@@ -268,7 +268,7 @@ const tags = computed(() => {
   gap: 0.4rem;
   font-size: var(--text-xs);
   font-weight: 700;
-  color: var(--primary);
+  color: var(--primary-text);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-left: auto;

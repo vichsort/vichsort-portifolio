@@ -163,7 +163,7 @@ const adjacent = computed(() => {
 }
 
 .back-link:hover {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 /* The same polaroid frame as the grid, at page size */
@@ -310,7 +310,7 @@ const adjacent = computed(() => {
 
 .related-link:hover .related-title,
 .related-link:hover .related-icon {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .photo-pagination {
@@ -349,7 +349,7 @@ const adjacent = computed(() => {
 }
 
 .pagination-card:hover .pagination-title {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .not-found-state {

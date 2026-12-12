@@ -98,7 +98,7 @@ const open = () =>
 }
 
 .highlight {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .section-hint {

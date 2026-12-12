@@ -130,6 +130,12 @@
   --accent-glow: rgba(93, 29, 231, 0.35);
   --accent-subtle: rgba(93, 29, 231, 0.15);
 
+  /* Brand as text color (n31): --primary and --accent sit at ~2.2:1 on the dark
+     surfaces, so text uses these lighter tints. Fills, borders and glows keep
+     the brand tones */
+  --primary-text: #958ff2;
+  --accent-text: #ad86f7;
+
   /* Surfaces, back to front */
   --bg-canvas: #080711;
   --bg-surface-1: #110f22;
@@ -143,7 +149,7 @@
   --text: #f8fafc;
   --text-primary: #f8fafc;
   --text-secondary: rgba(248, 250, 252, 0.75);
-  --text-muted: rgba(248, 250, 252, 0.45);
+  --text-muted: rgba(248, 250, 252, 0.55);
 
   /* Borders & Dividers */
   --border-subtle: rgba(255, 255, 255, 0.08);
@@ -204,6 +210,10 @@
   --accent-glow: rgba(88, 24, 226, 0.2);
   --accent-subtle: rgba(88, 24, 226, 0.08);
 
+  /* Brand as text color (n31): on light surfaces the brand tones already pass */
+  --primary-text: var(--primary);
+  --accent-text: var(--accent);
+
   /* Surfaces, back to front */
   --bg-canvas: #f8f9fe;
   --bg-surface-1: #ffffff;
@@ -217,7 +227,7 @@
   --text: #0f172a;
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-muted: #94a3b8;
+  --text-muted: #5b6779;
 
   /* Borders & Dividers */
   --border-subtle: rgba(15, 23, 42, 0.08);
@@ -241,7 +251,7 @@
   --hero-scanline: rgba(88, 24, 226, 0.04);
 
   --neon-pink: #d1006b;
-  --neon-cyan: #0086a3;
+  --neon-cyan: #007590;
   --neon-yellow: #b97700;
   --neon-orange: #d9480f;
   --neon-magenta: #8a12d6;

@@ -114,7 +114,7 @@ const stackGroups = computed(() =>
   height: 38px;
   border-radius: var(--radius-md);
   background-color: var(--primary-subtle);
-  color: var(--primary);
+  color: var(--primary-text);
   display: flex;
   align-items: center;
   justify-content: center;

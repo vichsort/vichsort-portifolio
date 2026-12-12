@@ -240,7 +240,7 @@ const goToYear = (year) => {
 }
 
 .highlight {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .section-subtitle {
@@ -298,7 +298,7 @@ const goToYear = (year) => {
 }
 
 .year-step.is-active .step-year {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .step-count {

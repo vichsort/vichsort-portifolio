@@ -108,7 +108,7 @@ const age = computed(() => {
   font-family: var(--font-body);
   font-size: var(--text-base);
   font-weight: 600;
-  color: var(--primary);
+  color: var(--primary-text);
   letter-spacing: 0.2px;
 }
 
@@ -158,7 +158,7 @@ const age = computed(() => {
 }
 
 .meta-icon {
-  color: var(--primary);
+  color: var(--primary-text);
   flex-shrink: 0;
 }
 

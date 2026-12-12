@@ -38,13 +38,13 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
   background: var(--primary-subtle);
-  color: var(--primary);
+  color: var(--primary-text);
   border: 1px solid var(--primary-border);
 }
 
 .badge-accent {
   background: var(--accent-subtle);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--border-accent);
 }
 
@@ -72,7 +72,7 @@
 }
 
 .markdown-content a:hover {
-  color: var(--primary);
+  color: var(--primary-text);
   text-decoration-color: currentColor;
 }
 

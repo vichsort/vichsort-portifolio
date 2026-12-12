@@ -196,7 +196,7 @@ const statsCards = computed(() => {
 
 .stat-unit {
   font-size: 0.5em;
-  color: var(--primary);
+  color: var(--primary-text);
   vertical-align: super;
 }
 
@@ -238,7 +238,7 @@ const statsCards = computed(() => {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: var(--primary);
+  color: var(--primary-text);
   margin-top: 0.5rem;
   display: block;
   opacity: 0;

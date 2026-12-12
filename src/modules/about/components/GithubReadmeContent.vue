@@ -122,7 +122,7 @@ const specs = [
 }
 
 .heading-icon {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .zap-icon {
@@ -166,7 +166,7 @@ const specs = [
 }
 
 .bullet-icon {
-  color: var(--primary);
+  color: var(--primary-text);
   margin-top: 0.2rem;
   flex-shrink: 0;
 }
