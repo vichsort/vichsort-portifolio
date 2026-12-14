@@ -8,6 +8,7 @@ techs:
   - "[[python]]"
   - "[[postgresql]]"
   - "[[supabase]]"
+  - "[[playwright]]"
 roles:
   - "[[web-development]]"
 ---
