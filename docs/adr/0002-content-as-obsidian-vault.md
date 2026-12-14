@@ -19,7 +19,7 @@ Content is a graph of linked notes in `src/content/`, in the Obsidian model. The
 
 ## Consequences
 
-- `src/content/` opens as a vault, and Obsidian's graph shows the same links the site uses (still to be confirmed for links in properties: `c4`).
+- `src/content/` opens as a vault, and Obsidian's graph shows the same links the site uses, links in properties included.
 - Module dictionaries hold only interface text. Content never lives in a module.
 - `npm run check:content` validates the graph; `content:new` creates a node from `_templates/`; `content:index` regenerates `index.md`.
 - The terminal's file system, the node menus and the graph page all read the same graph.

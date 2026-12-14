@@ -61,6 +61,4 @@ Depende do Vitor.
 - **`c6`** Capas de 15 projetos e a premiação do Energin.
 - **`c7`** Currículo em PDF, um por idioma.
 - **`n8`** Modal de certificação (o que foi estudado e a imagem da credencial).
-- **`a5`** Revisar as traduções es/it: os locales e, agora, todos os nós do vault.
 - **`a11`** README por pasta. Esperando o modelo do Beta; depois do `a10`.
-- **`c4`** Abrir `src/content/` no Obsidian e conferir as ligações no grafo.
