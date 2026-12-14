@@ -43,4 +43,3 @@ Depende do Vitor.
 - **`c5`** Fotos de 2025 na galeria (Feira de Itá, MIC, Hackathon do IFC, CICC).
 - **`c6`** Capas de 15 projetos e a premiação do Energin.
 - **`c7`** Currículo em PDF, um por idioma.
-- **`a11`** README por pasta. Esperando o modelo do Beta; depois do `a10`.
