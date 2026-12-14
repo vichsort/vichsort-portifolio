@@ -61,7 +61,7 @@ Depende do Vitor.
 - **`c5`** Fotos de 2025 na galeria (Feira de Itá, MIC, Hackathon do IFC, CICC).
 - **`c6`** Capas de 15 projetos e a premiação do Energin.
 - **`c7`** Currículo em PDF, um por idioma.
-- **`c10`** O que cada certificação cobriu: corpo do `.md` (pt e en) e `hours` no frontmatter, nas 7 que ainda não têm. Aparece no modal do card.
+- **`c10`** Prova das certificações da AWS no Skill Builder (`aws-serverless-mindset` e as 5 de 2026-09): baixar o PDF de conclusão (vai como `certificate.pdf` na pasta) ou confirmar que o link do curso mostra a conclusão sem login. A `virtus-sensoriamento-industria` segue sem horas, conteúdo nem prova: a VIRTUS não mostra mais o certificado.
 - **`a5`** Revisar as traduções es/it. Depois do `c8`.
 - **`a11`** README por pasta. Esperando o modelo do Beta; depois do `a10`.
 - **`c4`** Abrir `src/content/` no Obsidian e conferir as ligações no grafo.
