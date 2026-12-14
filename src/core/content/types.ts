@@ -126,4 +126,6 @@ export interface TypeDef {
   links?: Record<string, NodeType>;
   single?: Record<string, NodeType | '*'>;
   enums?: Record<string, string[]>;
+  /** Fields that, when present, are a positive number. */
+  numbers?: string[];
 }

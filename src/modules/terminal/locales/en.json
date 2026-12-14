@@ -173,6 +173,7 @@
       "certifications": {
         "title": "CERTIFICATIONS & CREDENTIALS",
         "issuer": "Issuer",
+        "hours": "Hours",
         "skills": "Skills",
         "credential": "Credential"
       },

@@ -8,6 +8,13 @@ const issues = (changes: Record<string, string | null> = {}, assets = ICONS) =>
 const codes = (changes: Record<string, string | null> = {}, assets = ICONS) =>
   issues(changes, assets).map((i) => `${i.level}:${i.code}`);
 
+// The sample vault has no certification: one, with the given extra fields
+const certification = (extra: string) => ({
+  'certifications/aws/aws.md': md(`issuer: AWS\ndate: 2025-05\n${extra}`),
+  'certifications/aws/aws.pt.md': md('name: AWS'),
+  'certifications/aws/aws.en.md': md('name: AWS'),
+});
+
 describe('validateGraph', () => {
   it('the sample vault passes clean', () => {
     expect(issues()).toEqual([]);
@@ -27,6 +34,8 @@ describe('validateGraph', () => {
       'error:bad-date',
       { 'projects/beta/beta.md': md('category: "[[app]]"\ndate: 03/2024') },
     ],
+    ['error:bad-number', certification('hours: muitas')],
+    ['error:bad-number', certification('hours: 0')],
     ['error:missing-text', { 'projects/beta/beta.en.md': null }],
     ['error:missing-text', { 'projects/beta/beta.en.md': md('title: Beta') }],
     [
@@ -52,6 +61,10 @@ describe('validateGraph', () => {
     ],
   ])('%s', (code, changes) => {
     expect(codes(changes)).toContain(code);
+  });
+
+  it('hours take decimals', () => {
+    expect(codes(certification('hours: 10.5'))).toEqual([]);
   });
 
   it('an optional language is only checked when the file exists', () => {

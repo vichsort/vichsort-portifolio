@@ -173,6 +173,7 @@
       "certifications": {
         "title": "CERTIFICAÇÕES & CREDENCIAIS TÉCNICAS",
         "issuer": "Emissor",
+        "hours": "Carga horária",
         "skills": "Habilidades",
         "credential": "Credencial"
       },

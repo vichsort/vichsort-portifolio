@@ -156,6 +156,14 @@ A dark panel with a thermal glow and topographic contours that travel outward li
 - **Scroll**: `progress` (0..1) opens the rings as the section scrolls; ignored with animations off.
 - **WebGL contexts are capped per page**: one aura per screen. For several small panels (cards), use the CSS version, not one shader each.
 
+### F. Dialogs (`BaseDialog`)
+
+A native `<dialog>` opened with `showModal()`: the browser handles focus, Esc, the inert page and the return of focus. Used for the certification details (`n8`).
+
+- **Surface**: `--bg-surface-elevated` with a blur, `--radius-lg`, `--backdrop` behind. At most 640px wide and 85% of the screen tall; the content scrolls inside.
+- **Open state from the URL**: the page opens the dialog from `#<id>` (`useHashDialog`) and marks the route with `hashDialog` in `pages.js`, so a change of hash alone does not scroll the page. Every way out (Esc, the close button, a click on the backdrop, Back) goes through the route.
+- **Trigger on a card**: the title is a link to `#<id>` whose `::after` covers the card; other links in the card sit above it (`position: relative; z-index: 1`), never inside it.
+
 ## 5. SVG and tech stack
 
 - Tech icons keep the official monochrome vector shape, with `filter: invert(1)` in the dark theme and a reduced opacity so they sit evenly in the grid.

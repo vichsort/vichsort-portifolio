@@ -128,10 +128,16 @@ generated: true
 ## certifications
 
 - [[aws-academy-cloud-foundations]]
+- [[aws-cloudwatch-getting-started]]
+- [[aws-dynamodb-for-serverless-architectures]]
+- [[aws-iam-deep-dive]]
+- [[aws-lambda-foundations]]
+- [[aws-s3-essentials]]
 - [[aws-serverless-mindset]]
 - [[databricks-apache-spark]]
 - [[databricks-fundamentals]]
 - [[databricks-generative-ai-fundamentals]]
+- [[devops-essentials-for-data-engineering]]
 - [[freecodecamp-data-visualization]]
 - [[ifc-sepe-2023]]
 - [[virtus-sensoriamento-industria]]

@@ -12,17 +12,24 @@
  *
  * The texts of a language load before the first screen and on each language change;
  * the bodies, only when a page needs them (core/content/index.ts).
+ *
+ * Files with a fixed address (core/content/fixedFiles.ts) are not imported: the build
+ * writes them under their own name and the dev server serves them from the vault.
  */
-import { relative } from 'node:path';
+import { readFile } from 'node:fs/promises';
+import { join, relative } from 'node:path';
 import { load, ROOT } from './vault.mjs';
 import { validateGraph } from '../src/core/content/validate.ts';
 import { createBuildQueries } from '../src/core/content/render.ts';
 import { renderMarkdown } from '../src/core/content/markdown.ts';
+import { fixedPath } from '../src/core/content/fixedFiles.ts';
 import { LANGS } from '../src/core/i18n/languages.js';
 
 const PREFIX = 'virtual:content/';
 const KINDS = ['texts', 'html', 'plain'];
 const RESOLVED = '\0' + PREFIX;
+
+const MIME = { pdf: 'application/pdf' };
 
 // Mark for a vault file in the built content: its index in the structure's `assets` list
 // (core/content/structure.ts, ASSET_MARK)
@@ -56,11 +63,24 @@ async function buildContent() {
     return ASSET(i);
   };
 
+  // Fixed address in dist/ → path in the vault, and the reverse for the body links
+  const fixed = new Map();
+  const fixedUrl = new Map();
+  for (const node of graph.nodes.values()) {
+    for (const [file, path] of Object.entries(node.assets)) {
+      const to = fixedPath(node.type, node.id, file);
+      if (!to) continue;
+      fixed.set(to, path);
+      fixedUrl.set(path, `/${to}`);
+    }
+  }
+  const fileRef = (path) => fixedUrl.get(path) ?? assetRef(path);
+
   const nodes = [...graph.nodes.values()].map(
     ({ texts: _texts, assets, ...node }) => ({
       ...node,
       assets: Object.fromEntries(
-        Object.entries(assets).map(([file, path]) => [file, assetRef(path)]),
+        Object.entries(assets).map(([file, path]) => [file, fileRef(path)]),
       ),
     }),
   );
@@ -72,7 +92,7 @@ async function buildContent() {
   const withAssets = (html) =>
     html.replace(/(src|href)="([^"]+)"/g, (match, attr, url) => {
       const path = decodeURI(url);
-      return vaultFiles.has(path) ? `${attr}="${assetRef(path)}"` : match;
+      return vaultFiles.has(path) ? `${attr}="${fileRef(path)}"` : match;
     });
 
   const texts = {};
@@ -107,6 +127,7 @@ async function buildContent() {
     structure: { nodes },
     modules: { texts, html, plain },
     assetPaths,
+    fixed,
   };
 }
 
@@ -150,9 +171,29 @@ export function contentPlugin() {
         return `export default ${JSON.stringify(modules[kind][lang])}\n`;
     },
 
+    async generateBundle() {
+      const { fixed } = await get();
+      for (const [fileName, path] of fixed)
+        this.emitFile({
+          type: 'asset',
+          fileName,
+          source: await readFile(join(ROOT, path)),
+        });
+    },
+
     // In dev, any vault file rebuilds the content and reloads the page
     configureServer(devServer) {
       server = devServer;
+      devServer.middlewares.use(async (req, res, next) => {
+        const name = decodeURIComponent((req.url || '').split('?')[0]).slice(1);
+        const path = (await get()).fixed.get(name);
+        if (!path) return next();
+        res.setHeader(
+          'Content-Type',
+          MIME[name.split('.').pop()] || 'application/octet-stream',
+        );
+        res.end(await readFile(join(ROOT, path)));
+      });
       devServer.watcher.add(ROOT);
       const reload = (file) => {
         const path = relative(ROOT, file);

@@ -12,6 +12,10 @@
     "clear_filters": "Limpiar filtros",
     "showing_count": "Mostrando {count} de {total} certificaciones",
     "no_certifications_found": "No se encontraron certificaciones con los filtros seleccionados.",
-    "view_credential": "Ver credencial"
+    "view_credential": "Ver credencial",
+    "hours": "{n} h",
+    "covered": "Lo que se estudió",
+    "verify_credential": "Verificar credencial",
+    "view_certificate": "Ver certificado"
   }
 }

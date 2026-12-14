@@ -1,6 +1,7 @@
 ---
 issuer: Databricks
 date: 2026-09
+hours: 1
 techs:
   - "[[databricks]]"
 topics:

@@ -12,6 +12,8 @@ const ROUTES = [
   ...PAGES.filter((page) => !page.path.includes(':')).map((page) => page.path),
   '/projects/plante',
   '/gallery/hackathon-agro-equipe',
+  // With the certification dialog open (n8)
+  '/certifications#ifc-sepe-2023',
   '/route-that-does-not-exist',
 ];
 

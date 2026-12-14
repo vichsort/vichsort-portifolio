@@ -173,6 +173,7 @@
       "certifications": {
         "title": "CERTIFICAZIONI & CREDENZIALI TECNICHE",
         "issuer": "Ente",
+        "hours": "Ore",
         "skills": "Competenze",
         "credential": "Credenziale"
       },

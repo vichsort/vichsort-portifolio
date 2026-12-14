@@ -32,7 +32,7 @@ The templates are in [[_templates/tech|_templates]]. To insert them from Obsidia
 ## After creating it
 
 1. Replace the example values. The comments (`# obrigatório`, `# opcional`) say what can stay empty; optional fields can be deleted.
-2. Extra files in the folder: `icon.svg` (techs and topics) and `cover.jpg` (projects and gallery photos) are picked up on their own.
+2. Extra files in the folder: `icon.svg` (techs and topics), `cover.jpg` (projects and gallery photos) and `certificate.pdf` (certifications, at `/certificates/<id>.pdf`) are picked up on their own.
 3. Run `npm run check:content` to validate and `npm run content:index` to update the index.
 
 ## Quick rules
