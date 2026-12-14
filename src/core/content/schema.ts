@@ -8,6 +8,7 @@
  * - links: accepted multi-link fields → target type
  * - single: accepted single-link fields → target type ('*' = any)
  * - enums: accepted values per field
+ * - numbers: optional fields that, when present, are a positive number
  */
 
 import { LANGS, REQUIRED_LANGS } from '../i18n/languages.js';
@@ -61,6 +62,7 @@ export const TYPES: Record<NodeType, TypeDef> = {
     required: ['issuer', 'date'],
     requiredText: ['name'],
     links: CONTENT_LINKS,
+    numbers: ['hours'],
   },
   research: {
     folder: 'researches',

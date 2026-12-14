@@ -50,7 +50,7 @@ src/content/                         # Obsidian vault root
 - **The main file has the same name as the folder** (`python/python.md`, the _folder note_ convention). That is what makes `[[python]]` work in Obsidian, which resolves links by file name. An `index.md` per folder would break the links.
 - **The node type is the parent folder.** There is no `type` field: everything in `techs/` is a tech.
 - **Texts use the language suffix**: `.pt.md`, `.en.md`, `.es.md`, `.it.md` (list in `src/core/i18n/languages.js`). The name of `python.pt.md` is `python.pt`, so it does not compete with `[[python]]`.
-- **Node files have a fixed name when the site depends on them:** `icon.svg` (techs, topics) and `cover.*` (projects, researches, certifications, and the photo itself in the gallery). The site finds these files on its own, with no frontmatter field. Other files (article images) can have any name and are cited from the body.
+- **Node files have a fixed name when the site depends on them:** `icon.svg` (techs, topics) and `cover.*` (projects, researches, and the photo itself in the gallery). The site finds these files on its own, with no frontmatter field. Other files (article images) can have any name and are cited from the body.
 - **`.obsidian/`** (Obsidian's local settings) goes in `.gitignore`.
 
 - **Loose notes at the root and folders starting with `_`** (like `_templates/`) are not content: the site and the validation ignore them.
@@ -185,9 +185,11 @@ The order in the hero comes from the `hero-roles` collection, not from a field i
 | :--- | :--- |
 | `issuer`* /// institution | `name`* |
 | `date`* /// `YYYY-MM` | `description` |
-| `credential_url` | |
+| `credential_url` | body /// what the course covered |
+| `hours` /// workload, a positive number (`10.5`) | |
 | `techs`, `topics`, `roles` | |
-| `cover.*` file (image of the credential) | |
+
+The card opens a dialog with the description, the hours, the body and the link to the credential (`n8`). There is no image of the credential: the `credential_url` is the proof.
 
 ### 4.7 `researches/` /// research or award
 
@@ -414,6 +416,7 @@ Runs on load in dev (a warning in the console) and in a script, `npm run check:c
 | error | required field missing | `plante.pt.md` without `title` |
 | error | link in the wrong field | `category: "[[python]]"` (python is not a category) |
 | error | link field the type does not accept | `roles` in `techs/python/python.md` |
+| error | field that should be a positive number | `hours: muitas` in a certification |
 | warning | optional text in one language only | `definition` in `python.pt.md` but not in `python.en.md` |
 | warning | body wikilink in one language only | `[[gemini]]` in `plante.pt.md` but not in `plante.en.md` |
 | error | tech in a collection (stack) without `icon.svg` | `fastapi` in `home-stack` without the icon in its folder |
@@ -432,7 +435,7 @@ The vault is read at **build** time, not in the browser (a13): the `scripts/cont
 | :--- | :--- | :--- |
 | `virtual:content/structure` | nodes (data, links, aliases, collections) and the file URLs | in the main bundle |
 | `virtual:content/texts/<language>` | each node's text fields (without the body), language fallback already applied | before the first page and on each language change (`loadLocale`, in `core/i18n`) |
-| `virtual:content/html/<language>` | bodies in HTML, with wikilinks resolved | when a page with `bodies: 'html'` opens (project and photo detail) |
+| `virtual:content/html/<language>` | bodies in HTML, with wikilinks resolved | when a page with `bodies: 'html'` opens (project and photo detail, certifications) |
 | `virtual:content/plain/<language>` | bodies in plain Markdown, without wikilinks or embeds | in the terminal (`bodies: 'plain'` on the page; in the home section, on the first command) |
 
 Edges do not travel: the site recomputes them from each node's links (`edgesOf`). Files (`icon.svg`, `cover.*`, article images) are imported by the structure only; the HTML carries a marker (`@@asset:<i>@@`) swapped for the URL when it arrives.

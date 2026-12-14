@@ -51,6 +51,18 @@ export function validateGraph(graph: ContentGraph): Issue[] {
       }
     }
 
+    for (const field of def.numbers || []) {
+      const value = node.data[field];
+      if (!isEmpty(value) && !(typeof value === 'number' && value > 0)) {
+        report(
+          'error',
+          'bad-number',
+          file,
+          `${field}: "${value}" is not a positive number`,
+        );
+      }
+    }
+
     const { source } = node.data;
     if (!isEmpty(source) && !SOURCES.includes(String(source))) {
       report(
