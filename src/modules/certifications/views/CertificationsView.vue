@@ -302,7 +302,8 @@ const toolbarFilters = computed(() => [
 <style scoped>
 .certifications-page {
   min-height: 100vh;
-  padding: var(--page-top) var(--spacing-xl) var(--spacing-2xl) var(--spacing-xl);
+  padding: var(--page-top) var(--spacing-xl) var(--spacing-2xl)
+    var(--spacing-xl);
 }
 
 .page-container {
@@ -622,7 +623,8 @@ const toolbarFilters = computed(() => [
 
 @media (max-width: 768px) {
   .certifications-page {
-    padding: var(--page-top-compact) var(--spacing-md) var(--spacing-xl) var(--spacing-md);
+    padding: var(--page-top-compact) var(--spacing-md) var(--spacing-xl)
+      var(--spacing-md);
   }
 
   /* minmax(0, ...): the card shrinks with the screen and the issuer is cut with an ellipsis (n19) */

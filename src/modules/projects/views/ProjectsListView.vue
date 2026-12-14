@@ -118,7 +118,8 @@ const toolbarFilters = computed(() => [
 <style scoped>
 .projects-page {
   min-height: 100vh;
-  padding: var(--page-top) var(--spacing-xl) var(--spacing-2xl) var(--spacing-xl);
+  padding: var(--page-top) var(--spacing-xl) var(--spacing-2xl)
+    var(--spacing-xl);
   max-width: calc(var(--page-width) + 2 * var(--spacing-xl));
   margin: 0 auto;
 }
@@ -156,7 +157,8 @@ const toolbarFilters = computed(() => [
 
 @media (max-width: 768px) {
   .projects-page {
-    padding: var(--page-top-compact) var(--spacing-md) var(--spacing-xl) var(--spacing-md);
+    padding: var(--page-top-compact) var(--spacing-md) var(--spacing-xl)
+      var(--spacing-md);
   }
 
   .projects-results.view-grid {
