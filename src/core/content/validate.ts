@@ -88,10 +88,21 @@ export function validateGraph(graph: ContentGraph): Issue[] {
       }
     }
 
-    // Optional languages are only checked when the file exists
+    // Optional languages: a missing file is a warning (the site falls back to
+    // en), and their fields are only checked when the file exists
+    const hasText = REQUIRED_LANGS.some((l) => node.texts[l]);
     for (const lang of LANGS) {
       const text = node.texts[lang];
-      if (!text && !REQUIRED_LANGS.includes(lang)) continue;
+      if (!text && !REQUIRED_LANGS.includes(lang)) {
+        if (hasText)
+          report(
+            'warning',
+            'missing-language',
+            `${node.path}/${node.id}.${lang}.md`,
+            `no ${lang} text: the site falls back to another language`,
+          );
+        continue;
+      }
       for (const field of def.requiredText || []) {
         if (isEmpty(text?.[field])) {
           report(

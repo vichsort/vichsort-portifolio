@@ -69,7 +69,7 @@ It is **written by a script** (`npm run content:index`), not by hand: by hand, i
 npm run content:new -- project meu-app
 ```
 
-creates `projects/meu-app/` with `meu-app.md`, `meu-app.pt.md` and `meu-app.en.md` from the templates. The optional languages (es, it) are not created: a forgotten template would show up as a real text, while a missing file falls back with a notice. In Obsidian, the same files serve the **Templates** plugin (template folder: `_templates`).
+creates `projects/meu-app/` with `meu-app.md`, `meu-app.pt.md` and `meu-app.en.md` from the templates. The optional languages (es, it) are not created: a forgotten template would show up as a real text, while a missing file falls back with a notice and `check:content` warns about it until the translation is written. In Obsidian, the same files serve the **Templates** plugin (template folder: `_templates`).
 
 ## 3. Conventions
 
@@ -415,13 +415,14 @@ Runs on load in dev (a warning in the console) and in a script, `npm run check:c
 | error | link in the wrong field | `category: "[[python]]"` (python is not a category) |
 | error | link field the type does not accept | `roles` in `techs/python/python.md` |
 | error | field that should be a positive number | `hours: muitas` in a certification |
+| warning | node with text but no es or it file | `aws-s3-essentials` with `.pt.md` and `.en.md` only |
 | warning | optional text in one language only | `definition` in `python.pt.md` but not in `python.en.md` |
 | warning | body wikilink in one language only | `[[gemini]]` in `plante.pt.md` but not in `plante.en.md` |
 | error | tech in a collection (stack) without `icon.svg` | `fastapi` in `home-stack` without the icon in its folder |
 | warning | tech with an icon outside every collection | `techs/sass/` with `icon.svg` and outside the stacks |
 | warning | `index.md` out of date | new node without running `content:index` |
 
-**Required and optional languages.** pt and en are required: the `requiredText` fields must exist in both. es and it are optional: they are validated only when the file exists, and the asymmetry is always checked against pt.
+**Required and optional languages.** pt and en are required: the `requiredText` fields must exist in both. es and it are optional: a node with text but without one of them is a warning (the site falls back), their `requiredText` fields are validated only when the file exists, and the asymmetry is always checked against pt.
 
 **Fallback per file, with a notice.** If the node has no text file for the active language, the site uses the first one that exists in the order _active language → en → pt_ and shows the "Not translated" badge (`UntranslatedNote`) on the node's cards and pages. The fallback covers the whole file, not a field: if the language's file exists and an optional field is missing from it, the field does not show. The asymmetry warnings exist so that this does not go unnoticed.
 

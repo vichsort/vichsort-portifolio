@@ -1,10 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { buildGraph } from '../graph.ts';
 import { validateGraph } from '../validate.ts';
-import { ICONS, md, vault } from './vault.ts';
+import { BASE, ICONS, md, vault } from './vault.ts';
+
+// The sample vault has only pt and en (the fallback tests need that); here every
+// node with text also gets es and it, so a missing optional language stands out
+const OPTIONAL = Object.fromEntries(
+  Object.entries(BASE)
+    .filter(([path]) => path.endsWith('.en.md'))
+    .flatMap(([path, raw]) => [
+      [path.replace(/\.en\.md$/, '.es.md'), raw],
+      [path.replace(/\.en\.md$/, '.it.md'), raw],
+    ]),
+);
 
 const issues = (changes: Record<string, string | null> = {}, assets = ICONS) =>
-  validateGraph(buildGraph(vault(changes), assets));
+  validateGraph(buildGraph(vault({ ...OPTIONAL, ...changes }), assets));
 const codes = (changes: Record<string, string | null> = {}, assets = ICONS) =>
   issues(changes, assets).map((i) => `${i.level}:${i.code}`);
 
@@ -13,6 +24,8 @@ const certification = (extra: string) => ({
   'certifications/aws/aws.md': md(`issuer: AWS\ndate: 2025-05\n${extra}`),
   'certifications/aws/aws.pt.md': md('name: AWS'),
   'certifications/aws/aws.en.md': md('name: AWS'),
+  'certifications/aws/aws.es.md': md('name: AWS'),
+  'certifications/aws/aws.it.md': md('name: AWS'),
 });
 
 describe('validateGraph', () => {
@@ -67,8 +80,24 @@ describe('validateGraph', () => {
     expect(codes(certification('hours: 10.5'))).toEqual([]);
   });
 
-  it('an optional language is only checked when the file exists', () => {
-    expect(codes()).not.toContain('error:missing-text');
+  it('a missing optional language is a warning on its file, not an error', () => {
+    const found = issues({
+      'projects/beta/beta.es.md': null,
+      'projects/beta/beta.it.md': null,
+    });
+    expect(found.map((i) => `${i.level}:${i.code}`)).toEqual([
+      'warning:missing-language',
+      'warning:missing-language',
+    ]);
+    expect(found.map((i) => i.where)).toEqual([
+      'projects/beta/beta.es.md',
+      'projects/beta/beta.it.md',
+    ]);
+  });
+
+  it('a node with no text file at all does not ask for es or it', () => {
+    // python, javascript and vue carry their name in the frontmatter only
+    expect(codes()).not.toContain('warning:missing-language');
   });
 
   it('a stack tech without an icon is an error; an icon outside a stack is a warning', () => {
