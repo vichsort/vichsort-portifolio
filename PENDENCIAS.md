@@ -7,6 +7,7 @@ O que falta, por prioridade. Concluído sai daqui (o histórico fica no git: `gi
 O `master` (o que está no ar) ainda é a página "em construção".
 
 - **`c1`** Contato e redes reais em `core/config/profile.js`. *Depende do Vitor.*
+- **`c10`** Depoimentos da home (Heitor S., Pablo S., Rômulo N.): confirmar o texto com cada um ou tirar. *Depende do Vitor.*
 - **`a15`** README do repositório: o que é o site, print, stack, como rodar, badge da CI, links para ARCHITECTURE, DESIGN e GRAPH, e uma seção de licença (o que pode e o que não pode, apontando para `LICENSE` e `CONTRIBUTING.md`).
 - **`a29`** Painel da Cloudflare, no domínio do site. *Depende do Vitor.*
   - SSL/TLS > Edge Certificates: Always Use HTTPS, HSTS (6 meses; subdomínios só se todos tiverem HTTPS) e TLS mínimo 1.2.

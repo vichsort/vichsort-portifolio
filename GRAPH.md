@@ -1,6 +1,6 @@
 # Content graph /// vichsort-portifolio
 
-> **Status: in use.** The vault is in `src/content/` and every page and the terminal read from it. Still open: checking the links in Obsidian (section 9) and reviewing the nodes marked `source: placeholder` or `auto-generated` (`c3` in [PENDENCIAS.md](PENDENCIAS.md)).
+> **Status: in use.** The vault is in `src/content/` and every page and the terminal read from it. Still open: checking the links in Obsidian (section 9).
 
 This document defines how the portfolio content (techs, topics, roles, categories, projects, certifications, researches, timeline events and collections) becomes a **graph of linked notes**, in the Obsidian model: each thing is a node, nodes cite each other by `id`, and the reverse links (_backlinks_) are computed.
 
@@ -124,7 +124,7 @@ The site ignores the body of `python.md`. It can hold notes for Obsidian, for ex
 
 The optional `source` field, in any type, says where the node's content came from:
 
-- `placeholder`: provisional text, not reviewed yet. This is the case for all the initial vault content.
+- `placeholder`: provisional text, not reviewed yet.
 - `auto-generated`: drafted automatically from the GitHub repositories.
 
 Without the field, the content counts as written by hand. When you review a node, delete the line. Any other value is a validation error.
