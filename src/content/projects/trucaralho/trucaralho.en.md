@@ -13,7 +13,7 @@ The first version, from May 2025, built in [[flutter|Flutter]] with a classmate,
 
 ### Second version: playable truco
 
-In the second, in July and August 2025 with a larger group, truco became a real game against the phone: cards on the table, calling truco, six, nine and twelve, notifications and vibration, and past matches saved to resume later. My part was the opponent's automatic play following truco rules, cleaning up the code and navigation, and the look of out-of-play cards.
+In the second, in July and August 2025 with a larger group, truco became a real game against the phone. Cards on the table, calling truco, six, nine and twelve, notifications and vibration, and past matches saved to resume later.
 
 ### The rewrite
 

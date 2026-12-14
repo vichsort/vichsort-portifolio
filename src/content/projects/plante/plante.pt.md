@@ -7,7 +7,7 @@ summary: Identificação botânica por foto para quem cultiva em casa, com cuida
 
 O **PlantE** ("mais que no solo") transforma a câmera do celular num tutor de plantas. A pessoa fotografa uma planta e recebe o nome científico e popular, a família botânica e uma ficha completa da espécie. A partir daí, a planta entra num jardim virtual com lembretes de rega e poda, alertas de clima e diagnóstico de pragas e doenças.
 
-Por trás disso tem um objetivo maior: combater a cegueira botânica e construir uma base de dados [[open-data|aberta]] da flora doméstica brasileira. Cada identificação confirmada é anonimizada e vira um registro georreferenciado que pesquisadores, escolas e iniciativas ESG podem usar.
+Por trás disso existe um objetivo maior, que é pouco discutido: combater a cegueira botânica e construir uma base de dados [[open-data|aberta]] da flora doméstica brasileira. Cada identificação confirmada é anonimizada e vira um registro georreferenciado que pesquisadores, escolas e iniciativas ESG podem usar.
 
 É o meu projeto favorito, e está sendo reescrito do zero. Na versão nova, a API já expõe autenticação, perfil e identificação; o jardim, o diagnóstico e a agenda de cuidados já existem no domínio e ainda estão ganhando rotas.
 
@@ -39,4 +39,6 @@ A injeção de dependência fica num container próprio. Os eventos de domínio 
 
 A primeira versão, de 2025, foi um backend em [[flask|Flask]] rodando numa instância EC2, com um app em [[flutter|Flutter]] organizado em features com Cubit (autenticação, jardim, ficha da planta e perfil), cada uma com estado, telas, serviços e widgets próprios. O app já tinha login com armazenamento seguro do token, notificações push pelo Firebase Cloud Messaging, localização para o clima, análise profunda e checagem de saúde da planta. Ela validou a ideia (identificação, jardim virtual, notificações e conquistas) e mostrou os limites de uma estrutura acoplada. A reescrita trocou o Flask por FastAPI assíncrono, o identificador único pelo motor de consenso e a organização por camadas pela arquitetura hexagonal.
 
-O site demonstrativo, em [[react|React]] com [[tailwindcss|Tailwind]] e Framer Motion e publicado na [[cloudflare|Cloudflare]], apresenta a iniciativa: as funcionalidades, os motivos do projeto, a tecnologia por trás, a proposta de código aberto e as frentes de parceria com universidades, escolas e investidores ESG, com um formulário de contato.
+O site demonstrativo, em [[react|React]] com [[tailwindcss|Tailwind]] e Framer Motion e publicado na [[cloudflare|Cloudflare]], apresenta a iniciativa com chamada de ação. Mostra as funcionalidades, os motivos do projeto, a tecnologia por trás, a proposta de código aberto e as frentes de parceria com universidades, escolas e investidores ESG, com um formulário de contato.
+
+Hoje em dia o sistema tem se tornado mais robusto, principalmente na análise dos dados. Está sendo amadurecida a ideia de análise dos dados com alguns registros de livre uso e fornecidos por instituições parceiras da região de Santa Catarina.

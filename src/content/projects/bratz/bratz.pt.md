@@ -1,21 +1,20 @@
 ---
 title: Bratz
-summary: Sistema de gestão para mercados feito pela equipe 4Before, com uma API núcleo que escrevi e um app de caixa em Flutter.
+summary: Sistema de gestão para mercados feito pela equipe 4Before, da qual fui integrante, com uma API núcleo que escrevi e um app de caixa em Flutter.
 ---
 
 ## Sobre o projeto
 
-O **Bratz** foi um projeto da equipe **4Before** na disciplina de Desenvolvimento Web III, no Instituto Federal Catarinense: um ecossistema de gestão para mercados de bairro, pensado em várias peças que conversam entre si.
+O **Bratz** foi um projeto da equipe **4Before** na disciplina de Desenvolvimento Web III, no Instituto Federal Catarinense. Seu objetivo era um ecossistema de gestão para mercados de bairro, pensado em várias peças que conversam entre si. As mais notáveis foram o PDV e a API em si.
 
 - **BratzCORE**, a API núcleo, que escrevi sozinho.
-- **BratzCAIXA**, o app de caixa para desktop em [[flutter|Flutter]], feito pelo resto da equipe.
-- **BratzADM** e **BratzSTOCK**, um painel web de administração e um app de estoque para celular, que ficaram no planejamento.
+- **BratzCAIXA**, o app de caixa para desktop em [[flutter|Flutter]].
 
 O **BratzCORE** é o centro de tudo: cria as contas, guarda os dados e serve todas as outras partes.
 
 ### O caixa
 
-O **BratzCAIXA**, em [[flutter|Flutter]] ([[dart|Dart]]), é a tela do operador: login, busca de produtos por código ou nome, carrinho com totais, troco e comprovante, cadastro de clientes com desconto, criação de produtos e descontos e uma tela de finanças. Tudo passa pela API.
+O **BratzCAIXA**, em [[flutter|Flutter]] ([[dart|Dart]]), é a tela do operador, com login, busca de produtos por código ou nome, carrinho com totais, troco e comprovante, cadastro de clientes com desconto, criação de produtos e descontos e uma tela de finanças. Tudo passa pela API. Funciona totalmente como um ponto de venda com configurações operacionais.
 
 ### O que a API cobre
 

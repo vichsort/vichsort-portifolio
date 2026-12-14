@@ -5,13 +5,15 @@ summary: An education management system for school networks, with an API, a web 
 
 ## About the project
 
-**Atena** is a custom education management system, built as a freelance job together with Gabriel Dalle Laste. It covers a whole school network: schools, classes, teachers and students, plus the administrative side that usually lives in scattered spreadsheets. Since it is client work, the code is private and this is only an overview.
+**Atena** is a custom education management system, built as a freelance job together with Gabriel Dalle Laste. It covers a whole school network, managing schools, classes, teachers and students, plus the administrative side that usually lives in scattered spreadsheets. Since it is client work, the code is private and this is only an overview.
 
-The system has three parts:
+The system is made of several parts:
 
 - **Lambda, the API.** Built with [[nodejs|Node.js]], [[express|Express]] and [[postgresql|PostgreSQL]], split into routes, controllers, services and models, with input validation in Zod.
 - **Beta, the web dashboard.** Built with [[react|React]], [[typescript|TypeScript]] and [[vite|Vite]], used by the education office, schools and teachers.
-- **Gama, the offline system.** A version for schools with unreliable internet that stores data in the browser and syncs with the API once the connection is back.
+- **Gama, the offline system.** Built with [[react|React]] and [[typescript|TypeScript]]. A version for schools with unreliable internet that stores data in the browser and syncs with the API once the connection is back.
+- **Guard, the indicators for parents.** Built with [[react|React]] and [[typescript|TypeScript]]. A system of indicators and grades that lets parents and guardians see their children's strengths and weaknesses.
+- **Atena, the learning app.** Built with [[flutter|Flutter]], an app designed around gamification and learning, entirely focused on the student. It integrates with the other systems to deliver indicators and data for dashboards and intuitive guides, using techniques known from neuroscience to encourage learning.
 
 ### What it covers
 

@@ -5,14 +5,16 @@ summary: Rede social de avaliação de álbuns, um "Letterboxd da música", inte
 
 ## Sobre o projeto
 
+Como grande crítico de música, acabei achando dificuldade de manter nota de todas as análises e discussões musicais sobre artistas e álbuns entre meus colegas. Junto a isso, me desafiei ao AAAD (An Album A Day) e novas features foram pensadas justamente nesse desafio.
+
 O **Escutas** é uma rede social para avaliar álbuns, no espírito do Letterboxd, só que para música. A pessoa entra com a conta do Spotify, ouve, dá nota faixa a faixa e escreve a resenha do álbum. Com o tempo, o perfil vira um diário de escuta, com estatísticas, conquistas e um resumo do mês.
 
-Fiz o projeto sozinho, em dois repositórios: uma API em [[flask|Flask]] e um front-end em [[vue|Vue]].
+O projeto inicialmente foi desenvolvido como pequeno sistema de rankings num app mobile em [[flutter|Flutter]], mas posteriormente foi reescrito com diversas novas features em dois repositórios: uma API em [[flask|Flask]] e um front-end em [[vue|Vue]].
 
 ### O que dá para fazer
 
 - **Resenhas.** Nota por faixa e nota geral, resenhas públicas ou privadas e rascunhos salvos no navegador, com aviso de conflito quando existe mais de uma versão. Cada resenha pode ser exportada como imagem para compartilhar.
-- **Álbuns e artistas.** Páginas de álbum e de artista com discografia, alimentadas pela API do Spotify. Também dá para cadastrar álbuns que não estão no Spotify.
+- **Álbuns e artistas.** Páginas de álbum e de artista com discografia, alimentadas pela API do Spotify. Também dá para cadastrar álbuns que não estão no Spotify e informar suas notas.
 - **Perfil.** Calendário de escuta (dia, mês e ano), sequência de dias, níveis, tierlist exportável e "platinas": um artista vira platina quando toda a discografia dele foi avaliada, e o perfil mostra o progresso de cada um.
 - **Wrapped mensal.** Um resumo do mês, que também gera uma playlist pública no Spotify.
 - **Explorar e blog.** Uma bolha da comunidade com os álbuns mais bem avaliados e um blog com editor rico (Tiptap), em que dá para mencionar álbuns e artistas no meio do texto.
@@ -27,4 +29,4 @@ Fiz o projeto sozinho, em dois repositórios: uma API em [[flask|Flask]] e um fr
 
 ### Próximos passos
 
-O Escutas foi um projeto de aprendizado, e aprendi bastante com ele. Hoje estou reescrevendo o sistema do zero, com tudo o que aprendi desde então, agora sobre o [[supabase|Supabase]].
+A reescrita ainda está em desenvolvimento e deve ser publicado em março de 2027.

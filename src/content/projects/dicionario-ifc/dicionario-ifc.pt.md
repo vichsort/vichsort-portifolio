@@ -5,7 +5,7 @@ summary: Dicionário das gírias e piadas internas de uma turma do IFC, escrito 
 
 ## Sobre o projeto
 
-O **Dicionário IFC** começou como brincadeira entre amigos: um Google Docs compartilhado onde a turma registrava as palavras, apelidos e expressões que só fazem sentido para quem viveu o instituto, cada uma com pronúncia, definição e sinônimos. O site transforma esse documento num dicionário de verdade, com uma página por verbete.
+O **Dicionário IFC** começou como brincadeira entre amigos em um Google Docs compartilhado onde a turma registrava as palavras, apelidos e expressões que só fazem sentido para quem viveu o instituto, cada uma com pronúncia, definição e sinônimos. O site transforma esse documento num dicionário de verdade, com uma página por verbete.
 
 O detalhe é que ninguém precisa mexer no código para escrever. A edição continua no Google Docs, do jeito que todo mundo já fazia, e o site se atualiza sozinho.
 

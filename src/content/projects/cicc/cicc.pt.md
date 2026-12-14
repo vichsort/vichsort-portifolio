@@ -18,10 +18,10 @@ A **CICC** (Calculadora de Impacto de Carbono) é um sistema de totem interativo
 
 ### Arquitetura
 
-O backend em [[flask|Flask]] segue camadas (rota → serviço → adaptador de banco), com validação de entrada por [[pydantic|Pydantic]] e tipagem estrita. O armazenamento alterna por configuração entre [[sqlite|SQLite]] em modo WAL, que aguenta queda de energia no totem, e [[postgresql|PostgreSQL]]. Em produção, o próprio Flask serve o build do [[vue|Vue 3]] atrás do Waitress, sem Docker. Um único script sobe o servidor e abre o navegador em modo quiosque, no Windows ou no Linux.
+O backend em [[flask|Flask]] segue camadas (rota, serviço, adaptador de banco), com validação de entrada por [[pydantic|Pydantic]] e tipagem estrita. O armazenamento alterna por configuração entre [[sqlite|SQLite]] em modo WAL, que aguenta queda de energia no totem, e [[postgresql|PostgreSQL]]. Em produção, o próprio Flask serve o build do [[vue|Vue 3]] atrás do Waitress, sem Docker. Um único script sobe o servidor e abre o navegador em modo quiosque, no Windows ou no Linux.
 
 ![[charts.jpg]]
 
 ### Minha parte
 
-Fiz o projeto com Gabriel Jappe e Gustavo Peretti. Fiquei com o frontend em [[vue|Vue]]: a conexão com a API, os gráficos em D3 e a tradução dos tipos de veículo e combustível. Também adaptei o sistema à identidade do consórcio e criei a exportação para planilha. Um ano depois, preparei o sistema para rodar no totem: a camada de serviço com SQLite e PostgreSQL, os schemas Pydantic, as rotas de PIN e exportação, os composables de inatividade, o servidor Waitress e os scripts de modo quiosque.
+Fiz o projeto com Gabriel Jappe e Gustavo Peretti. Fiquei com o frontend em [[vue|Vue]]: a conexão com a API, os gráficos em D3 e a tradução dos tipos de veículo e combustível. Também adaptei o sistema à identidade do consórcio e criei a exportação para planilha. Ele esteve disponível em dois eventos dentro do IFC e mais eventos de autoria do Consórcio Itá, sendo exposto por um totem interativo. Um ano depois, revisitei o projeto adicionando a camada de serviço com SQLite e PostgreSQL, os schemas Pydantic, as rotas de PIN e exportação, os composables de inatividade, o servidor Waitress e os scripts de modo quiosque.
