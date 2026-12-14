@@ -1,5 +1,4 @@
 ---
-source: placeholder
 name: Express
 aliases:
   - ExpressJS

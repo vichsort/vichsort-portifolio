@@ -1,5 +1,4 @@
 ---
-source: auto-generated
 category: "[[website]]"
 date: [2025-11, 2025-12]
 github: "https://github.com/vichsort/cemiterio-caboclo"

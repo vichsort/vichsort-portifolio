@@ -1,5 +1,4 @@
 ---
-source: placeholder
 techs:
   - "[[pytorch]]"
 ---

@@ -1,5 +1,4 @@
 ---
-source: auto-generated
 date: 2025-10
 techs:
   - "[[python]]"

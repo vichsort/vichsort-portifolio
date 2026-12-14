@@ -1,4 +1,3 @@
 ---
-source: placeholder
 lucide: palette
 ---

@@ -1,5 +1,4 @@
 ---
-source: auto-generated
 name: AWS Lambda
 aliases:
   - Lambda

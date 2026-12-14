@@ -1,4 +1,3 @@
 ---
-source: placeholder
 name: SQLite
 ---

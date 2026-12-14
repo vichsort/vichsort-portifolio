@@ -1,5 +1,4 @@
 ---
-source: auto-generated
 featured: true
 category: "[[app]]"
 date: [2025-12, 2026-05]
@@ -16,6 +15,7 @@ techs:
   - "[[postgresql]]"
   - "[[redis]]"
   - "[[pytest]]"
+  - "[[flutter]]"
 topics:
   - "[[database-modeling]]"
 roles:

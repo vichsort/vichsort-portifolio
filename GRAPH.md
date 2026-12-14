@@ -28,7 +28,7 @@ src/content/                         # Obsidian vault root
 │   │   └── icon.svg
 │   └── vue/
 │       └── ...
-├── topics/                          # areas and concepts: gis, agritech, edge-computing
+├── topics/                          # areas and concepts: agritech, iot, offline-first
 ├── roles/                           # hero roles
 ├── categories/                      # project categories: app, cli, website
 ├── groups/                          # collection groups: languages, frontend, backend
@@ -103,7 +103,7 @@ techs:
 | `items` | any type, ordered | collections |
 | `group` | `groups/` (one only, inside `items`) | collections |
 
-Links between concepts are allowed: `flask` declares `techs: [[python]]`, `gis` declares `techs: [[postgis]]`. A link is always written one way, and the backlink shows up on the other side.
+Links between concepts are allowed: `flask` declares `techs: [[python]]`, `computer-vision` declares `techs: [[pytorch]]`. A link is always written one way, and the backlink shows up on the other side.
 
 ### 3.3 Wikilinks in the body
 
