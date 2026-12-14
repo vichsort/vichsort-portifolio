@@ -85,11 +85,6 @@
     "es": "Spanish",
     "it": "Italian"
   },
-  "partial_translation": {
-    "message": "The site is not fully translated into English yet: some parts appear in another language.",
-    "dismiss": "Got it",
-    "close": "Close notice"
-  },
   "aura": {
     "help_label": "Why is the background still?",
     "help_text": "This background has an animated WebGL version, which is turned off in this browser. Turn on hardware acceleration in the browser settings and reload the page to see it."

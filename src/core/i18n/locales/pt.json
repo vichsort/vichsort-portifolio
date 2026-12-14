@@ -85,11 +85,6 @@
     "es": "espanhol",
     "it": "italiano"
   },
-  "partial_translation": {
-    "message": "O site ainda não está todo traduzido para o português: alguns trechos aparecem em inglês.",
-    "dismiss": "Entendi",
-    "close": "Fechar aviso"
-  },
   "aura": {
     "help_label": "Por que o fundo está parado?",
     "help_text": "Este fundo tem uma versão animada em WebGL, que está desligada neste navegador. Ative a aceleração de hardware nas configurações do navegador e recarregue a página para vê-la."

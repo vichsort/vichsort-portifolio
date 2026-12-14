@@ -7,7 +7,6 @@ import TheNavbar from '@/shared/components/layout/TheNavbar.vue';
 import SettingsSidebar from '@/shared/components/layout/SettingsSidebar.vue';
 import TheFooter from '@/shared/components/layout/TheFooter.vue';
 import NodeMenuHost from '@/shared/components/node/NodeMenuHost.vue';
-import PartialTranslationNotice from '@/shared/components/ui/PartialTranslationNotice.vue';
 import LoadingScreen from '@/shared/components/ui/LoadingScreen.vue';
 import { isViewTransitioning } from '@/shared/composables/useViewTransition';
 
@@ -45,9 +44,6 @@ onMounted(() => {
 
   <!-- Node menu for wikilinks inside texts (v-content-links) -->
   <NodeMenuHost />
-
-  <!-- In es and it, a notice that part of the content shows in English (outside the terminal) -->
-  <PartialTranslationNotice v-if="!route.meta.bare" />
 
   <!-- Slow navigation or language change (page chunk, content texts) -->
   <LoadingScreen />
