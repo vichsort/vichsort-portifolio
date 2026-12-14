@@ -92,8 +92,8 @@ export const TYPES: Record<NodeType, TypeDef> = {
 };
 
 // Source of a node's content (`source` field, optional in any type).
-// placeholder: provisional text; auto-generated: drafted automatically from GitHub.
-export const SOURCES: string[] = ['placeholder', 'auto-generated'];
+// placeholder: provisional text, not reviewed yet.
+export const SOURCES: string[] = ['placeholder'];
 
 export const TYPE_BY_FOLDER: Record<string, NodeType> = Object.fromEntries(
   Object.entries(TYPES).map(([type, def]) => [def.folder, type as NodeType]),
