@@ -29,7 +29,6 @@ const TAGS = [
 const KNOWN: Record<string, string> = {
   'label-content-name-mismatch': 'n32',
   'scrollable-region-focusable': 'n33',
-  'nested-interactive': 'n34',
   'target-size': 'n35',
   'heading-order': 'n36',
   'page-has-heading-one': 'n36',

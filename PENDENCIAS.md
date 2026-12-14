@@ -17,10 +17,6 @@ O `master` (o que está no ar) ainda é a página "em construção".
 
 ## 2. Próximo
 
-### Grafo
-
-- **`n21`** Página do Grafo como mapa interativo no estilo Obsidian, com a adoção no tempo embaixo. Desenho aprovado em [docs/n21-grafo.md](docs/n21-grafo.md); as famílias de techs e a biblioteca do mapa (`src/lib/forcemap/`) já estão prontas; o próximo passo é a página.
-
 ### Fundação técnica
 
 O `a25` entra a qualquer momento.
@@ -29,7 +25,7 @@ O `a25` entra a qualquer momento.
 
 ### Interface
 
-- **`n38`** O padrão `:global(.motion-off) .x` do DESIGN.md e da ADR-0007 não funciona: em CSS scoped o Vue compila para só `.motion-off` e descarta o resto. Está em `KnowledgeGraph`, `TheNavbar` e `NeatLogo`: as regras de "sem animação" deles nunca valeram (a regra global do `utilities.css` disfarça). Trocar por `.motion-off .x` (o escopo vai só no último seletor) e corrigir o DESIGN.md e a ADR-0007.
+- **`n38`** O padrão `:global(.motion-off) .x` do DESIGN.md e da ADR-0007 não funciona: em CSS scoped o Vue compila para só `.motion-off` e descarta o resto. Está em `TheNavbar` e `NeatLogo`: as regras de "sem animação" deles nunca valeram (a regra global do `utilities.css` disfarça). Trocar por `.motion-off .x` (o escopo vai só no último seletor) e corrigir o DESIGN.md e a ADR-0007.
 
 ### Acessibilidade
 
@@ -37,8 +33,7 @@ O que o axe já achava quando entrou (`a24`). Cada item tem a sua linha em `KNOW
 
 - **`n32`** O `aria-label="Início"` do link do logo não contém o texto visível dele: incluir o texto visível no nome acessível.
 - **`n33`** Carrossel da home e do Sobre (`.carousel-track`): rola, mas não recebe foco pelo teclado.
-- **`n34`** SVG do grafo (Sobre e Grafo): controles interativos um dentro do outro.
-- **`n35`** Alvos de toque menores que 24px: as bolinhas de janela (`.close-dot`) e os nós do grafo no celular.
+- **`n35`** Alvos de toque menores que 24px: as bolinhas de janela (`.close-dot`).
 - **`n36`** Títulos: os cards de projetos pulam do h1 para o h3; o terminal no celular não tem h1.
 
 ## 3. Esperando material

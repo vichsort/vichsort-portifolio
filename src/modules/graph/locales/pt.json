@@ -17,23 +17,46 @@
     },
     "network": {
       "title": "Mapa de conhecimento",
-      "subtitle": "Cada projeto e pesquisa ligado às tecnologias que usa.",
-      "hint": "Passe o mouse para ver as ligações; clique para abrir.",
-      "aria": "Grafo de projetos, pesquisas e tecnologias",
+      "subtitle": "Cada projeto e pesquisa ligado às tecnologias que usa. O que divide uma tecnologia fica perto.",
+      "hint": "Clique para selecionar, clique duas vezes para abrir, botão direito para mais. Ctrl + rolagem dá zoom; arraste para mover.",
+      "aria": "Mapa de projetos, pesquisas e tecnologias",
       "links": "{n} ligação | {n} ligações",
       "legend": {
         "project": "Projeto",
         "tech": "Tecnologia",
-        "research": "Pesquisa ou prêmio"
+        "research": "Pesquisa ou prêmio",
+        "featured": "Projeto em destaque"
+      },
+      "hint_touch": "Toque para selecionar, toque duas vezes para abrir, segure para mais. Dois dedos movem e dão zoom.",
+      "keys": "Setas andam entre os nós, Enter abre, Shift+F10 mostra mais, Esc limpa.",
+      "gesture_wheel": "{key} + rolagem para dar zoom no mapa",
+      "gesture_touch": "Use dois dedos para mover o mapa",
+      "zoom_in": "Aproximar",
+      "zoom_out": "Afastar",
+      "fit": "Mostrar o mapa inteiro",
+      "view": {
+        "label": "Mostrar no mapa",
+        "all": "Tudo",
+        "near": "Suas ligações",
+        "far": "Dois níveis"
+      },
+      "panel": {
+        "label": "Nó selecionado",
+        "empty": "Selecione um nó para ver com o que ele se liga.",
+        "close": "Limpar seleção",
+        "open": "Abrir página",
+        "more": "Onde aparece",
+        "links": "Ligado a"
       }
     },
     "adoption": {
       "title": "Adoção no tempo",
-      "subtitle": "Uma barra por projeto, no período em que ele aconteceu. Quanto mais escura, mais projetos ao mesmo tempo.",
+      "subtitle": "Uma barra por projeto, no período em que rodou, cada tecnologia sob aquela em que se apoia. Mais escuro, mais projetos ao mesmo tempo.",
       "aria": "Linha do tempo de uso das tecnologias nos projetos",
       "col_tech": "Tecnologia",
       "col_period": "Período",
-      "col_projects": "Projetos"
+      "col_projects": "Projetos",
+      "loose": "Ferramentas e infra"
     },
     "matrix": {
       "title": "Tecnologia × projeto",
@@ -42,7 +65,8 @@
       "uses": "{project} usa {tech}",
       "not_uses": "{project} não usa {tech}",
       "yes": "usa",
-      "no": "não usa"
+      "no": "não usa",
+      "techs_count": "{n} tecnologia | {n} tecnologias"
     }
   }
 }

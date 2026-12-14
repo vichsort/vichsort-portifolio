@@ -1,10 +1,10 @@
 <script setup>
 import { vFitTitle } from '@/shared/directives/fitTitle';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useContent } from '@/core/content/useContent';
 import { knowledgeGraph, graphStats } from '@/core/content/graphData';
-import KnowledgeGraph from '../components/KnowledgeGraph.vue';
+import KnowledgeMap from '../components/KnowledgeMap.vue';
 import TechAdoptionChart from '../components/TechAdoptionChart.vue';
 import TechMatrix from '../components/TechMatrix.vue';
 
@@ -14,6 +14,9 @@ const { ofType, linked, node, outlinks } = useContent();
 const graph = computed(() =>
   knowledgeGraph({ ofType, linked, node, outlinks }),
 );
+// The node selected on the map, shared with the adoption chart (n21)
+const selected = ref(null);
+
 const stats = computed(() => graphStats({ ofType }, graph.value));
 
 const tiles = computed(() => [
@@ -48,7 +51,7 @@ const tiles = computed(() => [
           <h2 class="section-title">{{ t('graph.network.title') }}</h2>
           <p class="section-subtitle">{{ t('graph.network.subtitle') }}</p>
         </div>
-        <KnowledgeGraph :graph="graph" />
+        <KnowledgeMap v-model:selected="selected" :graph="graph" />
       </section>
 
       <section class="graph-section surface-card">
@@ -56,7 +59,7 @@ const tiles = computed(() => [
           <h2 class="section-title">{{ t('graph.adoption.title') }}</h2>
           <p class="section-subtitle">{{ t('graph.adoption.subtitle') }}</p>
         </div>
-        <TechAdoptionChart />
+        <TechAdoptionChart v-model:selected="selected" grouped selectable />
       </section>
 
       <section class="graph-section surface-card">
@@ -73,7 +76,8 @@ const tiles = computed(() => [
 <style scoped>
 .graph-page {
   min-height: 100vh;
-  padding: var(--page-top) var(--spacing-xl) var(--spacing-2xl) var(--spacing-xl);
+  padding: var(--page-top) var(--spacing-xl) var(--spacing-2xl)
+    var(--spacing-xl);
 }
 
 .page-container {
@@ -160,7 +164,8 @@ const tiles = computed(() => [
 
 @media (max-width: 768px) {
   .graph-page {
-    padding: var(--page-top-compact) var(--spacing-md) var(--spacing-xl) var(--spacing-md);
+    padding: var(--page-top-compact) var(--spacing-md) var(--spacing-xl)
+      var(--spacing-md);
   }
 
   .stat-row {

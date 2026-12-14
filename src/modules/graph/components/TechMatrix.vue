@@ -1,6 +1,7 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useElementSize } from '@vueuse/core';
 import { useContent } from '@/core/content/useContent';
 import { nodeRoute } from '@/core/content/routes';
 import { useNodeMenuHost } from '@/shared/composables/useNodeMenuHost';
@@ -11,12 +12,19 @@ import { projectSpans, techUsage } from '@/core/content/graphData';
  * projects (oldest to newest). A real <table>, so it is already its own
  * accessible version. Hover and focus highlight the row and column, and the
  * reading shows above the matrix.
+ *
+ * On a phone the matrix would scroll sideways: it becomes a list per project
+ * instead, each with its techs (n21).
  */
 const { t } = useI18n();
 const { ofType, linked, node, label } = useContent();
 const { toggle } = useNodeMenuHost();
 
 const queries = { ofType, linked, node };
+
+const root = useTemplateRef('root');
+const { width } = useElementSize(root);
+const asList = computed(() => width.value > 0 && width.value < 640);
 
 const projects = computed(() =>
   projectSpans(queries).map((p) => ({
@@ -40,6 +48,9 @@ const techs = computed(() =>
     })),
 );
 
+// A project's techs, in the order of the matrix rows
+const techsOf = (project) => techs.value.filter((t) => project.techs.has(t.id));
+
 const hover = ref(null);
 
 const readout = computed(() => {
@@ -53,10 +64,34 @@ const readout = computed(() => {
 </script>
 
 <template>
-  <div class="tech-matrix">
-    <p class="readout" aria-live="polite">{{ readout }}</p>
+  <div ref="root" class="tech-matrix">
+    <ol v-if="asList" class="project-list">
+      <li v-for="project in projects" :key="project.id" class="project-item">
+        <p class="project-head">
+          <router-link :to="project.to" class="project-name">{{
+            project.name
+          }}</router-link>
+          <span class="project-count">{{
+            t('graph.matrix.techs_count', project.techs.size)
+          }}</span>
+        </p>
+        <ul class="project-techs">
+          <li v-for="tech in techsOf(project)" :key="tech.id">
+            <button
+              type="button"
+              class="tech-chip"
+              @click="toggle(tech.id, $event.currentTarget)"
+            >
+              {{ tech.name }}
+            </button>
+          </li>
+        </ul>
+      </li>
+    </ol>
 
-    <div class="matrix-scroll">
+    <p v-if="!asList" class="readout" aria-live="polite">{{ readout }}</p>
+
+    <div v-if="!asList" class="matrix-scroll">
       <table @pointerleave="hover = null">
         <thead>
           <tr>
@@ -150,8 +185,8 @@ table {
   background: var(--bg-surface-1);
 }
 
+/* The height comes from the longest name: a fixed one cut the long names */
 .col-head {
-  height: 150px;
   vertical-align: bottom;
   padding: 0 0 0.4rem;
 }
@@ -208,6 +243,76 @@ table {
 tr.is-active .row-name,
 .row-button:hover .row-name,
 .row-button:focus-visible .row-name {
+  color: var(--text-primary);
+}
+
+.project-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.project-item:first-child {
+  padding-top: 0;
+}
+
+.project-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-xs);
+}
+
+.project-name {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.project-name:hover,
+.project-name:focus-visible {
+  text-decoration: underline;
+}
+
+.project-count {
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.project-techs {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.tech-chip {
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tech-chip:hover,
+.tech-chip:focus-visible {
+  border-color: var(--border-medium);
   color: var(--text-primary);
 }
 

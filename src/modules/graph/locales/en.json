@@ -17,23 +17,46 @@
     },
     "network": {
       "title": "Knowledge map",
-      "subtitle": "Every project and paper linked to the technologies it uses.",
-      "hint": "Hover to see connections; click to open.",
-      "aria": "Graph of projects, research and technologies",
+      "subtitle": "Every project and paper linked to the technologies it uses. What shares a technology stays close together.",
+      "hint": "Click to select, double click to open, right click for more. Ctrl + scroll zooms; drag to move.",
+      "aria": "Map of projects, research and technologies",
       "links": "{n} link | {n} links",
       "legend": {
         "project": "Project",
         "tech": "Technology",
-        "research": "Research or award"
+        "research": "Research or award",
+        "featured": "Featured project"
+      },
+      "hint_touch": "Tap to select, double tap to open, press and hold for more. Two fingers move and zoom.",
+      "keys": "Arrows move between nodes, Enter opens, Shift+F10 shows more, Esc clears.",
+      "gesture_wheel": "{key} + scroll to zoom the map",
+      "gesture_touch": "Use two fingers to move the map",
+      "zoom_in": "Zoom in",
+      "zoom_out": "Zoom out",
+      "fit": "Show the whole map",
+      "view": {
+        "label": "Show on the map",
+        "all": "Everything",
+        "near": "Its links",
+        "far": "Two levels"
+      },
+      "panel": {
+        "label": "Selected node",
+        "empty": "Select a node to see what it connects to.",
+        "close": "Clear selection",
+        "open": "Open page",
+        "more": "Where it shows up",
+        "links": "Linked to"
       }
     },
     "adoption": {
       "title": "Adoption over time",
-      "subtitle": "One bar per project, over the period it ran. Darker means more projects at once.",
+      "subtitle": "One bar per project, over the period it ran, each technology under the one it builds on. Darker means more projects at once.",
       "aria": "Timeline of technology use across projects",
       "col_tech": "Technology",
       "col_period": "Period",
-      "col_projects": "Projects"
+      "col_projects": "Projects",
+      "loose": "Tools and infra"
     },
     "matrix": {
       "title": "Technology × project",
@@ -42,7 +65,8 @@
       "uses": "{project} uses {tech}",
       "not_uses": "{project} doesn't use {tech}",
       "yes": "uses",
-      "no": "doesn't use"
+      "no": "doesn't use",
+      "techs_count": "{n} technology | {n} technologies"
     }
   }
 }

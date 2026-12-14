@@ -17,23 +17,46 @@
     },
     "network": {
       "title": "Mapa de conocimiento",
-      "subtitle": "Cada proyecto e investigación conectado a las tecnologías que usa.",
-      "hint": "Pasa el cursor para ver las conexiones; haz clic para abrir.",
-      "aria": "Grafo de proyectos, investigaciones y tecnologías",
+      "subtitle": "Cada proyecto e investigación conectado a las tecnologías que usa. Lo que comparte una tecnología queda cerca.",
+      "hint": "Haz clic para seleccionar, doble clic para abrir, clic derecho para más. Ctrl + rueda hace zoom; arrastra para mover.",
+      "aria": "Mapa de proyectos, investigaciones y tecnologías",
       "links": "{n} conexión | {n} conexiones",
       "legend": {
         "project": "Proyecto",
         "tech": "Tecnología",
-        "research": "Investigación o premio"
+        "research": "Investigación o premio",
+        "featured": "Proyecto destacado"
+      },
+      "hint_touch": "Toca para seleccionar, toca dos veces para abrir, mantén pulsado para más. Dos dedos mueven y hacen zoom.",
+      "keys": "Las flechas recorren los nodos, Enter abre, Shift+F10 muestra más, Esc limpia.",
+      "gesture_wheel": "{key} + rueda para hacer zoom en el mapa",
+      "gesture_touch": "Usa dos dedos para mover el mapa",
+      "zoom_in": "Acercar",
+      "zoom_out": "Alejar",
+      "fit": "Mostrar el mapa entero",
+      "view": {
+        "label": "Mostrar en el mapa",
+        "all": "Todo",
+        "near": "Sus conexiones",
+        "far": "Dos niveles"
+      },
+      "panel": {
+        "label": "Nodo seleccionado",
+        "empty": "Selecciona un nodo para ver con qué se conecta.",
+        "close": "Quitar selección",
+        "open": "Abrir página",
+        "more": "Dónde aparece",
+        "links": "Conectado a"
       }
     },
     "adoption": {
       "title": "Adopción en el tiempo",
-      "subtitle": "Una barra por proyecto, en el período en que ocurrió. Más oscuro significa más proyectos a la vez.",
+      "subtitle": "Una barra por proyecto, en el período en que estuvo activo, cada tecnología bajo aquella en la que se apoya. Más oscuro, más proyectos a la vez.",
       "aria": "Línea de tiempo del uso de tecnologías en los proyectos",
       "col_tech": "Tecnología",
       "col_period": "Período",
-      "col_projects": "Proyectos"
+      "col_projects": "Proyectos",
+      "loose": "Herramientas e infra"
     },
     "matrix": {
       "title": "Tecnología × proyecto",
@@ -42,7 +65,8 @@
       "uses": "{project} usa {tech}",
       "not_uses": "{project} no usa {tech}",
       "yes": "usa",
-      "no": "no usa"
+      "no": "no usa",
+      "techs_count": "{n} tecnología | {n} tecnologías"
     }
   }
 }

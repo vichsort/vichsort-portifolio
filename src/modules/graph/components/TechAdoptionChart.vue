@@ -4,7 +4,13 @@ import { useI18n } from 'vue-i18n';
 import { useElementSize } from '@vueuse/core';
 import { useContent } from '@/core/content/useContent';
 import { useNodeMenuHost } from '@/shared/composables/useNodeMenuHost';
-import { techUsage, topTechs, yearDomain } from '@/core/content/graphData';
+import {
+  techFamilies,
+  techUsage,
+  topTechs,
+  usageByFamily,
+  yearDomain,
+} from '@/core/content/graphData';
 import { usePeriod } from '../composables/usePeriod';
 import ChartTooltip from './ChartTooltip.vue';
 
@@ -14,12 +20,20 @@ import ChartTooltip from './ChartTooltip.vue';
  * projects at the same time. Single hue (--viz-accent): each row is told
  * apart by the name on the left, not by color.
  *
- * Focusable row: hover and focus show the projects; click or Enter opens the node menu.
+ * Focusable row: hover and focus show the projects; click or Enter opens the
+ * node menu, or, with `selectable` (the /graph page), selects the tech, shared
+ * with the map through v-model:selected. A selected project lights its bars.
+ *
+ * With `grouped`, rows come in tech families (n21), the oldest family first
+ * and the techs with no family last, each group under its own header.
  */
 const props = defineProps({
   // Show only the n most used techs (null: all)
   limit: { type: Number, default: null },
+  grouped: { type: Boolean, default: false },
+  selectable: { type: Boolean, default: false },
 });
+const selected = defineModel('selected', { type: String, default: null });
 
 const { t } = useI18n();
 const { ofType, linked, node, label } = useContent();
@@ -32,18 +46,32 @@ const { width } = useElementSize(container);
 const ROW = 30;
 const BAR = 10;
 const AXIS = 28;
+// Family header: a little taller than a row, with room above it
+const HEAD = 34;
 
 const usage = computed(() => {
   const all = techUsage({ ofType, linked, node });
   return props.limit ? topTechs(all, props.limit) : all;
 });
 
+// Groups to draw: families, or a single group with no header
+const groups = computed(() =>
+  props.grouped
+    ? usageByFamily(usage.value, techFamilies({ ofType, linked, node })).map(
+        (group) => ({
+          key: group.family ?? '__loose',
+          name: group.family ? label(group.family) : t('graph.adoption.loose'),
+          techs: group.techs,
+        }),
+      )
+    : [{ key: '__all', name: null, techs: usage.value }],
+);
+
 const domain = computed(() => yearDomain(usage.value));
 const labelWidth = computed(() => (width.value < 560 ? 104 : 148));
 const plotWidth = computed(() =>
   Math.max(width.value - labelWidth.value - 8, 80),
 );
-const height = computed(() => usage.value.length * ROW + AXIS);
 
 const x = (month) =>
   labelWidth.value +
@@ -57,19 +85,37 @@ const years = computed(() => {
   return list;
 });
 
-const rows = computed(() =>
-  usage.value.map((tech, i) => ({
-    ...tech,
-    y: i * ROW,
-    name: label(tech.id),
-    bars: tech.projects.map((p) => ({
-      id: p.id,
-      x: x(p.start),
-      // A one-month project still shows up as a readable mark
-      width: Math.max(x(p.end + 1) - x(p.start), 6),
-    })),
-  })),
-);
+// Rows and headers placed one under the other
+const layout = computed(() => {
+  const heads = [];
+  const rows = [];
+  let y = 0;
+  for (const group of groups.value) {
+    if (group.name) {
+      heads.push({ key: group.key, name: group.name, y });
+      y += HEAD;
+    }
+    for (const tech of group.techs) {
+      rows.push({
+        ...tech,
+        group: group.key,
+        y,
+        name: label(tech.id),
+        bars: tech.projects.map((p) => ({
+          id: p.id,
+          x: x(p.start),
+          // A one-month project still shows up as a readable mark
+          width: Math.max(x(p.end + 1) - x(p.start), 6),
+        })),
+      });
+      y += ROW;
+    }
+  }
+  return { heads, rows, plot: y };
+});
+
+const rows = computed(() => layout.value.rows);
+const height = computed(() => layout.value.plot + AXIS);
 
 // Tooltip: active row (hover or focus) and position in the container
 const active = ref(null);
@@ -86,7 +132,10 @@ const hide = () => {
   active.value = null;
 };
 
-const openMenu = (row, event) => toggle(row.id, event.currentTarget);
+function activate(row, event) {
+  if (!props.selectable) toggle(row.id, event.currentTarget);
+  else selected.value = selected.value === row.id ? null : row.id;
+}
 </script>
 
 <template>
@@ -96,7 +145,7 @@ const openMenu = (row, event) => toggle(row.id, event.currentTarget);
       :width="width"
       :height="height"
       :viewBox="`0 0 ${width} ${height}`"
-      role="img"
+      role="group"
       :aria-label="t('graph.adoption.aria')"
     >
       <!-- Grid: one line per year -->
@@ -107,31 +156,46 @@ const openMenu = (row, event) => toggle(row.id, event.currentTarget);
           :x1="x(year.month)"
           :x2="x(year.month)"
           y1="0"
-          :y2="height - AXIS"
+          :y2="layout.plot"
         />
         <line
           :x1="x(domain.end)"
           :x2="x(domain.end)"
           y1="0"
-          :y2="height - AXIS"
+          :y2="layout.plot"
         />
+      </g>
+
+      <g
+        v-for="head in layout.heads"
+        :key="head.key"
+        class="family"
+        aria-hidden="true"
+        :transform="`translate(0, ${head.y})`"
+      >
+        <line x1="0" :x2="width" :y1="HEAD - 4" :y2="HEAD - 4" />
+        <text x="0" :y="HEAD - 11">{{ head.name }}</text>
       </g>
 
       <g
         v-for="row in rows"
         :key="row.id"
         class="row"
-        :class="{ 'is-active': active?.id === row.id }"
+        :class="{
+          'is-active': active?.id === row.id,
+          'is-selected': selected === row.id,
+        }"
         :transform="`translate(0, ${row.y})`"
         tabindex="0"
         role="button"
+        :aria-pressed="selectable ? selected === row.id : undefined"
         :aria-label="`${row.name}: ${t('graph.projects_count', row.projects.length)}`"
         @pointermove="show(row, $event)"
         @pointerleave="hide"
         @focus="show(row)"
         @blur="hide"
-        @click="openMenu(row, $event)"
-        @keydown.enter.prevent="openMenu(row, $event)"
+        @click="activate(row, $event)"
+        @keydown.enter.prevent="activate(row, $event)"
       >
         <rect class="row-hit" x="0" y="0" :width="width" :height="ROW" />
         <text
@@ -147,6 +211,7 @@ const openMenu = (row, event) => toggle(row.id, event.currentTarget);
           v-for="bar in row.bars"
           :key="bar.id"
           class="bar"
+          :class="{ 'is-selected': selected === bar.id }"
           :x="bar.x"
           :y="(ROW - BAR) / 2"
           :width="bar.width"
@@ -200,8 +265,16 @@ const openMenu = (row, event) => toggle(row.id, event.currentTarget);
               <th scope="col">{{ t('graph.adoption.col_projects') }}</th>
             </tr>
           </thead>
-          <tbody>
-            <tr v-for="row in rows" :key="row.id">
+          <tbody v-for="group in groups" :key="group.key">
+            <tr v-if="group.name">
+              <th scope="rowgroup" colspan="3" class="table-family">
+                {{ group.name }}
+              </th>
+            </tr>
+            <tr
+              v-for="row in rows.filter((r) => r.group === group.key)"
+              :key="row.id"
+            >
               <th scope="row">{{ row.name }}</th>
               <td class="num">{{ period(row.first, row.last) }}</td>
               <td>{{ row.projects.map((p) => label(p.id)).join(', ') }}</td>
@@ -239,8 +312,20 @@ svg {
 }
 
 .row.is-active .row-hit,
+.row.is-selected .row-hit,
 .row:focus-visible .row-hit {
   fill: var(--bg-surface-2);
+}
+
+.family text {
+  fill: var(--text-primary);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.family line {
+  stroke: var(--border-medium);
+  stroke-width: 1;
 }
 
 .row:focus-visible .row-label {
@@ -253,8 +338,13 @@ svg {
   font-weight: 600;
 }
 
-.row.is-active .row-label {
+.row.is-active .row-label,
+.row.is-selected .row-label {
   fill: var(--text-primary);
+}
+
+.row.is-selected .row-label {
+  text-decoration: underline;
 }
 
 .bar {
@@ -263,8 +353,10 @@ svg {
   transition: opacity var(--transition-fast);
 }
 
-.row.is-active .bar {
-  opacity: 0.75;
+.row.is-active .bar,
+.row.is-selected .bar,
+.bar.is-selected {
+  opacity: 0.9;
 }
 
 .axis text {
@@ -350,6 +442,12 @@ svg {
   color: var(--text-primary);
   font-weight: 600;
   white-space: nowrap;
+}
+
+.table-view .table-family {
+  padding-top: var(--spacing-sm);
+  color: var(--text-primary);
+  font-weight: 700;
 }
 
 .num {

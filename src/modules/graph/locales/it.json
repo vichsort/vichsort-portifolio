@@ -17,23 +17,46 @@
     },
     "network": {
       "title": "Mappa della conoscenza",
-      "subtitle": "Ogni progetto e ricerca collegato alle tecnologie che usa.",
-      "hint": "Passa il mouse per vedere i collegamenti; clicca per aprire.",
-      "aria": "Grafo di progetti, ricerche e tecnologie",
+      "subtitle": "Ogni progetto e ricerca collegato alle tecnologie che usa. Ciò che condivide una tecnologia resta vicino.",
+      "hint": "Clicca per selezionare, doppio clic per aprire, tasto destro per altro. Ctrl + rotellina fa zoom; trascina per spostare.",
+      "aria": "Mappa di progetti, ricerche e tecnologie",
       "links": "{n} collegamento | {n} collegamenti",
       "legend": {
         "project": "Progetto",
         "tech": "Tecnologia",
-        "research": "Ricerca o premio"
+        "research": "Ricerca o premio",
+        "featured": "Progetto in evidenza"
+      },
+      "hint_touch": "Tocca per selezionare, tocca due volte per aprire, tieni premuto per altro. Due dita spostano e fanno zoom.",
+      "keys": "Le frecce passano tra i nodi, Invio apre, Maiusc+F10 mostra altro, Esc annulla.",
+      "gesture_wheel": "{key} + rotellina per lo zoom sulla mappa",
+      "gesture_touch": "Usa due dita per spostare la mappa",
+      "zoom_in": "Ingrandisci",
+      "zoom_out": "Riduci",
+      "fit": "Mostra tutta la mappa",
+      "view": {
+        "label": "Mostra sulla mappa",
+        "all": "Tutto",
+        "near": "I suoi collegamenti",
+        "far": "Due livelli"
+      },
+      "panel": {
+        "label": "Nodo selezionato",
+        "empty": "Seleziona un nodo per vedere a cosa si collega.",
+        "close": "Annulla selezione",
+        "open": "Apri pagina",
+        "more": "Dove compare",
+        "links": "Collegato a"
       }
     },
     "adoption": {
       "title": "Adozione nel tempo",
-      "subtitle": "Una barra per progetto, nel periodo in cui si è svolto. Più scuro significa più progetti insieme.",
+      "subtitle": "Una barra per progetto, nel periodo in cui è stato attivo, ogni tecnologia sotto quella su cui si basa. Più scuro, più progetti insieme.",
       "aria": "Linea del tempo dell'uso delle tecnologie nei progetti",
       "col_tech": "Tecnologia",
       "col_period": "Periodo",
-      "col_projects": "Progetti"
+      "col_projects": "Progetti",
+      "loose": "Strumenti e infra"
     },
     "matrix": {
       "title": "Tecnologia × progetto",
@@ -42,7 +65,8 @@
       "uses": "{project} usa {tech}",
       "not_uses": "{project} non usa {tech}",
       "yes": "usa",
-      "no": "non usa"
+      "no": "non usa",
+      "techs_count": "{n} tecnologia | {n} tecnologie"
     }
   }
 }

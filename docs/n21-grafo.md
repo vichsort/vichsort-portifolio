@@ -32,10 +32,16 @@ Full width, with a side panel for the selected node.
   - left click selects: highlights the neighbors and opens the side panel (summary, links, an "open" button); it never navigates by itself;
   - double click or the panel button opens the node's page;
   - right click opens the site's node menu;
-  - the wheel zooms, dragging the background pans, dragging a node moves it and the simulation reacts and settles;
+  - Ctrl + wheel zooms (the wheel alone scrolls the page, with a short hint), dragging the background pans, dragging a node moves it and the simulation reacts and settles;
   - local graph: the selected node and its neighbors one or two levels out;
-  - on touch: tap selects, pinch zooms, press and hold opens the menu.
+  - on touch: one finger scrolls the page, tap selects, two fingers pan and zoom, press and hold opens the menu.
 - **Mobile:** the map keeps its height and the side panel becomes a sheet at the bottom.
+- **Keyboard and screen readers**, all four together:
+  - the canvas takes focus with Tab and shows the focus ring; arrows move between nodes (neighbors first), Enter opens, the menu key or Shift+F10 opens the menu;
+  - the side panel is real HTML (title, summary, links): where a screen reader reads the node;
+  - an `aria-live="polite"` line, visually hidden (`sr-only`), announces each node ("Python, tech, 12 links"); it changes nothing on screen and takes no focus;
+  - the adoption chart and the matrix below carry the same links as text.
+  No visually hidden list of nodes: it would take focus where a sighted keyboard user cannot see it.
 
 ### 3. Adoption over time
 
@@ -72,7 +78,7 @@ It stays in this repository, in an isolated folder, while the API changes; once 
 1. ~~Vault audit (`c9`)~~: done.
 2. ~~Tech families in `core/content`, with tests~~: done (`techFamilies` and `usageByFamily` in `graphData.js`).
 3. ~~The map library, with tests~~: done (`src/lib/forcemap/`, [ADR 0012](adr/0012-libraries-in-src-lib.md)).
-4. **The page:** map and side panel, then the adoption chart grouped by family, then the matrix fixes.
+4. ~~The page~~: done (`KnowledgeMap`, `TechAdoptionChart` with `grouped` and `selectable`, `TechMatrix` as a list under 640px). The library gained what the page asked for: `cooperative` (the wheel and one finger stay the page's), the keyboard, `inset` (the sheet on a phone) and `reveal`.
 
 ## Out of scope
 
