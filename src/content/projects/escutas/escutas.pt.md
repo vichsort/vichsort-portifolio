@@ -29,4 +29,4 @@ O projeto inicialmente foi desenvolvido como pequeno sistema de rankings num app
 
 ### Próximos passos
 
-A reescrita ainda está em desenvolvimento e deve ser publicado em março de 2027.
+A reescrita ainda está em desenvolvimento e deve ser publicada em março de 2027.
