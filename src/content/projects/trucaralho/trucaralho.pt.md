@@ -13,7 +13,7 @@ A primeira versão, de maio de 2025, feita em [[flutter|Flutter]] com um colega,
 
 ### Segunda versão: o truco jogável
 
-Na segunda, em julho e agosto de 2025, já com um grupo maior, o truco virou jogo de verdade contra o celular: cartas na mesa, pedido de truco, seis, nove e doze, notificações e vibração, e partidas antigas salvas para retomar depois. A minha parte foi a jogada automática do adversário seguindo as regras do truco, a limpeza do código e da navegação e o visual das cartas fora de jogo.
+Na segunda, em julho e agosto de 2025, já com um grupo maior, o truco virou jogo de verdade contra o celular. Cartas na mesa, pedido de truco, seis, nove e doze, notificações e vibração, e partidas antigas salvas para retomar depois.
 
 ### A reescrita
 

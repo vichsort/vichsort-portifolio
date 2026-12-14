@@ -1,5 +1,4 @@
 ---
-source: auto-generated
 date: 2025-10
 kind: research
 link: "[[sinalizacao-latinoware]]"
@@ -9,5 +8,5 @@ techs:
   - "[[python]]"
 topics:
   - "[[sustainability]]"
-  - "[[edge-computing]]"
+  - "[[offline-first]]"
 ---

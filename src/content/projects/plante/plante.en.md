@@ -7,7 +7,7 @@ summary: Photo-based plant identification for home growers, with guided care and
 
 **PlantE** ("more than in the soil") turns a phone camera into a plant tutor. People photograph a plant and get its scientific and common names, botanical family and a full species profile. From there, the plant joins a virtual garden with watering and pruning reminders, weather alerts and pest and disease diagnosis.
 
-Behind it is a bigger goal: fighting plant blindness and building an [[open-data|open]] database of Brazil's household flora. Every confirmed identification is anonymized and becomes a geotagged record that researchers, schools and ESG initiatives can use.
+Behind it is a bigger goal, one that rarely gets discussed: fighting plant blindness and building an [[open-data|open]] database of Brazil's household flora. Every confirmed identification is anonymized and becomes a geotagged record that researchers, schools and ESG initiatives can use.
 
 It's my favorite project, and it's being rewritten from scratch. In the new version, the API already exposes authentication, profile and identification; the garden, diagnosis and care schedule already exist in the domain and are still getting their routes.
 
@@ -39,4 +39,6 @@ Dependency injection lives in its own container. Domain events go out through a 
 
 The first version, from 2025, was a [[flask|Flask]] backend running on an EC2 instance, with a [[flutter|Flutter]] app organized into features with Cubit (auth, garden, plant details and profile), each with its own state, screens, services and widgets. The app already had login with secure token storage, push notifications through Firebase Cloud Messaging, location for weather, deep analysis and plant health checks. It validated the idea (identification, virtual garden, notifications and achievements) and exposed the limits of a coupled structure. The rewrite swapped Flask for async FastAPI, the single identifier for the consensus engine and layer-based organization for hexagonal architecture.
 
-The demo website, in [[react|React]] with [[tailwindcss|Tailwind]] and Framer Motion and published on [[cloudflare|Cloudflare]], presents the initiative: features, the reasons behind the project, the technology, the open source approach and partnership tracks with universities, schools and ESG investors, with a contact form.
+The demo website, in [[react|React]] with [[tailwindcss|Tailwind]] and Framer Motion and published on [[cloudflare|Cloudflare]], presents the initiative with a call to action. It covers the features, the reasons behind the project, the technology, the open source approach and partnership tracks with universities, schools and ESG investors, with a contact form.
+
+Today the system is becoming more robust, especially in data analysis. The idea of analyzing the data together with open records provided by partner institutions in Santa Catarina is being developed.

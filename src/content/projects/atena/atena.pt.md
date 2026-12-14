@@ -5,13 +5,15 @@ summary: Sistema de gestão educacional para redes de ensino, com API, painel we
 
 ## Sobre o projeto
 
-O **Atena** é um sistema de gestão educacional feito sob encomenda, como freelance, em parceria com o Gabriel Dalle Laste. Ele atende a rede de ensino inteira: escolas, turmas, professores e alunos, e também a parte administrativa que costuma ficar em planilhas soltas. Por ser um projeto de cliente, o código é privado e aqui vai só uma visão geral.
+O **Atena** é um sistema de gestão educacional feito sob encomenda, como freelance, em parceria com o Gabriel Dalle Laste. Ele atende a rede de ensino inteira, com gerenciamento de escolas, turmas, professores e alunos, e também a parte administrativa que costuma ficar em planilhas soltas. Por ser um projeto de cliente, o código é privado e aqui vai só uma visão geral.
 
-O sistema tem três partes:
+O sistema tem partes:
 
 - **Lambda, a API.** Em [[nodejs|Node.js]] com [[express|Express]] e [[postgresql|PostgreSQL]], organizada em rotas, controllers, services e models, com validação de entrada em Zod.
 - **Beta, o painel web.** Em [[react|React]] com [[typescript|TypeScript]] e [[vite|Vite]], usado pela secretaria, pelas escolas e pelos professores.
-- **Gama, o sistema offline.** Uma versão para escolas com internet instável, que guarda os dados no navegador e sincroniza com a API quando a conexão volta.
+- **Gama, o sistema offline.** Em [[react|React]] com [[typescript|TypeScript]]. Uma versão para escolas com internet instável, que guarda os dados no navegador e sincroniza com a API quando a conexão volta.
+- **Guard, os indicadores para os pais.** Em [[react|React]] com [[typescript|TypeScript]]. Sistema de indicadores e notas voltado para os responsáveis conhecerem os pontos fortes e fracos dos alunos.
+- **Atena, o app de ensino.** Em [[flutter|Flutter]], um aplicativo pensado na gamificação e aprendizado, 100% voltado ao estudante, com integração com os demais sistemas para entregar indicadores e dados para montar dashboards e guias intuitivos, usando de técnicas conhecidas da neurociência para instigar no desenvolvimento docente.
 
 ### O que ele cobre
 

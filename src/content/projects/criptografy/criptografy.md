@@ -1,5 +1,4 @@
 ---
-source: auto-generated
 featured: true
 category: "[[app]]"
 date: [2024-11, 2026-09]

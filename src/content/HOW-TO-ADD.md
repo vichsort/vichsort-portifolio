@@ -40,7 +40,7 @@ The templates are in [[_templates/tech|_templates]]. To insert them from Obsidia
 - The `id` is the folder name: lowercase, with hyphens, no accents, unique across the whole vault.
 - Links are **quoted** wikilinks: `- "[[python]]"`.
 - Text is optional (except titles and names that change per language). Without a language's file, the site shows the English (or Portuguese) text with the "Not translated" notice.
-- `source: placeholder` or `source: auto-generated` in the structure marks provisional content or content drafted automatically. Delete the line after reviewing it.
+- `source: placeholder` in the structure marks provisional content. Delete the line after reviewing it.
 - Loose notes here at the root and folders starting with `_` do not reach the site.
 
 Full reference: `GRAPH.md` at the repository root.

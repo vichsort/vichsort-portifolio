@@ -19,9 +19,5 @@ export const REQUIRED_LANGS = ['pt', 'en'];
 
 export const isLang = (value) => LANGS.includes(value);
 
-/** Language with optional content (es, it): part of the site shows in English (notice in App.vue). */
-export const isPartialLang = (value) =>
-  isLang(value) && !REQUIRED_LANGS.includes(value);
-
 /** Lookup order for a text: the requested language, then English, then Portuguese. */
 export const fallbackChain = (lang) => [...new Set([lang, 'en', 'pt'])];

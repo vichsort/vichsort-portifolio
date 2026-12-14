@@ -5,13 +5,13 @@ summary: Outreach website for an IFC research project on the caboclo memory of C
 
 ## About the project
 
-The Caboclo Cemetery of Fragosos, in Concórdia, Santa Catarina, holds a part of western Santa Catarina's history that official historiography nearly erased: that of the caboclo population (people of mixed Indigenous and European descent) who settled in the region after the Contestado War, before Italian, German and Polish immigrants arrived. A research project at the Instituto Federal Catarinense recovers that [[cultural-heritage|memory]] through oral history and archival research, and this website is where its results reach the public.
+The Caboclo Cemetery of Fragosos, in Concórdia, Santa Catarina, holds a part of western Santa Catarina's history that official historiography nearly erased, and that was found after years of research: the history of the caboclo population (people of mixed Indigenous and European descent) who settled in the region after the Contestado War, before Italian, German and Polish immigrants arrived. A research project at the Instituto Federal Catarinense recovers that [[cultural-heritage|memory]] through oral history and archival research, and this website is where its results reach the public.
 
 ### What's on the site
 
 - **Timeline** of Colonel Miguel Fragoso's life, from 1856 to 1914, in 19 events browsable in a carousel, with the full narrative text available as a PDF or DOCX download.
 - **Culture:** eight themes drawn from interviews with residents, such as the origins of the Fragosos community, the Contestado and immigration, childhood, courtship and marriage, each opening in a modal with the account.
-- **Gallery** with 35 photos of the cemetery, before and after it was cleaned up, and of the rebuilt cross.
+- **Gallery** of photos of the cemetery, before and after it was cleaned up, and of the rebuilt cross.
 - **Papers** from the project, with the PDF and a ready-made citation in ABNT, APA and BibTeX.
 - **Contact** through a form.
 

@@ -5,7 +5,7 @@ summary: A dictionary of a class's slang and inside jokes at IFC, written togeth
 
 ## About the project
 
-**Dicionário IFC** ("IFC Dictionary") started as a joke among friends: a shared Google Doc where the class kept track of the words, nicknames and expressions that only make sense if you lived through the institute, each with a pronunciation, a definition and synonyms. The site turns that document into a real dictionary, with a page per entry.
+**Dicionário IFC** ("IFC Dictionary") started as a joke among friends, in a shared Google Doc where the class kept track of the words, nicknames and expressions that only make sense if you lived through the institute, each with a pronunciation, a definition and synonyms. The site turns that document into a real dictionary, with a page per entry.
 
 The point is that nobody has to touch code to write. Editing still happens in Google Docs, the way everyone was already doing it, and the site updates itself.
 

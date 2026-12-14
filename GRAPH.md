@@ -1,6 +1,6 @@
 # Content graph /// vichsort-portifolio
 
-> **Status: in use.** The vault is in `src/content/` and every page and the terminal read from it. Still open: checking the links in Obsidian (section 9) and reviewing the nodes marked `source: placeholder` or `auto-generated` (`c3` in [PENDENCIAS.md](PENDENCIAS.md)).
+> **Status: in use.** The vault is in `src/content/` and every page and the terminal read from it.
 
 This document defines how the portfolio content (techs, topics, roles, categories, projects, certifications, researches, timeline events and collections) becomes a **graph of linked notes**, in the Obsidian model: each thing is a node, nodes cite each other by `id`, and the reverse links (_backlinks_) are computed.
 
@@ -28,7 +28,7 @@ src/content/                         # Obsidian vault root
 │   │   └── icon.svg
 │   └── vue/
 │       └── ...
-├── topics/                          # areas and concepts: open-data, agritech, edge-computing
+├── topics/                          # areas and concepts: agritech, iot, offline-first
 ├── roles/                           # hero roles
 ├── categories/                      # project categories: app, cli, website
 ├── groups/                          # collection groups: languages, frontend, backend
@@ -89,7 +89,7 @@ techs:
 ```
 
 - The quotes are required. Without them, YAML reads `[[python]]` as a list inside a list.
-- The site strips the brackets and uses the id (`python`). Obsidian sees a real link. _(To be confirmed in the installed Obsidian version: links in properties show up in the graph.)_
+- The site strips the brackets and uses the id (`python`). Obsidian sees a real link, and links in properties show up in its graph.
 - `[[vue|Vue 3]]` (link with a label) is accepted; for the link, only the part before the `|` counts.
 
 **Link fields:**
@@ -103,7 +103,7 @@ techs:
 | `items` | any type, ordered | collections |
 | `group` | `groups/` (one only, inside `items`) | collections |
 
-Links between concepts are allowed: `flask` declares `techs: [[python]]`, `supabase` declares `techs: [[postgresql]]`. A link is always written one way, and the backlink shows up on the other side.
+Links between concepts are allowed: `flask` declares `techs: [[python]]`, `computer-vision` declares `techs: [[pytorch]]`. A link is always written one way, and the backlink shows up on the other side.
 
 ### 3.3 Wikilinks in the body
 
@@ -122,12 +122,9 @@ The site ignores the body of `python.md`. It can hold notes for Obsidian, for ex
 
 ### 3.6 Content source
 
-The optional `source` field, in any type, says where the node's content came from:
+The optional `source` field, in any type, marks content that is not final. Its one value is `placeholder`: provisional text, not reviewed yet.
 
-- `placeholder`: provisional text, not reviewed yet. This is the case for all the initial vault content.
-- `auto-generated`: drafted automatically from the GitHub repositories.
-
-Without the field, the content counts as written by hand. When you review a node, delete the line. Any other value is a validation error.
+Without the field, the content counts as reviewed. When you review a node, delete the line. Any other value is a validation error.
 
 ## 4. Node types
 
@@ -493,7 +490,3 @@ For `n4` and `n5`, `<NodeMenu id="...">trigger</NodeMenu>` (`shared/components/n
 
 - **Testimonials** (`modules/testimonials`) stay outside the graph, in the module's dictionaries. They can become a type later, linked to the project the person worked on.
 - **An Obsidian-style map on the graph page** is `n21`, with a draft in [docs/n21-grafo.md](docs/n21-grafo.md).
-
-## 9. Open questions
-
-1. **Confirm in Obsidian** that links in properties show up in the graph (`c4` in [PENDENCIAS.md](PENDENCIAS.md)).

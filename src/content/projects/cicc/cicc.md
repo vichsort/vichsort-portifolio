@@ -1,5 +1,4 @@
 ---
-source: auto-generated
 category: "[[app]]"
 date: [2025-09, 2026-09]
 github: "https://github.com/vichsort/CICC"

@@ -1,21 +1,20 @@
 ---
 title: Bratz
-summary: A management system for grocery stores built by the 4Before team, with a core API I wrote and a Flutter checkout app.
+summary: A management system for grocery stores built by the 4Before team, of which I was a member, with a core API I wrote and a Flutter checkout app.
 ---
 
 ## About the project
 
-**Bratz** was a project by the **4Before** team for the Web Development III course at the Instituto Federal Catarinense: a management ecosystem for neighborhood grocery stores, designed as several pieces that talk to each other.
+**Bratz** was a project by the **4Before** team for the Web Development III course at the Instituto Federal Catarinense. Its goal was a management ecosystem for neighborhood grocery stores, designed as several pieces that talk to each other. The most notable were the point of sale and the API itself.
 
 - **BratzCORE**, the core API, which I wrote on my own.
-- **BratzCAIXA**, the desktop checkout app in [[flutter|Flutter]], built by the rest of the team.
-- **BratzADM** and **BratzSTOCK**, a web admin dashboard and a mobile stock app, which stayed on the drawing board.
+- **BratzCAIXA**, the desktop checkout app in [[flutter|Flutter]].
 
 **BratzCORE** is the center of it all: it creates accounts, stores the data and serves every other piece.
 
 ### The checkout
 
-**BratzCAIXA**, in [[flutter|Flutter]] ([[dart|Dart]]), is the cashier's screen: login, product search by code or name, a cart with totals, change and receipt, customer records with discounts, creating products and discounts, and a finance screen. Everything goes through the API.
+**BratzCAIXA**, in [[flutter|Flutter]] ([[dart|Dart]]), is the cashier's screen, with login, product search by code or name, a cart with totals, change and receipt, customer records with discounts, creating products and discounts, and a finance screen. Everything goes through the API. It works as a full point of sale, with operational settings.
 
 ### What the API covers
 

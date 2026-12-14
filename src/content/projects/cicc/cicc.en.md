@@ -18,10 +18,10 @@ summary: A carbon footprint calculator for self-service kiosks that turns each p
 
 ### Architecture
 
-The [[flask|Flask]] backend is layered (route → service → database adapter), with [[pydantic|Pydantic]] input validation and strict typing. Storage switches by configuration between [[sqlite|SQLite]] in WAL mode, which survives power loss at the kiosk, and [[postgresql|PostgreSQL]]. In production, Flask itself serves the [[vue|Vue 3]] build behind Waitress, without Docker. A single script starts the server and opens the browser in kiosk mode, on Windows or Linux.
+The [[flask|Flask]] backend is layered (route, service, database adapter), with [[pydantic|Pydantic]] input validation and strict typing. Storage switches by configuration between [[sqlite|SQLite]] in WAL mode, which survives power loss at the kiosk, and [[postgresql|PostgreSQL]]. In production, Flask itself serves the [[vue|Vue 3]] build behind Waitress, without Docker. A single script starts the server and opens the browser in kiosk mode, on Windows or Linux.
 
 ![[charts.jpg]]
 
 ### My part
 
-I built the project with Gabriel Jappe and Gustavo Peretti. I owned the [[vue|Vue]] frontend: the API connection, the D3 charts and the translation of vehicle and fuel types. I also adapted the system to the consortium's branding and built the spreadsheet export. A year later, I got the system ready to run on the kiosk: the service layer with SQLite and PostgreSQL, the Pydantic schemas, the PIN and export routes, the inactivity composables, the Waitress server and the kiosk-mode scripts.
+I built the project with Gabriel Jappe and Gustavo Peretti. I owned the [[vue|Vue]] frontend: the API connection, the D3 charts and the translation of vehicle and fuel types. I also adapted the system to the consortium's branding and built the spreadsheet export. It was shown at two events at the IFC and at more events hosted by Consórcio Itá, on an interactive kiosk. A year later, I revisited the project, adding the service layer with SQLite and PostgreSQL, the Pydantic schemas, the PIN and export routes, the inactivity composables, the Waitress server and the kiosk-mode scripts.

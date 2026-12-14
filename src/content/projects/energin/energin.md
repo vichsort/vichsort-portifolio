@@ -1,5 +1,4 @@
 ---
-source: auto-generated
 category: "[[website]]"
 date: [2025-10, 2025-10]
 github: "https://github.com/vichsort/energin-site"
@@ -12,7 +11,7 @@ techs:
   - "[[raspberry-pi]]"
 topics:
   - "[[sustainability]]"
-  - "[[edge-computing]]"
+  - "[[iot]]"
 roles:
   - "[[web-development]]"
 ---

@@ -1,5 +1,4 @@
 ---
-source: auto-generated
 issuer: freeCodeCamp
 date: 2025-06
 credential_url: "https://freecodecamp.org/certification/vichsorter/data-visualization"

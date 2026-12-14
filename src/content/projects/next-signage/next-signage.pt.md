@@ -7,7 +7,7 @@ summary: Plataforma brasileira de sinalização digital que cadastra players em 
 
 O **Next Signage** é uma plataforma de sinalização digital, aquelas telas de avisos e mídia espalhadas por corredores, recepções e lojas. Cada tela é ligada a um player de baixo custo feito com [[raspberry-pi|Raspberry Pi]]. Num painel web, o administrador cadastra os players, monta playlists de imagens e vídeos e decide o que cada tela exibe e por quanto tempo.
 
-O projeto nasceu num grupo de colegas do Instituto Federal Catarinense e virou pesquisa: foi apresentado na [[sinalizacao-digital|XV Mostra de Iniciação Científica]] do campus e publicado como artigo nos anais da **Latinoware 2025**, o congresso latino-americano de software livre e tecnologias abertas ([[sinalizacao-latinoware|leia o artigo]]).
+O projeto nasceu num grupo de colegas do Instituto Federal Catarinense e virou pesquisa. Fui apresentador na [[sinalizacao-digital|XV Mostra de Iniciação Científica]] do campus. Além disso, foi publicado e apresentado como artigo nos anais da **Latinoware 2025**, o congresso latino-americano de software livre e tecnologias abertas ([[sinalizacao-latinoware|leia o artigo]]).
 
 ### Como funciona
 
@@ -17,8 +17,8 @@ O projeto nasceu num grupo de colegas do Instituto Federal Catarinense e virou p
 
 ### Arquitetura
 
-O back-end é em [[php|PHP]] puro, sem framework: um roteador próprio despacha cada requisição para um controller, e as camadas de service, DAO e model separam a regra de negócio do acesso ao banco ([[mysql|MariaDB]], via PDO). O front-end é HTML, CSS e [[javascript|JavaScript]] sem bibliotecas pesadas, para rodar bem também em hardware modesto.
+O back-end é em [[php|PHP]] puro, sem framework, com um roteador próprio que despacha cada requisição para um controller, e as camadas de service, DAO e model separam a regra de negócio do acesso ao banco ([[mysql|MariaDB]], via PDO). O front-end é HTML, CSS e [[javascript|JavaScript]] sem bibliotecas pesadas, para rodar bem também em hardware modesto.
 
 ### Minha parte
 
-Participei do começo do projeto, no protótipo do módulo de envio de playlists: o upload de arquivos para o player, a leitura do diretório de mídias no Debian do Raspberry Pi e a troca das imagens antigas pelas novas a cada envio. Hoje não estou mais no desenvolvimento do dia a dia, mas sigo acompanhando o projeto, que continua ativo e evoluindo com a equipe.
+Participei do começo do projeto, no protótipo do módulo de envio de playlists, pavimentando o upload de arquivos para o player, a leitura do diretório de mídias no Debian do Raspberry Pi e a troca das imagens antigas pelas novas a cada envio. Hoje não estou mais no desenvolvimento do dia a dia, mas sigo acompanhando o projeto, que continua ativo e evoluindo com a equipe.

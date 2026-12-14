@@ -1,5 +1,4 @@
 ---
-source: auto-generated
 featured: true
 category: "[[app]]"
 date: [2025-10, 2026-05]
@@ -24,6 +23,8 @@ techs:
   - "[[flask]]"
   - "[[pytest]]"
   - "[[github-actions]]"
+  - "[[scikit-learn]]"
+  - "[[pytorch]]"
 topics:
   - "[[computer-vision]]"
   - "[[open-data]]"

@@ -22,7 +22,7 @@
     },
     "s3_readme": {
       "left_title": "Per uscire un po' dal convenzionale...",
-      "left_p1": "Per me costruire software non è mai stato solo scrivere righe di codice o impilare librerie di moda. Si tratta di capire a fondo il problema, modellare il dominio con precisione e consegnare qualcosa che funzioni con leggerezza /// dallo schermo dell'utente fino all'infrastruttura.",
+      "left_p1": "Per me costruire software non è mai stato solo scrivere righe di codice o impilare librerie di moda. Si tratta di capire a fondo il problema, modellare il dominio con precisione e consegnare qualcosa che funzioni con leggerezza dallo schermo dell'utente fino all'infrastruttura.",
       "left_p2": "Mi piacciono i sistemi prevedibili, che non nascondono la complessità sotto strati magici e che rispettano le prestazioni del dispositivo di chi li usa.",
       "window_title": "profile.md",
       "readme_header": "Ciao, sono Vitor",
@@ -32,10 +32,10 @@
       "spec_editor": "Editor: VS Code & CLI Tools",
       "spec_focus": "Focus: Architettura modulare & Web Systems",
       "readme_pillars_title": "Cosa mi guida",
-      "readme_pillar_1": "Prima il problema reale: AgroInsights, Prisma, CICC ed Energin sono nati da sfide concrete, di agricoltori, imprenditori e una centrale.",
-      "readme_pillar_2": "Dal sensore allo schermo: sistemi completi, con l'hardware che legge i dati, un'API nel mezzo e un pannello che chiunque capisce.",
-      "readme_pillar_3": "Riutilizzare prima di comprare: Next Signage gira su schermi destinati allo smaltimento, e CICC trasforma i tragitti in alberi da piantare.",
-      "readme_pillar_4": "Informazione accessibile: FAIF raccoglie i dati aperti del governo in un unico posto, e insegnare programmazione a SuperGeeks ha seguito la stessa idea.",
+      "readme_pillar_1": "Affrontare e costruire partendo da un problema reale: AgroInsights, Prisma, CICC ed Energin sono nati da sfide concrete, di agricoltori, imprenditori e una centrale.",
+      "readme_pillar_2": "Sfruttando al massimo l'IoT, dal sensore allo schermo: sistemi completi, con l'hardware che legge i dati, un'API nel mezzo e un pannello che chiunque capisce.",
+      "readme_pillar_3": "Mentalità del riutilizzo: Next Signage gira su schermi destinati allo smaltimento, e CICC trasforma i tragitti in alberi da piantare.",
+      "readme_pillar_4": "Lavorando con informazioni accessibili: FAIF raccoglie i dati aperti del governo in un unico posto, e insegnare programmazione a SuperGeeks ha seguito la stessa idea.",
       "readme_now_title": "Cosa sto esplorando ora",
       "readme_now_text": "Elaborazione dei dati con Apache Spark su Databricks, architettura serverless su AWS e, al lavoro, Angular, Laravel e Supabase."
     },

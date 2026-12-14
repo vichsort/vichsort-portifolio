@@ -1,13 +1,13 @@
 ---
 title: Energin
-summary: Painel em tempo real de uma micro usina hidrelétrica, com os dados lidos por sensores na maquete.
+summary: Painel em tempo real de uma micro usina hidrelétrica, com os dados lidos por sensores na maquete, apresentado na Primeira Feira de Energia Limpa do Consórcio Itá.
 ---
 
 ## Sobre o projeto
 
-O **Energin** é o painel de uma micro usina hidrelétrica: a água entra, faz girar uma turbina e a turbina move o gerador. Um [[raspberry-pi|Raspberry Pi]] ligado ao gerador lê os sensores e expõe as medições numa pequena API que escrevi para ele; o site consulta essa API a cada dois segundos e mostra a geração ao vivo, para quem estiver olhando a apresentação acompanhar pelo celular. O Raspberry Pi foi usado nos primeiros testes; na apresentação da feira, a leitura ficou com um [[arduino|Arduino Uno]] e um sensor infravermelho que media a rotação da turbina.
+O **Energin** é o painel de uma micro usina hidrelétrica. O projeto foi desenvolvido com ajuda de múltiplos professores do instituto, pensado no desenvolvimento de uma maquete simples, barata e replicável. Seu funcionamento não foge da simplicidade de uma turbina ou roda d'água, onde a água entra, faz girar uma turbina que move o gerador. A IoT é aplicada logo em sequência, com um [[raspberry-pi|Raspberry Pi]] ligado ao gerador mantido justamente por ele. O mesmo lê os sensores e expõe as medições numa pequena API que escrevi para ele; o site consulta essa API a cada dois segundos e mostra a geração ao vivo, para quem estiver olhando a apresentação acompanhar pelo celular. O Raspberry Pi foi usado nos primeiros testes; na apresentação da feira, a leitura ficou com um [[arduino|Arduino Uno]] e um sensor infravermelho que media a rotação da turbina.
 
-O projeto ficou em [[feira-energia-limpa-ita|1º lugar na Feira de Ciências: Circuito da Energia do Consórcio Itá]], na categoria Ensino Médio/Técnico.
+O projeto ficou em [[feira-energia-limpa-ita|1º lugar na Feira de Ciências: Circuito da Energia do Consórcio Itá]], na categoria Ensino Médio.
 
 ### O que o painel mostra
 

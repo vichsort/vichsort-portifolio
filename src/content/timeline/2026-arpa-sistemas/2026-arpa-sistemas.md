@@ -1,5 +1,4 @@
 ---
-source: auto-generated
 date: 2026-08
 kind: work
 techs:
@@ -9,6 +8,7 @@ techs:
   - "[[python]]"
   - "[[postgresql]]"
   - "[[supabase]]"
+  - "[[playwright]]"
 roles:
   - "[[web-development]]"
 ---

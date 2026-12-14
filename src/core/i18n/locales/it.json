@@ -85,11 +85,6 @@
     "es": "spagnolo",
     "it": "italiano"
   },
-  "partial_translation": {
-    "message": "Il sito non è ancora tradotto completamente in italiano: alcuni testi compaiono in inglese.",
-    "dismiss": "Ho capito",
-    "close": "Chiudi avviso"
-  },
   "aura": {
     "help_label": "Perché lo sfondo è fermo?",
     "help_text": "Questo sfondo ha una versione animata in WebGL, disattivata in questo browser. Attiva l'accelerazione hardware nelle impostazioni del browser e ricarica la pagina per vederla."

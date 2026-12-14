@@ -22,7 +22,7 @@
     },
     "s3_readme": {
       "left_title": "Stepping outside the ordinary...",
-      "left_p1": "Building software has never been just about writing lines of code or chasing the latest framework hype. It's about deeply understanding the core problem, modeling domain boundaries accurately, and delivering solutions that feel effortless /// from pixel to cloud infrastructure.",
+      "left_p1": "Building software has never been just about writing lines of code or chasing the latest framework hype. It's about deeply understanding the core problem, modeling domain boundaries accurately, and delivering solutions that feel effortless from pixel to cloud infrastructure.",
       "left_p2": "I appreciate predictable systems that avoid hiding complexity beneath magic layers, and that genuinely respect the device resources of whoever is using them.",
       "window_title": "profile.md",
       "readme_header": "Hi, I'm Vitor",
@@ -32,10 +32,10 @@
       "spec_editor": "Editor: VS Code & CLI Tools",
       "spec_focus": "Focus: Modular Architecture & Web Systems",
       "readme_pillars_title": "What guides me",
-      "readme_pillar_1": "Real problems first: AgroInsights, Prisma, CICC and Energin came from concrete challenges, from farmers, business owners and a power plant.",
-      "readme_pillar_2": "From sensor to screen: complete systems, with hardware reading the data, an API in the middle and a dashboard anyone can understand.",
-      "readme_pillar_3": "Reuse before buying: Next Signage runs on screens headed for disposal, and CICC turns commutes into trees to plant.",
-      "readme_pillar_4": "Accessible information: FAIF gathers open government data in one place, and teaching programming at SuperGeeks followed the same idea.",
+      "readme_pillar_1": "Facing and building from a real problem first: AgroInsights, Prisma, CICC and Energin came from concrete challenges, from farmers, business owners and a power plant.",
+      "readme_pillar_2": "Making the most of IoT, from sensor to screen: complete systems, with hardware reading the data, an API in the middle and a dashboard anyone can understand.",
+      "readme_pillar_3": "A reuse mindset: Next Signage runs on screens headed for disposal, and CICC turns commutes into trees to plant.",
+      "readme_pillar_4": "Working with accessible information: FAIF gathers open government data in one place, and teaching programming at SuperGeeks followed the same idea.",
       "readme_now_title": "What I'm currently exploring",
       "readme_now_text": "Data processing with Apache Spark on Databricks, serverless architecture on AWS and, at work, Angular, Laravel and Supabase."
     },
