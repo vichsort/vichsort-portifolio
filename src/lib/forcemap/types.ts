@@ -45,6 +45,14 @@ export interface Camera {
   k: number;
 }
 
+/** Edges of the canvas covered by something else, in px. */
+export interface Inset {
+  top?: number;
+  right?: number;
+  bottom?: number;
+  left?: number;
+}
+
 export interface Bounds {
   minX: number;
   minY: number;

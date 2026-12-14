@@ -14,7 +14,7 @@ const edges = [
   { source: 'd', target: 'e' },
 ];
 
-function setup(options: { motion?: boolean } = {}) {
+function setup(options: { motion?: boolean; cooperative?: boolean } = {}) {
   const fake = fakeCanvas();
   const map = new ForceMap(fake.canvas, {
     nodes,
@@ -27,7 +27,7 @@ function setup(options: { motion?: boolean } = {}) {
   map.resize(600, 400, 1);
 
   const events: Array<[keyof MapEvents, unknown]> = [];
-  for (const type of ['select', 'open', 'context', 'hover'] as const)
+  for (const type of ['select', 'open', 'context', 'hover', 'hint'] as const)
     map.on(type, (value) => events.push([type, value]));
 
   const pos = (id: string) => map.positionOf(id)!;
@@ -230,6 +230,109 @@ describe('ForceMap', () => {
     expect(Math.hypot(pos('d').x - d.x, pos('d').y - d.y)).toBeLessThan(40);
     expect(map.selected).toBeNull();
     expect(map.positionOf('f')).toBeNull();
+  });
+
+  it('a resize fits the graph again, until the camera is moved', () => {
+    const { map, pos, empty, drag } = setup();
+    map.resize(60, 400, 1);
+    map.resize(600, 400, 1);
+    const spread = () => Math.abs(pos('d').x - pos('a').x);
+    // Fitted to the wide canvas, not stuck at the narrow one's zoom
+    expect(spread()).toBeGreaterThan(60);
+    drag(empty, 10, 0);
+    const before = spread();
+    map.resize(300, 400, 1);
+    expect(spread()).toBeCloseTo(before);
+  });
+
+  it('an inset moves the center to what is left visible', () => {
+    const { map, fake, pos } = setup();
+    map.setOptions({ inset: { bottom: 200 } });
+    map.centerOn('f');
+    fake.flush();
+    expect(pos('f').x).toBeCloseTo(300);
+    expect(pos('f').y).toBeCloseTo(100);
+    // Already in view: reveal leaves the camera alone
+    map.reveal('f');
+    fake.flush();
+    expect(pos('f').y).toBeCloseTo(100);
+    map.setOptions({ inset: { bottom: 380 } });
+    map.reveal('f');
+    fake.flush();
+    expect(pos('f').y).toBeCloseTo(10);
+  });
+
+  it('setData with the same nodes and edges only restyles: nothing moves', () => {
+    const { map, pos } = setup();
+    const before = nodes.map((n) => pos(n.id));
+    map.setData(
+      nodes.map((n) => ({ ...n, color: 'other', label: n.id })),
+      edges,
+    );
+    expect(nodes.map((n) => pos(n.id))).toEqual(before);
+  });
+
+  it("cooperative: the wheel alone is the page's, Ctrl + wheel zooms", () => {
+    const { fake, pos, events } = setup({ cooperative: true });
+    const b = pos('b');
+    const plain = fake.fire('wheel', 300, 200, { deltaY: -200 });
+    expect(plain.preventDefault).not.toHaveBeenCalled();
+    expect(pos('b')).toEqual(b);
+    expect(events).toEqual([['hint', 'wheel']]);
+    const ctrl = fake.fire('wheel', 300, 200, { deltaY: -200, ctrlKey: true });
+    expect(ctrl.preventDefault).toHaveBeenCalled();
+    expect(pos('b')).not.toEqual(b);
+    expect(fake.style.touchAction).toBe('pan-x pan-y');
+  });
+
+  it('cooperative: one finger does not move the map, two do', () => {
+    const { fake, pos, events } = setup({ cooperative: true });
+    const a = pos('a');
+    const touch = { pointerType: 'touch' };
+    fake.fire('pointerdown', a.x, a.y, touch);
+    fake.fire('pointermove', a.x + 40, a.y, touch);
+    fake.fire('pointerup', a.x + 40, a.y, touch);
+    expect(pos('a')).toEqual(a);
+    expect(events).toEqual([['hint', 'touch']]);
+
+    const one = fake.fire('touchmove', 0, 0, { touches: [{}] });
+    const two = fake.fire('touchmove', 0, 0, { touches: [{}, {}] });
+    expect(one.preventDefault).not.toHaveBeenCalled();
+    expect(two.preventDefault).toHaveBeenCalled();
+  });
+
+  it('keyboard: arrows select, neighbors first; Enter opens; Esc clears', () => {
+    const { fake, map, events, pos } = setup();
+    const key = (k: string, init = {}) =>
+      fake.fire('keydown', 0, 0, { key: k, ...init });
+    map.select('a');
+    // Toward c or b, whichever lies that way: both are neighbors of a
+    const toward = pos('b').x > pos('a').x ? 'ArrowRight' : 'ArrowLeft';
+    const arrow = key(toward);
+    expect(arrow.preventDefault).toHaveBeenCalled();
+    expect(map.selected).not.toBe('a');
+    expect(['b', 'c', 'd', 'e', 'f']).toContain(map.selected);
+    const picked = map.selected;
+    key('Enter');
+    const menu = key('F10', { shiftKey: true });
+    expect(menu.preventDefault).toHaveBeenCalled();
+    key('Escape');
+    const p = pos(picked!);
+    expect(events).toEqual([
+      ['select', picked],
+      ['open', picked],
+      ['context', { id: picked, x: p.x + 10, y: p.y + 20 }],
+      ['select', null],
+    ]);
+    // Esc with nothing selected, and Ctrl combinations, stay the page's
+    expect(key('Escape').preventDefault).not.toHaveBeenCalled();
+    expect(key('=', { ctrlKey: true }).preventDefault).not.toHaveBeenCalled();
+  });
+
+  it('keyboard: with nothing selected, an arrow starts at the center', () => {
+    const { fake, map } = setup();
+    fake.fire('keydown', 0, 0, { key: 'ArrowDown' });
+    expect(map.selected).not.toBeNull();
   });
 
   it('destroy lets go of the canvas', () => {

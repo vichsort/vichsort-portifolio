@@ -7,6 +7,7 @@ export type { ForceMapOptions, MapEvents } from './ForceMap.ts';
 export type { PhysicsOptions } from './physics.ts';
 export type {
   Camera,
+  Inset,
   MapEdge,
   MapNode,
   MapStyle,

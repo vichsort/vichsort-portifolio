@@ -15,6 +15,7 @@ import {
   type PointerInput,
 } from './gestures.ts';
 import { nodeAt } from './hit.ts';
+import { directionOf, nodeNearest, nodeToward } from './keys.ts';
 import {
   createPhysics,
   type Body,
@@ -22,7 +23,14 @@ import {
   type PhysicsOptions,
 } from './physics.ts';
 import { adjacency, neighborhood, type Adjacency } from './topology.ts';
-import type { Camera, MapEdge, MapNode, MapStyle, Point } from './types.ts';
+import type {
+  Camera,
+  Inset,
+  MapEdge,
+  MapNode,
+  MapStyle,
+  Point,
+} from './types.ts';
 
 export interface MapEvents {
   /** A tap or click selected a node, or cleared the selection (null). */
@@ -33,6 +41,11 @@ export interface MapEvents {
   context: { id: string; x: number; y: number };
   /** The mouse entered a node, or left it (null). */
   hover: string | null;
+  /**
+   * Cooperative mode only: the wheel without Ctrl ('wheel') or one finger
+   * ('touch') went to the page, not to the map. Time to say how to move it.
+   */
+  hint: 'wheel' | 'touch';
 }
 
 export interface ForceMapOptions {
@@ -41,6 +54,12 @@ export interface ForceMapOptions {
   style: MapStyle;
   /** false: no animation (camera jumps, the layout does not react to drags). Default true. */
   motion?: boolean;
+  /**
+   * For a map inside a page that scrolls: the wheel and one finger scroll the
+   * page, Ctrl (or ⌘) + wheel and two fingers move the map; `hint` says when
+   * the page took a gesture. Default false: every gesture is the map's.
+   */
+  cooperative?: boolean;
   /** How many links out the highlight and the local graph reach. Default 1. */
   depth?: number;
   /** With a node selected, draws only its neighborhood. Default false. */
@@ -50,6 +69,11 @@ export interface ForceMapOptions {
   maxZoom?: number;
   /** Room around the graph when fitting it to the canvas, in px. Default 32. */
   padding?: number;
+  /**
+   * Edges of the canvas covered by something else (a panel, a sheet), in px:
+   * centering, fitting and zooming use what is left. Default none.
+   */
+  inset?: Inset;
   physics?: PhysicsOptions;
   /** Frame scheduler. Default requestAnimationFrame. */
   requestFrame?: (callback: (time: number) => void) => number;
@@ -62,13 +86,20 @@ const DEFAULT_RADIUS = 6;
 const CAMERA_MS = 300;
 /** Smallest target radius on screen, in px: 12 × 2 = 24px under a finger. */
 const TARGET = { mouse: 6, touch: 12 };
+/** A node chosen from the keyboard closer than this to the edge is brought to the center, in px. */
+const EDGE = 48;
+const ZOOM_STEP = 1.25;
+
+const edgeKey = (edges: MapEdge[]) =>
+  edges.map((e) => `${e.source}\u0000${e.target}`).join('\n');
 
 /**
  * Interactive force-directed map on a canvas: the wheel zooms, dragging the
  * background pans, dragging a node moves it while the rest reacts. Click
  * selects and highlights the neighbors, double click opens, right click (or
- * a long press) asks for a menu. It only emits events: what selecting or
- * opening means is up to the caller.
+ * a long press) asks for a menu. With focus on the canvas, the arrows move
+ * between nodes. It only emits events: what selecting or opening means is up
+ * to the caller.
  *
  * The caller sizes the canvas with CSS and reports its size through resize().
  */
@@ -81,6 +112,7 @@ export class ForceMap {
   private readonly cancelFrame: (handle: number) => void;
 
   private nodes = new Map<string, MapNode>();
+  private edgeKey = '';
   private adj: Adjacency = new Map();
   private physics!: Physics;
   private links: Array<[Body, Body]> = [];
@@ -88,15 +120,19 @@ export class ForceMap {
   private motion: boolean;
   private depth: number;
   private local: boolean;
+  private inset: Required<Inset>;
   private readonly minZoom: number;
   private readonly maxZoom: number;
   private readonly padding: number;
+  private readonly cooperative: boolean;
   private readonly physicsOptions: PhysicsOptions;
 
   private width = 0;
   private height = 0;
   private dpr = 1;
   private camera: Camera = { x: 0, y: 0, k: 1 };
+  /** Until the camera is moved, a resize fits the graph again (the page may still be laying out). */
+  private autoFit = true;
   private tween: { from: Camera; to: Camera; start: number | null } | null =
     null;
   private selectedId: string | null = null;
@@ -110,6 +146,7 @@ export class ForceMap {
     open: new Set(),
     context: new Set(),
     hover: new Set(),
+    hint: new Set(),
   };
 
   constructor(canvas: HTMLCanvasElement, options: ForceMapOptions) {
@@ -121,9 +158,11 @@ export class ForceMap {
     this.motion = options.motion ?? true;
     this.depth = options.depth ?? 1;
     this.local = options.local ?? false;
+    this.inset = { top: 0, right: 0, bottom: 0, left: 0, ...options.inset };
     this.minZoom = options.minZoom ?? 0.2;
     this.maxZoom = options.maxZoom ?? 4;
     this.padding = options.padding ?? 32;
+    this.cooperative = options.cooperative ?? false;
     this.physicsOptions = options.physics ?? {};
     this.requestFrame =
       options.requestFrame ?? ((cb) => requestAnimationFrame(cb));
@@ -133,12 +172,28 @@ export class ForceMap {
     this.build(options.nodes, options.edges);
     this.gestures = createGestures((intent) => this.handle(intent));
     this.unbind = this.bind();
-    canvas.style.touchAction = 'none';
+    // Cooperative: one finger is the browser's (scrolling); two are blocked in touchmove
+    canvas.style.touchAction = this.cooperative ? 'pan-x pan-y' : 'none';
     canvas.style.cursor = 'grab';
   }
 
-  /** Replaces the graph. Nodes already on the map keep their place. */
+  /**
+   * Replaces the graph. Nodes already on the map keep their place; with the
+   * same nodes, sizes and edges (a new color or label), nothing moves.
+   */
   setData(nodes: MapNode[], edges: MapEdge[]): void {
+    const size = (n?: MapNode) => n?.radius ?? DEFAULT_RADIUS;
+    const sameShape =
+      nodes.length === this.nodes.size &&
+      nodes.every(
+        (n) => this.nodes.has(n.id) && size(this.nodes.get(n.id)) === size(n),
+      ) &&
+      edgeKey(edges) === this.edgeKey;
+    if (sameShape) {
+      this.nodes = new Map(nodes.map((n) => [n.id, n]));
+      this.invalidate();
+      return;
+    }
     this.build(nodes, edges, this.physics.byId);
     if (this.selectedId && !this.nodes.has(this.selectedId))
       this.selectedId = null;
@@ -152,8 +207,11 @@ export class ForceMap {
   }
 
   setOptions(
-    options: Partial<Pick<ForceMapOptions, 'motion' | 'depth' | 'local'>>,
+    options: Partial<
+      Pick<ForceMapOptions, 'motion' | 'depth' | 'local' | 'inset'>
+    >,
   ): void {
+    if (options.inset) this.inset = { ...this.inset, ...options.inset };
     this.motion = options.motion ?? this.motion;
     this.depth = options.depth ?? this.depth;
     this.local = options.local ?? this.local;
@@ -179,11 +237,25 @@ export class ForceMap {
     const body = this.physics.byId.get(id);
     if (!body || !this.width) return;
     const { k } = this.tween?.to ?? this.camera;
+    const center = this.viewCenter();
     this.moveCamera({
       k,
-      x: this.width / 2 - body.x * k,
-      y: this.height / 2 - body.y * k,
+      x: center.x - body.x * k,
+      y: center.y - body.y * k,
     });
+  }
+
+  /** Centers the node only if it is out of view, or too close to the edge (inset included). */
+  reveal(id: string): void {
+    const p = this.positionOf(id);
+    if (!p || !this.width) return;
+    const v = this.view();
+    const out =
+      p.x < v.x + EDGE ||
+      p.y < v.y + EDGE ||
+      p.x > v.x + v.width - EDGE ||
+      p.y > v.y + v.height - EDGE;
+    if (out) this.centerOn(id);
   }
 
   /** Fits the given nodes, or what is drawn, to the canvas. */
@@ -201,8 +273,9 @@ export class ForceMap {
   /** Zooms around the center of the canvas (zoom buttons). */
   zoomBy(factor: number): void {
     const from = this.tween?.to ?? this.camera;
-    const center = { x: this.width / 2, y: this.height / 2 };
-    this.moveCamera(zoomAt(from, center, factor, this.minZoom, this.maxZoom));
+    this.moveCamera(
+      zoomAt(from, this.viewCenter(), factor, this.minZoom, this.maxZoom),
+    );
   }
 
   /** Where a node is on the canvas, in CSS px from its top left corner. */
@@ -211,13 +284,16 @@ export class ForceMap {
     return body ? toScreen(this.camera, body) : null;
   }
 
-  /** The canvas size in CSS px. The first call also fits the graph. */
+  /**
+   * The canvas size in CSS px. The first call fits the graph, and so do the
+   * next ones until the camera is moved.
+   */
   resize(
     width: number,
     height: number,
     dpr = globalThis.devicePixelRatio || 1,
   ): void {
-    if (this.width) {
+    if (this.width && !this.autoFit) {
       // The world point at the center stays at the center
       this.camera = panBy(
         this.camera,
@@ -225,14 +301,19 @@ export class ForceMap {
         (height - this.height) / 2,
       );
     }
-    const first = !this.width;
+    const refit = !this.width || this.autoFit;
     this.width = width;
     this.height = height;
     this.dpr = dpr;
     this.canvas.width = Math.round(width * dpr);
     this.canvas.height = Math.round(height * dpr);
-    if (first) {
-      const bounds = boundsOf(this.physics.bodies);
+    if (refit) {
+      const visible = this.visibleSet();
+      const bounds = boundsOf(
+        visible
+          ? this.physics.bodies.filter((b) => visible.has(b.id))
+          : this.physics.bodies,
+      );
       this.camera = bounds
         ? this.fitted(bounds)
         : { x: width / 2, y: height / 2, k: 1 };
@@ -268,6 +349,7 @@ export class ForceMap {
     previous?: Map<string, Body>,
   ) {
     this.nodes = new Map(nodes.map((n) => [n.id, n]));
+    this.edgeKey = edgeKey(edges);
     this.adj = adjacency(this.nodes.keys(), edges);
     this.physics = createPhysics(
       nodes.map((n) => ({ id: n.id, radius: n.radius ?? DEFAULT_RADIUS })),
@@ -288,7 +370,25 @@ export class ForceMap {
   private fitted(bounds: NonNullable<ReturnType<typeof boundsOf>>): Camera {
     // A handful of nodes would fill the canvas at the maximum zoom
     const maxK = Math.min(this.maxZoom, 2);
-    return fit(bounds, this.width, this.height, this.padding, maxK);
+    const v = this.view();
+    const camera = fit(bounds, v.width, v.height, this.padding, maxK);
+    return { ...camera, x: camera.x + v.x, y: camera.y + v.y };
+  }
+
+  /** The part of the canvas left visible by the inset. */
+  private view() {
+    const { top, right, bottom, left } = this.inset;
+    return {
+      x: left,
+      y: top,
+      width: Math.max(this.width - left - right, 1),
+      height: Math.max(this.height - top - bottom, 1),
+    };
+  }
+
+  private viewCenter(): Point {
+    const v = this.view();
+    return { x: v.x + v.width / 2, y: v.y + v.height / 2 };
   }
 
   private visibleSet(): Set<string> | null {
@@ -320,6 +420,7 @@ export class ForceMap {
   }
 
   private moveCamera(to: Camera) {
+    this.autoFit = false;
     if (this.motion) {
       this.tween = { from: this.camera, to, start: null };
     } else {
@@ -330,6 +431,7 @@ export class ForceMap {
   }
 
   private stopCamera() {
+    this.autoFit = false;
     this.tween = null;
   }
 
@@ -361,6 +463,11 @@ export class ForceMap {
         break;
       }
       case 'dragstart': {
+        // One finger is the page's: the browser scrolls and cancels the pointer
+        if (this.cooperative && intent.kind !== 'mouse') {
+          this.emit('hint', 'touch');
+          break;
+        }
         const id = this.hit(intent, intent.kind);
         this.stopCamera();
         if (id) {
@@ -444,6 +551,11 @@ export class ForceMap {
         this.setHover(null);
     };
     const wheel = (e: WheelEvent) => {
+      // A trackpad pinch arrives as a wheel with ctrlKey
+      if (this.cooperative && !e.ctrlKey && !e.metaKey) {
+        this.emit('hint', 'wheel');
+        return;
+      }
       e.preventDefault();
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? this.height : 1;
       this.stopCamera();
@@ -468,6 +580,13 @@ export class ForceMap {
       this.emit('context', { id, x: e.clientX, y: e.clientY });
     };
 
+    const touchmove = (e: TouchEvent) => {
+      if (this.cooperative && e.touches.length > 1) e.preventDefault();
+    };
+    const keydown = (e: KeyboardEvent) => {
+      if (this.key(e)) e.preventDefault();
+    };
+
     const events: Array<
       [string, (e: never) => void, AddEventListenerOptions?]
     > = [
@@ -478,6 +597,8 @@ export class ForceMap {
       ['pointerleave', leave],
       ['wheel', wheel, { passive: false }],
       ['contextmenu', contextmenu],
+      ['touchmove', touchmove, { passive: false }],
+      ['keydown', keydown],
     ];
     for (const [type, handler, options] of events)
       canvas.addEventListener(type, handler as EventListener, options);
@@ -485,6 +606,70 @@ export class ForceMap {
       for (const [type, handler] of events)
         canvas.removeEventListener(type, handler as EventListener);
     };
+  }
+
+  /** A key with focus on the canvas. Returns whether it was used. */
+  private key(e: KeyboardEvent): boolean {
+    const menuKey = e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10');
+    // Ctrl, ⌘ and Alt combinations stay the browser's (Ctrl + = zooms the page)
+    if (e.ctrlKey || e.metaKey || e.altKey) return false;
+
+    const direction = directionOf(e.key);
+    if (direction) {
+      this.moveSelection(direction);
+      return true;
+    }
+    if (menuKey || e.key === 'Enter') {
+      const id = this.selectedId;
+      if (!id) return false;
+      if (e.key === 'Enter') {
+        this.emit('open', id);
+      } else {
+        const p = this.positionOf(id)!;
+        const rect = this.canvas.getBoundingClientRect();
+        this.emit('context', { id, x: p.x + rect.left, y: p.y + rect.top });
+      }
+      return true;
+    }
+    switch (e.key) {
+      case 'Escape':
+        if (!this.selectedId) return false;
+        this.selectedId = null;
+        this.emit('select', null);
+        this.invalidate();
+        return true;
+      case '+':
+      case '=':
+        this.zoomBy(ZOOM_STEP);
+        return true;
+      case '-':
+      case '_':
+        this.zoomBy(1 / ZOOM_STEP);
+        return true;
+      case '0':
+        this.fit();
+        return true;
+    }
+    return false;
+  }
+
+  /** Arrow keys: to the next node that way, neighbors first; with none selected, to the one at the center. */
+  private moveSelection(
+    direction: NonNullable<ReturnType<typeof directionOf>>,
+  ) {
+    const visible = this.visibleSet();
+    const bodies = visible
+      ? this.physics.bodies.filter((b) => visible.has(b.id))
+      : this.physics.bodies;
+    const from = this.selectedId && this.physics.byId.get(this.selectedId);
+    const id = from
+      ? nodeToward(bodies, this.adj, from, direction)
+      : nodeNearest(bodies, toWorld(this.camera, this.viewCenter()));
+    if (!id || id === this.selectedId) return;
+    this.selectedId = id;
+    this.emit('select', id);
+    this.reveal(id);
+    this.invalidate();
   }
 
   private invalidate() {
