@@ -7,12 +7,14 @@ import { PAGES, pageTitle } from '@/core/config/pages';
 import { requireBodies, type BodyKind } from '@/core/content';
 import { isViewTransitioning } from '@/shared/composables/useViewTransition';
 import { setNavigating } from '@/shared/composables/useLoading';
+import { onlyHashChanged } from '@/shared/composables/useHashDialog';
 
 declare module 'vue-router' {
   interface RouteMeta {
     titleKey?: string;
     bare: boolean;
     bodies: BodyKind | null;
+    hashDialog: boolean;
   }
 }
 
@@ -39,23 +41,27 @@ const VIEWS = {
 // literal: read from here, global.locale would look like a string, and it is a ref
 const locale = () => (i18n.global.locale as unknown as Ref<string>).value;
 
-const routes = PAGES.map(({ name, path, titleKey, bare, props, bodies }) => ({
-  path,
-  name,
-  component: VIEWS[name as keyof typeof VIEWS],
-  props: Boolean(props),
-  meta: {
-    titleKey,
-    bare: Boolean(bare),
-    bodies: (bodies as BodyKind | undefined) || null,
-  },
-}));
+const routes = PAGES.map(
+  ({ name, path, titleKey, bare, props, bodies, hashDialog }) => ({
+    path,
+    name,
+    component: VIEWS[name as keyof typeof VIEWS],
+    props: Boolean(props),
+    meta: {
+      titleKey,
+      bare: Boolean(bare),
+      bodies: (bodies as BodyKind | undefined) || null,
+      hashDialog: Boolean(hashDialog),
+    },
+  }),
+);
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   scrollBehavior(to, from, savedPosition) {
     // In an animated swap (View Transition) the transition itself positions the page
     if (isViewTransitioning.value) return false;
+    if (to.meta.hashDialog && onlyHashChanged(to, from)) return false;
     // A page change jumps straight to its position: 'instant', because scroll-behavior: smooth
     // on <html> would make the default ('auto') smooth. Smooth is for anchors
     if (savedPosition) return { ...savedPosition, behavior: 'instant' };
