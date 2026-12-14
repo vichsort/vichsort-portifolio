@@ -61,7 +61,7 @@ Depende do Vitor.
 - **`c5`** Fotos de 2025 na galeria (Feira de Itá, MIC, Hackathon do IFC, CICC).
 - **`c6`** Capas de 15 projetos e a premiação do Energin.
 - **`c7`** Currículo em PDF, um por idioma.
-- **`n8`** Modal de certificação (o que foi estudado e a imagem da credencial).
+- **`c10`** O que cada certificação cobriu: corpo do `.md` (pt e en) e `hours` no frontmatter, nas 7 que ainda não têm. Aparece no modal do card.
 - **`a5`** Revisar as traduções es/it. Depois do `c8`.
 - **`a11`** README por pasta. Esperando o modelo do Beta; depois do `a10`.
 - **`c4`** Abrir `src/content/` no Obsidian e conferir as ligações no grafo.
