@@ -7,7 +7,6 @@ O que falta, por prioridade. Concluído sai daqui (o histórico fica no git: `gi
 O `master` (o que está no ar) ainda é a página "em construção".
 
 - **`c1`** Contato e redes reais em `core/config/profile.js`. *Depende do Vitor.*
-- **`c8`** Revisar os textos do Sobre gerados por IA (perfil, README, slides da home), nos 4 idiomas. *Depende do Vitor.*
 - **`a15`** README do repositório: o que é o site, print, stack, como rodar, badge da CI, links para ARCHITECTURE, DESIGN e GRAPH, e uma seção de licença (o que pode e o que não pode, apontando para `LICENSE` e `CONTRIBUTING.md`).
 - **`a29`** Painel da Cloudflare, no domínio do site. *Depende do Vitor.*
   - SSL/TLS > Edge Certificates: Always Use HTTPS, HSTS (6 meses; subdomínios só se todos tiverem HTTPS) e TLS mínimo 1.2.
@@ -23,7 +22,7 @@ O `master` (o que está no ar) ainda é a página "em construção".
 
 Ordem: `c9` → documento de desenho → `n21`.
 
-- **`c9`** Auditoria do vault: as ligações dos projetos com techs e cargos (ex.: o PlantE não aponta para techs de ML; pytorch, databricks, qgis e outras sem projeto). Junto com o `c3`. *Depende do Vitor.*
+- **`c9`** Auditoria do vault: as ligações dos projetos com techs e cargos (ex.: databricks e outras techs sem projeto). *Depende do Vitor.*
 - **`n21`** Página do Grafo como mapa interativo no estilo Obsidian, com análises de rede embaixo. Rascunho em [docs/n21-grafo.md](docs/n21-grafo.md).
 
 ### Fundação técnica
@@ -57,11 +56,10 @@ O que o axe já achava quando entrou (`a24`). Cada item tem a sua linha em `KNOW
 
 Depende do Vitor.
 
-- **`c3`** Revisar o conteúdo vindo do LinkedIn e os nós `source: placeholder`.
 - **`c5`** Fotos de 2025 na galeria (Feira de Itá, MIC, Hackathon do IFC, CICC).
 - **`c6`** Capas de 15 projetos e a premiação do Energin.
 - **`c7`** Currículo em PDF, um por idioma.
 - **`n8`** Modal de certificação (o que foi estudado e a imagem da credencial).
-- **`a5`** Revisar as traduções es/it. Depois do `c8`.
+- **`a5`** Revisar as traduções es/it: os locales e, agora, todos os nós do vault.
 - **`a11`** README por pasta. Esperando o modelo do Beta; depois do `a10`.
 - **`c4`** Abrir `src/content/` no Obsidian e conferir as ligações no grafo.
