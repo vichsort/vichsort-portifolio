@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useDraggableScroll } from '@/shared/composables/useDraggableScroll';
 import TestimonialCard from './TestimonialCard.vue';
@@ -8,6 +8,9 @@ import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
 const { t, tm } = useI18n();
 const { containerRef, isDragging, startDrag, stopDrag, moveDrag } =
   useDraggableScroll();
+
+// The track takes focus, so the keyboard scrolls it too (n33)
+const titleId = useId();
 
 const testimonials = computed(() => tm('testimonials_section.list'));
 const scrollAmount = 400;
@@ -23,7 +26,9 @@ const scrollRight = () => {
 <template>
   <section class="testimonials-container">
     <div class="header-wrapper">
-      <h2 class="section-title">{{ t('testimonials_section.title') }}</h2>
+      <h2 :id="titleId" class="section-title">
+        {{ t('testimonials_section.title') }}
+      </h2>
 
       <div class="controls-top">
         <button
@@ -47,6 +52,9 @@ const scrollRight = () => {
       ref="containerRef"
       class="carousel-track"
       :class="{ active: isDragging }"
+      tabindex="0"
+      role="region"
+      :aria-labelledby="titleId"
       @mousedown="startDrag"
       @mouseleave="stopDrag"
       @mouseup="stopDrag"

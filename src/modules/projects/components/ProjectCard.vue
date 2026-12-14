@@ -94,7 +94,13 @@ const renderedDescription = computed(() => props.project?.summaryHtml || '');
           }}</span>
         </div>
 
-        <h3 class="project-name">{{ projectName }}</h3>
+        <!-- Under the listing's h1 or the home section's h2 (n36) -->
+        <component
+          :is="variant === 'carousel' ? 'h3' : 'h2'"
+          class="project-name"
+        >
+          {{ projectName }}
+        </component>
         <UntranslatedNote :lang="project.fallback" />
       </header>
 

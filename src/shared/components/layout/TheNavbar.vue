@@ -133,8 +133,10 @@ onKeyStroke('Escape', (e) => {
     <div class="navbar-container">
       <!-- Left: logo and socials -->
       <div class="brand-group">
-        <router-link to="/" class="brand-logo" :aria-label="t('nav.home')">
+        <!-- The name the link reads starts with the visible text (n32) -->
+        <router-link to="/" class="brand-logo">
           <NeatWordmark />
+          <span class="sr-only">, {{ t('nav.home') }}</span>
         </router-link>
 
         <div class="social-links desktop-only">
@@ -517,12 +519,10 @@ onKeyStroke('Escape', (e) => {
   }
 }
 
-:global(.motion-off) .on-hero .nav-pill-link.is-active,
-:global(.motion-off) .on-hero .mobile-nav-link.is-active,
-:global(:root.motion-off[data-theme='light']) .on-hero .nav-pill-link.is-active,
-:global(:root.motion-off[data-theme='light'])
-  .on-hero
-  .mobile-nav-link.is-active {
+.motion-off .on-hero .nav-pill-link.is-active,
+.motion-off .on-hero .mobile-nav-link.is-active,
+:root.motion-off[data-theme='light'] .on-hero .nav-pill-link.is-active,
+:root.motion-off[data-theme='light'] .on-hero .mobile-nav-link.is-active {
   animation: none;
 }
 

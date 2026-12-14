@@ -23,19 +23,6 @@ O `a25` entra a qualquer momento.
 
 - **`a25`** CI em jobs separados e Dependabot.
 
-### Interface
-
-- **`n38`** O padrão `:global(.motion-off) .x` do DESIGN.md e da ADR-0007 não funciona: em CSS scoped o Vue compila para só `.motion-off` e descarta o resto. Está em `TheNavbar` e `NeatLogo`: as regras de "sem animação" deles nunca valeram (a regra global do `utilities.css` disfarça). Trocar por `.motion-off .x` (o escopo vai só no último seletor) e corrigir o DESIGN.md e a ADR-0007.
-
-### Acessibilidade
-
-O que o axe já achava quando entrou (`a24`). Cada item tem a sua linha em `KNOWN`, no `e2e/a11y.spec.ts`: ao concluir, apagar a linha, para a regra voltar a valer.
-
-- **`n32`** O `aria-label="Início"` do link do logo não contém o texto visível dele: incluir o texto visível no nome acessível.
-- **`n33`** Carrossel da home e do Sobre (`.carousel-track`): rola, mas não recebe foco pelo teclado.
-- **`n35`** Alvos de toque menores que 24px: as bolinhas de janela (`.close-dot`).
-- **`n36`** Títulos: os cards de projetos pulam do h1 para o h3; o terminal no celular não tem h1.
-
 ## 3. Esperando material
 
 Depende do Vitor.

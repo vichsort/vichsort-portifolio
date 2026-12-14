@@ -1,4 +1,8 @@
 <script setup>
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
+
 defineProps({
   content: {
     type: String,
@@ -8,7 +12,14 @@ defineProps({
 </script>
 
 <template>
-  <div class="output-banner">
+  <!-- Scrolls sideways on narrow screens, so it takes focus (n33); an image to
+       screen readers, which would otherwise read the drawing character by character -->
+  <div
+    class="output-banner"
+    tabindex="0"
+    role="img"
+    :aria-label="t('terminal.banner_label')"
+  >
     <pre class="ascii-gradient">{{ content }}</pre>
   </div>
 </template>
@@ -18,6 +29,11 @@ defineProps({
   margin: 0.5rem 0;
   width: 100%;
   overflow-x: auto;
+}
+
+.output-banner:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .ascii-gradient {

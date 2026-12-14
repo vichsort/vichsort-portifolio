@@ -49,7 +49,11 @@ const maximizeLabel = computed(() =>
     class="terminal-page"
     :class="{ 'is-mobile': isMobile }"
   >
-    <TerminalMobileDemo v-if="isMobile" show-back @back="backToHome" />
+    <template v-if="isMobile">
+      <!-- The window has its own title; the demo has none (n36) -->
+      <h1 class="sr-only">{{ t('nav.terminal') }}</h1>
+      <TerminalMobileDemo show-back @back="backToHome" />
+    </template>
     <TerminalWindow
       v-else
       :close-label="t('terminal.window.end_session')"

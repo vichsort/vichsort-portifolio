@@ -94,7 +94,13 @@ onKeyStroke('Escape', (e) => {
         >
           <!-- grid 1fr -> 0fr animates the content height without measuring it -->
           <div class="mac-body" :inert="isCollapsed || undefined">
-            <div class="mac-content">
+            <!-- Scrolls, so it takes focus for the keyboard (n33) -->
+            <div
+              class="mac-content"
+              tabindex="0"
+              role="region"
+              :aria-label="title"
+            >
               <slot />
             </div>
           </div>
@@ -167,6 +173,11 @@ onKeyStroke('Escape', (e) => {
   max-height: 440px;
   overflow-y: auto;
   transition: padding var(--transition-smooth);
+}
+
+.mac-content:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
 }
 
 .is-collapsed .mac-content {

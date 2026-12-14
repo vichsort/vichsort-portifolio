@@ -94,49 +94,60 @@ defineExpose({
   transition: border-color var(--transition-base);
 }
 
+/* Each button is a 24px target (WCAG 2.5.8, n35) with the 11px dot drawn in the
+   middle; the negative margins keep the bar's height and the first dot's place */
 .window-controls {
   display: flex;
   align-items: center;
-  gap: 7px;
-  width: 54px;
+  width: 72px;
+  margin: -6.5px 0 -6.5px -6.5px;
 }
 
 .control-dot {
-  width: 11px;
-  height: 11px;
+  --dot: transparent;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border: none;
   border-radius: 50%;
-  display: inline-block;
+  background: none;
+  display: grid;
+  place-items: center;
   cursor: pointer;
+}
+
+.control-dot::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--dot);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--dot) 40%, transparent);
   transition:
     transform var(--transition-fast),
     filter var(--transition-fast);
 }
 
-.control-dot:hover {
+.control-dot:hover::before {
   transform: scale(1.2);
   filter: brightness(1.1);
 }
 
 .control-dot:focus-visible {
   outline: 2px solid var(--primary);
-  outline-offset: 2px;
+  outline-offset: -4.5px;
 }
 
 .close-dot {
-  background-color: var(--mac-close);
-  box-shadow: 0 0 4px color-mix(in srgb, var(--mac-close) 40%, transparent);
+  --dot: var(--mac-close);
 }
 
 .minimize-dot {
-  background-color: var(--mac-minimize);
-  box-shadow: 0 0 4px color-mix(in srgb, var(--mac-minimize) 40%, transparent);
+  --dot: var(--mac-minimize);
 }
 
 .maximize-dot {
-  background-color: var(--mac-maximize);
-  box-shadow: 0 0 4px color-mix(in srgb, var(--mac-maximize) 40%, transparent);
+  --dot: var(--mac-maximize);
 }
 
 .window-title {
@@ -153,6 +164,6 @@ defineExpose({
 }
 
 .window-actions-spacer {
-  width: 54px;
+  width: 65.5px;
 }
 </style>

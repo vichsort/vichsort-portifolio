@@ -11,7 +11,7 @@ The site has an animations switch in its settings, and the system has `prefers-r
 
 The system decides only on the first visit. After the visitor chooses on the site, the switch wins, and it can turn animations on even when the system asks for reduced motion.
 
-- All CSS checks one class, `html.motion-off` (in a component, `:global(.motion-off) .x`), never the media query.
+- All CSS checks one class, `html.motion-off` (in a scoped component, plain `.motion-off .x`: the scope goes only on the last selector, while `:global(.motion-off) .x` compiles to `.motion-off` alone and drops the rest), never the media query.
 - JavaScript checks `isMotionAllowed`.
 - The script in `index.html` applies the class before the first frame, so nothing moves before the app loads.
 

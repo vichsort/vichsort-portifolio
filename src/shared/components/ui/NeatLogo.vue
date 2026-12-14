@@ -73,7 +73,7 @@ const CELLS = ['', 'p', 'k', 'k', '', 'k', 'p', 'b', ''];
   }
 }
 
-:global(.motion-off) .pulse span {
+.motion-off .pulse span {
   animation: none !important;
 }
 </style>

@@ -26,16 +26,6 @@ const TAGS = [
   'best-practice',
 ];
 
-// Failures the site already had when the audit came in, each with its item in
-// PENDENCIAS.md. Delete the line when the item is done, so the rule guards again.
-const KNOWN: Record<string, string> = {
-  'label-content-name-mismatch': 'n32',
-  'scrollable-region-focusable': 'n33',
-  'target-size': 'n35',
-  'heading-order': 'n36',
-  'page-has-heading-one': 'n36',
-};
-
 const VIEWPORTS = {
   phone: { width: 390, height: 844 },
   desktop: { width: 1280, height: 800 },
@@ -61,7 +51,6 @@ for (const theme of ['dark', 'light']) {
 
           const { violations } = await new AxeBuilder({ page })
             .withTags(TAGS)
-            .disableRules(Object.keys(KNOWN))
             .analyze();
 
           const found = violations.map(

@@ -4,6 +4,7 @@
     "welcome": "VSH (Vitor Shell) /// v1.0.0",
     "help_hint": "Digite 'help' para listar os comandos disponíveis.",
     "prompt_label": "Linha de comando do terminal",
+    "banner_label": "Arte ASCII do terminal",
     "commands": {
       "help": {
         "description": "Lista os comandos disponíveis ou detalhes de um comando",
