@@ -96,6 +96,8 @@ export function getCertificationsList(locale = 'pt') {
 
     lines.push(`- ${name} (${cert.data.date})`);
     lines.push(`  ${row(o('issuer'), cert.data.issuer)}`);
+    if (cert.data.hours)
+      lines.push(`  ${row(o('hours'), `${cert.data.hours} h`)}`);
     if (skills) lines.push(`  ${row(o('skills'), skills)}`);
     if (url) lines.push(`  ${row(o('credential'), url)}`);
     lines.push('');

@@ -12,6 +12,8 @@
  * - bare: only the page content, no navbar or footer
  * - bodies: the page shows the full text of nodes, as 'html' (detail) or 'plain'
  *   (terminal); the router waits for those bodies before opening it (core/content/index.ts)
+ * - hashDialog: #<id> opens a dialog instead of scrolling to the card, so a change of
+ *   hash alone leaves the page where it is (shared/composables/useHashDialog.js)
  * - props: route params become component props
  */
 
@@ -69,6 +71,8 @@ export const PAGES = [
     preview: true,
     nav: 'main',
     navKey: 'nav.certifications',
+    bodies: 'html',
+    hashDialog: true,
   },
   {
     name: 'gallery',

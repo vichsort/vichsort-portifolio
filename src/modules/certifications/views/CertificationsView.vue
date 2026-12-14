@@ -1,7 +1,9 @@
 <script setup>
 import { vFitTitle } from '@/shared/directives/fitTitle';
+import { vContentLinks } from '@/shared/directives/contentLinks';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useRoute } from 'vue-router';
 import { useContent } from '@/core/content/useContent';
 import {
   useListingFilters,
@@ -15,18 +17,29 @@ import {
 import ListingToolbar from '@/shared/components/ui/ListingToolbar.vue';
 import ListingEmpty from '@/shared/components/ui/ListingEmpty.vue';
 import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue';
-import { CheckCircle2, ExternalLink, Calendar } from 'lucide-vue-next';
+import BaseDialog from '@/shared/components/ui/BaseDialog.vue';
+import { useHashDialog } from '@/shared/composables/useHashDialog';
+import {
+  CheckCircle2,
+  ExternalLink,
+  Calendar,
+  Clock,
+  ShieldCheck,
+} from 'lucide-vue-next';
 
-const { t } = useI18n();
-const { ofType, text, fallback, label, linked } = useContent();
+const { t, locale } = useI18n();
+const route = useRoute();
+const { node, ofType, text, fallback, label, linked, html } = useContent();
 
 const rawCertifications = computed(() =>
   ofType('certification', { recent: true }).map((node) => ({
     id: node.id,
     name: text(node.id).name,
+    description: text(node.id).description || '',
     fallback: fallback(node.id),
     issuer: node.data.issuer,
     date: String(node.data.date),
+    hours: node.data.hours || 0,
     credential_url: node.data.credential_url || '',
     skills: [...linked(node.id, 'techs'), ...linked(node.id, 'topics')].map(
       label,
@@ -35,6 +48,24 @@ const rawCertifications = computed(() =>
 );
 
 const { view } = useListingView();
+
+// #<id> opens the dialog. The lookup is in the full list, not the filtered one:
+// a link from the graph or the terminal opens even if a filter hides the card
+const { openId, close } = useHashDialog(
+  (id) => node(id)?.type === 'certification',
+);
+const current = computed(() => {
+  const cert = rawCertifications.value.find((c) => c.id === openId.value);
+  return cert ? { ...cert, html: html(cert.id) } : null;
+});
+
+/** The card trigger: the same listing, with the hash of the certification. */
+const dialogLink = (id) => ({ hash: `#${id}`, query: route.query });
+
+const formatHours = (hours) =>
+  t('certifications_page.hours', {
+    n: new Intl.NumberFormat(locale.value).format(hours),
+  });
 
 const refFilter = useRefFilter();
 
@@ -127,13 +158,24 @@ const toolbarFilters = computed(() => [
           <div class="cert-content">
             <div class="cert-meta">
               <span class="issuer">{{ cert.issuer }}</span>
-              <span class="date">
-                <Calendar :size="12" />
-                {{ cert.date }}
+              <span class="when">
+                <span v-if="cert.hours" class="hours">
+                  <Clock :size="12" aria-hidden="true" />
+                  {{ formatHours(cert.hours) }}
+                </span>
+                <span class="date">
+                  <Calendar :size="12" aria-hidden="true" />
+                  {{ cert.date }}
+                </span>
               </span>
             </div>
 
-            <h2 class="cert-name">{{ cert.name }}</h2>
+            <!-- The link covers the whole card (::after); the credential link sits above it -->
+            <h2 class="cert-name">
+              <router-link :to="dialogLink(cert.id)" class="cert-open">
+                {{ cert.name }}
+              </router-link>
+            </h2>
             <UntranslatedNote :lang="cert.fallback" />
 
             <div
@@ -169,6 +211,63 @@ const toolbarFilters = computed(() => [
         @clear="clearFilters"
       />
     </div>
+
+    <BaseDialog
+      :open="Boolean(current)"
+      labelledby="cert-dialog-title"
+      @close="close"
+    >
+      <article v-if="current" class="cert-detail">
+        <header class="detail-header">
+          <span class="issuer">{{ current.issuer }}</span>
+          <h2 id="cert-dialog-title" class="detail-title">
+            {{ current.name }}
+          </h2>
+          <UntranslatedNote :lang="current.fallback" />
+          <p v-if="current.description" class="detail-description">
+            {{ current.description }}
+          </p>
+        </header>
+
+        <div class="detail-facts">
+          <span class="date">
+            <Calendar :size="14" aria-hidden="true" />
+            {{ current.date }}
+          </span>
+          <span v-if="current.hours" class="hours">
+            <Clock :size="14" aria-hidden="true" />
+            {{ formatHours(current.hours) }}
+          </span>
+        </div>
+
+        <div v-if="current.skills.length" class="skills-container">
+          <span v-for="skill in current.skills" :key="skill" class="badge">
+            {{ skill }}
+          </span>
+        </div>
+
+        <section v-if="current.html" class="detail-covered">
+          <h3 class="detail-heading">{{ t('certifications_page.covered') }}</h3>
+          <div
+            v-content-links
+            class="markdown-content"
+            v-html="current.html"
+          ></div>
+        </section>
+
+        <a
+          v-if="current.credential_url.trim()"
+          :href="current.credential_url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="detail-verify"
+        >
+          <ShieldCheck :size="16" aria-hidden="true" />
+          <span>{{ t('certifications_page.verify_credential') }}</span>
+          <ExternalLink :size="14" aria-hidden="true" />
+        </a>
+      </article>
+    </BaseDialog>
   </main>
 </template>
 
@@ -214,6 +313,7 @@ const toolbarFilters = computed(() => [
 }
 
 .cert-card {
+  position: relative;
   padding: var(--spacing-lg);
   display: flex;
   gap: var(--spacing-md);
@@ -267,12 +367,19 @@ const toolbarFilters = computed(() => [
   text-overflow: ellipsis;
 }
 
-.date {
+.when {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.date,
+.hours {
   color: var(--text-muted);
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  flex-shrink: 0;
 }
 
 .cert-name {
@@ -281,6 +388,26 @@ const toolbarFilters = computed(() => [
   font-size: var(--text-base);
   color: var(--text-primary);
   line-height: 1.35;
+}
+
+.cert-open {
+  color: inherit;
+}
+
+.cert-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.cert-open:focus-visible {
+  outline: none;
+}
+
+.cert-card:has(.cert-open:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .skills-container {
@@ -292,6 +419,8 @@ const toolbarFilters = computed(() => [
 }
 
 .credential-link {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -340,6 +469,104 @@ const toolbarFilters = computed(() => [
   grid-column: 3;
   grid-row: 1 / span 3;
   margin: 0;
+}
+
+/* Dialog */
+.cert-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.detail-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  /* Room for the close button, in the corner */
+  padding-right: calc(2rem + var(--spacing-xs));
+}
+
+.detail-header .issuer {
+  font-size: var(--text-xs);
+  white-space: normal;
+}
+
+.detail-title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-xl);
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.detail-description {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.detail-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  font-size: var(--text-sm);
+}
+
+.detail-covered {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--spacing-md);
+}
+
+.detail-heading {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: var(--spacing-sm);
+}
+
+.detail-covered .markdown-content {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.detail-covered .markdown-content :deep(p) {
+  margin-bottom: var(--spacing-sm);
+}
+
+.detail-covered .markdown-content :deep(ul) {
+  list-style: disc;
+  margin-left: 1.25rem;
+}
+
+.detail-covered .markdown-content :deep(li) {
+  margin-bottom: 0.4rem;
+}
+
+.detail-covered .markdown-content :deep(strong) {
+  color: var(--text-primary);
+}
+
+.detail-verify {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--primary-border);
+  background-color: var(--primary-subtle);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.detail-verify:hover {
+  border-color: var(--primary);
 }
 
 @media (max-width: 900px) {
