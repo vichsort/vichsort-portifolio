@@ -15,6 +15,7 @@
     "view_credential": "Vedi credenziale",
     "hours": "{n} h",
     "covered": "Cosa è stato studiato",
-    "verify_credential": "Verifica credenziale"
+    "verify_credential": "Verifica credenziale",
+    "view_certificate": "Vedi certificato"
   }
 }

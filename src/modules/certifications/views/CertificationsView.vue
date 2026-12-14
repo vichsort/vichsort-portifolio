@@ -24,12 +24,14 @@ import {
   ExternalLink,
   Calendar,
   Clock,
+  FileText,
   ShieldCheck,
 } from 'lucide-vue-next';
 
 const { t, locale } = useI18n();
 const route = useRoute();
-const { node, ofType, text, fallback, label, linked, html } = useContent();
+const { node, ofType, text, fallback, label, linked, html, asset } =
+  useContent();
 
 const rawCertifications = computed(() =>
   ofType('certification', { recent: true }).map((node) => ({
@@ -41,6 +43,8 @@ const rawCertifications = computed(() =>
     date: String(node.data.date),
     hours: node.data.hours || 0,
     credential_url: node.data.credential_url || '',
+    // The PDF in the node folder, at a fixed address (core/content/fixedFiles.ts)
+    certificate: asset(node.id, 'certificate.pdf'),
     skills: [...linked(node.id, 'techs'), ...linked(node.id, 'topics')].map(
       label,
     ),
@@ -187,17 +191,26 @@ const toolbarFilters = computed(() => [
               </span>
             </div>
 
+            <!-- The issuer link proves more than our own PDF: it comes first -->
             <a
-              v-if="
-                cert.credential_url && cert.credential_url.trim().length > 0
-              "
+              v-if="cert.credential_url.trim()"
               :href="cert.credential_url"
               target="_blank"
               rel="noopener noreferrer"
               class="credential-link"
             >
               <span>{{ t('certifications_page.view_credential') }}</span>
-              <ExternalLink :size="14" />
+              <ExternalLink :size="14" aria-hidden="true" />
+            </a>
+            <a
+              v-else-if="cert.certificate"
+              :href="cert.certificate"
+              target="_blank"
+              rel="noopener"
+              class="credential-link"
+            >
+              <span>{{ t('certifications_page.view_certificate') }}</span>
+              <FileText :size="14" aria-hidden="true" />
             </a>
           </div>
         </article>
@@ -255,17 +268,32 @@ const toolbarFilters = computed(() => [
           ></div>
         </section>
 
-        <a
-          v-if="current.credential_url.trim()"
-          :href="current.credential_url"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="detail-verify"
+        <div
+          v-if="current.credential_url.trim() || current.certificate"
+          class="detail-actions"
         >
-          <ShieldCheck :size="16" aria-hidden="true" />
-          <span>{{ t('certifications_page.verify_credential') }}</span>
-          <ExternalLink :size="14" aria-hidden="true" />
-        </a>
+          <a
+            v-if="current.credential_url.trim()"
+            :href="current.credential_url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="detail-action is-primary"
+          >
+            <ShieldCheck :size="16" aria-hidden="true" />
+            <span>{{ t('certifications_page.verify_credential') }}</span>
+            <ExternalLink :size="14" aria-hidden="true" />
+          </a>
+          <a
+            v-if="current.certificate"
+            :href="current.certificate"
+            target="_blank"
+            rel="noopener"
+            class="detail-action"
+          >
+            <FileText :size="16" aria-hidden="true" />
+            <span>{{ t('certifications_page.view_certificate') }}</span>
+          </a>
+        </div>
       </article>
     </BaseDialog>
   </main>
@@ -548,15 +576,19 @@ const toolbarFilters = computed(() => [
   color: var(--text-primary);
 }
 
-.detail-verify {
-  align-self: flex-start;
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.detail-action {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   padding: 0.55rem 1rem;
   border-radius: var(--radius-full);
-  border: 1px solid var(--primary-border);
-  background-color: var(--primary-subtle);
+  border: 1px solid var(--border-medium);
   color: var(--text-primary);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -565,7 +597,12 @@ const toolbarFilters = computed(() => [
     background-color var(--transition-fast);
 }
 
-.detail-verify:hover {
+.detail-action.is-primary {
+  border-color: var(--primary-border);
+  background-color: var(--primary-subtle);
+}
+
+.detail-action:hover {
   border-color: var(--primary);
 }
 
