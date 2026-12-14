@@ -13,7 +13,8 @@
  * - og:image with an absolute URL, and the file inside dist/.
  *
  * And for crawlers (a28): robots.txt pointing to the sitemap, sitemap.xml with
- * exactly those routes, 404.html marked noindex, and _headers.
+ * exactly those routes, 404.html marked noindex, and _headers. Files with a fixed
+ * address (the certificates) must be in dist/ under that address.
  *
  * Exits with code 1 if anything fails.
  */
@@ -25,6 +26,7 @@ import { SITE_URL } from '../src/core/config/profile.js';
 import { PAGES } from '../src/core/config/pages.js';
 import { load } from './vault.mjs';
 import { checkRobots, checkSitemap } from './crawlers.mjs';
+import { fixedPath } from '../src/core/content/fixedFiles.ts';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const siteUrl = (process.env.SITE_URL || SITE_URL || '').replace(/\/$/, '');
@@ -118,6 +120,16 @@ async function main() {
     errors += problems.length;
   }
 
+  for (const node of graph.nodes.values()) {
+    for (const file of Object.keys(node.assets)) {
+      const to = fixedPath(node.type, node.id, file);
+      if (to && !exists(`/${to}`)) {
+        console.log(`ERROR  /${to}: not copied to dist`);
+        errors += 1;
+      }
+    }
+  }
+
   const read = async (file) =>
     existsSync(join(DIST, file)) ? readFile(join(DIST, file), 'utf-8') : null;
   const fileProblems = {
@@ -127,7 +139,10 @@ async function main() {
       html.includes('<meta name="robots" content="noindex" />')
         ? []
         : ['not marked noindex'],
-    _headers: () => [],
+    _headers: (text) =>
+      text.includes('/certificates/*\n  X-Robots-Tag: noindex')
+        ? []
+        : ['certificates not marked noindex'],
   };
   for (const [file, check] of Object.entries(fileProblems)) {
     const text = await read(file);

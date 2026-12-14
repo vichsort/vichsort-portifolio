@@ -12,3 +12,10 @@
 # Vite puts a hash in every file name here: a new build means a new name
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Certificates in PDF (fixed address, core/content/fixedFiles.ts): reachable by
+# link, out of search results, since they carry a full name. Without the CSP:
+# object-src 'none' can stop the browser PDF viewer. X-Frame-Options still applies
+/certificates/*
+  X-Robots-Tag: noindex
+  ! Content-Security-Policy
