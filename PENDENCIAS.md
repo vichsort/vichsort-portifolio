@@ -15,15 +15,7 @@ O `master` (o que está no ar) ainda é a página "em construção".
   - Deixar o *managed robots.txt* desligado: o `robots.txt` do build já declara `search=yes, ai-train=no`; ligado, a Cloudflare põe as regras dela na frente.
 - **`a26`** Com os três acima prontos: PR do `develop` para o `master`, conferir o site no ar (`curl -I` numa rota sem barra devolve 200, numa inexistente devolve 404) e enviar o `sitemap.xml` ao Search Console.
 
-## 2. Próximo
-
-### Fundação técnica
-
-O `a25` entra a qualquer momento.
-
-- **`a25`** CI em jobs separados e Dependabot.
-
-## 3. Esperando material
+## 2. Esperando material
 
 Depende do Vitor.
 

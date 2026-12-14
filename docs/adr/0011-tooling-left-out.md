@@ -17,5 +17,5 @@ Left out:
 
 ## Consequences
 
-- `npm run check`, locally and in CI, is the single gate.
+- `npm run check` is the single gate. CI runs the same scripts split into parallel jobs (a25), so a script added to `check` goes into `.github/workflows/ci.yml` too.
 - Pinia was discussed in the same session and left undecided.
