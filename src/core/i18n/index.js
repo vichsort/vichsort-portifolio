@@ -1,5 +1,5 @@
 import { createI18n } from 'vue-i18n';
-import { LANGS, DEFAULT_LANG, isLang } from './languages.js';
+import { LANGS, isLang, matchLang } from './languages.js';
 import { loadLanguage } from '../content/index.ts';
 
 function deepMerge(target, source) {
@@ -45,11 +45,20 @@ const stored =
   typeof localStorage !== 'undefined'
     ? localStorage.getItem('user-lang')
     : null;
-const savedLang = isLang(stored) ? stored : DEFAULT_LANG;
+
+function browserLangs() {
+  if (typeof navigator === 'undefined') return [];
+  return navigator.languages?.length
+    ? navigator.languages
+    : [navigator.language];
+}
+
+/** The language the site opens in: the visitor's choice or, without one, the browser's. */
+export const initialLang = isLang(stored) ? stored : matchLang(browserLangs());
 
 const i18n = createI18n({
   legacy: false,
-  locale: savedLang,
+  locale: initialLang,
   fallbackLocale: ['en', 'pt'],
   globalInjection: true,
   messages: {},

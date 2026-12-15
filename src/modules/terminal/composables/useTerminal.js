@@ -134,8 +134,8 @@ function createSession() {
         theme.value = value;
       },
       setLocale: (value) => {
-        if (value === locale.value) return;
-        localeFromCommand = true;
+        // Asking for the current language changes nothing on screen, but is still a choice to store
+        localeFromCommand = value !== locale.value;
         setLanguage(value);
       },
     },

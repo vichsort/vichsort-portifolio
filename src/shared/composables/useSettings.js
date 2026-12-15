@@ -1,11 +1,16 @@
 import { computed, ref, watch } from 'vue';
 import { useLocalStorage, usePreferredReducedMotion } from '@vueuse/core';
-import i18n, { loadLocale } from '@/core/i18n';
+import i18n, { initialLang, loadLocale } from '@/core/i18n';
 import { trackLoading } from './useLoading';
 import { DEFAULT_LANG, isLang } from '@/core/i18n/languages';
 
 const isSidebarOpen = ref(false);
-const currentLang = useLocalStorage('user-lang', DEFAULT_LANG);
+// Only a choice made by the visitor is stored: null until then, and the site stays in the
+// language it opened in (the browser's, see core/i18n)
+const chosenLang = useLocalStorage('user-lang', null);
+const currentLang = computed(() =>
+  isLang(chosenLang.value) ? chosenLang.value : initialLang,
+);
 // writeDefaults: false /// without it the default is stored at once and initSettings
 // never notices it is the first visit (and does not apply the system preference)
 const areAnimationsEnabled = useLocalStorage('user-animations-enabled', true, {
@@ -30,10 +35,8 @@ export function useSettings() {
   };
 
   // The language changes only once its dictionary and texts have arrived (a13)
-  const setLanguage = async (value) => {
-    const lang = isLang(value) ? value : DEFAULT_LANG;
+  const showLanguage = async (lang) => {
     const request = ++languageRequest;
-    currentLang.value = lang;
     await trackLoading(loadLocale(lang));
     if (request !== languageRequest) return;
     i18n.global.locale.value = lang;
@@ -41,6 +44,12 @@ export function useSettings() {
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('lang', lang);
     }
+  };
+
+  /** The visitor's choice: stored, even when it is the language already on screen. */
+  const setLanguage = (value) => {
+    chosenLang.value = isLang(value) ? value : DEFAULT_LANG;
+    return showLanguage(chosenLang.value);
   };
 
   const toggleAnimations = () => {
@@ -73,7 +82,7 @@ export function useSettings() {
   };
 
   const initSettings = () => {
-    setLanguage(currentLang.value);
+    showLanguage(currentLang.value);
 
     if (
       systemMotion.value === 'reduce' &&

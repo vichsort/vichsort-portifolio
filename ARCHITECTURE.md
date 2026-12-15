@@ -22,7 +22,7 @@ src/
 ├── core/                    # infrastructure, knows no module
 │   ├── config/              # page table (pages.js) and profile (e-mail, social links, site URL)
 │   ├── content/             # the graph: schema, validation, queries, rendering, useContent
-│   ├── i18n/                # languages, fallback chain, dictionary loading per language
+│   ├── i18n/                # languages, first-visit language (the browser's), fallback chain, dictionary loading per language
 │   └── styles/              # tokens, fonts, reset, utilities
 ├── lib/                     # code written as a library, to leave the repository one day (ADR 0012)
 │   └── forcemap/            # interactive force-directed graph on a canvas (the /graph map)
@@ -48,7 +48,7 @@ src/
     ├── testimonials/        # testimonials section, used by home
     └── terminal/            # the shell: parser, dispatcher, commands, file system over the graph; /terminal
 scripts/                     # vault plugin, content CLI, link previews (meta.mjs), build check, OG image
-e2e/                         # Playwright: overflow at 390px, motion switch, text selection, projects carousel, axe
+e2e/                         # Playwright: overflow at 390px, motion switch, text selection, projects carousel, first-visit language, axe
 public/                      # served as is: images, default link preview image
 docs/adr/                    # architecture decision records
 ```

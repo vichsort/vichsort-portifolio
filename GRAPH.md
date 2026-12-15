@@ -439,7 +439,7 @@ The vault is read at **build** time, not in the browser (a13): the `scripts/cont
 
 Edges do not travel: the site recomputes them from each node's links (`edgesOf`). Files (`icon.svg`, `cover.*`, article images) are imported by the structure only; the HTML carries a marker (`@@asset:<i>@@`) swapped for the URL when it arrives. Files with a fixed address (`certificate.pdf`) are not imported: the build writes them under that address and the dev server serves them from the vault.
 
-**Contract:** queries stay synchronous. A text asked for before its module arrives comes back empty; so the app mounts only after `loadLocale` for the saved language, a language change only switches the `locale` after the new one is downloaded, and pages that show the body declare `bodies` in the page table (`core/config/pages.js`), which the router waits for. In dev, editing any vault file rebuilds the modules and reloads the page.
+**Contract:** queries stay synchronous. A text asked for before its module arrives comes back empty; so the app mounts only after `loadLocale` for the saved language (on a first visit, the browser's), a language change only switches the `locale` after the new one is downloaded, and pages that show the body declare `bodies` in the page table (`core/config/pages.js`), which the router waits for. In dev, editing any vault file rebuilds the modules and reloads the page.
 
 ```
 src/core/content/
