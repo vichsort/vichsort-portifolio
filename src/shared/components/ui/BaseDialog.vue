@@ -5,11 +5,13 @@ import { X } from 'lucide-vue-next';
 
 // Native <dialog> opened with showModal(): the browser moves focus inside, makes the
 // page inert, closes on Esc and returns focus to what opened it. The parent owns the
-// open state (the route hash, in useHashDialog), so every way out goes through `close`
+// open state (a ref, or the route hash in useHashDialog), so every way out goes through `close`
 const props = defineProps({
   open: { type: Boolean, default: false },
   /** Id of the element that names the dialog (its title). */
   labelledby: { type: String, required: true },
+  /** No padding: the content brings its own and reaches the edges. */
+  flush: { type: Boolean, default: false },
 });
 
 const emit = defineEmits(['close']);
@@ -44,7 +46,7 @@ const onClosed = () => {
     @close="onClosed"
     @click.self="emit('close')"
   >
-    <div class="dialog-box">
+    <div class="dialog-box" :class="{ 'is-flush': flush }">
       <button
         type="button"
         class="dialog-close"
@@ -99,6 +101,7 @@ const onClosed = () => {
 
 .dialog-close {
   position: absolute;
+  z-index: 1;
   top: var(--spacing-md);
   right: var(--spacing-md);
   width: 2rem;
@@ -140,5 +143,9 @@ const onClosed = () => {
   .dialog-box {
     padding: var(--spacing-lg) var(--spacing-md);
   }
+}
+
+.dialog-box.is-flush {
+  padding: 0;
 }
 </style>

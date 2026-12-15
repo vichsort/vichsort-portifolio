@@ -1,7 +1,8 @@
 <script setup>
-import { computed, useId } from 'vue';
+import { computed, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useDraggableScroll } from '@/shared/composables/useDraggableScroll';
+import BaseDialog from '@/shared/components/ui/BaseDialog.vue';
 import TestimonialCard from './TestimonialCard.vue';
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
@@ -14,6 +15,11 @@ const titleId = useId();
 
 const testimonials = computed(() => tm('testimonials_section.list'));
 const scrollAmount = 400;
+
+// The position, not the item: the open testimonial follows a change of language
+const dialogNameId = useId();
+const openIndex = ref(null);
+const current = computed(() => testimonials.value[openIndex.value] ?? null);
 
 const scrollLeft = () => {
   containerRef.value?.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
@@ -64,11 +70,26 @@ const scrollRight = () => {
       @touchend="stopDrag"
     >
       <TestimonialCard
-        v-for="item in testimonials"
+        v-for="(item, index) in testimonials"
         :key="item.id"
         :testimonial="item"
+        @expand="openIndex = index"
       />
     </div>
+
+    <BaseDialog
+      :open="Boolean(current)"
+      :labelledby="dialogNameId"
+      flush
+      @close="openIndex = null"
+    >
+      <TestimonialCard
+        v-if="current"
+        :testimonial="current"
+        :name-id="dialogNameId"
+        expanded
+      />
+    </BaseDialog>
   </section>
 </template>
 

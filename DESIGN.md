@@ -158,10 +158,10 @@ A dark panel with a thermal glow and topographic contours that travel outward li
 
 ### F. Dialogs (`BaseDialog`)
 
-A native `<dialog>` opened with `showModal()`: the browser handles focus, Esc, the inert page and the return of focus. Used for the certification details (`n8`).
+A native `<dialog>` opened with `showModal()`: the browser handles focus, Esc, the inert page and the return of focus. Used for the certification details (`n8`) and for the testimonials that do not fit their card.
 
 - **Surface**: `--bg-surface-elevated` with a blur, `--radius-lg`, `--backdrop` behind. At most 640px wide and 85% of the screen tall; the content scrolls inside.
-- **Open state from the URL**: the page opens the dialog from `#<id>` (`useHashDialog`) and marks the route with `hashDialog` in `pages.js`, so a change of hash alone does not scroll the page. Every way out (Esc, the close button, a click on the backdrop, Back) goes through the route.
+- **Open state from the URL**, when the content has an address of its own (a testimonial has none and uses a `ref`): the page opens the dialog from `#<id>` (`useHashDialog`) and marks the route with `hashDialog` in `pages.js`, so a change of hash alone does not scroll the page. Every way out (Esc, the close button, a click on the backdrop, Back) goes through the route.
 - **Trigger on a card**: the title is a link to `#<id>` whose `::after` covers the card; other links in the card sit above it (`position: relative; z-index: 1`), never inside it.
 
 ## 5. SVG and tech stack
