@@ -14,7 +14,7 @@ The build also writes one HTML file per route with its own title, description an
 
 ```
 src/
-├── main.js                  # entry: styles, router, i18n with every module's dictionaries; mounts once the first page and language are loaded
+├── main.js                  # entry: styles, router, i18n with every module's dictionaries; mounts once the first page and language are loaded, then starts the analytics
 ├── App.vue                  # shell: navbar, settings, RouterView, footer (pages with `bare` get none)
 ├── router/                  # the router: knows every module's pages, so it sits above the layers
 ├── content/                 # the vault: one node per folder, with its icon and cover (GRAPH.md)
@@ -51,7 +51,7 @@ src/
 functions/                   # the API, on Cloudflare Pages Functions: /api/track, /api/health; _lib/ has what they share
 migrations/                  # schema of the analytics database (D1), one numbered file per change
 scripts/                     # vault plugin, content CLI, link previews (meta.mjs), build check, OG image
-e2e/                         # Playwright: overflow at 390px, motion switch, text selection, projects carousel, first-visit language, axe
+e2e/                         # Playwright: overflow at 390px, motion switch, text selection, projects carousel, first-visit language, analytics, axe
 public/                      # served as is: images, default link preview image
 docs/adr/                    # architecture decision records
 ```
@@ -75,6 +75,12 @@ Rules marked _checked_ fail `npm run check`, which CI runs on every pull request
 - **WCAG 2.2 AA on every route**, in both themes, on a phone and on a desktop. _Checked_ by axe in e2e; the rules the site still fails are listed in `e2e/a11y.spec.ts`, each with its item in PENDENCIAS.md.
 - **TypeScript where code is core.** `core/content/`, `core/analytics/`, `functions/` and `modules/terminal/core/` are strict TypeScript with erasable syntax only and `.ts` import extensions, because the scripts in `scripts/` import them and run them in Node directly. _Checked._
 - **Comments and documents are written in English.** ([0009](docs/adr/0009-code-and-docs-in-english.md))
+
+## Analytics
+
+`startAnalytics(router)` runs in `main.js` after the mount and is the only thing that turns collection on. The router says when the page changes and `trackEvent(name, { node, target })`, from `core/analytics`, records the rest. A queue sends batches to `/api/track`, which validates them with the same contract and writes to D1. What is recorded, and what never is, is in [docs/analytics.md](docs/analytics.md). ([0015](docs/adr/0015-own-analytics.md))
+
+It sends only from the published site and its previews. To see it work anywhere else: `localStorage.setItem('user-analytics-enabled', 'true')` and reload.
 
 ## Recipes
 

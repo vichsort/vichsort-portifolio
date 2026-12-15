@@ -1,6 +1,6 @@
 # Analytics: implementation proposal
 
-- **Status:** In progress, step 1 of 4 done. The decisions are taken ([section 9](#9-decisions-for-vitor)), and what the code changed is in [section 11](#11-what-changed-while-building).
+- **Status:** In progress, steps 1 and 2 of 4 done. The decisions are taken ([section 9](#9-decisions-for-vitor)), and what the code changed is in [section 11](#11-what-changed-while-building).
 - **Date:** 2026-12-15
 
 A small analytics of the site's own: where visitors come from, what they open and what they click, on Cloudflare's free plan. The difference from an off-the-shelf tool is the content graph: a visit is recorded against a graph node, so it can be read by tech, category or year, not only by URL.
@@ -45,7 +45,10 @@ The page title is not recorded. `project-detail` has one title for every project
 | Cancelled or failed | nothing |
 | Path changed | a page view |
 | Same path, hash changed to a node (a certification dialog) | event `node_open` |
-| Same path, `?ref=` changed | event `ref_filter` |
+| Same path, `?ref=` changed to a node | event `ref_filter` |
+| Same path, dialog closed, filter cleared or an anchor that is not a node | nothing |
+
+The tracker starts after the first navigation has ended, so it records that page itself.
 
 ### Events
 
@@ -64,11 +67,11 @@ The page title is not recorded. `project-detail` has one title for every project
 
 ### Session
 
-A random id in `sessionStorage`: one per tab, replaced after 30 minutes without activity, gone when the tab closes. It does not recognize someone who comes back, on purpose: the numbers are visits, not people.
+A random id in `sessionStorage`: one per tab, replaced after 30 minutes without activity, gone when the tab closes. Activity is a page, an event, or the tab being hidden or shown. What happens after those 30 minutes, in a tab left open, opens another session with a view of the page on screen, and its source is `direct`: nothing brought the visitor back but the tab itself. It does not recognize someone who comes back, on purpose: the numbers are visits, not people.
 
 Recorded once per session:
 
-- **Acquisition:** the five UTM fields and the host of the external referrer (not its full URL). `source` is `utm_source`, or else the referrer host, or else `direct`. Page changes never overwrite it.
+- **Acquisition:** the five UTM fields and the host of the external referrer (not its full URL). `source` is `utm_source`, or else the referrer host, or else `direct`. Page changes never overwrite it. E-mail addresses, which newsletters put in UTM fields, are taken out here and from the path of a broken link.
 - **Location:** `request.cf` country, region and city, available on every plan. Each may be null. The IP is not stored.
 - **Device:** category, browser and system, from a short User-Agent parser on the server; the User-Agent itself is not stored. Viewport width goes in steps (`<480`, `<768`, `<1024`, `<1440`, `1440+`).
 - **Languages:** the browser's first language, the site's, and whether the visitor picked the site's (`lang_chosen`) or it came from the browser. Only a stored `user-lang` is a choice. Together with the country they answer whether the four languages are worth their upkeep.
@@ -78,7 +81,7 @@ Font size and the animations switch are left out: they can suggest a disability,
 
 ### Time on page
 
-The tracker counts only while the tab is visible. It sends the running total when the route changes and when the tab is hidden (`visibilitychange`, plus `pagehide` as a backup), with `navigator.sendBeacon` or, without it, `fetch` with `keepalive`. The server keeps the largest value, so a repeated or late message does no harm. `beforeunload` is not used. It is an estimate of permanence, not of attention.
+The tracker counts only while the tab is visible. It sends the running total when the route changes and when the tab is hidden (`visibilitychange`, plus `pagehide` as a backup), with `navigator.sendBeacon` or, without it, `fetch` with `keepalive`. The server keeps the largest value, so a repeated or late message does no harm. `beforeunload` is not used. A tab forgotten on screen stops counting when its session ends. It is an estimate of permanence, not of attention.
 
 ## 3. API
 
@@ -184,7 +187,10 @@ CREATE INDEX events_session ON events (session_id);
 | File | Role |
 | :-- | :-- |
 | `src/core/analytics/contract.ts` | payload types, limits and validation, shared with the Function |
+| `src/core/analytics/consent.ts` | whether to collect: GPC, the switch, the address |
 | `src/core/analytics/session.ts` | session id, expiry, acquisition |
+| `src/core/analytics/text.ts` | cleans text that came from an address |
+| `src/core/analytics/navigation.ts` | what each navigation records |
 | `src/core/analytics/links.ts` | classifies a link by its `href` |
 | `src/core/analytics/tracker.ts` | queue, visible time, sending |
 | `src/core/analytics/index.ts` | `startAnalytics(router)` and `trackEvent` |
@@ -213,9 +219,9 @@ CREATE INDEX events_session ON events (session_id);
 
 No new runtime dependency.
 
-**Where it runs.** The tracker sends only from the `SITE_URL` host and from `*.pages.dev`. On localhost it is silent, so development, CI and the existing e2e tests send nothing; the analytics e2e turns it on through `localStorage` and intercepts the request. The same key turns it off on Vitor's own devices.
+**Where it runs.** The tracker sends only from the `SITE_URL` host and from `*.pages.dev`. On localhost it is silent, so development, CI and the existing e2e tests send nothing; the analytics e2e turns it on through `localStorage` (`user-analytics-enabled`) and intercepts the request. The same key, which is the one the settings switch writes, turns it off on Vitor's own devices. Nothing overrides Global Privacy Control.
 
-**If it fails.** Every error is swallowed: no retry loop, no message, no effect on navigation. It starts after the app is mounted, so it cannot delay the first page.
+**If it fails.** Every error is swallowed: no retry loop, no message, no effect on navigation. It starts after the app is mounted, so it cannot delay the first page. Items wait up to a second in a queue, so a page and what follows it share a request, and a hidden tab sends at once.
 
 ## 6. Deploy
 
@@ -297,6 +303,7 @@ Done when the ten criteria of the plan pass, checked on a preview deploy against
 | `lang` and `browser_lang` | `lang_chosen` too | the two alone cannot tell a choice from a default: a browser in German, then Italian, opens the site in Italian with nobody choosing it |
 | GPC respected by the tracker | by the Function too | a browser with it on sends `Sec-GPC: 1`, so nothing is stored whoever sends the request |
 | `/api/health` checks that D1 answers | and that the tables exist | a forgotten migration is the likeliest failure after a deploy |
+| e2e for a text that fell back | unit test | today every node has its text in the four languages, so no page falls back |
 | `wrangler.toml` in step 1 | added by hand at deploy time | it needs the real ids, and from then on it rules the project settings |
 
 ## Sources
