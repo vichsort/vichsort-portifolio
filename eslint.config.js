@@ -15,6 +15,7 @@ export default tseslint.config(
       'dist/**',
       'test-results/**',
       'playwright-report/**',
+      '.wrangler/**',
       'src/content/**',
     ],
   },
@@ -139,6 +140,26 @@ export default tseslint.config(
                 },
               },
             },
+          ],
+        },
+      ],
+    },
+  },
+
+  // The API runs on Cloudflare: from the site, only the contract both sides share (ADR 0015)
+  {
+    files: ['functions/**/*.ts'],
+    ignores: ['**/__tests__/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: 'src/(?!core/analytics/contract\\.ts$)',
+              message: 'functions/ imports only the analytics contract.',
+            },
+            { regex: '^@/|^vue', message: 'functions/ knows no site code.' },
           ],
         },
       ],

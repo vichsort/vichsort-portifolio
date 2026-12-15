@@ -1,6 +1,7 @@
 dist
 test-results
 playwright-report
+.wrangler
 public
 package-lock.json
 # The vault is content, written in Obsidian; the documents are prose

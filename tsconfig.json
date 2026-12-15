@@ -30,6 +30,7 @@
     "src/**/*.ts",
     "src/**/*.js",
     "src/**/*.vue",
+    "functions/**/*.ts",
     "scripts/**/*.mjs",
     "e2e/**/*.ts"
   ],

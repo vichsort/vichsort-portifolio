@@ -16,6 +16,9 @@
  * exactly those routes, 404.html marked noindex, and _headers. Files with a fixed
  * address (the certificates) must be in dist/ under that address.
  *
+ * And _routes.json (ADR 0015): only /api/* may run a Function. Without it every page
+ * would, and count against the daily requests of the free plan.
+ *
  * Exits with code 1 if anything fails.
  */
 import { readFile } from 'node:fs/promises';
@@ -88,6 +91,21 @@ export function checkPage(html, path, { site, exists }) {
   return problems;
 }
 
+/** Problems of _routes.json, or an empty list. */
+export function checkRoutes(text) {
+  let routes;
+  try {
+    routes = JSON.parse(text);
+  } catch {
+    return ['not valid JSON'];
+  }
+  return routes.version === 1 &&
+    JSON.stringify(routes.include) === '["/api/*"]' &&
+    JSON.stringify(routes.exclude) === '[]'
+    ? []
+    : ['must include only /api/*'];
+}
+
 async function main() {
   if (!siteUrl) {
     console.log(
@@ -143,6 +161,7 @@ async function main() {
       text.includes('/certificates/*\n  X-Robots-Tag: noindex')
         ? []
         : ['certificates not marked noindex'],
+    '_routes.json': checkRoutes,
   };
   for (const [file, check] of Object.entries(fileProblems)) {
     const text = await read(file);

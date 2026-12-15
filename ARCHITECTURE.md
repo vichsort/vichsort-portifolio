@@ -20,6 +20,7 @@ src/
 ├── content/                 # the vault: one node per folder, with its icon and cover (GRAPH.md)
 ├── assets/fonts/            # local fonts
 ├── core/                    # infrastructure, knows no module
+│   ├── analytics/           # what a visit records and the contract with the API (ADR 0015)
 │   ├── config/              # page table (pages.js) and profile (e-mail, social links, site URL)
 │   ├── content/             # the graph: schema, validation, queries, rendering, useContent
 │   ├── i18n/                # languages, first-visit language (the browser's), fallback chain, dictionary loading per language
@@ -47,6 +48,8 @@ src/
     ├── contact/             # /contact
     ├── testimonials/        # testimonials section, used by home
     └── terminal/            # the shell: parser, dispatcher, commands, file system over the graph; /terminal
+functions/                   # the API, on Cloudflare Pages Functions: /api/track, /api/health; _lib/ has what they share
+migrations/                  # schema of the analytics database (D1), one numbered file per change
 scripts/                     # vault plugin, content CLI, link previews (meta.mjs), build check, OG image
 e2e/                         # Playwright: overflow at 390px, motion switch, text selection, projects carousel, first-visit language, axe
 public/                      # served as is: images, default link preview image
@@ -60,6 +63,7 @@ Rules marked _checked_ fail `npm run check`, which CI runs on every pull request
 - **Layers.** App (`main.js`, `App.vue`, `router/`) → `modules/` → `shared/` → `core/`. Each imports only the layers below; `core` imports only `core`. _Checked._ ([0005](docs/adr/0005-layers-and-module-public-api.md))
 - **Public API.** A module imports another only through its `index.ts`. The router is the one exception: it imports every module's `views/` directly. _Checked._ ([0005](docs/adr/0005-layers-and-module-public-api.md))
 - **Libraries stand alone.** `src/lib/<name>/` imports only itself, never Vue or the site; the rest of the code reaches it only through its `index.ts`. _Checked._ ([0012](docs/adr/0012-libraries-in-src-lib.md))
+- **The API knows no site code.** `functions/` imports only `core/analytics/contract.ts`, the types and limits both sides share. _Checked._ ([0015](docs/adr/0015-own-analytics.md))
 - **Only `main.js` imports the router.** Components use `useRouter()`; anything else receives the router from its caller. ([0004](docs/adr/0004-router-outside-core.md))
 - **Content lives in the graph.** Never in a module, a component or a dictionary. Dictionaries hold interface text only. ([0002](docs/adr/0002-content-as-obsidian-vault.md))
 - **Content queries are synchronous.** Texts arrive per language before they are read: the app mounts after `loadLocale`, and a page that shows bodies declares `bodies` in `pages.js`. ([0003](docs/adr/0003-vault-read-at-build-time.md))
@@ -69,7 +73,7 @@ Rules marked _checked_ fail `npm run check`, which CI runs on every pull request
 - **Page titles** are `<h1 v-fit-title class="page-title">`, so the longest word fits on a phone.
 - **Nothing scrolls sideways at 390px**, in any language. Sizes with text inside are in `rem`. _Checked_ by e2e. (DESIGN.md)
 - **WCAG 2.2 AA on every route**, in both themes, on a phone and on a desktop. _Checked_ by axe in e2e; the rules the site still fails are listed in `e2e/a11y.spec.ts`, each with its item in PENDENCIAS.md.
-- **TypeScript where code is core.** `core/content/` and `modules/terminal/core/` are strict TypeScript with erasable syntax only and `.ts` import extensions, because the scripts in `scripts/` import them and run them in Node directly. _Checked._
+- **TypeScript where code is core.** `core/content/`, `core/analytics/`, `functions/` and `modules/terminal/core/` are strict TypeScript with erasable syntax only and `.ts` import extensions, because the scripts in `scripts/` import them and run them in Node directly. _Checked._
 - **Comments and documents are written in English.** ([0009](docs/adr/0009-code-and-docs-in-english.md))
 
 ## Recipes
@@ -84,6 +88,8 @@ Rules marked _checked_ fail `npm run check`, which CI runs on every pull request
 
 **A language.** An entry in `core/i18n/languages.js`; `<code>.json` in `core/i18n/locales/` and in every module's `locales/`; a `languages.<code>` key in the global dictionaries. Content texts are optional for languages outside `REQUIRED_LANGS`: they fall back with a notice.
 
+**A database change.** A new numbered file in `migrations/`, never an edit to one already applied, and only adding: the version on the air keeps running against it. Apply it to both databases before the merge (docs/analytics.md, section 6).
+
 **A terminal command.** A file in `modules/terminal/core/commands/<group>/` exporting a `Command` (`modules/terminal/core/types.ts`); an entry in `COMMANDS` (`commands/index.ts`); its description and usage in `terminal.commands.<name>`, and its output text in `terminal.output.*`.
 
 ## Build and deploy
@@ -91,3 +97,5 @@ Rules marked _checked_ fail `npm run check`, which CI runs on every pull request
 `npm run build` runs `vite build`, then `scripts/meta.mjs`, which writes an HTML file per route (fixed pages, projects, photos) with title, description and image in English: what LinkedIn, WhatsApp and search engines read. It also writes `robots.txt`, `sitemap.xml` and `404.html` (`scripts/crawlers.mjs`). `check:dist` verifies all of it. The absolute URL comes from `SITE_URL` (`core/config/profile.js` or an environment variable); without it there is no `robots.txt` or `sitemap.xml`.
 
 Cloudflare Pages serves the route's file (`/projects/plante.html` at `/projects/plante`, the URL the router uses: a folder with `index.html` would answer with a redirect to `/projects/plante/`). An unknown path gets `404.html` with a 404 status, and the router shows its own not-found page. `public/_headers` sets the security headers and a year of cache for `/assets/*`, whose names carry a hash. HSTS, HTTPS and TLS settings live in the Cloudflare dashboard, not in the repository.
+
+`functions/` ships in the same deploy and answers under `/api/`. `public/_routes.json` keeps it there: without that file every page would run a Function and count against the daily limit. The database binding (`DB`) comes from `wrangler.toml`. Without it the API answers 503 and the site works as usual.

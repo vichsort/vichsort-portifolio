@@ -1,6 +1,6 @@
 # Analytics: implementation proposal
 
-- **Status:** Proposed, nothing implemented. The decisions are taken ([section 9](#9-decisions-for-vitor)).
+- **Status:** In progress, step 1 of 4 done. The decisions are taken ([section 9](#9-decisions-for-vitor)), and what the code changed is in [section 11](#11-what-changed-while-building).
 - **Date:** 2026-12-15
 
 A small analytics of the site's own: where visitors come from, what they open and what they click, on Cloudflare's free plan. The difference from an off-the-shelf tool is the content graph: a visit is recorded against a graph node, so it can be read by tech, category or year, not only by URL.
@@ -71,7 +71,7 @@ Recorded once per session:
 - **Acquisition:** the five UTM fields and the host of the external referrer (not its full URL). `source` is `utm_source`, or else the referrer host, or else `direct`. Page changes never overwrite it.
 - **Location:** `request.cf` country, region and city, available on every plan. Each may be null. The IP is not stored.
 - **Device:** category, browser and system, from a short User-Agent parser on the server; the User-Agent itself is not stored. Viewport width goes in steps (`<480`, `<768`, `<1024`, `<1440`, `1440+`).
-- **Languages:** the browser's first language, and the site's. Together with the country they answer whether the four languages are worth their upkeep.
+- **Languages:** the browser's first language, the site's, and whether the visitor picked the site's (`lang_chosen`) or it came from the browser. Only a stored `user-lang` is a choice. Together with the country they answer whether the four languages are worth their upkeep.
 - **Theme:** light or dark.
 
 Font size and the animations switch are left out: they can suggest a disability, which is sensitive data under the LGPD.
@@ -85,14 +85,14 @@ The tracker counts only while the tab is visible. It sends the running total whe
 | Method | Path | Does |
 | :-- | :-- | :-- |
 | `POST` | `/api/track` | validates a batch and writes it; answers `204` |
-| `GET` | `/api/health` | answers `200` if D1 responds, `503` if not |
+| `GET` | `/api/health` | answers `200` if D1 responds and has its tables, `503` if not |
 
 The payload repeats the session fields in every batch and the server inserts them with `INSERT OR IGNORE`, so a lost first message does not orphan the rest:
 
 ```json
 {
   "v": 1,
-  "session": { "id": "…", "lang": "pt", "browserLang": "en-US", "theme": "dark", "viewport": "1440+", "referrer": "www.linkedin.com", "utm": { "source": "linkedin" } },
+  "session": { "id": "…", "lang": "pt", "langChosen": true, "browserLang": "en-US", "theme": "dark", "viewport": "1440+", "referrer": "www.linkedin.com", "utm": { "source": "linkedin" } },
   "items": [
     { "type": "view", "id": "…", "route": "project-detail", "node": "plante", "lang": "pt" },
     { "type": "time", "view": "…", "seconds": 42 },
@@ -104,10 +104,11 @@ The payload repeats the session fields in every batch and the server inserts the
 Protection:
 
 - `Origin` must be the site's own; anything else gets `403`.
+- Without the `DB` binding, or with D1 failing, the answer is `503` and nothing else happens.
 - Body up to 8 KB, up to 20 items, every string with a maximum length, `props` flat with up to 5 short values. Anything malformed rejects the whole batch with `400`.
 - The server sets the time of each row; the client clock is not trusted.
 - Only prepared statements with bound parameters, in one `db.batch()`.
-- Known bots (by User-Agent) get `204` and write nothing. The tracker also stays quiet under `navigator.webdriver`.
+- Known bots (by User-Agent) and requests with Global Privacy Control (`Sec-GPC: 1`) get `204` and write nothing. The tracker also stays quiet under `navigator.webdriver`.
 - One rate limiting rule in the dashboard for `/api/track`. The free plan allows a single rule, counted by IP over 10 seconds.
 
 `Origin` can be forged outside a browser, so a determined person can still send fake visits. The limits above contain the damage; for a portfolio that is enough.
@@ -136,6 +137,7 @@ CREATE TABLE sessions (
   os            TEXT,
   viewport      TEXT,
   lang          TEXT NOT NULL,
+  lang_chosen   INTEGER NOT NULL,          -- 1: chosen on the site; 0: came from the browser
   browser_lang  TEXT,
   theme         TEXT
 ) WITHOUT ROWID;
@@ -173,7 +175,7 @@ CREATE INDEX events_session ON events (session_id);
 
 - The database stores ids only. Titles, categories, techs and years stay in the graph, and are joined when reading.
 - Each index costs one extra written row per insert, so there are only the ones for period and session. `WITHOUT ROWID` saves another on the tables with a text key.
-- **Retention: 12 months.** Pages Functions have no scheduled trigger, so a small share of the requests deletes a few expired sessions after answering, and the cascade takes their views and events.
+- **Retention: 12 months.** Pages Functions have no scheduled trigger, so 2% of the requests delete up to 50 expired sessions each, after answering, and the cascade takes their views and events.
 
 ## 5. Files
 
@@ -188,7 +190,7 @@ CREATE INDEX events_session ON events (session_id);
 | `src/core/analytics/index.ts` | `startAnalytics(router)` and `trackEvent` |
 | `src/core/analytics/__tests__/` | unit tests |
 | `functions/api/track.ts`, `functions/api/health.ts` | the API |
-| `functions/_lib/` | User-Agent parser and SQL, with tests |
+| `functions/_lib/` | User-Agent parser, SQL and the Cloudflare types they use, with tests |
 | `migrations/0001_init.sql` | the schema above |
 | `wrangler.toml` | output folder and the D1 binding, for production and preview |
 | `public/_routes.json` | only `/api/*` runs a Function |
@@ -222,7 +224,7 @@ Once, by hand:
 1. `npx wrangler login`.
 2. Create two databases: `wrangler d1 create vichsort-analytics` and `wrangler d1 create vichsort-analytics-preview`.
 3. Run `wrangler pages download config`, to start `wrangler.toml` from the project's current settings, and add the two bindings as `DB`. **From then on that file is the source of truth**: the dashboard shows the same fields but no longer edits them.
-4. Apply the migrations to both databases: `wrangler d1 migrations apply <database> --remote`.
+4. Apply the migrations to both databases: `wrangler d1 migrations apply vichsort-analytics --remote` and `wrangler d1 migrations apply vichsort-analytics-preview --remote --env preview`. Without `--env preview`, wrangler does not find the second one.
 5. Create the rate limiting rule in the dashboard.
 
 After that, the usual flow: a push to `develop` publishes a preview that writes to the preview database (the Pages default for other branches; to confirm in the dashboard), and merging into `master` publishes the site. Pages does not run migrations, so **a pull request with a new migration has it applied before the merge**. Migrations only add, never rename or drop, so the version already live keeps working.
@@ -287,6 +289,15 @@ Done when the ten criteria of the plan pass, checked on a preview deploy against
 - **`top` in the terminal**, with the most visited nodes.
 - **Interest in techs.** Opening a tech's node menu leaves no trace in the URL, so it needs its own event.
 - **Dashboard.** `/api/stats/*` behind a login.
+
+## 11. What changed while building
+
+| Proposal | Code | Why |
+| :-- | :-- | :-- |
+| `lang` and `browser_lang` | `lang_chosen` too | the two alone cannot tell a choice from a default: a browser in German, then Italian, opens the site in Italian with nobody choosing it |
+| GPC respected by the tracker | by the Function too | a browser with it on sends `Sec-GPC: 1`, so nothing is stored whoever sends the request |
+| `/api/health` checks that D1 answers | and that the tables exist | a forgotten migration is the likeliest failure after a deploy |
+| `wrangler.toml` in step 1 | added by hand at deploy time | it needs the real ids, and from then on it rules the project settings |
 
 ## Sources
 

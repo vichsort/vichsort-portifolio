@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkPage } from './dist.mjs';
+import { checkPage, checkRoutes } from './dist.mjs';
 
 const SITE = 'https://vichsort.com';
 
@@ -75,5 +75,27 @@ describe('checkPage', () => {
     expect(check(`<title>Outro</title>\n${head()}`)).toContain(
       'title: 2 tags, expected 1',
     );
+  });
+});
+
+describe('checkRoutes', () => {
+  const routes = (include, exclude = []) =>
+    JSON.stringify({ version: 1, include, exclude });
+
+  it('only the API runs a Function', () => {
+    expect(checkRoutes(routes(['/api/*']))).toEqual([]);
+  });
+
+  it.each([
+    ['every page', routes(['/*'])],
+    ['a page besides the API', routes(['/api/*', '/projects'])],
+    ['part of the API left out', routes(['/api/*'], ['/api/health'])],
+    ['nothing', routes([])],
+  ])('%s', (_, text) => {
+    expect(checkRoutes(text)).toEqual(['must include only /api/*']);
+  });
+
+  it('broken file', () => {
+    expect(checkRoutes('{')).toEqual(['not valid JSON']);
   });
 });

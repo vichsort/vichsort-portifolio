@@ -18,6 +18,7 @@ One decision per file: the context that forced it, what was decided and what fol
 | [0012](0012-libraries-in-src-lib.md)              | Libraries live in `src/lib/`, apart from the layers | Accepted |
 | [0013](0013-selection-is-purple.md)               | Controls are not selectable, selection is purple  | Accepted |
 | [0014](0014-resume-off-for-now.md)                | The resume is off for now                         | Accepted |
+| [0015](0015-own-analytics.md)                     | The site counts its own visits                    | Accepted |
 
 ## Writing a new one
 
