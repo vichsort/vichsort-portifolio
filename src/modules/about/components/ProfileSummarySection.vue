@@ -36,7 +36,7 @@ const age = computed(() => {
       <div class="quick-links">
         <router-link to="/contact" class="cta-pill">
           <Mail :size="14" />
-          <span>{{ t('about_page.cta.contact_btn') }}</span>
+          <span>{{ t('cta.contact_btn') }}</span>
           <ArrowUpRight :size="14" />
         </router-link>
       </div>

@@ -31,7 +31,7 @@ src/
 │   ├── aura/                # WebGL shader of the aura islands (AuraSurface)
 │   ├── components/layout/   # navbar, footer, settings sidebar
 │   ├── components/node/     # menu of a graph node and tech icons with that menu
-│   ├── components/ui/       # inputs, listing toolbar, window frame, NEAT logo and wordmark, notices
+│   ├── components/ui/       # inputs, listing toolbar, window frame, NEAT logo and wordmark, notices, closing call to contact
 │   ├── components/ui/menu/  # macOS-style context menu: panel, positioning, submenus, keyboard
 │   ├── composables/         # theme, settings, listings and filters, scrolling, page transitions
 │   ├── directives/          # v-fit-title (page titles), v-content-links (links inside rendered HTML)

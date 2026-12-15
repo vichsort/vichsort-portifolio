@@ -89,5 +89,11 @@
   "aura": {
     "help_label": "Why is the background still?",
     "help_text": "This background has an animated WebGL version, which is turned off in this browser. Turn on hardware acceleration in the browser settings and reload the page to see it."
+  },
+  "cta": {
+    "title": "Let's build something together",
+    "subtitle": "Whether for a new project, technical consulting, or engineering roles, I'm always open to meaningful collaborations.",
+    "projects_btn": "View All Projects",
+    "contact_btn": "Get in Touch"
   }
 }

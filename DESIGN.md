@@ -148,7 +148,7 @@ An animation that never stops (`infinite`) uses only `transform` (or `translate`
 
 ### E. Aura islands (`AuraSurface`)
 
-A dark panel with a thermal glow and topographic contours that travel outward like sound waves, with a chromatic split on the contours and a grain on top. Used where a section needs a stage (the About section of the home page, the contact form, the 404 page); not on every section, or it stops standing out.
+A dark panel with a thermal glow and topographic contours that travel outward like sound waves, with a chromatic split on the contours and a grain on top. Used where a section needs a stage (the About section of the home page, the contact form, the 404 page, the call to contact that closes a page: `ContactCta`); not on every section, or it stops standing out.
 
 - **Same in both themes**: the island is dark in the light theme too (decided in `n37`). Text on it uses the `--aura-text*` tokens, never `--text-*`.
 - **Markup**: the island is `position: relative; isolation: isolate`, with `background-color: var(--aura-bg)` (axe reads the contrast from it) and `<AuraSurface />` inside. `data-aura-core` marks where the rings start (the title); `data-aura-safe` marks text the aura fades away from (at most 4). With no core, the rings rise from the bottom edge.

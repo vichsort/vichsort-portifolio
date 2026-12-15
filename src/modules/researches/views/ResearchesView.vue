@@ -14,6 +14,7 @@ import {
 } from '@/shared/composables/useListingView';
 import ListingToolbar from '@/shared/components/ui/ListingToolbar.vue';
 import ListingEmpty from '@/shared/components/ui/ListingEmpty.vue';
+import ContactCta from '@/shared/components/ui/ContactCta.vue';
 import ResearchCard from '../components/ResearchCard.vue';
 
 const { t } = useI18n();
@@ -142,6 +143,8 @@ const toolbarFilters = computed(() => [
         :can-clear="hasActiveFilters"
         @clear="clearFilters"
       />
+
+      <ContactCta />
     </div>
   </main>
 </template>

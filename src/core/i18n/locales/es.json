@@ -89,5 +89,11 @@
   "aura": {
     "help_label": "¿Por qué el fondo está quieto?",
     "help_text": "Este fondo tiene una versión animada en WebGL, que está desactivada en este navegador. Activa la aceleración por hardware en la configuración del navegador y recarga la página para verla."
+  },
+  "cta": {
+    "title": "¿Construimos algo juntos?",
+    "subtitle": "Ya sea para un nuevo proyecto, consultoría técnica u oportunidad profesional, siempre estoy abierto a una buena conversación.",
+    "projects_btn": "Ver todos los proyectos",
+    "contact_btn": "Ponerse en contacto"
   }
 }

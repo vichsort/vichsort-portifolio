@@ -13,8 +13,7 @@ import { GraphPreviewSection } from '@/modules/graph';
 import DescriptionSection from '../components/DescriptionSection.vue';
 import TimelineSection from '../components/TimelineSection.vue';
 import GallerySection from '../components/GallerySection.vue';
-
-import { FolderGit2, Mail, ArrowUpRight } from 'lucide-vue-next';
+import ContactCta from '@/shared/components/ui/ContactCta.vue';
 
 const { t } = useI18n();
 const { ofType, node, text, fallback, label, linked } = useContent();
@@ -124,25 +123,7 @@ const hasPhotos = allPhotos('pt').length > 0;
 
       <GallerySection v-if="hasPhotos" />
 
-      <section class="cta-section surface-card">
-        <div class="cta-content">
-          <h2 class="cta-title">{{ t('about_page.cta.title') }}</h2>
-          <p class="cta-subtitle">{{ t('about_page.cta.subtitle') }}</p>
-        </div>
-
-        <div class="cta-actions">
-          <router-link to="/projects" class="btn-primary">
-            <FolderGit2 :size="16" />
-            <span>{{ t('about_page.cta.projects_btn') }}</span>
-            <ArrowUpRight :size="14" />
-          </router-link>
-
-          <router-link to="/contact" class="btn-secondary">
-            <Mail :size="16" />
-            <span>{{ t('about_page.cta.contact_btn') }}</span>
-          </router-link>
-        </div>
-      </section>
+      <ContactCta />
     </div>
   </main>
 </template>
@@ -179,115 +160,10 @@ const hasPhotos = allPhotos('pt').length > 0;
   color: var(--text-secondary);
 }
 
-.cta-section {
-  padding: var(--spacing-2xl);
-  border-radius: var(--radius-lg);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--spacing-xl);
-  margin-top: var(--spacing-2xl);
-  background: radial-gradient(
-    circle at bottom left,
-    var(--primary-subtle),
-    var(--bg-surface-1) 70%
-  );
-  border: 1px solid var(--border-subtle);
-}
-
-.cta-content {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  max-width: 550px;
-}
-
-.cta-title {
-  font-family: var(--font-heading);
-  font-size: var(--text-2xl);
-  color: var(--text-primary);
-  letter-spacing: -0.5px;
-}
-
-.cta-subtitle {
-  font-size: var(--text-base);
-  color: var(--text-secondary);
-  line-height: 1.6;
-}
-
-.cta-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--spacing-md);
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-full);
-  background-color: var(--primary);
-  color: var(--text-on-primary);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  text-decoration: none;
-  transition: all var(--transition-fast);
-  box-shadow: var(--shadow-glow);
-}
-
-.btn-primary:hover {
-  background-color: var(--primary-hover);
-  transform: translateY(-2px);
-}
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-full);
-  background-color: var(--bg-surface-2);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-primary);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  text-decoration: none;
-  transition: all var(--transition-fast);
-}
-
-.btn-secondary:hover {
-  border-color: var(--primary);
-  color: var(--primary-text);
-  transform: translateY(-2px);
-}
-
 @media (max-width: 768px) {
   .overview-page {
     padding: var(--page-top-compact) var(--spacing-md) var(--spacing-xl)
       var(--spacing-md);
-  }
-
-  .cta-section {
-    padding: var(--spacing-lg);
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .cta-actions {
-    width: 100%;
-  }
-
-  .btn-primary,
-  .btn-secondary {
-    width: 100%;
-    justify-content: center;
   }
 }
 </style>

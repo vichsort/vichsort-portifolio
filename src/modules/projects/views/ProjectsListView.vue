@@ -14,6 +14,7 @@ import {
 } from '@/shared/composables/useListingView';
 import ListingToolbar from '@/shared/components/ui/ListingToolbar.vue';
 import ListingEmpty from '@/shared/components/ui/ListingEmpty.vue';
+import ContactCta from '@/shared/components/ui/ContactCta.vue';
 import ProjectCard from '../components/ProjectCard.vue';
 
 const { t, locale } = useI18n();
@@ -112,6 +113,8 @@ const toolbarFilters = computed(() => [
       :can-clear="hasActiveFilters"
       @clear="clearFilters"
     />
+
+    <ContactCta :projects-link="false" />
   </main>
 </template>
 
