@@ -44,6 +44,7 @@ The content is not written into the pages. Each project, technology or certifica
 - **Terminal** at [/terminal](https://vichsort.com/terminal): a shell whose file system is the same graph. Start with `help`, `ls` or `tree`.
 - **Linked icons**: a click on a technology of the stack lists the projects, papers and certificates that point to it.
 - **NEAT**, the design system made for this site, in a dark and a light theme.
+- **Analytics of its own**: it counts visits, not people. No cookies, no names, e-mails or IPs, and a switch to turn it off in the settings. What it records is in [docs/analytics.md](docs/analytics.md).
 - **Accessibility**: font size and animation controls, and axe checks for WCAG 2.2 AA on every route.
 
 ---
@@ -59,6 +60,8 @@ src/
 ├── core/              # infrastructure: content graph, languages, design tokens
 ├── lib/               # code written as a library (forcemap, the engine of the map)
 └── content/           # the Obsidian vault
+functions/             # the analytics API (Cloudflare Pages Functions)
+migrations/            # the schema of its database (D1)
 ```
 
 Imports only point down: the app imports `modules/`, which import `shared/`, which imports `core/`. ESLint fails in CI when one points the other way.
@@ -83,13 +86,13 @@ Imports only point down: the app imports `modules/`, which import `shared/`, whi
 | Graphics | Canvas 2D (ASCII fields, map with d3-force) and WebGL |
 | Tests | Vitest, Playwright and axe |
 | Code quality | ESLint, Stylelint, Prettier, vue-tsc |
-| Hosting | Cloudflare Pages, from `master` |
+| Hosting | Cloudflare Pages, from `master`, with Pages Functions and D1 for the analytics |
 
 ---
 
 ## Running it
 
-You need [Node](https://nodejs.org) 22.18 or newer (CI uses the version in `.node-version`). There is no database, API key or `.env` to set up.
+You need [Node](https://nodejs.org) 22.18 or newer (CI uses the version in `.node-version`). There is no database, API key or `.env` to set up: the analytics stays silent outside the published site.
 
 ```bash
 git clone https://github.com/vichsort/vichsort-portifolio.git

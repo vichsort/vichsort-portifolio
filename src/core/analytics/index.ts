@@ -3,8 +3,9 @@ import type { Router } from 'vue-router';
 import { content } from '../content/index.ts';
 import i18n from '../i18n/index.js';
 import { isLang } from '../i18n/languages.js';
-import { isCollecting } from './consent.ts';
+import { STORAGE_KEY, isCollecting } from './consent.ts';
 import { ENDPOINT, type Props } from './contract.ts';
+import { classifyLink } from './links.ts';
 import { describePage, eventsWithin } from './navigation.ts';
 import {
   buildSession,
@@ -14,6 +15,8 @@ import {
   type Acquisition,
 } from './session.ts';
 import { createTracker, type Tracker } from './tracker.ts';
+
+export { hasPrivacyControl, isCollecting } from './consent.ts';
 
 /**
  * The site's own analytics (ADR 0015, docs/analytics.md): what visitors open and click, by
@@ -59,9 +62,24 @@ function send(body: string) {
   fetch(ENDPOINT, { method: 'POST', body, keepalive: true }).catch(() => {});
 }
 
+/** The link of a click, when it has an event of its own. */
+function clickedLink({ target }: Event) {
+  const link = target instanceof Element ? target.closest('a[href]') : null;
+  return link instanceof HTMLAnchorElement
+    ? classifyLink(link.href, location.origin)
+    : null;
+}
+
 /** Starts collecting. Called by main.js once the app is mounted, with the first page on screen. */
 export function startAnalytics(router: Router) {
   quietly(() => {
+    const pageNow = () =>
+      describePage(
+        router.currentRoute.value,
+        locale(),
+        isNode,
+        content.fallback,
+      );
     let acquisition = readAcquisition(location.href, document.referrer);
 
     const started = createTracker({
@@ -74,13 +92,7 @@ export function startAnalytics(router: Router) {
         () => Date.now(),
         () => newSession(acquisition),
       ),
-      page: () =>
-        describePage(
-          router.currentRoute.value,
-          locale(),
-          isNode,
-          content.fallback,
-        ),
+      page: pageNow,
       send,
       later: (run) => setTimeout(() => quietly(run), SEND_DELAY_MS),
     });
@@ -100,6 +112,23 @@ export function startAnalytics(router: Router) {
         else started.page();
       });
     });
+
+    // One listener for every link of the site, the ones inside rendered HTML included.
+    // On capture, so a component that stops the event does not hide the click
+    const onClick = (event: MouseEvent) =>
+      quietly(() => {
+        const click = clickedLink(event);
+        if (click) started.event({ node: pageNow().node, ...click });
+      });
+    document.addEventListener('click', onClick, true);
+    // The middle button opens another tab and fires no click
+    document.addEventListener(
+      'auxclick',
+      (event) => {
+        if (event.button === 1) onClick(event);
+      },
+      true,
+    );
 
     document.addEventListener('visibilitychange', () =>
       quietly(() =>
@@ -136,4 +165,16 @@ export function trackEvent(
       props: Object.keys(props).length ? (props as Props) : undefined,
     }),
   );
+}
+
+/**
+ * The settings switch. Off drops what was waiting and forgets the session; on starts a new
+ * one from the page on screen. Returns whether the site is collecting from here on.
+ */
+export function setCollecting(on: boolean): boolean {
+  quietly(() => {
+    localStorage.setItem(STORAGE_KEY, String(on));
+    tracker?.page();
+  });
+  return isCollecting();
 }

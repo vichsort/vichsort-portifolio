@@ -1,4 +1,5 @@
 import { computed, reactive, ref } from 'vue';
+import { trackEvent } from '@/core/analytics';
 import { FORM_ENDPOINT } from '@/core/config/profile';
 import {
   checkEmailOffline,
@@ -130,6 +131,7 @@ export function useContactForm({ subject }) {
 
       if (response.ok) {
         status.value = 'sent';
+        trackEvent('contact_sent'); // That it was sent, and nothing of what it says
         Object.assign(fields, { name: '', email: '', message: '', trap: '' });
         return null;
       }

@@ -15,6 +15,7 @@ import {
 import { EMAIL, SOCIALS } from '@/core/config/profile';
 import { NAV_ITEMS } from '@/core/config/pages';
 import NeatWordmark from '@/shared/components/ui/NeatWordmark.vue';
+import { useSettings } from '@/shared/composables/useSettings';
 import { useTheme } from '@/shared/composables/useTheme';
 import { useAsciiField } from '@/shared/composables/useAsciiField';
 import { NEON_TOKENS } from '@/shared/ascii/neonTokens';
@@ -33,6 +34,7 @@ const SOCIAL_ICONS = { github: Github, linkedin: Linkedin };
 
 const { t } = useI18n();
 const { theme } = useTheme();
+const { openPrivacy } = useSettings();
 const { copy, copied } = useClipboard({ source: EMAIL, copiedDuring: 2000 });
 const year = new Date().getFullYear();
 
@@ -180,9 +182,14 @@ function backToTop() {
     </div>
 
     <div class="footer-bar">
-      <p class="footer-copy">
-        {{ t('footer.rights', { year, brand: 'NEAT' }) }}
-      </p>
+      <div class="footer-legal">
+        <p class="footer-copy">
+          {{ t('footer.rights', { year, brand: 'NEAT' }) }}
+        </p>
+        <button type="button" class="footer-privacy" @click="openPrivacy">
+          {{ t('footer.privacy') }}
+        </button>
+      </div>
       <button
         ref="backToTopButton"
         type="button"
@@ -359,6 +366,27 @@ function backToTop() {
 .footer-copy {
   font-size: var(--text-xs);
   color: var(--text-muted);
+}
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--spacing-md);
+}
+
+/* The padding keeps the target at 24px or more (WCAG 2.5.8) */
+.footer-privacy {
+  padding: 0.35rem 0;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: color var(--transition-fast);
+}
+
+.footer-privacy:hover {
+  color: var(--primary-text);
 }
 
 .back-to-top {

@@ -1,15 +1,17 @@
 <script setup>
-import { watch } from 'vue';
+import { nextTick, useTemplateRef, watch } from 'vue';
 import { useScrollLock, onKeyStroke } from '@vueuse/core';
 import { useSettings } from '@/shared/composables/useSettings';
 import { useTheme } from '@/shared/composables/useTheme';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { X, Sun, Moon, Minus, Plus, SquareTerminal } from 'lucide-vue-next';
+import { hasPrivacyControl } from '@/core/analytics';
 import { LANGUAGES } from '@/core/i18n/languages';
 
 const {
   isSidebarOpen,
+  sidebarGroup,
   closeSidebar,
   currentLang,
   setLanguage,
@@ -17,6 +19,8 @@ const {
   toggleAnimations,
   changeFontSize,
   fontSizeLevel,
+  isAnalyticsOn,
+  toggleAnalytics,
 } = useSettings();
 
 const { theme, toggleTheme } = useTheme();
@@ -25,9 +29,17 @@ const { theme, toggleTheme } = useTheme();
 const isLocked = useScrollLock(
   typeof document !== 'undefined' ? document.body : null,
 );
-watch(isSidebarOpen, (open) => {
+const privacyNotice = useTemplateRef('privacyNotice');
+watch(isSidebarOpen, async (open) => {
   isLocked.value = open;
+  // From the footer link: straight to the notice, at the end of the list
+  if (!open || sidebarGroup.value !== 'privacy') return;
+  await nextTick();
+  privacyNotice.value?.focus();
 });
+
+// The browser's request not to be tracked wins over the switch
+const privacyControl = hasPrivacyControl();
 
 onKeyStroke('Escape', (e) => {
   if (isSidebarOpen.value) {
@@ -176,6 +188,48 @@ const openTerminal = () => {
                 </div>
                 <span>{{ t('settings.terminal.open') }}</span>
               </button>
+            </div>
+
+            <hr class="divider" />
+
+            <div
+              ref="privacyNotice"
+              class="setting-group privacy-group"
+              role="group"
+              aria-labelledby="privacy-label"
+              tabindex="-1"
+            >
+              <span id="privacy-label" class="group-label">{{
+                t('settings.privacy.label')
+              }}</span>
+              <p id="privacy-notice" class="setting-note">
+                {{ t('settings.privacy.notice') }}
+              </p>
+              <div class="control-row">
+                <span id="privacy-switch-label" class="control-label">{{
+                  t('settings.privacy.count_me')
+                }}</span>
+                <button
+                  type="button"
+                  role="switch"
+                  class="toggle-btn"
+                  :class="{ active: isAnalyticsOn }"
+                  :aria-checked="isAnalyticsOn"
+                  aria-labelledby="privacy-switch-label"
+                  aria-describedby="privacy-notice"
+                  :disabled="privacyControl"
+                  @click="toggleAnalytics"
+                >
+                  {{
+                    isAnalyticsOn
+                      ? t('settings.accessibility.on')
+                      : t('settings.accessibility.off')
+                  }}
+                </button>
+              </div>
+              <p v-if="privacyControl" class="setting-note">
+                {{ t('settings.privacy.browser_refused') }}
+              </p>
             </div>
           </div>
 
@@ -400,6 +454,26 @@ const openTerminal = () => {
   font-weight: 700;
   letter-spacing: 0.5px;
   transition: all var(--transition-fast);
+}
+
+.setting-note {
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Focused by the footer link, only to be read: the ring is for controls */
+.privacy-group:focus {
+  outline: none;
+}
+
+.privacy-group {
+  scroll-margin-bottom: var(--spacing-lg);
+}
+
+.toggle-btn:disabled {
+  cursor: not-allowed;
 }
 
 .toggle-btn.active {

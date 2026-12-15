@@ -1,6 +1,6 @@
 # Analytics: implementation proposal
 
-- **Status:** In progress, steps 1 and 2 of 4 done. The decisions are taken ([section 9](#9-decisions-for-vitor)), and what the code changed is in [section 11](#11-what-changed-while-building).
+- **Status:** In progress, steps 1 to 3 of 4 done. The decisions are taken ([section 9](#9-decisions-for-vitor)), and what the code changed is in [section 11](#11-what-changed-while-building).
 - **Date:** 2026-12-15
 
 A small analytics of the site's own: where visitors come from, what they open and what they click, on Cloudflare's free plan. The difference from an off-the-shelf tool is the content graph: a visit is recorded against a graph node, so it can be read by tech, category or year, not only by URL.
@@ -62,6 +62,8 @@ The tracker starts after the first navigation has ended, so it records that page
 | `terminal_command` | the dispatcher, with the registered name of the command |
 
 - `project_view` and `certification_view` from the plan are already covered by page views and `node_open`. `contact_click` is a page view of `/contact`.
+- A click carries the node of the page, and `certificate_open` the node in the address of the PDF. `target` is the host and path of the link, without the query. `email_click` has no target. The middle button counts too.
+- A credential on the issuer's site (Credly and others) is an `external_link_click`: only the PDFs have an address that tells them apart.
 - `contact_sent` was not in the plan. It is the closest thing the site has to a conversion.
 - **The terminal never sends the typed line.** It is free text (`echo`, `cowsay`, `grep`). Only the name of a known command goes out; an unknown one is counted without its text.
 
@@ -211,7 +213,8 @@ CREATE INDEX events_session ON events (session_id);
 | `src/modules/contact/composables/useContactForm.js` | `contact_sent` |
 | `src/modules/terminal/core/dispatcher/dispatcher.ts` | reports the command through the context, so the core stays free of analytics |
 | `src/modules/terminal/composables/useTerminal.js` | passes that callback |
-| `src/shared/components/layout/SettingsSidebar.vue` and the global dictionaries | the switch that turns collection off, and the notice, in four languages |
+| `src/shared/components/layout/SettingsSidebar.vue`, `src/shared/composables/useSettings.js` and the global dictionaries | the switch that turns collection off, and the notice, in four languages |
+| `src/shared/components/layout/TheFooter.vue` | the link that opens the settings at the notice |
 | `tsconfig.json`, `vitest.config.js`, `eslint.config.js` | include `functions/` |
 | `scripts/dist.mjs` | `_routes.json` must be in the build and cover only `/api/*` |
 | `package.json` | `wrangler` as a dev dependency |
@@ -304,6 +307,8 @@ Done when the ten criteria of the plan pass, checked on a preview deploy against
 | GPC respected by the tracker | by the Function too | a browser with it on sends `Sec-GPC: 1`, so nothing is stored whoever sends the request |
 | `/api/health` checks that D1 answers | and that the tables exist | a forgotten migration is the likeliest failure after a deploy |
 | e2e for a text that fell back | unit test | today every node has its text in the four languages, so no page falls back |
+| `certificate_open` for any certificate | only for the PDFs of the site | the `href` of a credential elsewhere looks like any external link; its `target` still tells which |
+| a switch in the settings | also a "Privacy" link in the footer | the notice is at the end of the settings, and has to be easy to find |
 | `wrangler.toml` in step 1 | added by hand at deploy time | it needs the real ids, and from then on it rules the project settings |
 
 ## Sources

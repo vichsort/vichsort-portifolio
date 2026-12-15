@@ -1,10 +1,18 @@
 import { computed, ref, watch } from 'vue';
 import { useLocalStorage, usePreferredReducedMotion } from '@vueuse/core';
 import i18n, { initialLang, loadLocale } from '@/core/i18n';
+import { isCollecting, setCollecting } from '@/core/analytics';
 import { trackLoading } from './useLoading';
 import { DEFAULT_LANG, isLang } from '@/core/i18n/languages';
 
 const isSidebarOpen = ref(false);
+// Group of the sidebar to show when it opens ('privacy'), or null for the top
+const sidebarGroup = ref(null);
+const isAnalyticsOn = ref(isCollecting());
+// The choice may have been made in another tab
+watch(isSidebarOpen, (open) => {
+  if (open) isAnalyticsOn.value = isCollecting();
+});
 // Only a choice made by the visitor is stored: null until then, and the site stays in the
 // language it opened in (the browser's, see core/i18n)
 const chosenLang = useLocalStorage('user-lang', null);
@@ -27,7 +35,17 @@ let languageRequest = 0;
 
 export function useSettings() {
   const toggleSidebar = () => {
+    sidebarGroup.value = null;
     isSidebarOpen.value = !isSidebarOpen.value;
+  };
+
+  const openPrivacy = () => {
+    sidebarGroup.value = 'privacy';
+    isSidebarOpen.value = true;
+  };
+
+  const toggleAnalytics = () => {
+    isAnalyticsOn.value = setCollecting(!isAnalyticsOn.value);
   };
 
   const closeSidebar = () => {
@@ -101,13 +119,17 @@ export function useSettings() {
 
   return {
     isSidebarOpen,
+    sidebarGroup,
     toggleSidebar,
+    openPrivacy,
     closeSidebar,
     currentLang,
     setLanguage,
     areAnimationsEnabled,
     isMotionAllowed,
     toggleAnimations,
+    isAnalyticsOn,
+    toggleAnalytics,
     changeFontSize,
     fontSizeLevel,
     initSettings,

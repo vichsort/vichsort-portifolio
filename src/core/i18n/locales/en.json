@@ -37,6 +37,12 @@
       "label": "Terminal",
       "open": "Open terminal"
     },
+    "privacy": {
+      "label": "Privacy",
+      "notice": "I count visits to learn what people care about here: pages, clicks, terminal commands, where the visit came from, approximate city, device, language and theme. No cookies, and I don't keep names, e-mails or IPs. I delete it after 12 months.",
+      "count_me": "Count my visit",
+      "browser_refused": "Your browser asks not to be tracked (Global Privacy Control), so I don't count your visit."
+    },
     "title": "Configs"
   },
   "common": {
@@ -78,7 +84,8 @@
     "copied": "Copied!",
     "back_to_top": "Back to top",
     "rights": "© {year} {brand} by Vitor.",
-    "terminal": "Terminal"
+    "terminal": "Terminal",
+    "privacy": "Privacy"
   },
   "languages": {
     "pt": "Portuguese",
