@@ -232,9 +232,9 @@ Once, by hand:
 
 1. `npx wrangler login`.
 2. Create two databases: `wrangler d1 create vichsort-analytics` and `wrangler d1 create vichsort-analytics-preview`.
-3. Run `wrangler pages download config`, to start `wrangler.toml` from the project's current settings, and add the two bindings as `DB`. **From then on that file is the source of truth**: the dashboard shows the same fields but no longer edits them.
-4. Apply the migrations to both databases: `wrangler d1 migrations apply vichsort-analytics --remote` and `wrangler d1 migrations apply vichsort-analytics-preview --remote --env preview`. Without `--env preview`, wrangler does not find the second one.
-5. Create the rate limiting rule in the dashboard.
+3. Run `wrangler pages download config <project>`, to start `wrangler.toml` from the project's current settings, and add the two bindings as `DB`. In the file it writes, the top level is the preview (and the local one) and `[env.production]` is production, so the preview database goes at the top and the real one under `env.production`. **From then on that file is the source of truth**: the dashboard shows the same fields but no longer edits them.
+4. Apply the migrations to both databases: `wrangler d1 migrations apply vichsort-analytics-preview --remote` and `wrangler d1 migrations apply vichsort-analytics --remote --env production`. Wrangler only finds a database in the environment it is listed in.
+5. Create the rate limiting rule in the dashboard. It belongs to the domain, so it covers the site and not the `*.pages.dev` previews.
 
 After that, the usual flow: a push to `develop` publishes a preview that writes to the preview database (the Pages default for other branches; to confirm in the dashboard), and merging into `master` publishes the site. Pages does not run migrations, so **a pull request with a new migration has it applied before the merge**. Migrations only add, never rename or drop, so the version already live keeps working.
 
