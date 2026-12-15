@@ -1,13 +1,13 @@
 # About module (`src/modules/about`) /// vichsort-portifolio
 
-The overview page (`/overview`): profile, development stack, engineering approach, interactive timeline and a bento grid gallery of field photos.
+The overview page (`/overview`): profile, development stack, engineering approach, interactive timeline and a mosaic of field photos.
 
 ## How it works
 
 - Each section of the page is its own component, in the order of `OverviewView`: profile, stack, chart preview, description, timeline and gallery.
 - The timeline (`TimelineSection`) keeps the left column fixed on screen (title, year track and filters) while the milestones scroll on the right, grouped by year; the active year follows the scroll (`IntersectionObserver`). No scroll lock: it behaves the same with reduced motion, and becomes a single column on a phone.
 - The milestones are all real and come from the graph: timeline nodes (education, work), researches and featured projects (`featured: true`), put together in `OverviewView`.
-- The gallery (`GallerySection`, only when there are photos) is a 3x2 bento grid with photos in mixed shapes (portrait, landscape and square), visual placeholders and a link to the full gallery (`/gallery`, `gallery` module).
+- The gallery (`GallerySection`, only when there are photos) is a mosaic of the three most recent photos: two stacked on the left and the newest one large on the right (on a phone, large on top and the two side by side below), with a link to the full gallery (`/gallery`, `gallery` module).
 - Right after the stack comes a preview of the charts (`GraphPreviewSection`, from the [graph](../graph/README.md) module), with the link to `/graph`.
 - Data sources: the timeline milestones (`src/content/timeline/`, researches and featured projects) and the stack come from the content graph (the `about-stack` collection, see [GRAPH.md](../../../GRAPH.md)). The gallery photos come from `src/content/gallery/`. The profile and the README texts are in `src/modules/about/locales/`, one file per language.
 
@@ -23,7 +23,7 @@ src/modules/about/
 │   ├── GithubReadmeContent.vue      # content styled as GitHub Markdown
 │   ├── TimelineSection.vue          # timeline: fixed column (years, filters) and milestones by year
 │   ├── TimelineItemCard.vue         # card for a timeline event, reused
-│   └── GallerySection.vue           # bento grid gallery of field and behind-the-scenes photos
+│   └── GallerySection.vue           # mosaic of field and behind-the-scenes photos
 ├── composables/
 │   └── useTimeline.js               # filter by category, ordering and grouping by year
 ├── locales/

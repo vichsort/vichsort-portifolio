@@ -40,8 +40,8 @@ The visual principles, the tokens, the surface layers and the component patterns
 | `--text-on-primary` | `#ffffff` | `#ffffff` | Text on `--primary` backgrounds (buttons and active pills) |
 | `--logo-purple` / `--logo-blue` | `#5d1de7` / `#3a31d8` | same | Squares of the NEAT logo on the loading screen (the same ones as in `index.html`) |
 | `--mac-close` / `--mac-minimize` / `--mac-maximize` | `#ff5f56` / `#ffbd2e` / `#27c93f` | same | Window buttons (`MacWindowFrame`), in the macOS colors; the glow is the same color at 40% (`color-mix`) |
-| `--on-photo-text` / `--on-photo-text-secondary` / `--on-photo-text-muted` | `#ffffff` / `rgba(248, 250, 252, 0.8)` / `rgba(248, 250, 252, 0.6)` | same | Text on a photo (gallery cards on the overview page): the photo does not change with the theme |
-| `--on-photo-scrim` / `--on-photo-pill` | gradient from `rgba(8, 7, 17, 0.95)` to `0.1` / `rgba(8, 7, 17, 0.7)` | same | Gradient that keeps text readable on the photo / background of the date on the photo |
+| `--on-photo-text` / `--on-photo-text-secondary` | `#ffffff` / `rgba(248, 250, 252, 0.8)` | same | Text on a photo (gallery cards on the overview page): the photo does not change with the theme |
+| `--on-photo-scrim` | gradient from `rgba(8, 7, 17, 0.9)` to transparent | same | Gradient behind the text on a photo, only as tall as the text |
 | `--aura-bg` / `--aura-cold` / `--aura-mid` / `--aura-warm` / `--aura-hot` | `#080711` / `#22105c` / `#3a31d8` / `#c51bff` / `#00e5ff` | same | Thermal ramp of the aura (`AuraSurface`), cold to hot. A dark island in both themes, so it does not change with the theme |
 | `--aura-text` / `--aura-text-secondary` / `--aura-text-muted` / `--aura-highlight` | `#f8fafc` / `rgba(248, 250, 252, 0.8)` / `0.62` / `#a29dff` | same | Text on an aura island (the island is dark in the light theme too) |
 | `--aura-line` / `--aura-border` / `--aura-title-shadow` | `rgba(255, 255, 255, 0.14)` / `rgba(94, 86, 240, 0.28)` / cyan and magenta split | same | Track, island edge and the RGB split of titles on the island |

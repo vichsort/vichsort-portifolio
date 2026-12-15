@@ -84,7 +84,8 @@ export const TYPES: Record<NodeType, TypeDef> = {
     requiredText: ['title'],
     links: CONTENT_LINKS,
     single: { link: '*' },
-    // Shape in the overview page grid (bento); the gallery page uses the chosen size
+    // Shape of the photo; no screen reads it today: the overview mosaic goes by position
+    // and the gallery page uses the chosen size
     enums: { format: ['portrait', 'landscape', 'square'] },
   },
   collection: {

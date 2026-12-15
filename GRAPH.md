@@ -216,7 +216,7 @@ The old research `category` ("Iniciação Científica & GIS") is replaced by `to
 | Structure | Text |
 | :--- | :--- |
 | `date`* | `title`* |
-| `format` /// `portrait`, `landscape`, `square` (fit in the overview page grid) | `caption` /// caption under the photo |
+| `format` /// `portrait`, `landscape`, `square` (shape of the photo; no screen reads it today) | `caption` /// caption under the photo |
 | `link` /// a node (project, research, certification, milestone) | `location` |
 | `techs`, `topics`, `roles` | body /// the story of the photo, on the detail page |
 | `cover.*` file /// the photo itself | |

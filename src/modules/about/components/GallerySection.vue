@@ -4,8 +4,6 @@ import { useI18n } from 'vue-i18n';
 import { allPhotos } from '@/core/content/photos';
 import {
   Camera,
-  Calendar,
-  MapPin,
   Sparkles,
   ArrowUpRight,
   Image as ImageIcon,
@@ -13,8 +11,11 @@ import {
 
 const { t, locale } = useI18n();
 
-// The most recent photos in the graph; the bento grid uses the format of each one
-const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
+// The three most recent photos; the newest one takes the large tile
+const photos = computed(() => allPhotos(locale.value).slice(0, 3));
+
+const meta = (photo) =>
+  [photo.date, photo.location].filter(Boolean).join(' /// ');
 </script>
 
 <template>
@@ -38,57 +39,28 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
       </router-link>
     </header>
 
-    <!-- Bento grid (option 1: 3 columns x 2 rows) -->
-    <div class="bento-grid">
+    <div class="mosaic">
       <router-link
-        v-for="item in galleryItems"
-        :key="item.id"
-        :to="`/gallery/${item.id}`"
-        class="bento-card surface-card interactive"
-        :class="`format-${item.format}`"
+        v-for="photo in photos"
+        :key="photo.id"
+        :to="`/gallery/${photo.id}`"
+        class="tile"
       >
-        <div class="image-wrapper">
-          <img
-            v-if="item.image"
-            :src="item.image"
-            :alt="item.title"
-            loading="lazy"
-            class="bento-img"
-          />
-
-          <!-- Visual fallback while the photo has no image yet -->
-          <div
-            v-if="!item.image"
-            class="placeholder-pattern"
-            aria-hidden="true"
-          >
-            <ImageIcon :size="36" class="placeholder-icon" />
-            <span class="placeholder-label">{{ item.category }}</span>
-          </div>
-
-          <div class="gradient-overlay" aria-hidden="true"></div>
+        <img
+          v-if="photo.image"
+          :src="photo.image"
+          :alt="photo.title"
+          loading="lazy"
+          class="tile-img"
+        />
+        <div v-else class="tile-placeholder" aria-hidden="true">
+          <ImageIcon :size="36" />
         </div>
 
-        <div class="card-content">
-          <div class="card-meta">
-            <span v-if="item.category" class="category-pill">{{
-              item.category
-            }}</span>
-            <span v-if="item.date" class="date-pill">
-              <Calendar :size="11" />
-              <span>{{ item.date }}</span>
-            </span>
-          </div>
-
-          <div class="text-block">
-            <h3 class="item-title">{{ item.title }}</h3>
-            <p class="item-caption">{{ item.caption }}</p>
-          </div>
-
-          <div v-if="item.location" class="location-row">
-            <MapPin :size="12" class="loc-icon" />
-            <span>{{ item.location }}</span>
-          </div>
+        <div class="tile-text">
+          <h3 class="tile-title">{{ photo.title }}</h3>
+          <p v-if="photo.caption" class="tile-caption">{{ photo.caption }}</p>
+          <p v-if="meta(photo)" class="tile-meta">{{ meta(photo) }}</p>
         </div>
       </router-link>
     </div>
@@ -168,222 +140,132 @@ const galleryItems = computed(() => allPhotos(locale.value).slice(0, 4));
   box-shadow: var(--shadow-glow);
 }
 
-/* Bento grid */
-.bento-grid {
+/* Two photos stacked on the left, the newest one large on the right. The rows are uneven
+   on purpose, so the seam on the left does not cut the section in half */
+.mosaic {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  /* rem and auto: the row follows the font size from the settings and grows if the text needs it */
-  grid-auto-rows: minmax(15rem, auto);
-  gap: var(--spacing-md);
+  grid-template-columns: 2fr 3fr;
+  /* rem and auto: the rows follow the font size from the settings and grow if the text needs it */
+  grid-template-rows: minmax(15rem, auto) minmax(19rem, auto);
+  gap: var(--spacing-sm);
 }
 
-.bento-card {
+.tile {
   position: relative;
+  display: flex;
+  align-items: flex-end;
   overflow: hidden;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
-  transition:
-    transform var(--transition-fast),
-    border-color var(--transition-fast),
-    box-shadow var(--transition-fast);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-2);
+  color: var(--on-photo-text);
+  text-decoration: none;
+  transition: box-shadow var(--transition-base);
 }
 
-.bento-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--primary-border);
+.tile:first-child {
+  grid-column: 2;
+  grid-row: 1 / -1;
+}
+
+.tile:hover {
   box-shadow: var(--shadow-card-hover);
 }
 
-/* Bento box sizes */
-.format-portrait {
-  grid-column: span 1;
-  grid-row: span 2;
+.tile:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }
 
-.format-landscape {
-  grid-column: span 2;
-  grid-row: span 1;
-}
-
-.format-square {
-  grid-column: span 1;
-  grid-row: span 1;
-}
-
-/* Image and overlay */
-.image-wrapper {
+.tile-img,
+.tile-placeholder {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  background-color: var(--bg-surface-2);
 }
 
-.bento-img {
-  width: 100%;
-  height: 100%;
+.tile-img {
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform var(--transition-smooth);
 }
 
-.bento-card:hover .bento-img {
-  transform: scale(1.05);
+.tile:hover .tile-img {
+  transform: scale(1.03);
 }
 
-.placeholder-pattern {
-  position: absolute;
-  inset: 0;
+.tile-placeholder {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
   color: var(--text-muted);
-  opacity: 0.35;
-  background: radial-gradient(
-    circle at center,
-    var(--primary-subtle),
-    transparent 70%
-  );
 }
 
-.placeholder-icon {
-  color: var(--primary-text);
-}
-
-.placeholder-label {
-  font-family: var(--font-heading);
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.gradient-overlay {
-  position: absolute;
-  inset: 0;
-  background: var(--on-photo-scrim);
-  pointer-events: none;
-}
-
-/* Text content */
-.card-content {
+/* The gradient belongs to the text, not to the tile: the rest of the photo stays clean */
+.tile-text {
   position: relative;
-  z-index: 2;
-  height: 100%;
-  padding: var(--spacing-lg);
+  width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  pointer-events: none;
-}
-
-.card-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.category-pill {
-  font-size: var(--text-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--primary-text);
-  background-color: var(--bg-surface-elevated);
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--primary-border);
-  backdrop-filter: blur(8px);
-}
-
-.date-pill {
-  display: inline-flex;
-  align-items: center;
   gap: 0.25rem;
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  background-color: var(--on-photo-pill);
-  padding: 0.2rem 0.5rem;
-  border-radius: var(--radius-full);
-  backdrop-filter: blur(4px);
+  padding: var(--spacing-xl) var(--spacing-md) var(--spacing-md);
+  background: var(--on-photo-scrim);
 }
 
-.text-block {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  margin-top: auto;
-}
-
-.item-title {
+.tile-title {
   font-family: var(--font-body);
-  font-weight: 700;
   font-size: var(--text-base);
-  color: var(--on-photo-text);
+  font-weight: 700;
   line-height: 1.3;
 }
 
-.format-portrait .item-title {
-  font-size: var(--text-lg);
+.tile-caption {
+  display: none;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--on-photo-text-secondary);
 }
 
-.item-caption {
+.tile-meta {
   font-size: var(--text-xs);
   color: var(--on-photo-text-secondary);
-  line-height: 1.5;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
-.location-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: var(--text-xs);
-  color: var(--on-photo-text-muted);
-  padding-top: var(--spacing-xs);
+/* Only the large tile has room for the caption */
+.tile:first-child .tile-text {
+  padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-lg);
 }
 
-.loc-icon {
-  color: var(--primary-text);
+.tile:first-child .tile-title {
+  font-size: var(--text-xl);
 }
 
-@media (max-width: 900px) {
-  .bento-grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: minmax(13.75rem, auto);
-  }
-
-  .format-portrait {
-    grid-column: span 1;
-    grid-row: span 2;
-  }
-
-  .format-landscape {
-    grid-column: span 2;
-    grid-row: span 1;
-  }
+.tile:first-child .tile-caption {
+  display: block;
 }
 
-@media (max-width: 600px) {
-  .bento-grid {
-    grid-template-columns: 1fr;
-    grid-auto-rows: auto;
+/* Phone: the large photo on top, the other two side by side below it */
+@media (max-width: 700px) {
+  .mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(18rem, auto) minmax(13rem, auto);
   }
 
-  .format-portrait,
-  .format-landscape,
-  .format-square {
-    grid-column: span 1;
-    grid-row: span 1;
-    min-height: 15rem;
+  .tile:first-child {
+    grid-column: 1 / -1;
+    grid-row: 1;
   }
 
-  .card-content {
-    padding: var(--spacing-md);
+  .tile:first-child .tile-text,
+  .tile-text {
+    padding: var(--spacing-xl) var(--spacing-sm) var(--spacing-sm);
+  }
+
+  .tile-title {
+    font-size: var(--text-sm);
+  }
+
+  .tile:first-child .tile-title {
+    font-size: var(--text-lg);
   }
 }
 </style>
