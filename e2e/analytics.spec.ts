@@ -322,6 +322,33 @@ test.describe('clicks', () => {
     });
 });
 
+test('terminal: the name of each command, and nothing that was typed', async ({
+  page,
+}) => {
+  // A phone gets a recorded session instead of the prompt
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const { sent, events } = await open(page, '/terminal');
+  const prompt = page.locator('.prompt-input');
+  for (const line of ['echo segredo-um', 'cv segredo-dois', 'ls | grep tres']) {
+    await prompt.fill(line);
+    await prompt.press('Enter');
+    await expect(page.locator('body')).toContainText(line);
+    await expect(prompt).toBeEnabled();
+  }
+  await flush(page);
+
+  const commands = events().map(({ name, target }) => [name, target]);
+  expect(commands).toEqual([
+    ['terminal_command', 'echo'],
+    ['terminal_command', undefined],
+    ['terminal_command', 'ls'],
+    ['terminal_command', 'grep'],
+  ]);
+  const everything = JSON.stringify(sent);
+  for (const typed of ['segredo', 'cv', 'tres'])
+    expect(everything).not.toContain(typed);
+});
+
 test.describe('notice and switch', () => {
   const toggle = (page: Page) => page.getByRole('switch');
   const footerLink = (page: Page) => page.locator('footer .footer-privacy');

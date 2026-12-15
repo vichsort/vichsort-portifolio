@@ -42,6 +42,7 @@ export async function dispatch(
   if (!name) return null;
 
   const cmd = context.registry.get(name);
+  context.onCommand(cmd?.name ?? null);
   if (!cmd) return commandNotFound(name, context);
 
   const { args, flags } = parseArgs(rest, cmd.valueFlags);

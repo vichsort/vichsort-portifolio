@@ -14,13 +14,14 @@ type ContextOptions = Pick<
       | 'spawn'
       | 'restart'
       | 'shellHistory'
+      | 'onCommand'
     >
   >;
 
 /**
  * Execution context injected into every command (the third parameter of execute).
  * The fields are described in CommandContext (../types.ts); the optional ones default to
- * no router, user vitor@vichos, and clear/spawn/restart/shellHistory that do nothing.
+ * no router, user vitor@vichos, and clear/spawn/restart/shellHistory/onCommand that do nothing.
  */
 export function createCommandContext({
   vfs,
@@ -34,6 +35,7 @@ export function createCommandContext({
   spawn = async () => ({ interrupted: false }),
   restart = () => {},
   shellHistory = { list: () => [], clear: () => {} },
+  onCommand = () => {},
 }: ContextOptions): CommandContext {
   return {
     vfs,
@@ -47,6 +49,7 @@ export function createCommandContext({
     spawn,
     restart,
     shellHistory,
+    onCommand,
     get locale() {
       return globalState.locale.value;
     },

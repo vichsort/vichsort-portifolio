@@ -43,6 +43,35 @@ describe('dispatch', () => {
   });
 });
 
+describe('onCommand', () => {
+  const reported = async (line: string) => {
+    const names: Array<string | null> = [];
+    const context = shell();
+    context.onCommand = (name) => names.push(name);
+    await dispatchLine(line, context);
+    return names;
+  };
+
+  it('the registered name of each command, without its arguments', async () => {
+    expect(await reported('SP --stack secret')).toEqual(['spy']);
+    expect(await reported('echo my secret | upper && quiet')).toEqual([
+      'echo',
+      'upper',
+      'quiet',
+    ]);
+  });
+
+  it('an unknown command without its text, a failed one by name', async () => {
+    expect(await reported('my-secret')).toEqual([null]);
+    expect(await reported('broken && echo never')).toEqual(['broken']);
+  });
+
+  it('nothing for an empty or malformed line', async () => {
+    expect(await reported('   ')).toEqual([]);
+    expect(await reported('| secret')).toEqual([]);
+  });
+});
+
 describe('dispatchLine', () => {
   it('pipe: the output of one becomes the input of the next', async () => {
     expect(await payloads('echo oi | upper')).toEqual([['text', 'OI']]);

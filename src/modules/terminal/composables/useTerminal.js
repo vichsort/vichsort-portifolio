@@ -1,5 +1,6 @@
 import { ref, computed, watch } from 'vue';
 import { useRouter } from 'vue-router';
+import { trackEvent } from '@/core/analytics';
 import i18n from '@/core/i18n';
 import { LANGUAGES } from '@/core/i18n/languages';
 import { requireBodies } from '@/core/content';
@@ -126,6 +127,9 @@ function createSession() {
       list: () => [...commandHistory.entries],
       clear: () => commandHistory.clear(),
     },
+    // The name of a known command, and only that: the line is free text
+    onCommand: (name) =>
+      trackEvent('terminal_command', { target: name ?? undefined }),
     globalState: {
       locale,
       theme,

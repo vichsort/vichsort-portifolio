@@ -1,6 +1,6 @@
 # Analytics: implementation proposal
 
-- **Status:** In progress, steps 1 to 3 of 4 done. The decisions are taken ([section 9](#9-decisions-for-vitor)), and what the code changed is in [section 11](#11-what-changed-while-building).
+- **Status:** Steps 1 to 4 implemented, waiting for the deploy ([section 6](#6-deploy)). The decisions are taken ([section 9](#9-decisions-for-vitor)), and what the code changed is in [section 11](#11-what-changed-while-building).
 - **Date:** 2026-12-15
 
 A small analytics of the site's own: where visitors come from, what they open and what they click, on Cloudflare's free plan. The difference from an off-the-shelf tool is the content graph: a visit is recorded against a graph node, so it can be read by tech, category or year, not only by URL.
@@ -65,7 +65,7 @@ The tracker starts after the first navigation has ended, so it records that page
 - A click carries the node of the page, and `certificate_open` the node in the address of the PDF. `target` is the host and path of the link, without the query. `email_click` has no target. The middle button counts too.
 - A credential on the issuer's site (Credly and others) is an `external_link_click`: only the PDFs have an address that tells them apart.
 - `contact_sent` was not in the plan. It is the closest thing the site has to a conversion.
-- **The terminal never sends the typed line.** It is free text (`echo`, `cowsay`, `grep`). Only the name of a known command goes out; an unknown one is counted without its text.
+- **The terminal never sends the typed line.** It is free text (`echo`, `cowsay`, `grep`). Only the name of a known command goes out; an unknown one is counted without its text, as an event with no `target`. In a line with `|` or `&&`, each command that runs is one event.
 
 ### Session
 

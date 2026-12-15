@@ -58,6 +58,11 @@ export interface CommandContext {
   spawn: Spawn;
   restart: () => void;
   shellHistory: ShellHistory;
+  /**
+   * Told of every command about to run: its registered name (never an alias, nor anything
+   * else from the line), or null for one that does not exist.
+   */
+  onCommand: (name: string | null) => void;
   /** Active language, read on access (so `lang en && about` already prints in English). */
   readonly locale: string;
   /** Output of the previous command in a pipe (text), or null outside a pipe. */
