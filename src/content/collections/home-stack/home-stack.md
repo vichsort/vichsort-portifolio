@@ -40,5 +40,6 @@ items:
       - "[[railway]]"
       - "[[databricks]]"
       - "[[git]]"
+      - "[[playwright]]"
       - "[[raspberry-pi]]"
 ---
