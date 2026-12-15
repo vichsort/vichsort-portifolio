@@ -18,7 +18,7 @@
  */
 
 /** Site title: browser tab and link previews. */
-export const SITE_TITLE = 'Vitor /// Software Engineering';
+export const SITE_TITLE = 'Vitor Mignoni';
 
 export const PAGES = [
   {
