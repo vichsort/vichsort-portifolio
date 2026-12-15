@@ -550,7 +550,7 @@ onKeyStroke('Escape', (e) => {
 }
 
 .settings-btn:hover {
-  transform: rotate(30deg);
+  transform: none;
 }
 
 .mobile-toggle-btn {
