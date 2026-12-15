@@ -29,11 +29,10 @@ body {
   min-height: 100vh;
 }
 
-/* Text selection in cyan, the terminal prompt color (n27). The text takes the site background:
-   dark on the light cyan of the dark theme, light on the dark cyan of the light theme */
+/* Text selection in the brand purple, with white text in both themes (ADR 0013) */
 ::selection {
-  background-color: var(--neon-cyan);
-  color: var(--bg-canvas);
+  background-color: var(--accent);
+  color: var(--text-on-primary);
 }
 
 /* Controls are not selectable: a double click or drag on a button, filter or nav link

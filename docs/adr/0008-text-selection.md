@@ -1,6 +1,6 @@
 # 0008. Controls are not selectable, selection is cyan
 
-- **Status:** Accepted
+- **Status:** Superseded by [0013](0013-selection-is-purple.md)
 - **Date:** 2026-10-13
 
 ## Context

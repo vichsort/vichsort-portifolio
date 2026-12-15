@@ -144,7 +144,7 @@ An animation that never stops (`infinite`) uses only `transform` (or `translate`
 - Font size (settings): no text may be cut or cause horizontal scrolling at -1, 0 and +3. Heights with text inside are in `rem` or grow (`minmax(15rem, auto)`, `min-height`), never a fixed `height` in `px`. A section stuck while scrolling (`sticky`) grows with the text and scrolls to its end before it sticks (see `AboutSection`).
 - Navbar: it turns into the mobile menu when the pill does not fit between the logo and the actions, which depends on the language (in Spanish it is much wider) and on the font size, not only on a fixed screen width.
 - Every `aria-label`, `title` and `alt` comes from the dictionaries, never written in the component.
-- Text selection: controls do not select (buttons, filters, `nav`, `.badge`: rule in `reset.css`); content does, titles and the e-mail included. The selection is cyan (`--neon-cyan`) with the text in the background color, in both themes. A component that drags (carousel) or a window frame turns selection off in its own CSS.
+- Text selection: controls do not select (buttons, filters, `nav`, `.badge`: rule in `reset.css`); content does, titles and the e-mail included. The selection is purple (`--accent`) with white text (`--text-on-primary`), in both themes. A component that drags (carousel) or a window frame turns selection off in its own CSS.
 
 ### E. Aura islands (`AuraSurface`)
 
