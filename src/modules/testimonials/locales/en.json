@@ -4,21 +4,33 @@
     "list": [
       {
         "id": 1,
-        "name": "HEITOR S.",
-        "role": "Professor",
-        "text": "Vitor has an incredible ability to transform complex requirements into clean code. The architecture he proposed saved our deadline."
+        "name": "ÁLVARO S.",
+        "role": "Project teammate",
+        "text": "He works honestly and with dedication. He always aims to complete the task at hand in full, in a practical way and, if possible, to go beyond what is required."
       },
       {
         "id": 2,
         "name": "PABLO S.",
         "role": "Professor",
-        "text": "One of the most dedicated students I've ever had. His curiosity goes far beyond the classroom, always seeking the 'why' of things."
+        "text": "He was proactive in developing and seeking solutions for the project, put real effort into studying the subject, presented the work with great command of it, and was committed to the activities and to acquiring and preparing the necessary materials."
       },
       {
         "id": 3,
-        "name": "RÔMULO N.",
-        "role": "Professor",
-        "text": "Working with Vitor guarantees a robust delivery. He doesn't just write code, he thinks about the product."
+        "name": "RÔMULO H.",
+        "role": "Project teammate",
+        "text": "Vitor works with focus on the projects he is part of and dedicates himself to overcoming any challenge he is given. Working with him means having a teammate immersed night and day, who will use all of his technical knowledge to deliver a suitable solution."
+      },
+      {
+        "id": 4,
+        "name": "JOÃO S.",
+        "role": "Project teammate",
+        "text": "Astonishing dedication and a spirit of leadership that goes beyond just giving orders."
+      },
+      {
+        "id": 5,
+        "name": "PIETRO P.",
+        "role": "Project teammate",
+        "text": "With a strong personality, dedicated and attentive to detail, Vitor shows great care for his projects and does everything he can to make them not just good, but different from the rest, with a personality of their own. As his former classmate, I had the opportunity to work with him on several occasions, and the vast majority of the projects were a success, thanks to his dedication, organization and planning."
       }
     ],
     "prev": "Previous testimonial",

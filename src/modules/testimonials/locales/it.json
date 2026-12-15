@@ -4,21 +4,33 @@
     "list": [
       {
         "id": 1,
-        "name": "HEITOR S.",
-        "role": "Professore",
-        "text": "Vitor ha una capacità incredibile di trasformare requisiti complessi in codice pulito. L'architettura che ha proposto ha salvato la nostra scadenza."
+        "name": "ÁLVARO S.",
+        "role": "Compagno di progetto",
+        "text": "Lavora in modo onesto e dedito. Cerca sempre di svolgere per intero il compito proposto, in modo pratico e, se possibile, di andare oltre quanto richiesto."
       },
       {
         "id": 2,
         "name": "PABLO S.",
         "role": "Professore",
-        "text": "Uno degli studenti più dedicati che abbia mai avuto. La sua curiosità va ben oltre l'aula, sempre alla ricerca del 'perché' delle cose."
+        "text": "È stato proattivo nello sviluppare e cercare soluzioni per il progetto, si è dedicato allo studio del tema, ha presentato il lavoro con grande padronanza e si è impegnato nelle attività e nell'acquisizione e preparazione dei materiali necessari."
       },
       {
         "id": 3,
-        "name": "RÔMULO N.",
-        "role": "Professore",
-        "text": "Lavorare con Vitor significa avere la certezza che la consegna sarà solida. Non scrive solo codice, pensa al prodotto."
+        "name": "RÔMULO H.",
+        "role": "Compagno di progetto",
+        "text": "Vitor lavora con concentrazione sui progetti di cui fa parte e si dedica a superare qualsiasi sfida proposta. Lavorare con lui significa avere un compagno immerso notte e giorno, che userà tutte le sue conoscenze tecniche per consegnare una soluzione adeguata."
+      },
+      {
+        "id": 4,
+        "name": "JOÃO S.",
+        "role": "Compagno di progetto",
+        "text": "Una dedizione sorprendente e uno spirito di leadership che va oltre il semplice dare ordini."
+      },
+      {
+        "id": 5,
+        "name": "PIETRO P.",
+        "role": "Compagno di progetto",
+        "text": "Con una forte personalità, dedita e attenta ai dettagli, Vitor dimostra molto affetto per i suoi progetti e fa il possibile perché non siano soltanto buoni, ma abbiano una personalità propria e siano diversi dagli altri. Come suo ex compagno di classe, ho avuto l'opportunità di lavorare con lui in diverse occasioni, e la grande maggioranza dei lavori è stata un successo, grazie alla sua dedizione, organizzazione e pianificazione."
       }
     ],
     "prev": "Testimonianza precedente",

@@ -4,21 +4,33 @@
     "list": [
       {
         "id": 1,
-        "name": "HEITOR S.",
-        "role": "Professor",
-        "text": "O Vitor tem uma capacidade incrível de transformar requisitos complexos em código limpo. A arquitetura que ele propôs salvou nosso prazo."
+        "name": "ÁLVARO S.",
+        "role": "Colega de projeto",
+        "text": "Trabalha de forma honesta e dedicada. Sempre busca realizar a tarefa proposta de maneira integral, de forma prática e, se possível, ir além das exigências."
       },
       {
         "id": 2,
         "name": "PABLO S.",
         "role": "Professor",
-        "text": "Um dos alunos mais dedicados que já tive. Sua curiosidade vai muito além da sala de aula, sempre buscando o 'porquê' das coisas."
+        "text": "Foi proativo em desenvolver e buscar soluções para o projeto, dedicou-se a estudar o tema, apresentou o trabalho com bastante domínio e foi comprometido com as atividades e com a aquisição e elaboração dos materiais necessários."
       },
       {
         "id": 3,
-        "name": "RÔMULO N.",
-        "role": "Professor",
-        "text": "Trabalhar com o Vitor é ter a certeza de que a entrega será robusta. Ele não apenas escreve código, ele pensa no produto."
+        "name": "RÔMULO H.",
+        "role": "Colega de projeto",
+        "text": "O Vitor trabalha com foco nos projetos em que está inserido e dedica-se a superar qualquer desafio proposto. Trabalhar com ele é ter um colega imerso noite e dia, que utilizará todos os seus conhecimentos técnicos para entregar uma solução adequada."
+      },
+      {
+        "id": 4,
+        "name": "JOÃO S.",
+        "role": "Colega de projeto",
+        "text": "Uma dedicação espantosa e um espírito de liderança que vai além de só dar ordens."
+      },
+      {
+        "id": 5,
+        "name": "PIETRO P.",
+        "role": "Colega de projeto",
+        "text": "Com uma forte personalidade, dedicada e atenta aos detalhes, Vitor demonstra muito carinho por seus projetos e faz o possível para que não sejam apenas bons, mas que tenham personalidade própria e sejam diferentes dos demais. Como seu ex-colega de turma, tive a oportunidade de trabalhar com ele em diversas ocasiões, e a grande maioria dos trabalhos foi um sucesso, graças à sua dedicação, organização e planejamento."
       }
     ],
     "prev": "Depoimento anterior",
