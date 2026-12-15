@@ -48,7 +48,7 @@ src/
     ├── testimonials/        # testimonials section, used by home
     └── terminal/            # the shell: parser, dispatcher, commands, file system over the graph; /terminal
 scripts/                     # vault plugin, content CLI, link previews (meta.mjs), build check, OG image
-e2e/                         # Playwright: overflow at 390px, motion switch, text selection, axe
+e2e/                         # Playwright: overflow at 390px, motion switch, text selection, projects carousel, axe
 public/                      # served as is: images, default link preview image
 docs/adr/                    # architecture decision records
 ```

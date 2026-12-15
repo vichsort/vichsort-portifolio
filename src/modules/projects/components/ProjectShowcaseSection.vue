@@ -77,7 +77,13 @@ const scrollRight = () => {
         variant="carousel"
       />
 
-      <router-link to="/projects" class="see-all-card surface-card interactive">
+      <!-- Only after the projects: alone in the track, this card becomes the snap target and
+           the browser keeps it in view when the others arrive, so the track opened at the end -->
+      <router-link
+        v-if="projects.length"
+        to="/projects"
+        class="see-all-card surface-card interactive"
+      >
         <span class="see-all-text">{{
           t('projects_section.action_view_all')
         }}</span>
