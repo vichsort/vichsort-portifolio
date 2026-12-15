@@ -75,8 +75,12 @@ describe('cat', () => {
     ]);
   });
 
-  it('PDF only gets a notice; a directory and a missing argument are errors', async () => {
-    expect(await text('cat resume.pdf')).toBe('terminal.output.cat.binary_pdf');
+  // Resume off for now (ADR 0014)
+  // it('PDF only gets a notice', async () => {
+  //   expect(await text('cat resume.pdf')).toBe('terminal.output.cat.binary_pdf');
+  // });
+
+  it('a directory and a missing argument are errors', async () => {
     expect(await text('cat projects')).toBe(
       'vsh: terminal.errors.is_a_directory {"path":"projects","cmd":"cat"}',
     );

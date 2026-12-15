@@ -21,7 +21,8 @@ import {
   contactCommand,
 } from './portfolio/fileCommands.ts';
 import { projectsCommand } from './portfolio/projects.ts';
-import { resumeCommand } from './portfolio/resume.ts';
+// Resume off for now (ADR 0014)
+// import { resumeCommand } from './portfolio/resume.ts';
 import { linksCommand } from './portfolio/links.ts';
 import { cowsayCommand } from './easter/cowsay.ts';
 import { sudoCommand } from './easter/sudo.ts';
@@ -60,7 +61,7 @@ const COMMANDS: Command[] = [
   certificationsCommand,
   researchesCommand,
   contactCommand,
-  resumeCommand,
+  // resumeCommand, // off for now (ADR 0014)
   linksCommand,
   // Site settings (the terminal page has no navbar)
   themeCommand,

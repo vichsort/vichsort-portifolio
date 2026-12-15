@@ -23,7 +23,8 @@ import {
 import { GRAPH_DIR_TYPES, getNodeMarkdown } from './graphNodes.ts';
 import { content } from '../../../../core/content/index.ts';
 import { TYPES } from '../../../../core/content/schema.ts';
-import { hasResume } from '../resume.ts';
+// Resume off for now (ADR 0014)
+// import { hasResume } from '../resume.ts';
 
 // File with content built in the requested language: getContent(locale) => string
 type GetContent = (locale: string) => string;
@@ -87,12 +88,13 @@ export function createVfsManifest(): VfsDir {
       GRAPH_DIR_TYPES.map((type) => [TYPES[type].folder, graphDir(type)]),
     ),
     'contact.txt': text(getContact),
+    // Resume off for now (ADR 0014)
     // No content: cat says it is binary and points to the resume command. Only listed with some PDF
-    ...(hasResume && {
-      'resume.pdf': {
-        type: VfsNodeType.FILE,
-        mime: VfsMimeType.APPLICATION_PDF,
-      },
-    }),
+    // ...(hasResume && {
+    //   'resume.pdf': {
+    //     type: VfsNodeType.FILE,
+    //     mime: VfsMimeType.APPLICATION_PDF,
+    //   },
+    // }),
   });
 }

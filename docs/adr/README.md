@@ -17,6 +17,7 @@ One decision per file: the context that forced it, what was decided and what fol
 | [0011](0011-tooling-left-out.md)                  | No pre-commit hooks, Lighthouse CI or coverage target | Accepted |
 | [0012](0012-libraries-in-src-lib.md)              | Libraries live in `src/lib/`, apart from the layers | Accepted |
 | [0013](0013-selection-is-purple.md)               | Controls are not selectable, selection is purple  | Accepted |
+| [0014](0014-resume-off-for-now.md)                | The resume is off for now                         | Accepted |
 
 ## Writing a new one
 

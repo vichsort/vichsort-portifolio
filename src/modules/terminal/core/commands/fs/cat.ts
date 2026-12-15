@@ -3,7 +3,7 @@ import { VfsMimeType } from '../../vfs/types.ts';
 import type { Command } from '../../types.ts';
 
 /**
- * Shows a file's content: Markdown goes to the renderer, PDF only gets a notice.
+ * Shows a file's content: Markdown goes to the renderer.
  */
 export const catCommand: Command = {
   name: 'cat',
@@ -19,9 +19,10 @@ export const catCommand: Command = {
     if (file.mime === VfsMimeType.TEXT_MARKDOWN) {
       return { type: 'markdown', payload: file.content, filename: file.name };
     }
-    if (file.mime === VfsMimeType.APPLICATION_PDF) {
-      return { type: 'text', payload: t('terminal.output.cat.binary_pdf') };
-    }
+    // The notice points to the resume command, off for now (ADR 0014)
+    // if (file.mime === VfsMimeType.APPLICATION_PDF) {
+    //   return { type: 'text', payload: t('terminal.output.cat.binary_pdf') };
+    // }
     return { type: 'text', payload: file.content };
   },
 };
