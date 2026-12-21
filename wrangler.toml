@@ -1,0 +1,20 @@
+# Source of truth for the Pages project settings: once this file exists, the
+# dashboard shows these fields but no longer edits them.
+name = "vichsort-portifolio"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-10-07"
+
+# Top level: preview deployments and local development.
+[[d1_databases]]
+binding = "DB"
+database_name = "vichsort-analytics-preview"
+database_id = "81dc2535-ddc5-42ce-8780-fb1262c726c0"
+migrations_dir = "migrations"
+
+[env.production]
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "vichsort-analytics"
+database_id = "43471bd5-cbde-4f64-9dc5-be9c22b8be2d"
+migrations_dir = "migrations"
