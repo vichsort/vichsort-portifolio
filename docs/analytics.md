@@ -113,7 +113,7 @@ Protection:
 
 `Origin` can be forged outside a browser, so a determined person can still send fake visits. The limits above contain the damage; for a portfolio that is enough.
 
-**Reading** has no endpoint yet: queries run in the D1 console or with `wrangler d1 execute`. When a dashboard exists, its endpoints go under `/api/stats/*` behind a login (Cloudflare Access). A key inside a Lovable front end would be public, whatever the code does.
+**Reading** has no endpoint on the site, on purpose: the site only writes. Queries run in the D1 console, with `wrangler d1 execute`, or from the private dashboard. The dashboard is a separate Lovable app, with no link from the site, that calls the D1 REST API (`/accounts/{account}/d1/database/{database}/query`) with an account token holding only `D1 Read`. That token was tested on the preview database: a `SELECT` runs, while a `CREATE TABLE` and an `UPDATE` that touches rows are refused with error `7500`. The token lives in a Lovable backend function and the app requires a login; in the front end it would be public, whatever the code does. It reads every table, not only totals, so that login is what keeps the data private.
 
 ## 4. Database
 
