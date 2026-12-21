@@ -169,9 +169,14 @@ generated: true
 ## gallery
 
 - [[despedida-mazzutti]]
+- [[feira-ita-estande]]
+- [[feira-ita-premiacao]]
 - [[hackathon-agro-desafio]]
 - [[hackathon-agro-equipe]]
 - [[hackathon-agro-premiacao]]
+- [[hackathon-ifc-palco]]
+- [[hackathon-ifc-pitch]]
+- [[next-signage-prototipo]]
 
 ## collections
 
