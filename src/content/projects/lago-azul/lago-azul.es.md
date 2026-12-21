@@ -14,6 +14,8 @@ summary: Panel de análisis y previsión de lluvias en Santa Catarina, con 16 a�
 - **Previsión.** Para cualquier ciudad con historial suficiente, un modelo SARIMA proyecta la lluvia de los próximos 12 meses.
 - **Panel.** En [[vue|Vue]] con [[vite|Vite]], con gráficos de acumulado anual, acumulado mensual y previsión dibujados con [[d3|D3]], y un script que levanta el back-end y el front-end juntos y abre el navegador.
 
+![[charts.jpg]]
+
 ### Decisiones técnicas
 
 - **Por qué SARIMA.** La lluvia tiene una estacionalidad anual fuerte, y el componente estacional del modelo está hecho para eso. Además es interpretable (se puede entender por qué llegó a una previsión) y funciona bien con algunos años de datos, sin necesitar decenas de variables. Los parámetros los elige automáticamente `auto_arima`, con pandas y statsmodels por debajo.

@@ -27,6 +27,8 @@ O projeto inicialmente foi desenvolvido como pequeno sistema de rankings num app
 - **Testes.** Testes unitários, de integração e de infraestrutura com [[pytest|pytest]], com a API do Spotify simulada por mocks.
 - **Front-end.** [[vue|Vue 3]] com [[vite|Vite]], estado em [[pinia|Pinia]], dados pelo TanStack Query e estilo com [[tailwindcss|Tailwind CSS]]. Os layouts mudam por rota, e as preferências (tema, grade ou lista, menu aberto) ficam salvas.
 
+![[dark-theme.jpg]]
+
 ### Próximos passos
 
 A reescrita ainda está em desenvolvimento e deve ser publicada em março de 2027.

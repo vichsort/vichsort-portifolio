@@ -15,6 +15,8 @@ Il progetto è nato in un gruppo di compagni dell'Instituto Federal Catarinense 
 - **Player.** Ogni Raspberry Pi esegue, su [[linux|Linux]], un client in [[python|Python]] che recupera la playlist associata e riproduce i contenuti in sequenza, a schermo intero.
 - **Invio delle playlist.** Un modulo a parte si occupa di portare i file dal server al player e di mantenere sincronizzati i due lati.
 
+![[dashboard.jpg]]
+
 ### Architettura
 
 Il back-end è in [[php|PHP]] puro, senza framework, con un router proprio che smista ogni richiesta a un controller, e i livelli di service, DAO e model separano le regole di business dall'accesso al database ([[mysql|MariaDB]], tramite PDO). Il front-end è HTML, CSS e [[javascript|JavaScript]] senza librerie pesanti, per funzionare bene anche su hardware modesto.

@@ -13,11 +13,17 @@ There are three entry channels, all feeding the same booking model:
 2. **CSV import.** The hotel exports a statement from the Booking.com extranet and imports it, with no official platform integration needed.
 3. **Chat widget.** A script the hotel pastes into its own website opens a guided conversation with the visitor and creates the booking at the end. Cases the bot can't handle come in as pending, for human review.
 
+![[bookings.jpg]]
+
 The project has two repositories: an [[express|Express]] API in [[typescript|TypeScript]] and an [[angular|Angular]] dashboard.
+
+![[login.jpg]]
 
 ### The dashboard
 
 Today's KPIs, room status, check-in and check-out activity, lists of bookings, guests, staff, rooms and room types, the hotel profile and a card with the widget snippet ready to copy. Room type photos upload straight from the browser to Cloudinary with a short-lived signature from the API, so the secret never leaves the server.
+
+![[room-types.jpg]]
 
 ### Technical decisions
 

@@ -14,6 +14,8 @@ summary: A rainfall analysis and forecasting dashboard for Santa Catarina, Brazi
 - **Forecasting.** For any city with enough history, a SARIMA model projects rainfall for the next 12 months.
 - **Dashboard.** Built with [[vue|Vue]] and [[vite|Vite]], with yearly accumulation, monthly accumulation and forecast charts drawn in [[d3|D3]], plus a script that starts back end and front end together and opens the browser.
 
+![[charts.jpg]]
+
 ### Technical decisions
 
 - **Why SARIMA.** Rainfall has strong yearly seasonality, and the model's seasonal component is built for exactly that. It's also interpretable (you can see why it reached a forecast) and works well with a few years of data, without needing dozens of features. Parameters are picked automatically by `auto_arima`, with pandas and statsmodels underneath.

@@ -16,6 +16,8 @@ summary: A management system for grocery stores built by the 4Before team, of wh
 
 **BratzCAIXA**, in [[flutter|Flutter]] ([[dart|Dart]]), is the cashier's screen, with login, product search by code or name, a cart with totals, change and receipt, customer records with discounts, creating products and discounts, and a finance screen. Everything goes through the API. It works as a full point of sale, with operational settings.
 
+![[dashboard.jpg]]
+
 ### What the API covers
 
 - **Accounts and permissions.** JWT login and accounts with per-area privileges, checked by decorators (`@token_required`, `@admin_required`), so a cashier and a manager see different things.

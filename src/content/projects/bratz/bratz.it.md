@@ -16,6 +16,8 @@ summary: Sistema gestionale per supermercati realizzato dal team 4Before, di cui
 
 **BratzCAIXA**, in [[flutter|Flutter]] ([[dart|Dart]]), è la schermata del cassiere, con login, ricerca dei prodotti per codice o nome, carrello con totali, resto e scontrino, anagrafica clienti con sconto, creazione di prodotti e sconti e una schermata delle finanze. Tutto passa per l'API. Funziona come un punto vendita completo, con impostazioni operative.
 
+![[dashboard.jpg]]
+
 ### Cosa copre l'API
 
 - **Account e permessi.** Login JWT e account con privilegi per area, verificati da decoratori (`@token_required`, `@admin_required`), così il cassiere e il responsabile vedono cose diverse.

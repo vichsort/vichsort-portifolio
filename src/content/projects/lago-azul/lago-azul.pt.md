@@ -14,6 +14,8 @@ O **Lago Azul** junta o histórico de chuva de Santa Catarina num só lugar e te
 - **Previsão.** Para qualquer cidade com histórico suficiente, um modelo SARIMA projeta a chuva dos próximos 12 meses.
 - **Painel.** Em [[vue|Vue]] com [[vite|Vite]], com gráficos de acumulado anual, acumulado mensal e previsão desenhados em [[d3|D3]], e um script que sobe back-end e front-end juntos e abre o navegador.
 
+![[charts.jpg]]
+
 ### Decisões técnicas
 
 - **Por que SARIMA.** Chuva tem sazonalidade anual forte, e o componente sazonal do modelo foi feito para isso. Ele também é interpretável (dá para entender por que chegou a uma previsão) e funciona bem com alguns anos de dados, sem precisar de dezenas de variáveis. Os parâmetros são escolhidos automaticamente pelo `auto_arima`, com pandas e statsmodels por baixo.

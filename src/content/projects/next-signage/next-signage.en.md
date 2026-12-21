@@ -15,6 +15,8 @@ The project started among a group of classmates at the Instituto Federal Catarin
 - **Players.** Each Raspberry Pi runs a [[python|Python]] client on [[linux|Linux]] that fetches its assigned playlist and plays the media in sequence, full screen.
 - **Playlist delivery.** A separate module carries the files from the server to the player and keeps both ends in sync.
 
+![[dashboard.jpg]]
+
 ### Architecture
 
 The back end is plain [[php|PHP]] with no framework, with a custom router that dispatches each request to a controller, and service, DAO and model layers keep business rules apart from database access ([[mysql|MariaDB]], through PDO). The front end is HTML, CSS and [[javascript|JavaScript]] with no heavy libraries, so it also runs well on modest hardware.

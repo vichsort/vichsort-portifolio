@@ -13,11 +13,17 @@ Son tres canales de entrada, todos alimentando el mismo modelo de reserva:
 2. **Importación de CSV.** El hotel exporta el extracto de la extranet de Booking.com y lo importa en el sistema, sin necesidad de una integración oficial con la plataforma.
 3. **Widget de chat.** Un script que el hotel pega en su propio sitio abre una conversación guiada con el visitante y crea la reserva al final. Los casos que el bot no resuelve entran como pendientes, para revisión humana.
 
+![[bookings.jpg]]
+
 El proyecto tiene dos repositorios: una API en [[express|Express]] con [[typescript|TypeScript]] y un panel en [[angular|Angular]].
+
+![[login.jpg]]
 
 ### El panel
 
 Indicadores del día, estado de las habitaciones, actividad de check-in y check-out, listas de reservas, huéspedes, empleados, habitaciones y categorías, perfil del hotel y una tarjeta con el código del widget listo para copiar. Las fotos de las categorías se suben directamente desde el navegador a Cloudinary, con una firma temporal generada por la API, y el secreto nunca sale del servidor.
+
+![[room-types.jpg]]
 
 ### Decisiones técnicas
 
