@@ -14,13 +14,13 @@ La **CICC** (*Calculadora de Impacto de Carbono*, Calcolatore di Impatto di Carb
 - **Pensato per il totem.** Gira a schermo intero nella modalità kiosk del browser, con le scorciatoie di uscita bloccate e un'interfaccia pensata per il touch. Dopo 60 secondi senza interazione, torna alla schermata iniziale.
 - **Esportazione dei dati.** Toccare cinque volte il logo del consorzio apre un download CSV protetto da PIN. I dati si possono esportare anche con uno script da riga di comando o da un endpoint sulla rete locale.
 
-![[form.jpg]]
+![[form.jpg|Modulo del totem, con pulsanti per distanza, veicolo, carburante e numero di persone]]
 
 ### Architettura
 
 Il backend in [[flask|Flask]] è a livelli (route, servizio, adattatore del database), con validazione dell'input tramite [[pydantic|Pydantic]] e tipizzazione rigorosa. L'archiviazione passa, a seconda della configurazione, tra [[sqlite|SQLite]] in modalità WAL, che regge le interruzioni di corrente al totem, e [[postgresql|PostgreSQL]]. In produzione, è Flask stesso a servire la build di [[vue|Vue 3]] dietro Waitress, senza Docker. Un unico script avvia il server e apre il browser in modalità kiosk, su Windows o su Linux.
 
-![[charts.jpg]]
+![[charts.jpg|Pannello con gli alberi da piantare per compensare e i grafici di veicoli e carburanti usati]]
 
 ### La mia parte
 

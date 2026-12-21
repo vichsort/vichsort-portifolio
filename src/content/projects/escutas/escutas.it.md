@@ -27,7 +27,7 @@ Il progetto è nato come un piccolo sistema di classifiche in un'app mobile in [
 - **Test.** Test unitari, di integrazione e di infrastruttura con [[pytest|pytest]], con l'API di Spotify simulata tramite mock.
 - **Front-end.** [[vue|Vue 3]] con [[vite|Vite]], stato in [[pinia|Pinia]], dati tramite TanStack Query e stile con [[tailwindcss|Tailwind CSS]]. I layout cambiano in base alla route, e le preferenze (tema, griglia o lista, menu aperto) vengono salvate.
 
-![[dark-theme.jpg]]
+![[dark-theme.jpg|Pagina iniziale di Escutas nel tema scuro, con l'album in ascolto e suggerimenti di album]]
 
 ### Prossimi passi
 

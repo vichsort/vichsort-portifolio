@@ -16,7 +16,7 @@ O **BratzCORE** é o centro de tudo: cria as contas, guarda os dados e serve tod
 
 O **BratzCAIXA**, em [[flutter|Flutter]] ([[dart|Dart]]), é a tela do operador, com login, busca de produtos por código ou nome, carrinho com totais, troco e comprovante, cadastro de clientes com desconto, criação de produtos e descontos e uma tela de finanças. Tudo passa pela API. Funciona totalmente como um ponto de venda com configurações operacionais.
 
-![[dashboard.jpg]]
+![[dashboard.jpg|Tela inicial do BratzCAIXA, com blocos para Sistema, Produtos, Financeiro, Clientes e Configurações]]
 
 ### O que a API cobre
 

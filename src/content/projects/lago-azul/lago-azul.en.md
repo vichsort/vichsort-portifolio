@@ -14,7 +14,7 @@ summary: A rainfall analysis and forecasting dashboard for Santa Catarina, Brazi
 - **Forecasting.** For any city with enough history, a SARIMA model projects rainfall for the next 12 months.
 - **Dashboard.** Built with [[vue|Vue]] and [[vite|Vite]], with yearly accumulation, monthly accumulation and forecast charts drawn in [[d3|D3]], plus a script that starts back end and front end together and opens the browser.
 
-![[charts.jpg]]
+![[charts.jpg|Charts of monthly and yearly rainfall and the forecast for the next 12 months in Florianópolis]]
 
 ### Technical decisions
 

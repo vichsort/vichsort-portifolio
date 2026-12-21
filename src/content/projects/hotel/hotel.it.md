@@ -13,17 +13,17 @@ Ci sono tre canali di ingresso, che alimentano tutti lo stesso modello di prenot
 2. **Importazione CSV.** L'hotel esporta l'estratto dall'extranet di Booking.com e lo importa nel sistema, senza bisogno di un'integrazione ufficiale con la piattaforma.
 3. **Widget di chat.** Uno script che l'hotel incolla sul proprio sito apre una conversazione guidata con il visitatore e alla fine crea la prenotazione. I casi che il bot non risolve entrano come in sospeso, per la revisione umana.
 
-![[bookings.jpg]]
+![[bookings.jpg|Elenco delle prenotazioni del pannello, con filtri per stato e per canale di origine]]
 
 Il progetto ha due repository: un'API in [[express|Express]] con [[typescript|TypeScript]] e un pannello in [[angular|Angular]].
 
-![[login.jpg]]
+![[login.jpg|Schermata di accesso del pannello, che chiede l'identificativo dell'hotel, l'e-mail e la password]]
 
 ### Il pannello
 
 Indicatori del giorno, stato delle camere, attività di check-in e check-out, elenchi di prenotazioni, ospiti, dipendenti, camere e categorie, profilo dell'hotel e una card con il codice del widget pronto da copiare. Le foto delle categorie vengono caricate direttamente dal browser su Cloudinary, con una firma temporanea generata dall'API, e il segreto non esce mai dal server.
 
-![[room-types.jpg]]
+![[room-types.jpg|Categorie di camera con foto, prezzo a notte e numero di camere]]
 
 ### Scelte tecniche
 

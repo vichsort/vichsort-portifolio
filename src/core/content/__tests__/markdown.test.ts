@@ -63,6 +63,30 @@ describe('renderBody', () => {
     expect(renderBody('![x](https://x.dev/i.png)', { assets })).toContain(
       'src="https://x.dev/i.png"',
     );
+    // Escaped characters stay in the alt text
+    expect(renderBody('![a \\* b](shot.png)', { assets })).toContain(
+      'alt="a * b"',
+    );
+  });
+
+  it('the embed label becomes the image alt text', () => {
+    const assets = { 'shot.png': '/assets/shot-123.png' };
+    expect(renderBody('![[shot.png|Painel de vendas]]', { assets })).toContain(
+      '<img src="/assets/shot-123.png" alt="Painel de vendas">',
+    );
+    // A loose bracket in the label would break the Markdown image syntax
+    expect(renderBody('![[shot.png|Tela [beta]]', { assets })).toContain(
+      'alt="Tela [beta"',
+    );
+    expect(renderBody('![[shot.png|<b>x</b>]]', { assets })).toContain(
+      'alt="&lt;b&gt;x&lt;/b&gt;"',
+    );
+  });
+
+  it('a number after the pipe is the Obsidian size, not alt text', () => {
+    const assets = { 'shot.png': '/assets/shot-123.png' };
+    expect(renderBody('![[shot.png|300]]', { assets })).toContain('alt=""');
+    expect(renderBody('![[shot.png|300x200]]', { assets })).toContain('alt=""');
   });
 
   it('line breaks and bare links', () => {

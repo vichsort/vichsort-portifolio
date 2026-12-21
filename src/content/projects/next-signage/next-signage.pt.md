@@ -15,7 +15,7 @@ O projeto nasceu num grupo de colegas do Instituto Federal Catarinense e virou p
 - **Players.** Cada Raspberry Pi roda, em [[linux|Linux]], um cliente em [[python|Python]] que busca a playlist associada a ele e passa as mídias em sequência, em tela cheia.
 - **Envio de playlists.** Um módulo à parte cuida de levar os arquivos do servidor até o player e de manter as duas pontas sincronizadas.
 
-![[dashboard.jpg]]
+![[dashboard.jpg|Painel com os dispositivos cadastrados, o status de cada um, a playlist, o IP e a descrição]]
 
 ### Arquitetura
 

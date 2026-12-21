@@ -27,7 +27,7 @@ The project started as a small ranking system in a [[flutter|Flutter]] mobile ap
 - **Tests.** Unit, integration and infrastructure tests with [[pytest|pytest]], with the Spotify API mocked out.
 - **Front end.** [[vue|Vue 3]] with [[vite|Vite]], state in [[pinia|Pinia]], data through TanStack Query and styling with [[tailwindcss|Tailwind CSS]]. Layouts change per route, and preferences (theme, grid or list, open menu) are saved.
 
-![[dark-theme.jpg]]
+![[dark-theme.jpg|Escutas home page in the dark theme, with the album playing now and album suggestions]]
 
 ### What's next
 

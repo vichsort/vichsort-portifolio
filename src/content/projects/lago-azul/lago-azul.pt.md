@@ -14,7 +14,7 @@ O **Lago Azul** junta o histórico de chuva de Santa Catarina num só lugar e te
 - **Previsão.** Para qualquer cidade com histórico suficiente, um modelo SARIMA projeta a chuva dos próximos 12 meses.
 - **Painel.** Em [[vue|Vue]] com [[vite|Vite]], com gráficos de acumulado anual, acumulado mensal e previsão desenhados em [[d3|D3]], e um script que sobe back-end e front-end juntos e abre o navegador.
 
-![[charts.jpg]]
+![[charts.jpg|Gráficos de precipitação mensal, anual e da previsão para os próximos 12 meses em Florianópolis]]
 
 ### Decisões técnicas
 

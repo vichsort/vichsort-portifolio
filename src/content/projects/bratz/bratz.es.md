@@ -16,7 +16,7 @@ summary: Sistema de gestión para supermercados hecho por el equipo 4Before, del
 
 **BratzCAIXA**, en [[flutter|Flutter]] ([[dart|Dart]]), es la pantalla del cajero, con inicio de sesión, búsqueda de productos por código o nombre, carrito con totales, vuelto y comprobante, registro de clientes con descuento, creación de productos y descuentos y una pantalla de finanzas. Todo pasa por la API. Funciona como un punto de venta completo, con configuraciones operativas.
 
-![[dashboard.jpg]]
+![[dashboard.jpg|Pantalla inicial de BratzCAIXA, con bloques para Sistema, Productos, Finanzas, Clientes y Configuración]]
 
 ### Qué cubre la API
 

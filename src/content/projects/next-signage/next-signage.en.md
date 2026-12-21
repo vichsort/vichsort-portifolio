@@ -15,7 +15,7 @@ The project started among a group of classmates at the Instituto Federal Catarin
 - **Players.** Each Raspberry Pi runs a [[python|Python]] client on [[linux|Linux]] that fetches its assigned playlist and plays the media in sequence, full screen.
 - **Playlist delivery.** A separate module carries the files from the server to the player and keeps both ends in sync.
 
-![[dashboard.jpg]]
+![[dashboard.jpg|Dashboard with the registered devices, the status of each one, the playlist, the IP and the description]]
 
 ### Architecture
 

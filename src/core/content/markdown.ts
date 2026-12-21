@@ -18,6 +18,10 @@ md.renderer.rules.image = (tokens, idx, options, env, self) => {
     ? (env?.assets?.[src] ?? env?.assets?.[safeDecode(src)])
     : undefined;
   if (url) token.attrSet('src', url);
+  // The alt text skips escaped characters (\[, \*), which markdown-it keeps as text_special
+  token.children?.forEach((child) => {
+    if (child.type === 'text_special') child.type = 'text';
+  });
   return defaultImage(tokens, idx, options, env, self);
 };
 
@@ -39,6 +43,15 @@ const safeDecode = (path: string) => {
 
 // Brackets in the link text would close the [label] too early
 const escapeLinkText = (text: string) => text.replace(/[[\]]/g, '\\$&');
+
+// Obsidian reads a number after the pipe (![[shot.png|300]], |300x200) as the image size
+const EMBED_SIZE = /^\d+(x\d+)?$/;
+
+// The embed label is the alt text; without one the image stays alt="", read as decorative
+const embedImage = (target: string, text: string | undefined) => {
+  const alt = text && !EMBED_SIZE.test(text) ? escapeLinkText(text) : '';
+  return `![${alt}](<${target}>)`;
+};
 
 /**
  * Node menu trigger inside the text (n10). The click is handled by the
@@ -72,7 +85,7 @@ export function renderBody(
     source,
   } = options;
   const markdown = replaceBodyLinks(body, (target, text, embed) => {
-    if (embed) return `![](<${target}>)`;
+    if (embed) return embedImage(target, text);
     const shown = text || label(target);
     const path = href(target);
     if (path) return `[${escapeLinkText(shown)}](<${path}>)`;

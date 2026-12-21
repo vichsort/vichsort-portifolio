@@ -15,7 +15,7 @@ Il progetto è nato in un gruppo di compagni dell'Instituto Federal Catarinense 
 - **Player.** Ogni Raspberry Pi esegue, su [[linux|Linux]], un client in [[python|Python]] che recupera la playlist associata e riproduce i contenuti in sequenza, a schermo intero.
 - **Invio delle playlist.** Un modulo a parte si occupa di portare i file dal server al player e di mantenere sincronizzati i due lati.
 
-![[dashboard.jpg]]
+![[dashboard.jpg|Pannello con i dispositivi registrati, lo stato di ognuno, la playlist, l'IP e la descrizione]]
 
 ### Architettura
 

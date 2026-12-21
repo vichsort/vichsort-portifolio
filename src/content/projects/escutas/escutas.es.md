@@ -27,7 +27,7 @@ El proyecto empezó como un pequeño sistema de rankings en una app móvil en [[
 - **Pruebas.** Pruebas unitarias, de integración y de infraestructura con [[pytest|pytest]], con la API de Spotify simulada con mocks.
 - **Front-end.** [[vue|Vue 3]] con [[vite|Vite]], estado en [[pinia|Pinia]], datos con TanStack Query y estilos con [[tailwindcss|Tailwind CSS]]. Los layouts cambian según la ruta, y las preferencias (tema, cuadrícula o lista, menú abierto) quedan guardadas.
 
-![[dark-theme.jpg]]
+![[dark-theme.jpg|Página inicial de Escutas en el tema oscuro, con el álbum que suena ahora y sugerencias de álbumes]]
 
 ### Próximos pasos
 

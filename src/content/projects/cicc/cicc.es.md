@@ -14,13 +14,13 @@ La **CICC** (*Calculadora de Impacto de Carbono*) es un sistema de tótem intera
 - **Hecho para tótem.** Funciona a pantalla completa en el modo quiosco del navegador, con los atajos de salida bloqueados y una interfaz pensada para el tacto. Tras 60 segundos sin interacción, vuelve a la pantalla de inicio.
 - **Exportación de datos.** Tocar cinco veces el logo del consorcio abre una descarga en CSV protegida por PIN. Los datos también salen por un script de línea de comandos o por un endpoint en la red local.
 
-![[form.jpg]]
+![[form.jpg|Formulario del tótem, con botones para distancia, vehículo, combustible y número de personas]]
 
 ### Arquitectura
 
 El backend en [[flask|Flask]] sigue capas (ruta, servicio, adaptador de base de datos), con validación de entrada por [[pydantic|Pydantic]] y tipado estricto. El almacenamiento alterna por configuración entre [[sqlite|SQLite]] en modo WAL, que resiste cortes de energía en el tótem, y [[postgresql|PostgreSQL]]. En producción, el propio Flask sirve el build de [[vue|Vue 3]] detrás de Waitress, sin Docker. Un único script levanta el servidor y abre el navegador en modo quiosco, en Windows o en Linux.
 
-![[charts.jpg]]
+![[charts.jpg|Panel con los árboles para compensar y los gráficos de vehículos y combustibles usados]]
 
 ### Mi parte
 
