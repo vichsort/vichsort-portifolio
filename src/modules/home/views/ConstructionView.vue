@@ -48,7 +48,7 @@ const { theme } = useTheme();
   font-size: 1.05rem;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .badge-subtitle {
