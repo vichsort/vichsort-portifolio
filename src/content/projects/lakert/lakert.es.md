@@ -1,11 +1,11 @@
 ---
-title: Lago Azul
+title: Lakert
 summary: Panel de análisis y previsión de lluvias en Santa Catarina, con 16 años de datos del INMET y previsiones a 12 meses con un modelo SARIMA.
 ---
 
 ## Sobre el proyecto
 
-**Lago Azul** reúne el historial de lluvias de Santa Catarina en un solo lugar e intenta ver lo que viene. Ingiere los datos [[open-data|abiertos]] de las estaciones automáticas del INMET, el instituto de meteorología de Brasil (24 estaciones, de Chapecó al litoral, entre 2009 y 2024), guarda todo en una base relacional y expone estadísticas y previsiones en una API, consumida por un panel web.
+**Lakert** reúne el historial de lluvias de Santa Catarina en un solo lugar e intenta ver lo que viene. Ingiere los datos [[open-data|abiertos]] de las estaciones automáticas del INMET, el instituto de meteorología de Brasil (24 estaciones, de Chapecó al litoral, entre 2009 y 2024), guarda todo en una base relacional y expone estadísticas y previsiones en una API, consumida por un panel web. Fue hecho como desafío técnico de un proceso de contratación.
 
 ### Qué hace
 
@@ -21,7 +21,3 @@ summary: Panel de análisis y previsión de lluvias en Santa Catarina, con 16 a�
 - **Por qué SARIMA.** La lluvia tiene una estacionalidad anual fuerte, y el componente estacional del modelo está hecho para eso. Además es interpretable (se puede entender por qué llegó a una previsión) y funciona bien con algunos años de datos, sin necesitar decenas de variables. Los parámetros los elige automáticamente `auto_arima`, con pandas y statsmodels por debajo.
 - **Previsión en caché.** Ajustar el modelo es lento, así que la previsión se genera bajo demanda (por `POST` o por la terminal), queda en caché con un tiempo de vida configurable y se lee al instante con `GET`.
 - **API organizada.** En [[flask|Flask]] con application factory, blueprint versionado (`/api/v1`), [[sqlalchemy|SQLAlchemy]] y una capa de servicios que separa la ingesta y la previsión de las rutas.
-
-### Próximos pasos
-
-El proyecto se está reescribiendo sobre la plataforma [[databricks|Databricks]], llevando la ingesta y el modelado a una arquitectura de datos de verdad.

@@ -117,7 +117,7 @@ generated: true
 - [[gnx]]
 - [[hotel]]
 - [[iarte]]
-- [[lago-azul]]
+- [[lakert]]
 - [[next-signage]]
 - [[ordem-de-servico]]
 - [[plante]]
