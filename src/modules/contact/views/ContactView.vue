@@ -194,7 +194,7 @@ const writeAnother = async () => {
           </li>
         </ul>
 
-        <!-- Aura island (DESIGN.md, 4.E): the rings start at the greeting and
+        <!-- Aura island (docs/design.md, 4.E): the rings start at the greeting and
              fade away from the letter -->
         <section class="letter" :aria-labelledby="ids.title">
           <AuraSurface />

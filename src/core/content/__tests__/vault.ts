@@ -1,5 +1,5 @@
 /**
- * Sample vault for the tests: a few nodes, one for each case the GRAPH.md rules
+ * Sample vault for the tests: a few nodes, one for each case the docs/graph.md rules
  * cover, and no errors or warnings. Each test starts here and changes only what it needs.
  */
 

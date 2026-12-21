@@ -19,6 +19,7 @@ One decision per file: the context that forced it, what was decided and what fol
 | [0013](0013-selection-is-purple.md)               | Controls are not selectable, selection is purple  | Accepted |
 | [0014](0014-resume-off-for-now.md)                | The resume is off for now                         | Accepted |
 | [0015](0015-own-analytics.md)                     | The site counts its own visits                    | Accepted |
+| [0016](0016-graph-page-for-recruiters.md)          | The graph page is written for a recruiter         | Accepted |
 
 ## Writing a new one
 

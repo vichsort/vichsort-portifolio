@@ -9,7 +9,7 @@ The overview page (`/overview`): profile, development stack, engineering approac
 - The milestones are all real and come from the graph: timeline nodes (education, work), researches and featured projects (`featured: true`), put together in `OverviewView`.
 - The gallery (`GallerySection`, only when there are photos) is a mosaic of the three most recent photos: two stacked on the left and the newest one large on the right (on a phone, large on top and the two side by side below), with a link to the full gallery (`/gallery`, `gallery` module).
 - Right after the stack comes a preview of the charts (`GraphPreviewSection`, from the [graph](../graph/README.md) module), with the link to `/graph`.
-- Data sources: the timeline milestones (`src/content/timeline/`, researches and featured projects) and the stack come from the content graph (the `about-stack` collection, see [GRAPH.md](../../../GRAPH.md)). The gallery photos come from `src/content/gallery/`. The profile and the README texts are in `src/modules/about/locales/`, one file per language.
+- Data sources: the timeline milestones (`src/content/timeline/`, researches and featured projects) and the stack come from the content graph (the `about-stack` collection, see [docs/graph.md](../../../docs/graph.md)). The gallery photos come from `src/content/gallery/`. The profile and the README texts are in `src/modules/about/locales/`, one file per language.
 
 ## Files
 

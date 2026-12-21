@@ -9,7 +9,7 @@ Content was spread across the code: projects as Markdown files with duplicated f
 
 ## Decision
 
-Content is a graph of linked notes in `src/content/`, in the Obsidian model. The full specification is in [GRAPH.md](../../GRAPH.md).
+Content is a graph of linked notes in `src/content/`, in the Obsidian model. The full specification is in [docs/graph.md](../graph.md).
 
 - One node per folder, named after its `id`. The main file has the folder's name (`python/python.md`), so `[[python]]` resolves in Obsidian.
 - The node type is the parent folder; there is no `type` field.

@@ -1,11 +1,6 @@
-# Analytics: implementation proposal
+# Analytics /// vichsort-portifolio
 
-- **Status:** Steps 1 to 4 implemented, waiting for the deploy ([section 6](#6-deploy)). The decisions are taken ([section 9](#9-decisions-for-vitor)), and what the code changed is in [section 11](#11-what-changed-while-building).
-- **Date:** 2026-12-15
-
-A small analytics of the site's own: where visitors come from, what they open and what they click, on Cloudflare's free plan. The difference from an off-the-shelf tool is the content graph: a visit is recorded against a graph node, so it can be read by tech, category or year, not only by URL.
-
-This proposal starts from the MVP plan and changes it where the code suggested something simpler. The changes are listed in [section 8](#8-what-changed-from-the-original-plan).
+A small analytics of the site's own: where visitors come from, what they open and what they click, on Cloudflare's free plan. The difference from an off-the-shelf tool is the content graph: a visit is recorded against a graph node, so it can be read by tech, category or year, not only by URL. Why it is built this way is in [ADR 0015](adr/0015-own-analytics.md).
 
 ## 1. Architecture
 
@@ -61,10 +56,10 @@ The tracker starts after the first navigation has ended, so it records that page
 | `contact_sent` | one line in `useContactForm.js`, after Formspree accepts the message; no content |
 | `terminal_command` | the dispatcher, with the registered name of the command |
 
-- `project_view` and `certification_view` from the plan are already covered by page views and `node_open`. `contact_click` is a page view of `/contact`.
+- There is no `project_view`, `certification_view` or `contact_click`: page views and `node_open` already record them, and the contact form is a page view of `/contact`.
 - A click carries the node of the page, and `certificate_open` the node in the address of the PDF. `target` is the host and path of the link, without the query. `email_click` has no target. The middle button counts too.
 - A credential on the issuer's site (Credly and others) is an `external_link_click`: only the PDFs have an address that tells them apart.
-- `contact_sent` was not in the plan. It is the closest thing the site has to a conversion.
+- `contact_sent` is the closest thing the site has to a conversion.
 - **The terminal never sends the typed line.** It is free text (`echo`, `cowsay`, `grep`). Only the name of a known command goes out; an unknown one is counted without its text, as an event with no `target`. In a line with `|` or `&&`, each command that runs is one event.
 
 ### Session
@@ -118,7 +113,7 @@ Protection:
 
 `Origin` can be forged outside a browser, so a determined person can still send fake visits. The limits above contain the damage; for a portfolio that is enough.
 
-**Reading** has no endpoint in the MVP: queries run in the D1 console or with `wrangler d1 execute`. When a dashboard exists, its endpoints go under `/api/stats/*` behind a login (Cloudflare Access). A key inside a Lovable front end would be public, whatever the code does.
+**Reading** has no endpoint yet: queries run in the D1 console or with `wrangler d1 execute`. When a dashboard exists, its endpoints go under `/api/stats/*` behind a login (Cloudflare Access). A key inside a Lovable front end would be public, whatever the code does.
 
 ## 4. Database
 
@@ -184,8 +179,6 @@ CREATE INDEX events_session ON events (session_id);
 
 ## 5. Files
 
-**New**
-
 | File | Role |
 | :-- | :-- |
 | `src/core/analytics/contract.ts` | payload types, limits and validation, shared with the Function |
@@ -203,24 +196,20 @@ CREATE INDEX events_session ON events (session_id);
 | `wrangler.toml` | output folder and the D1 binding, for production and preview |
 | `public/_routes.json` | only `/api/*` runs a Function |
 | `e2e/analytics.spec.ts` | what the browser really sends |
-| `docs/adr/0015-own-analytics.md` | the decision record |
 
-**Changed**
+Outside those, collection touches only:
 
-| File | Change |
+| File | Role |
 | :-- | :-- |
-| `src/main.js` | `startAnalytics(router)` after `app.mount` |
+| `src/main.js` | calls `startAnalytics(router)` after `app.mount` |
 | `src/modules/contact/composables/useContactForm.js` | `contact_sent` |
 | `src/modules/terminal/core/dispatcher/dispatcher.ts` | reports the command through the context, so the core stays free of analytics |
 | `src/modules/terminal/composables/useTerminal.js` | passes that callback |
 | `src/shared/components/layout/SettingsSidebar.vue`, `src/shared/composables/useSettings.js` and the global dictionaries | the switch that turns collection off, and the notice, in four languages |
 | `src/shared/components/layout/TheFooter.vue` | the link that opens the settings at the notice |
-| `tsconfig.json`, `vitest.config.js`, `eslint.config.js` | include `functions/` |
 | `scripts/dist.mjs` | `_routes.json` must be in the build and cover only `/api/*` |
-| `package.json` | `wrangler` as a dev dependency |
-| `ARCHITECTURE.md`, `README.md` | the new folder, the flow, what is collected |
 
-No new runtime dependency.
+It adds no runtime dependency: `wrangler` is a dev dependency.
 
 **Where it runs.** The tracker sends only from the `SITE_URL` host and from `*.pages.dev`. On localhost it is silent, so development, CI and the existing e2e tests send nothing; the analytics e2e turns it on through `localStorage` (`user-analytics-enabled`) and intercepts the request. The same key, which is the one the settings switch writes, turns it off on Vitor's own devices. Nothing overrides Global Privacy Control.
 
@@ -228,7 +217,7 @@ No new runtime dependency.
 
 ## 6. Deploy
 
-Once, by hand:
+Done once, by hand, and needed again only to rebuild it from scratch:
 
 1. `npx wrangler login`.
 2. Create two databases: `wrangler d1 create vichsort-analytics` and `wrangler d1 create vichsort-analytics-preview`.
@@ -260,56 +249,6 @@ Limits of the measurement itself:
 - Ad blockers may stop part of the collection, so the totals are a floor.
 - City and region are approximate, and wrong behind a VPN.
 - A visit that opens two tabs counts as two sessions.
-
-## 8. What changed from the original plan
-
-| Plan | Proposal | Why |
-| :-- | :-- | :-- |
-| Separate Worker | Pages Function | one deploy, same domain, no CORS |
-| Page title | route name and node id | one title for every project, translated |
-| `project_view`, `certification_view`, `contact_click` | derived from navigation | they would record the same thing twice |
-| Events fired by components | one click listener | no component knows about analytics |
-| Location from headers | `request.cf` | region and city come ready, with no setup |
-| Restricted CORS | `Origin` check | same domain |
-| | `contact_sent`, browser language, text fallback, terminal commands | signals only this site has |
-
-## 9. Decisions for Vitor
-
-1. **Notice and consent (LGPD): decided on 2026-12-15.** A short notice with a switch to turn collection off, and no banner. The site collects no name, e-mail, IP or lasting identifier, uses no cookie, and respects Global Privacy Control. Whether that is enough is a legal question this document does not settle.
-2. **City: decided on 2026-12-15.** It is kept, and never shown publicly: in a small town, the city plus the hour can point to someone.
-3. **When: decided on 2026-12-15.** The site launches complete, with steps 1 to 4 live. The knowledge map mode, `top` and the dashboard come later, once there is data.
-
-Where the dashboard lives (Lovable or the site itself) can wait: nothing above depends on it.
-
-## 10. Steps
-
-Each one is a pull request that passes `npm run check` on its own.
-
-1. **API and database.** Migration, Function, validation, `_routes.json`. Tested against a real SQLite (`node:sqlite`, already in Node) with the migration applied.
-2. **Page views.** Tracker, session, acquisition, time, device, location. Unit tests for the navigation rules; e2e for first load, page change, hash, filter and hidden tab.
-3. **Clicks, notice and switch.** The click listener, `contact_sent` and the settings switch.
-4. **Terminal.** `terminal_command`.
-
-Done when the ten criteria of the plan pass, checked on a preview deploy against the preview database.
-
-**After the MVP, in order of value:**
-
-- **"Most visited" on the knowledge map.** `KnowledgeMap` already computes each node's radius and the map already accepts new data live: the mode swaps that number for the visits. Public, so it shows relative size and never counts.
-- **`top` in the terminal**, with the most visited nodes.
-- **Interest in techs.** Opening a tech's node menu leaves no trace in the URL, so it needs its own event.
-- **Dashboard.** `/api/stats/*` behind a login.
-
-## 11. What changed while building
-
-| Proposal | Code | Why |
-| :-- | :-- | :-- |
-| `lang` and `browser_lang` | `lang_chosen` too | the two alone cannot tell a choice from a default: a browser in German, then Italian, opens the site in Italian with nobody choosing it |
-| GPC respected by the tracker | by the Function too | a browser with it on sends `Sec-GPC: 1`, so nothing is stored whoever sends the request |
-| `/api/health` checks that D1 answers | and that the tables exist | a forgotten migration is the likeliest failure after a deploy |
-| e2e for a text that fell back | unit test | today every node has its text in the four languages, so no page falls back |
-| `certificate_open` for any certificate | only for the PDFs of the site | the `href` of a credential elsewhere looks like any external link; its `target` still tells which |
-| a switch in the settings | also a "Privacy" link in the footer | the notice is at the end of the settings, and has to be easy to find |
-| `wrangler.toml` in step 1 | added by hand at deploy time | it needs the real ids, and from then on it rules the project settings |
 
 ## Sources
 

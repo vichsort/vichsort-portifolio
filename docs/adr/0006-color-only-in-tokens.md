@@ -17,4 +17,4 @@ Every color comes from a token in `core/styles/tokens.css`, with no exceptions, 
 ## Consequences
 
 - Stylelint with `stylelint-declaration-strict-value` enforces it in `npm run check`.
-- A new color is a new token, with its values in both themes and a row in [DESIGN.md](../../DESIGN.md).
+- A new color is a new token, with its values in both themes and a row in [docs/design.md](../design.md).

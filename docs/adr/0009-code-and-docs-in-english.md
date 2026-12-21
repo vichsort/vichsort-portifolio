@@ -12,7 +12,7 @@ Comments (about 800 blocks) and documents (ARCHITECTURE, DESIGN, GRAPH, folder R
 Code comments and documentation are written in English, records like this one included.
 
 - The site's content stays in its four languages (pt, en, es, it).
-- `PENDENCIAS.md` stays in Portuguese: it is a work list, not documentation.
+- `docs/todo.md` stays in Portuguese: it is a work list, not documentation.
 - The comment rules do not change: say why, never repeat the code.
 
 ## Consequences

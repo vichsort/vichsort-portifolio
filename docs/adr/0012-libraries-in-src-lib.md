@@ -5,7 +5,7 @@
 
 ## Context
 
-The `/graph` map (`n21`, [docs/n21-grafo.md](../n21-grafo.md)) needs physics, a canvas, zoom, drag and touch handling. None of it is about the site, and once its API settles it should move to its own repository and become a portfolio project. Code inside `shared/` or a module could not leave that easily: imports from the site slip in, and nothing stops them.
+The `/graph` map (`n21`, [0016](0016-graph-page-for-recruiters.md)) needs physics, a canvas, zoom, drag and touch handling. None of it is about the site, and once its API settles it should move to its own repository and become a portfolio project. Code inside `shared/` or a module could not leave that easily: imports from the site slip in, and nothing stops them.
 
 ## Decision
 

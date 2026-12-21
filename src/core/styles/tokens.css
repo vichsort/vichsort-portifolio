@@ -1,4 +1,4 @@
-/* Design tokens (table and rules in DESIGN.md). First what does not change with the theme */
+/* Design tokens (table and rules in docs/design.md). First what does not change with the theme */
 :root {
   /* Fonts */
   --font-heading: 'Arcade Gamer', monospace, sans-serif;

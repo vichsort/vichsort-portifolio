@@ -15,6 +15,15 @@ Depende do Vitor.
 - **`c5`** Fotos de 2025 na galeria (Feira de Itá, MIC, Hackathon do IFC, CICC).
 - **`c6`** Capas de 15 projetos e a premiação do Energin.
 
-## 3. Recorrente
+## 3. Analytics, quando houver dados
+
+Em ordem de valor.
+
+- **`n39`** Modo "mais visitados" no mapa do `/graph`: as visitas no lugar do raio de cada nó. Público, então mostra só o tamanho relativo, nunca a contagem.
+- **`n40`** Comando `top` no terminal, com os nós mais visitados.
+- **`a30`** Interesse em techs: abrir o menu de uma tech não deixa rastro na URL, então precisa de um evento próprio.
+- **`a31`** Dashboard: `/api/stats/*` atrás de login (Cloudflare Access). Onde ele fica (Lovable ou o próprio site) ainda está em aberto.
+
+## 4. Recorrente
 
 - O `security.txt` (servido pela Cloudflare, Security > Settings) vence em **21/12/2027**: renovar antes, com nova data de `Expires`.

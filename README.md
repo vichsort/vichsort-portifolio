@@ -14,7 +14,7 @@ A portfolio that is a graph of notes, with a terminal to walk through it.
 [![Vue](https://img.shields.io/badge/Vue-3-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org)
 [![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Obsidian](https://img.shields.io/badge/Obsidian-vault-7C3AED?style=flat-square&logo=obsidian&logoColor=white)](GRAPH.md)
+[![Obsidian](https://img.shields.io/badge/Obsidian-vault-7C3AED?style=flat-square&logo=obsidian&logoColor=white)](docs/graph.md)
 [![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com)
 [![License: source-available](https://img.shields.io/badge/License-source--available-5d1de7?style=flat-square)](LICENSE)
 [![Issues](https://img.shields.io/github/issues/vichsort/vichsort-portifolio?style=flat-square&color=3a31d8)](https://github.com/vichsort/vichsort-portifolio/issues)
@@ -69,8 +69,9 @@ Imports only point down: the app imports `modules/`, which import `shared/`, whi
 | Document | What it covers |
 | :--- | :--- |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How the code is laid out, its rules and recipes for common changes |
-| [DESIGN.md](DESIGN.md) | NEAT: tokens, surfaces and component patterns |
-| [GRAPH.md](GRAPH.md) | The content graph: node types, links and languages |
+| [docs/design.md](docs/design.md) | NEAT: tokens, surfaces and component patterns |
+| [docs/graph.md](docs/graph.md) | The content graph: node types, links and languages |
+| [docs/analytics.md](docs/analytics.md) | What the site records about visits, and how |
 | [docs/adr/](docs/adr/) | The decisions behind the architecture, one per file |
 
 ---

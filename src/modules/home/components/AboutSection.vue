@@ -51,7 +51,7 @@ const barHeight = computed(() => {
 <template>
   <section ref="containerRef" class="scroll-container" :style="containerStyle">
     <div ref="stickyRef" class="sticky-wrapper" :style="stickyStyle">
-      <!-- Aura island (DESIGN.md, 4.E): the rings start at the title and fade
+      <!-- Aura island (docs/design.md, 4.E): the rings start at the title and fade
            away from the text; the scroll opens them -->
       <div class="aura-island">
         <AuraSurface :progress="progress" />

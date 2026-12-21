@@ -1,4 +1,4 @@
-// Color exists only in tokens.css (DESIGN.md, section 2): no hex, color name or literal color
+// Color exists only in tokens.css (docs/design.md, section 2): no hex, color name or literal color
 // function anywhere else. A token variant comes from color-mix(), which stays allowed
 export default {
   rules: {

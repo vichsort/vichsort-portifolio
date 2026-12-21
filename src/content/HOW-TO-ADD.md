@@ -43,4 +43,4 @@ The templates are in [[_templates/tech|_templates]]. To insert them from Obsidia
 - `source: placeholder` in the structure marks provisional content. Delete the line after reviewing it.
 - Loose notes here at the root and folders starting with `_` do not reach the site.
 
-Full reference: `GRAPH.md` at the repository root.
+Full reference: `docs/graph.md`.

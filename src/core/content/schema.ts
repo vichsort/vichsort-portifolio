@@ -1,5 +1,5 @@
 /**
- * Schema of the content graph (see GRAPH.md, section 4).
+ * Schema of the content graph (see docs/graph.md, section 4).
  *
  * Each type declares:
  * - folder: folder in src/content/

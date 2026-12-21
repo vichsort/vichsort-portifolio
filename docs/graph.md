@@ -139,6 +139,15 @@ For each type: what goes in the structure and what goes in the text. Fields mark
 | `techs`, `topics` /// links between concepts | body /// free text |
 | `icon.svg` file | |
 
+A tech's `techs` points to what it is built on (`flask` → `python`, `angular` → `typescript` → `javascript`), and that chain gives its **family**, which groups the adoption chart on `/graph`. No field of its own:
+
+- the family is the root, the tech at the top of the chain;
+- with two parents, the first one listed wins (`celery` → `python`, not `redis`);
+- a cycle has no top, so the whole cycle goes to its lowest id;
+- a tech left alone (no parent and no child in its family) goes to a last group, "Tools and infra".
+
+A new tech joins a family by declaring its parent.
+
 ### 4.2 `topics/` /// area or concept
 
 Same format as a tech, but the name changes per language ("Análise Espacial" / "Spatial Analysis"). So the name goes in the text.
@@ -494,4 +503,3 @@ For `n4` and `n5`, `<NodeMenu id="...">trigger</NodeMenu>` (`shared/components/n
 ## 8. Out of scope (later gains)
 
 - **Testimonials** (`modules/testimonials`) stay outside the graph, in the module's dictionaries. They can become a type later, linked to the project the person worked on.
-- **An Obsidian-style map on the graph page** is `n21`, with a draft in [docs/n21-grafo.md](docs/n21-grafo.md).

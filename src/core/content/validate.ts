@@ -4,7 +4,7 @@ import type { ContentGraph, ContentNode, Issue, Report } from './types.ts';
 const DATE = /^\d{4}(-\d{2})?$/;
 
 /**
- * Content rules from GRAPH.md (section 6) that need the graph already built.
+ * Content rules from docs/graph.md (section 6) that need the graph already built.
  * Read and link errors come from buildGraph itself.
  *
  */

@@ -8,7 +8,7 @@ const { t } = useI18n();
 
 <template>
   <main class="not-found-page">
-    <!-- Aura island (DESIGN.md, 4.E): the rings start at the 404 -->
+    <!-- Aura island (docs/design.md, 4.E): the rings start at the 404 -->
     <div class="not-found-card">
       <AuraSurface />
       <div class="glitch-title" data-aura-core data-aura-safe>

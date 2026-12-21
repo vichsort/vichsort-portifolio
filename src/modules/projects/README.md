@@ -4,7 +4,7 @@ The listing, filters, home showcase and detail pages of every project in the por
 
 ## Where the data comes from
 
-- Projects are content graph nodes, in `src/content/projects/<id>/`. Format, fields and links are in [GRAPH.md](../../../GRAPH.md).
+- Projects are content graph nodes, in `src/content/projects/<id>/`. Format, fields and links are in [docs/graph.md](../../../docs/graph.md).
 - A new project needs no route and no JSON edit. `useProjects.js` reads the projects from the graph and hands them to the views in the shape below.
 - The `locales/*.json` files hold interface labels only (placeholders, section titles, action buttons and counters).
 
@@ -34,7 +34,7 @@ Create the folder `src/content/projects/<id>/` with:
 2. `<id>.pt.md` and `<id>.en.md` /// `title`, `summary` and the full article in the body
 3. `cover.jpg` (optional) /// cover image
 
-The full format, with an example, is in [GRAPH.md](../../../GRAPH.md) (sections 4.5 and 5.3). Then run `npm run check:content` and `npm run content:index`.
+The full format, with an example, is in [docs/graph.md](../../../docs/graph.md) (sections 4.5 and 5.3). Then run `npm run check:content` and `npm run content:index`.
 
 ## Composables and helpers
 

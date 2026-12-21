@@ -1,6 +1,6 @@
 # Architecture /// vichsort-portifolio
 
-How the code is laid out and which rules hold it together. The visual system is in [DESIGN.md](DESIGN.md), the content graph in [GRAPH.md](GRAPH.md), and the reasons behind each rule in [docs/adr/](docs/adr/).
+How the code is laid out and which rules hold it together. The visual system is in [docs/design.md](docs/design.md), the content graph in [docs/graph.md](docs/graph.md), and the reasons behind each rule in [docs/adr/](docs/adr/).
 
 ## Bird's eye view
 
@@ -17,7 +17,7 @@ src/
 ├── main.js                  # entry: styles, router, i18n with every module's dictionaries; mounts once the first page and language are loaded, then starts the analytics
 ├── App.vue                  # shell: navbar, settings, RouterView, footer (pages with `bare` get none)
 ├── router/                  # the router: knows every module's pages, so it sits above the layers
-├── content/                 # the vault: one node per folder, with its icon and cover (GRAPH.md)
+├── content/                 # the vault: one node per folder, with its icon and cover (docs/graph.md)
 ├── assets/fonts/            # local fonts
 ├── core/                    # infrastructure, knows no module
 │   ├── analytics/           # what a visit records and the contract with the API (ADR 0015)
@@ -71,8 +71,8 @@ Rules marked _checked_ fail `npm run check`, which CI runs on every pull request
 - **Color exists only in `tokens.css`.** _Checked._ ([0006](docs/adr/0006-color-only-in-tokens.md))
 - **Motion goes through `html.motion-off`** in CSS and `isMotionAllowed` in JavaScript, never `prefers-reduced-motion` directly. E2e checks the switch against the system setting. ([0007](docs/adr/0007-motion-switch-wins-over-system.md))
 - **Page titles** are `<h1 v-fit-title class="page-title">`, so the longest word fits on a phone.
-- **Nothing scrolls sideways at 390px**, in any language. Sizes with text inside are in `rem`. _Checked_ by e2e. (DESIGN.md)
-- **WCAG 2.2 AA on every route**, in both themes, on a phone and on a desktop. _Checked_ by axe in e2e; the rules the site still fails are listed in `e2e/a11y.spec.ts`, each with its item in PENDENCIAS.md.
+- **Nothing scrolls sideways at 390px**, in any language. Sizes with text inside are in `rem`. _Checked_ by e2e. (docs/design.md)
+- **WCAG 2.2 AA on every route**, in both themes, on a phone and on a desktop. _Checked_ by axe in e2e; the rules the site still fails are listed in `e2e/a11y.spec.ts`, each with its item in docs/todo.md.
 - **TypeScript where code is core.** `core/content/`, `core/analytics/`, `functions/` and `modules/terminal/core/` are strict TypeScript with erasable syntax only and `.ts` import extensions, because the scripts in `scripts/` import them and run them in Node directly. _Checked._
 - **Comments and documents are written in English.** ([0009](docs/adr/0009-code-and-docs-in-english.md))
 
@@ -90,7 +90,7 @@ It sends only from the published site and its previews. To see it work anywhere 
 
 **A component.** Used by one module: in that module's `components/`. Used by several and free of domain: in `shared/components/`. `<style scoped>`, colors and sizes from tokens, text from dictionaries.
 
-**A node type.** The type in `core/content/types.ts` and its definition in `TYPES` (`core/content/schema.ts`): folder, required fields, links. Templates in `src/content/_templates/` (`<type>.md` and `<type>.texto.md`). If it has a page, its route in `core/content/routes.ts`. Document it in GRAPH.md, section 4.
+**A node type.** The type in `core/content/types.ts` and its definition in `TYPES` (`core/content/schema.ts`): folder, required fields, links. Templates in `src/content/_templates/` (`<type>.md` and `<type>.texto.md`). If it has a page, its route in `core/content/routes.ts`. Document it in docs/graph.md, section 4.
 
 **A language.** An entry in `core/i18n/languages.js`; `<code>.json` in `core/i18n/locales/` and in every module's `locales/`; a `languages.<code>` key in the global dictionaries. Content texts are optional for languages outside `REQUIRED_LANGS`: they fall back with a notice.
 

@@ -5,7 +5,7 @@
 
 ## Context
 
-Decisions lived inside the items of `PENDENCIAS.md`. When an item was done it left the list, and the reason behind the decision went with it: only the git history kept it, scattered across commits.
+Decisions lived inside the items of `docs/todo.md`. When an item was done it left the list, and the reason behind the decision went with it: only the git history kept it, scattered across commits.
 
 ## Decision
 
@@ -18,5 +18,5 @@ Every decision that shapes the code is recorded here, one per file, in the forma
 
 ## Consequences
 
-- `PENDENCIAS.md` stays a work list: what to do, not why the code is the way it is.
+- `docs/todo.md` stays a work list: what to do, not why the code is the way it is.
 - `ARCHITECTURE.md` states the rules and points here for the reasons.

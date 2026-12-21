@@ -13,7 +13,7 @@ import { readPalette } from '@/shared/ascii/palette';
 import { useSettings } from '@/shared/composables/useSettings';
 
 /**
- * Aura background (DESIGN.md, 4.E): fills the nearest positioned ancestor,
+ * Aura background (docs/design.md, 4.E): fills the nearest positioned ancestor,
  * behind its content. The ancestor needs `position: relative` and
  * `isolation: isolate`. Inside the scope, `[data-aura-core]` marks where the
  * rings start and `[data-aura-safe]` the text the aura fades away from.

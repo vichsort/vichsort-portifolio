@@ -1,5 +1,5 @@
 /**
- * Types of the content graph (see GRAPH.md).
+ * Types of the content graph (see docs/graph.md).
  *
  * Fields come from YAML frontmatter, so only the known ones get their own
  * type; the rest stay unknown and must be checked before use.

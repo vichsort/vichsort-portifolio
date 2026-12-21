@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { ArrowUpRight, FolderGit2, Mail } from 'lucide-vue-next';
 import AuraSurface from '@/shared/components/ui/AuraSurface.vue';
 
-/** Closing call of a page: an aura island (DESIGN.md, 4.E) that leads to the contact form. */
+/** Closing call of a page: an aura island (docs/design.md, 4.E) that leads to the contact form. */
 defineProps({
   /** Off on /projects, where the link would lead to the page itself */
   projectsLink: { type: Boolean, default: true },
