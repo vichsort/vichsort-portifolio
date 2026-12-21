@@ -100,7 +100,7 @@ It sends only from the published site and its previews. To see it work anywhere 
 
 ## Build and deploy
 
-`npm run build` runs `vite build`, then `scripts/meta.mjs`, which writes an HTML file per route (fixed pages, projects, photos) with title, description and image in English: what LinkedIn, WhatsApp and search engines read. It also writes `robots.txt`, `sitemap.xml` and `404.html` (`scripts/crawlers.mjs`). `check:dist` verifies all of it. The absolute URL comes from `SITE_URL` (`core/config/profile.js` or an environment variable); without it there is no `robots.txt` or `sitemap.xml`.
+`npm run build` runs `vite build`, then `scripts/meta.mjs`, which writes an HTML file per route (fixed pages, projects, photos) with title, description and image in English: what LinkedIn, WhatsApp and search engines read. It also writes `robots.txt`, `sitemap.xml` and `404.html` (`scripts/crawlers.mjs`), and `content-index.json` (`scripts/catalog.mjs`), the node titles and relations the analytics dashboard reads. `check:dist` verifies all of it. The absolute URL comes from `SITE_URL` (`core/config/profile.js` or an environment variable); without it there is no `robots.txt` or `sitemap.xml`.
 
 Cloudflare Pages serves the route's file (`/projects/plante.html` at `/projects/plante`, the URL the router uses: a folder with `index.html` would answer with a redirect to `/projects/plante/`). An unknown path gets `404.html` with a 404 status, and the router shows its own not-found page. `public/_headers` sets the security headers and a year of cache for `/assets/*`, whose names carry a hash. HSTS, HTTPS and TLS settings live in the Cloudflare dashboard, not in the repository.
 

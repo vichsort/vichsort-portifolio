@@ -21,6 +21,8 @@
  * and 404.html. With 404.html in the build, Cloudflare Pages stops answering every
  * unknown path with the home page and a 200; since every real route has its own
  * file, only a missing one falls through to it.
+ *
+ * And the content catalog (a31, catalog.mjs) the analytics dashboard reads.
  */
 import {
   copyFile,
@@ -41,6 +43,7 @@ import {
 } from '../src/core/config/pages.js';
 import { ROOT, load } from './vault.mjs';
 import { robotsTxt, sitemapXml } from './crawlers.mjs';
+import { CATALOG_FILE, contentIndex } from './catalog.mjs';
 
 const LANG = 'en';
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -130,7 +133,8 @@ async function writePage(template, page) {
 
 const template = await readFile(join(DIST, 'index.html'), 'utf-8');
 const t = await messages();
-const content = createBuildQueries(await load());
+const graph = await load();
+const content = createBuildQueries(graph);
 const pages = PAGES.map((page) => ({
   path: page.path,
   title: pageTitle(t(page.titleKey), page.name),
@@ -171,6 +175,8 @@ await writeFile(
     .replace(SEO_TAG, '')
     .replace(/[ \t]*<\/head>/, `    ${notFound}\n  </head>`),
 );
+
+await writeFile(join(DIST, CATALOG_FILE), JSON.stringify(contentIndex(graph)));
 
 if (siteUrl) {
   await writeFile(join(DIST, 'robots.txt'), robotsTxt(siteUrl));

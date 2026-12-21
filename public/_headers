@@ -19,3 +19,10 @@
 /certificates/*
   X-Robots-Tag: noindex
   ! Content-Security-Policy
+
+# Content catalog (a31, scripts/catalog.mjs), read by the analytics dashboard from
+# another origin. Same content as the pages; short cache, so a deploy shows up soon
+/content-index.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+  X-Robots-Tag: noindex

@@ -16,6 +16,9 @@
  * exactly those routes, 404.html marked noindex, and _headers. Files with a fixed
  * address (the certificates) must be in dist/ under that address.
  *
+ * And the content catalog (a31): every node of the graph, with a title, readable by
+ * the dashboard from another origin.
+ *
  * And _routes.json (ADR 0015): only /api/* may run a Function. Without it every page
  * would, and count against the daily requests of the free plan.
  *
@@ -29,6 +32,7 @@ import { SITE_URL } from '../src/core/config/profile.js';
 import { PAGES } from '../src/core/config/pages.js';
 import { load } from './vault.mjs';
 import { checkRobots, checkSitemap } from './crawlers.mjs';
+import { CATALOG_FILE, checkContentIndex } from './catalog.mjs';
 import { fixedPath } from '../src/core/content/fixedFiles.ts';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -157,10 +161,15 @@ async function main() {
       html.includes('<meta name="robots" content="noindex" />')
         ? []
         : ['not marked noindex'],
-    _headers: (text) =>
-      text.includes('/certificates/*\n  X-Robots-Tag: noindex')
+    _headers: (text) => [
+      ...(text.includes('/certificates/*\n  X-Robots-Tag: noindex')
         ? []
-        : ['certificates not marked noindex'],
+        : ['certificates not marked noindex']),
+      ...(text.includes(`/${CATALOG_FILE}\n  Access-Control-Allow-Origin: *`)
+        ? []
+        : [`${CATALOG_FILE} not readable from another origin`]),
+    ],
+    [CATALOG_FILE]: (text) => checkContentIndex(text, graph),
     '_routes.json': checkRoutes,
   };
   for (const [file, check] of Object.entries(fileProblems)) {
