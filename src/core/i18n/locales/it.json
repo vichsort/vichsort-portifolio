@@ -76,6 +76,10 @@
     "description": "Il link che hai provato ad aprire non esiste, è cambiato o è stato spostato.",
     "back_home": "Torna alla home"
   },
+  "construction": {
+    "title": "In costruzione",
+    "subtitle": "Il portfolio completo arriva presto."
+  },
   "footer": {
     "tagline": "Web, app, data science e cloud.",
     "navigation": "Navigazione",

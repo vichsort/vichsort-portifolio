@@ -119,6 +119,12 @@ export const PAGES = [
     bodies: 'plain',
   },
   {
+    name: 'construction',
+    path: '/construction',
+    titleKey: 'construction.title',
+    bare: true,
+  },
+  {
     name: 'not-found',
     path: '/:pathMatch(.*)*',
     titleKey: 'not_found.subtitle',

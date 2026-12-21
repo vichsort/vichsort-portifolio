@@ -1,28 +1,12 @@
 <script setup>
-import { computed, onMounted } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useTheme } from '@/shared/composables/useTheme'
-import { useSettings } from '@/shared/composables/useSettings'
-import HeroSection from '@/modules/home/components/HeroSection.vue'
+import { useI18n } from 'vue-i18n';
+import { useTheme } from '@/shared/composables/useTheme';
+import HeroSection from '../components/HeroSection.vue';
 
-// Página única enquanto o portfólio completo é desenvolvido na branch develop.
-// Para lançar: reverter o commit que trocou o App por este componente no main.js.
-
-const MESSAGES = {
-  pt: { title: 'Em construção', subtitle: 'O portfólio completo chega em breve.' },
-  en: { title: 'Under construction', subtitle: 'The full portfolio is coming soon.' }
-}
-
-const { locale } = useI18n()
-const { theme, initTheme } = useTheme()
-const { initSettings } = useSettings()
-
-const message = computed(() => MESSAGES[locale.value] || MESSAGES.pt)
-
-onMounted(() => {
-  initTheme()
-  initSettings()
-})
+// The page master served at / while the portfolio was built here. Kept as a route so the
+// merge into master stays clean and the page can still be checked
+const { t } = useI18n();
+const { theme } = useTheme();
 </script>
 
 <template>
@@ -30,8 +14,11 @@ onMounted(() => {
     <HeroSection :current-theme="theme" />
 
     <div class="construction-badge surface-card" role="status">
-      <span class="badge-title">{{ message.title }}<span class="cursor" aria-hidden="true">_</span></span>
-      <span class="badge-subtitle">{{ message.subtitle }}</span>
+      <span class="badge-title"
+        >{{ t('construction.title')
+        }}<span class="cursor" aria-hidden="true">_</span></span
+      >
+      <span class="badge-subtitle">{{ t('construction.subtitle') }}</span>
     </div>
   </main>
 </template>
@@ -55,7 +42,7 @@ onMounted(() => {
 }
 
 .badge-title {
-  /* A fonte arcade não tem "Ã" */
+  /* The arcade font has no accented capitals (the A with tilde of "construcao") */
   font-family: var(--font-body);
   font-weight: 800;
   font-size: 1.05rem;

@@ -76,6 +76,10 @@
     "description": "O link que você tentou acessar não existe, foi alterado ou foi movido.",
     "back_home": "Voltar para o Início"
   },
+  "construction": {
+    "title": "Em construção",
+    "subtitle": "O portfólio completo chega em breve."
+  },
   "footer": {
     "tagline": "Web, apps, ciência de dados e nuvem.",
     "navigation": "Navegação",

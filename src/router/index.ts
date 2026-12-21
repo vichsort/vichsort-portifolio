@@ -34,6 +34,7 @@ const VIEWS = {
   graph: () => import('@/modules/graph/views/GraphView.vue'),
   contact: () => import('@/modules/contact/views/ContactView.vue'),
   terminal: () => import('@/modules/terminal/views/TerminalView.vue'),
+  construction: () => import('@/modules/home/views/ConstructionView.vue'),
   'not-found': () => import('@/shared/views/NotFoundView.vue'),
 };
 

@@ -76,6 +76,10 @@
     "description": "El enlace que intentaste abrir no existe, cambió o fue movido.",
     "back_home": "Volver al inicio"
   },
+  "construction": {
+    "title": "En construcción",
+    "subtitle": "El portafolio completo llega pronto."
+  },
   "footer": {
     "tagline": "Web, apps, ciencia de datos y nube.",
     "navigation": "Navegación",
