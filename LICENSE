@@ -34,7 +34,7 @@ file grants below.
 
    - The identity: the NEAT logo and the "VITOR." wordmark (the NeatLogo and
      NeatWordmark components and the same drawings in index.html and
-     scripts/og-image.mjs), the "///" signature and the name Vitor Mignoni.
+     scripts/og-image.mjs) and the name Vitor Mignoni.
    - The content: everything in src/content/.
    - The images and videos in public/.
    - The personal texts: src/core/config/profile.js, the dictionaries of the

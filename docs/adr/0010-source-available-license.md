@@ -13,7 +13,7 @@ All rights reserved, with an explicit permission in `LICENSE`:
 
 - **Allowed:** reading, cloning, running and studying the code; using parts of the code and of NEAT in one's own projects, commercial ones included, with credit to Vitor Mignoni and a link to the repository.
 - **Not allowed:** republishing the site or the repository, whole or adapted, or using it as one's own portfolio.
-- **Outside the permission:** the identity (the logo and the `///`), `src/content/`, the images in `public/` and the personal texts in the dictionaries (about, testimonials).
+- **Outside the permission:** the identity (the logo and the `-`), `src/content/`, the images in `public/` and the personal texts in the dictionaries (about, testimonials).
 
 The project does not accept pull requests; a short `CONTRIBUTING.md` says so and welcomes issues.
 

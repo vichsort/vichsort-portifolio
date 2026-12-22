@@ -66,7 +66,7 @@ export function getNodeMarkdown(id: string, locale = 'pt'): string {
   const fallback = content.fallback(id, locale);
   const lead = text.definition || text.description || text.summary;
   const meta = [
-    [node?.data.date].flat().filter(Boolean).join(' /// '),
+    [node?.data.date].flat().filter(Boolean).join(' - '),
     text.organization,
   ]
     .filter(Boolean)

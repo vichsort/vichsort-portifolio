@@ -8,7 +8,7 @@ export const whoamiCommand: Command = {
   async execute(args, flags, { user, t }) {
     return {
       type: 'text',
-      payload: `${user} /// ${t('about_page.s1_profile.role')}`,
+      payload: `${user} - ${t('about_page.s1_profile.role')}`,
     };
   },
 };

@@ -1,4 +1,4 @@
-# Architecture /// vichsort-portifolio
+# Architecture - vichsort-portifolio
 
 How the code is laid out and which rules hold it together. The visual system is in [docs/design.md](docs/design.md), the content graph in [docs/graph.md](docs/graph.md), and the reasons behind each rule in [docs/adr/](docs/adr/).
 

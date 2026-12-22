@@ -467,7 +467,7 @@ const toolbarFilters = computed(() => [
   color: var(--primary-text);
 }
 
-/* List: one row per certification /// name and issuer | skills | credential */
+/* List: one row per certification - name and issuer | skills | credential */
 .view-list .cert-card {
   align-items: center;
   padding: var(--spacing-md) var(--spacing-lg);

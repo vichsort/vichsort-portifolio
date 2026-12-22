@@ -1,4 +1,4 @@
-# Projects module (`src/modules/projects`) /// vichsort-portifolio
+# Projects module (`src/modules/projects`) - vichsort-portifolio
 
 The listing, filters, home showcase and detail pages of every project in the portfolio.
 
@@ -30,9 +30,9 @@ src/modules/projects/
 
 Create the folder `src/content/projects/<id>/` with:
 
-1. `<id>.md` /// structure: `category`, `date`, `techs`, `topics`, `roles`, `github`, `live`
-2. `<id>.pt.md` and `<id>.en.md` /// `title`, `summary` and the full article in the body
-3. `cover.jpg` (optional) /// cover image
+1. `<id>.md` - structure: `category`, `date`, `techs`, `topics`, `roles`, `github`, `live`
+2. `<id>.pt.md` and `<id>.en.md` - `title`, `summary` and the full article in the body
+3. `cover.jpg` (optional) - cover image
 
 The full format, with an example, is in [docs/graph.md](../../../docs/graph.md) (sections 4.5 and 5.3). Then run `npm run check:content` and `npm run content:index`.
 
@@ -43,7 +43,7 @@ The full format, with an example, is in [docs/graph.md](../../../docs/graph.md) 
 - `loadAllProjects(locale = 'pt')`: array with every project in the graph. `category` and `techs` come as display names; the ids are in `categoryId` and `techIds`.
 - `loadProject(id, locale = 'pt')`: one project, with its compiled HTML in `.html`.
 - `getAdjacentProjects(currentId, locale = 'pt')`: `{ prev, next }` with the neighboring projects, for circular pagination.
-- `formatDateRange(dateVal)`: formats `["2024-08", "2024-12"]` as `"08/2024 /// 12/2024"`.
+- `formatDateRange(dateVal)`: formats `["2024-08", "2024-12"]` as `"08/2024 - 12/2024"`.
 
 ### 2. Search and filters
 

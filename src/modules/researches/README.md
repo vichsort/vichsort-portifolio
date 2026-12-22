@@ -1,4 +1,4 @@
-# Researches module (`src/modules/researches`) /// vichsort-portifolio
+# Researches module (`src/modules/researches`) - vichsort-portifolio
 
 The listing, filters and display of academic papers, awards and undergraduate research projects in the portfolio.
 
@@ -25,8 +25,8 @@ src/modules/researches/
 
 Researches are content graph nodes. Create the folder `src/content/researches/<id>/` with:
 
-1. `<id>.md` /// structure: `date`, `authors`, `paper_url`, `techs`, `topics`, `roles`
-2. `<id>.pt.md` and `<id>.en.md` /// `title`, `institution`, `award`, `description`
+1. `<id>.md` - structure: `date`, `authors`, `paper_url`, `techs`, `topics`, `roles`
+2. `<id>.pt.md` and `<id>.en.md` - `title`, `institution`, `award`, `description`
 
 The full format is in [docs/graph.md](../../../docs/graph.md) (section 4.7). The old `category` is now the first topic (`topics`), and the `tags` are the names of the linked techs and topics. Then run `npm run check:content` and `npm run content:index`.
 

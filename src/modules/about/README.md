@@ -1,4 +1,4 @@
-# About module (`src/modules/about`) /// vichsort-portifolio
+# About module (`src/modules/about`) - vichsort-portifolio
 
 The overview page (`/overview`): profile, development stack, engineering approach, interactive timeline and a mosaic of field photos.
 

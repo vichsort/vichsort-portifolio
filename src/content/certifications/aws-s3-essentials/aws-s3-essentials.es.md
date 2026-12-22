@@ -1,5 +1,5 @@
 ---
-name: Amazon Simple Storage Service (Amazon S3) Essentials /// Beyond the Basics
+name: Amazon Simple Storage Service (Amazon S3) Essentials - Beyond the Basics
 description: S3 a fondo, con ejemplos prácticos de buckets y casos de uso reales.
 ---
 

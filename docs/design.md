@@ -1,4 +1,4 @@
-# Design system /// vichsort-portifolio
+# Design system - vichsort-portifolio
 
 The visual principles, the tokens, the surface layers and the component patterns.
 

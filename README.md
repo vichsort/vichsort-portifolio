@@ -5,7 +5,7 @@
   <img src="public/images/neat-logo-dark.png" alt="NEAT logo" width="96">
 </picture>
 
-# Vitor Mignoni /// vichsort-portifolio
+# Vitor Mignoni - vichsort-portifolio
 
 **Web, apps, data science and cloud.**<br>
 A portfolio that is a graph of notes, with a terminal to walk through it.
@@ -132,7 +132,7 @@ The code is source-available, not open source. In short:
 | :--- | :--- |
 | Read, clone, build and run the repository to study it | Publish the site or the repository as your own, whole or adapted |
 | Use parts of the code and of NEAT in your projects, commercial ones included, with credit to Vitor Mignoni and a link to this repository | Use the site, or anything derived from it, as your portfolio or personal site |
-| | Reuse the logo, the wordmark, the `///` signature, the content, the images, the videos or the personal texts |
+| | Reuse the logo, the wordmark, the `-` signature, the content, the images, the videos or the personal texts |
 
 [LICENSE](LICENSE) has the full terms, and they are the ones that count.
 
@@ -141,5 +141,5 @@ Pull requests are not accepted, but issues are welcome: a bug, a broken link, a 
 ---
 
 <div align="center">
-  <sub>Stepping outside the ordinary ///</sub>
+  <sub>Stepping outside the ordinary -</sub>
 </div>

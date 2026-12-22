@@ -1,4 +1,4 @@
-# Content graph /// vichsort-portifolio
+# Content graph - vichsort-portifolio
 
 > **Status: in use.** The vault is in `src/content/` and every page and the terminal read from it.
 
@@ -130,13 +130,13 @@ Without the field, the content counts as reviewed. When you review a node, delet
 
 For each type: what goes in the structure and what goes in the text. Fields marked with `*` are required.
 
-### 4.1 `techs/` /// technology
+### 4.1 `techs/` - technology
 
 | Structure | Text |
 | :--- | :--- |
-| `name`* /// proper name, the same in every language | `definition` /// what it is (short) |
-| `aliases` | `note` /// how I use it (short) |
-| `techs`, `topics` /// links between concepts | body /// free text |
+| `name`* - proper name, the same in every language | `definition` - what it is (short) |
+| `aliases` | `note` - how I use it (short) |
+| `techs`, `topics` - links between concepts | body - free text |
 | `icon.svg` file | |
 
 A tech's `techs` points to what it is built on (`flask` → `python`, `angular` → `typescript` → `javascript`), and that chain gives its **family**, which groups the adoption chart on `/graph`. No field of its own:
@@ -148,7 +148,7 @@ A tech's `techs` points to what it is built on (`flask` → `python`, `angular` 
 
 A new tech joins a family by declaring its parent.
 
-### 4.2 `topics/` /// area or concept
+### 4.2 `topics/` - area or concept
 
 Same format as a tech, but the name changes per language ("Análise Espacial" / "Spatial Analysis"). So the name goes in the text.
 
@@ -158,98 +158,98 @@ Same format as a tech, but the name changes per language ("Análise Espacial" / 
 | `techs`, `topics` | `definition`, `note`, body |
 | `icon.svg` file (optional) | |
 
-### 4.3 `roles/` /// hero role
+### 4.3 `roles/` - hero role
 
 | Structure | Text |
 | :--- | :--- |
-| `techs`, `topics` | `name`* /// "Desenvolvimento Web" / "Web Development" |
+| `techs`, `topics` | `name`* - "Desenvolvimento Web" / "Web Development" |
 | | `description`, body |
 
 The order in the hero comes from the `hero-roles` collection, not from a field in the role.
 
-### 4.4 `categories/` /// project category
+### 4.4 `categories/` - project category
 
 | Structure | Text |
 | :--- | :--- |
-| _(empty)_ | `name`* /// "Aplicativo" / "App" |
+| _(empty)_ | `name`* - "Aplicativo" / "App" |
 | | `description` |
 
-### 4.5 `projects/` /// project
+### 4.5 `projects/` - project
 
 | Structure | Text |
 | :--- | :--- |
-| `category`* /// link | `title`* |
-| `date`* /// `[start, end]` as `YYYY-MM` | `summary`* |
-| `techs`, `topics`, `roles` | body /// full article |
+| `category`* - link | `title`* |
+| `date`* - `[start, end]` as `YYYY-MM` | `summary`* |
+| `techs`, `topics`, `roles` | body - full article |
 | `github`, `live` | |
-| `featured` /// `true` to feature it | |
+| `featured` - `true` to feature it | |
 | `cover.*` file | |
 
-### 4.6 `certifications/` /// certification or course
+### 4.6 `certifications/` - certification or course
 
 | Structure | Text |
 | :--- | :--- |
-| `issuer`* /// institution | `name`* |
-| `date`* /// `YYYY-MM` | `description` |
-| `credential_url` | body /// what the course covered |
-| `hours` /// workload, a positive number (`10.5`) | |
+| `issuer`* - institution | `name`* |
+| `date`* - `YYYY-MM` | `description` |
+| `credential_url` | body - what the course covered |
+| `hours` - workload, a positive number (`10.5`) | |
 | `techs`, `topics`, `roles` | |
-| `certificate.pdf` file /// the certificate, without personal data | |
+| `certificate.pdf` file - the certificate, without personal data | |
 
 The card opens a dialog with the description, the hours, the body and the links (`n8`): "Verify credential" for the `credential_url` (the issuer's page, the stronger proof) and "View certificate" for the PDF. The PDF is served at a fixed address, `/certificates/<id>.pdf`, so a CV or a post can link to it (`core/content/fixedFiles.ts`); it is kept out of search results (`_headers`). Check the PDF before adding it: CPF and other documents are blacked out, since git keeps every version.
 
-### 4.7 `researches/` /// research or award
+### 4.7 `researches/` - research or award
 
 | Structure | Text |
 | :--- | :--- |
 | `date`* | `title`* |
-| `authors` | `institution` /// per language ("Universidade Federal" / "Federal University") |
-| `paper_url` | `award` /// "1st Place /// Technical Presentation" |
+| `authors` | `institution` - per language ("Universidade Federal" / "Federal University") |
+| `paper_url` | `award` - "1st Place - Technical Presentation" |
 | `techs`, `topics`, `roles` | `description`, body |
 
 The old research `category` ("Iniciação Científica & GIS") is replaced by `topics`. The researches page uses the first topic as the category.
 
-### 4.8 `timeline/` /// career event
+### 4.8 `timeline/` - career event
 
 | Structure | Text |
 | :--- | :--- |
 | `date`* | `title`* |
-| `kind`* /// `education`, `work`, `research`, `project` | `organization` |
-| `link` /// a node (project, research, certification) | `description` |
+| `kind`* - `education`, `work`, `research`, `project` | `organization` |
+| `link` - a node (project, research, certification) | `description` |
 | `techs`, `topics`, `roles` | |
 
 `link` becomes the card's "View Project" / "View Research" button, with the route of the cited node.
 
-### 4.8b `gallery/` /// gallery photo (type `photo`)
+### 4.8b `gallery/` - gallery photo (type `photo`)
 
 | Structure | Text |
 | :--- | :--- |
 | `date`* | `title`* |
-| `format` /// `portrait`, `landscape`, `square` (shape of the photo; no screen reads it today) | `caption` /// caption under the photo |
-| `link` /// a node (project, research, certification, milestone) | `location` |
-| `techs`, `topics`, `roles` | body /// the story of the photo, on the detail page |
-| `cover.*` file /// the photo itself | |
+| `format` - `portrait`, `landscape`, `square` (shape of the photo; no screen reads it today) | `caption` - caption under the photo |
+| `link` - a node (project, research, certification, milestone) | `location` |
+| `techs`, `topics`, `roles` | body - the story of the photo, on the detail page |
+| `cover.*` file - the photo itself | |
 
 The `/gallery` page lists photos from newest to oldest; `/gallery/<id>` shows the full photo, the body, the links and the `link` as "Related". The overview page section shows the four most recent. The page format comes from `core/content/photos.ts` (`photoView`, `allPhotos`).
 
-### 4.9 `groups/` /// collection group
+### 4.9 `groups/` - collection group
 
 The stack groups ("Languages", "Backend & Data") are nodes of their own, so they can be explained like anything else.
 
 | Structure | Text |
 | :--- | :--- |
-| `lucide` /// Lucide icon name (optional) | `name`* |
+| `lucide` - Lucide icon name (optional) | `name`* |
 | `icon.svg` file (optional, instead of Lucide) | `description`, body |
 
 The same group can appear in more than one collection (`frontend` on the home page and on the overview page).
 
-### 4.10 `collections/` /// ordered list
+### 4.10 `collections/` - ordered list
 
 A collection says **which nodes appear in a place on the site, and in what order**. The stacks and the hero are collections.
 
 | Structure | Text |
 | :--- | :--- |
-| `items`* /// links, or groups of links (see 5.4) | `title` |
+| `items`* - links, or groups of links (see 5.4) | `title` |
 
 Collections in use: `home-stack` (the home stack), `about-stack` (the overview page stack and the terminal's `about/stack.txt`) and `hero-roles` (the hero roles).
 
@@ -390,7 +390,7 @@ Backlinks from collections serve the validation and Obsidian, but do not show on
 
 ### 5.6 What the visitor sees
 
-**`n4` /// clicking Vue.js in the stack (language pt):** a context menu, macOS style, with what points to the node. No counters and no titles; the label follows the number of items.
+**`n4` - clicking Vue.js in the stack (language pt):** a context menu, macOS style, with what points to the node. No counters and no titles; the label follows the number of items.
 ```
  [Vue]
 ┌──────────────────────┐   ┌───────────────────┐
@@ -407,7 +407,7 @@ Backlinks from collections serve the validation and Obsidian, but do not show on
 - Certifications, researches and timeline have no page of their own: the link goes to the card, by anchor (`/certifications#id`).
 - Hovering opens the submenu; a click pins it. On mobile, the submenu slides into the menu.
 
-**`n5` /// clicking "Data Science" in the hero:** the same menu, with what points to `[[data-science]]`.
+**`n5` - clicking "Data Science" in the hero:** the same menu, with what points to `[[data-science]]`.
 
 **Wikilink in the body:** "Python" in the PlantE text opens the same menu, without PlantE itself (the page you are on). The HTML carries `<button class="node-ref" data-node="python" data-from="plante">`; the `v-content-links` directive opens `NodeMenuHost`, a single menu mounted in `App.vue`.
 

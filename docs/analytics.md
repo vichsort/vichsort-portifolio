@@ -1,4 +1,4 @@
-# Analytics /// vichsort-portifolio
+# Analytics - vichsort-portifolio
 
 A small analytics of the site's own: where visitors come from, what they open and what they click, on Cloudflare's free plan. The difference from an off-the-shelf tool is the content graph: a visit is recorded against a graph node, so it can be read by tech, category or year, not only by URL. Why it is built this way is in [ADR 0015](adr/0015-own-analytics.md).
 

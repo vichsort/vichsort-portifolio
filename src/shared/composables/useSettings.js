@@ -19,7 +19,7 @@ const chosenLang = useLocalStorage('user-lang', null);
 const currentLang = computed(() =>
   isLang(chosenLang.value) ? chosenLang.value : initialLang,
 );
-// writeDefaults: false /// without it the default is stored at once and initSettings
+// writeDefaults: false - without it the default is stored at once and initSettings
 // never notices it is the first visit (and does not apply the system preference)
 const areAnimationsEnabled = useLocalStorage('user-animations-enabled', true, {
   writeDefaults: false,

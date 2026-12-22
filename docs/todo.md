@@ -1,4 +1,4 @@
-# Pendências /// vichsort-portifolio
+# Pendências - vichsort-portifolio
 
 O que falta, por prioridade. Concluído sai daqui (o histórico fica no git: `git log --grep <código>`). Códigos fixos: `n` interface, `a` fundação técnica, `c` conteúdo.
 

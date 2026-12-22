@@ -1,4 +1,4 @@
-# Graph module (`src/modules/graph`) /// vichsort-portifolio
+# Graph module (`src/modules/graph`) - vichsort-portifolio
 
 Charts built from the content graph (`a4`): the `/graph` page and the preview on the overview page (right after the stack).
 

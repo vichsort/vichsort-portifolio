@@ -15,7 +15,7 @@ const { t, locale } = useI18n();
 const photos = computed(() => allPhotos(locale.value).slice(0, 3));
 
 const meta = (photo) =>
-  [photo.date, photo.location].filter(Boolean).join(' /// ');
+  [photo.date, photo.location].filter(Boolean).join(' - ');
 </script>
 
 <template>
