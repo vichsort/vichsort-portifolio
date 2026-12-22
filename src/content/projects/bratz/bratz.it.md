@@ -28,3 +28,9 @@ summary: Sistema gestionale per supermercati realizzato dal team 4Before, di cui
 ### Come è stato fatto
 
 [[flask|Flask]] con blueprint per dominio sotto il prefisso `/bratz`, [[sqlalchemy|SQLAlchemy]] su [[postgresql|PostgreSQL]], risposte in un formato standard e gestione degli errori centralizzata. Un seeder popola il database con dati realistici per testare i client dell'API fin dal primo giorno.
+
+### Il sito
+
+In seguito ho rivitalizzato entrambi i repository (il contratto della vendita calcolato sul server, una specifica [[openapi|OpenAPI]], test con [[pytest|pytest]] su un [[postgresql|PostgreSQL]] reale, un'immagine [[docker|Docker]] e la CI su [[github-actions|GitHub Actions]]) e ho realizzato il [sito di presentazione di 4Before](https://4before-ifc.github.io/). Mostra cos'è Bratz, come funziona, con schermate e un video dell'app reale, l'ingegneria dietro e chi ha fatto cosa, in inglese e portoghese.
+
+Il sito è fatto con [[sveltekit|SvelteKit]] e [[svelte|Svelte 5]] in [[typescript|TypeScript]], prerenderizzato come statico per GitHub Pages, con animazioni allo scroll in [[gsap|GSAP]] che si disattivano quando il sistema chiede meno movimento e test end-to-end con [[playwright|Playwright]].

@@ -28,3 +28,9 @@ O **BratzCAIXA**, em [[flutter|Flutter]] ([[dart|Dart]]), é a tela do operador,
 ### Como foi feito
 
 [[flask|Flask]] com blueprints por domínio sob o prefixo `/bratz`, [[sqlalchemy|SQLAlchemy]] sobre [[postgresql|PostgreSQL]], respostas num formato padronizado e tratamento de erros centralizado. Um seeder popula o banco com dados realistas para testar os clientes da API desde o primeiro dia.
+
+### O site
+
+Depois, revitalizei os dois repositórios (contrato da venda calculado no servidor, especificação [[openapi|OpenAPI]], testes com [[pytest|pytest]] contra um [[postgresql|PostgreSQL]] real, imagem [[docker|Docker]] e CI no [[github-actions|GitHub Actions]]) e fiz o [site de apresentação da 4Before](https://4before-ifc.github.io/). Ele mostra o que é o Bratz, como funciona, com telas e um vídeo do app real, a engenharia por trás e quem fez o quê, em inglês e português.
+
+O site é feito em [[sveltekit|SvelteKit]] com [[svelte|Svelte 5]] e [[typescript|TypeScript]], prerenderizado como estático para o GitHub Pages, com animações de rolagem em [[gsap|GSAP]] que se desligam quando o sistema pede menos movimento e testes de ponta a ponta em [[playwright|Playwright]].

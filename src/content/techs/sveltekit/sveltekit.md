@@ -1,0 +1,5 @@
+---
+name: SvelteKit
+techs:
+  - "[[svelte]]"
+---
