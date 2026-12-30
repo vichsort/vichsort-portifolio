@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@floating-ui/vue": "^2.0.1",
-    "@vueuse/core": "^14.4.0",
+    "@vueuse/core": "^15.1.0",
     "d3-force": "^3.0.1",
     "front-matter": "^4.0.2",
     "lucide-vue-next": "^1.0.0",
