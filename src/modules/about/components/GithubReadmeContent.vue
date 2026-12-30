@@ -1,26 +1,30 @@
 <script setup>
-import { useI18n } from 'vue-i18n'
-import { Terminal, Sparkles, CheckCircle2, Zap, SlidersHorizontal } from 'lucide-vue-next'
+import { useI18n } from 'vue-i18n';
+import {
+  Sparkles,
+  CheckCircle2,
+  Zap,
+  SlidersHorizontal,
+} from 'lucide-vue-next';
 
-const { t } = useI18n()
+const { t } = useI18n();
 
 const pillars = [
   { key: 'about_page.s3_readme.readme_pillar_1' },
   { key: 'about_page.s3_readme.readme_pillar_2' },
   { key: 'about_page.s3_readme.readme_pillar_3' },
-  { key: 'about_page.s3_readme.readme_pillar_4' }
-]
+  { key: 'about_page.s3_readme.readme_pillar_4' },
+];
 
 const specs = [
   { key: 'about_page.s3_readme.spec_os' },
   { key: 'about_page.s3_readme.spec_editor' },
-  { key: 'about_page.s3_readme.spec_focus' }
-]
+  { key: 'about_page.s3_readme.spec_focus' },
+];
 </script>
 
 <template>
   <div class="readme-body">
-    <!-- Header Markdown -->
     <div class="readme-header">
       <h3 class="greeting-heading">
         {{ t('about_page.s3_readme.readme_header') }}
@@ -30,7 +34,6 @@ const specs = [
       </p>
     </div>
 
-    <!-- Especificações Rápidas -->
     <div class="readme-section specs-section">
       <h4 class="sub-heading">
         <SlidersHorizontal :size="14" class="heading-icon" />
@@ -38,17 +41,12 @@ const specs = [
       </h4>
 
       <div class="specs-grid">
-        <div
-          v-for="(spec, index) in specs"
-          :key="index"
-          class="spec-pill"
-        >
+        <div v-for="(spec, index) in specs" :key="index" class="spec-pill">
           <span class="spec-code">{{ t(spec.key) }}</span>
         </div>
       </div>
     </div>
 
-    <!-- Filosofia de Engenharia -->
     <div class="readme-section">
       <h4 class="sub-heading">
         <Sparkles :size="14" class="heading-icon" />
@@ -56,18 +54,14 @@ const specs = [
       </h4>
 
       <ul class="pillars-list">
-        <li
-          v-for="(pillar, index) in pillars"
-          :key="index"
-          class="pillar-item"
-        >
+        <li v-for="(pillar, index) in pillars" :key="index" class="pillar-item">
           <CheckCircle2 :size="15" class="bullet-icon" />
           <span class="pillar-text">{{ t(pillar.key) }}</span>
         </li>
       </ul>
     </div>
 
-    <!-- Seção Now / Explorando agora -->
+    <!-- Now section: what I am exploring -->
     <div class="readme-section now-section">
       <h4 class="sub-heading">
         <Zap :size="14" class="heading-icon zap-icon" />
@@ -128,11 +122,11 @@ const specs = [
 }
 
 .heading-icon {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .zap-icon {
-  color: #eab308;
+  color: var(--neon-yellow);
 }
 
 .specs-grid {
@@ -172,7 +166,7 @@ const specs = [
 }
 
 .bullet-icon {
-  color: var(--primary);
+  color: var(--primary-text);
   margin-top: 0.2rem;
   flex-shrink: 0;
 }

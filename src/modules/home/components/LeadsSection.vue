@@ -1,47 +1,80 @@
 <script setup>
-import { useI18n } from 'vue-i18n'
-import { ArrowUpRight } from 'lucide-vue-next'
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { ArrowUpRight } from 'lucide-vue-next';
+import { useContent } from '@/core/content/useContent';
 
-const { t } = useI18n()
+const { t } = useI18n();
+const { ofType, text } = useContent();
 
-const statsCards = [
+const projects = ofType('project');
+const researches = ofType('research');
+
+// Earliest year among projects and researches: date is 'YYYY', 'YYYY-MM' or [start, end]
+const firstYear = Math.min(
+  ...[...projects, ...researches]
+    .flatMap(({ data }) => [data.date].flat())
+    .map((d) => parseInt(String(d), 10))
+    .filter(Boolean),
+);
+const yearsCoding = Number.isFinite(firstYear)
+  ? new Date().getFullYear() - firstYear
+  : 0;
+
+// The award lives in the text file (award); pt and en have the same fields, es/it fall back to English
+const awards = researches.filter(({ id }) => text(id).award).length;
+
+// Widths in the 10-column grid, by the number of visible cards
+const LAYOUTS = {
+  4: ['span-7', 'span-3', 'span-5', 'span-5'],
+  3: ['span-4', 'span-3', 'span-3'],
+  2: ['span-5', 'span-5'],
+  1: ['span-10'],
+};
+
+const STATS = [
   {
     id: 'projects',
-    value: '20',
+    value: projects.length,
     unit: '',
     labelKey: 'leads.stats.projects',
     route: '/projects',
-    gridClass: 'span-7',
-    glowClass: 'glow-primary'
+    glowClass: 'glow-primary',
   },
   {
     id: 'experience',
-    value: '3',
+    value: yearsCoding,
     unit: '+',
     labelKey: 'leads.stats.experience',
     route: '/overview',
-    gridClass: 'span-3',
-    glowClass: 'glow-accent'
+    glowClass: 'glow-accent',
   },
   {
     id: 'researches',
-    value: '5',
+    value: awards,
     unit: '',
     labelKey: 'leads.stats.researches',
     route: '/researches',
-    gridClass: 'span-5',
-    glowClass: 'glow-surface'
+    glowClass: 'glow-surface',
   },
   {
     id: 'certs',
-    value: '12',
+    value: ofType('certification').length,
     unit: '',
     labelKey: 'leads.stats.certs',
     route: '/certifications',
-    gridClass: 'span-5',
-    glowClass: 'glow-accent'
-  }
-]
+    glowClass: 'glow-accent',
+  },
+];
+
+// Cards with zero are left out (with no certifications there is no "0 Certifications")
+const statsCards = computed(() => {
+  const visible = STATS.filter((card) => card.value > 0);
+  return visible.map((card, i) => ({
+    ...card,
+    gridClass: LAYOUTS[visible.length][i],
+  }));
+});
 </script>
 
 <template>
@@ -51,13 +84,14 @@ const statsCards = [
         v-for="card in statsCards"
         :key="card.id"
         :to="card.route"
-        class="stat-card surface-card"
+        class="stat-card surface-card interactive"
         :class="[card.gridClass, card.glowClass]"
       >
         <div class="card-inner">
           <div class="stat-header">
             <span class="stat-value">
-              {{ card.value }}<span class="stat-unit" v-if="card.unit">{{ card.unit }}</span>
+              {{ card.value
+              }}<span v-if="card.unit" class="stat-unit">{{ card.unit }}</span>
             </span>
 
             <span class="arrow-wrapper">
@@ -92,9 +126,21 @@ const statsCards = [
   margin: 0 auto;
 }
 
-.span-7 { grid-column: span 7; }
-.span-3 { grid-column: span 3; }
-.span-5 { grid-column: span 5; }
+.span-7 {
+  grid-column: span 7;
+}
+.span-4 {
+  grid-column: span 4;
+}
+.span-3 {
+  grid-column: span 3;
+}
+.span-5 {
+  grid-column: span 5;
+}
+.span-10 {
+  grid-column: span 10;
+}
 
 .stat-card {
   padding: var(--spacing-lg);
@@ -107,11 +153,19 @@ const statsCards = [
 }
 
 .glow-primary {
-  background: radial-gradient(circle at top right, var(--primary-subtle), var(--bg-surface-1) 70%);
+  background: radial-gradient(
+    circle at top right,
+    var(--primary-subtle),
+    var(--bg-surface-1) 70%
+  );
 }
 
 .glow-accent {
-  background: radial-gradient(circle at top right, var(--accent-subtle), var(--bg-surface-1) 70%);
+  background: radial-gradient(
+    circle at top right,
+    var(--accent-subtle),
+    var(--bg-surface-1) 70%
+  );
 }
 
 .glow-surface {
@@ -142,7 +196,7 @@ const statsCards = [
 
 .stat-unit {
   font-size: 0.5em;
-  color: var(--primary);
+  color: var(--primary-text);
   vertical-align: super;
 }
 
@@ -159,7 +213,7 @@ const statsCards = [
 
 .stat-card:hover .arrow-wrapper {
   background-color: var(--primary);
-  color: #ffffff;
+  color: var(--text-on-primary);
   transform: translate(2px, -2px);
 }
 
@@ -173,6 +227,9 @@ const statsCards = [
   color: var(--text-primary);
   letter-spacing: -0.5px;
   margin: 0;
+  /* The arcade font is wide: with an enlarged font on mobile, "Publicados" does not fit */
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .hover-label {
@@ -181,7 +238,7 @@ const statsCards = [
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: var(--primary);
+  color: var(--primary-text);
   margin-top: 0.5rem;
   display: block;
   opacity: 0;
@@ -200,13 +257,21 @@ const statsCards = [
   right: -20px;
   width: 120px;
   height: 120px;
-  background-image: radial-gradient(circle, var(--border-medium) 1.5px, transparent 2px);
+  background-image: radial-gradient(
+    circle,
+    var(--border-medium) 1.5px,
+    transparent 2px
+  );
   background-size: 12px 12px;
   opacity: 0.4;
   pointer-events: none;
 }
 
 @media (max-width: 900px) {
+  .leads-container {
+    padding: var(--spacing-2xl) var(--spacing-md);
+  }
+
   .grid-wrapper {
     display: flex;
     flex-direction: column;

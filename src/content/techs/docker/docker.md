@@ -1,3 +1,5 @@
 ---
 name: Docker
+techs:
+  - "[[linux]]"
 ---

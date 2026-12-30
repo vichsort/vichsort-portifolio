@@ -1,19 +1,21 @@
 <script setup>
-import { useI18n } from 'vue-i18n'
-import MacWindow from './MacWindow.vue'
-import GithubReadmeContent from './GithubReadmeContent.vue'
+import { useI18n } from 'vue-i18n';
+import MacWindow from './MacWindow.vue';
+import GithubReadmeContent from './GithubReadmeContent.vue';
 
-const { t } = useI18n()
+const { t } = useI18n();
 </script>
 
 <template>
   <section class="description-section">
-    <!-- Coluna Esquerda: Texto Autoral & Mentalidade -->
-    <div class="left-column">
-      <h2 class="section-title">
-        {{ t('about_page.s3_readme.left_title') }}
-      </h2>
+    <!-- The title spans the full width: in the left column, "convencional" did not fit
+         in the pixel font and ended up under the README window -->
+    <h2 class="section-title">
+      {{ t('about_page.s3_readme.left_title') }}
+    </h2>
 
+    <!-- Left column: own text and mindset -->
+    <div class="left-column">
       <div class="text-content">
         <p class="narrative-paragraph">
           {{ t('about_page.s3_readme.left_p1') }}
@@ -25,7 +27,7 @@ const { t } = useI18n()
       </div>
     </div>
 
-    <!-- Coluna Direita: Janela macOS com o README (Mais ampla) -->
+    <!-- Right column: macOS window with the README (wider) -->
     <div class="right-column">
       <MacWindow :title="t('about_page.s3_readme.window_title')">
         <GithubReadmeContent />
@@ -37,22 +39,30 @@ const { t } = useI18n()
 <style scoped>
 .description-section {
   display: grid;
-  grid-template-columns: 0.8fr 1.45fr;
-  gap: var(--spacing-2xl);
+  /* minmax(0, ...): the wide README does not push the column off the screen */
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.45fr);
+  grid-template-areas:
+    'title title'
+    'text window';
+  column-gap: var(--spacing-2xl);
+  row-gap: var(--spacing-xl);
   align-items: center;
   margin-top: var(--spacing-xl);
   margin-bottom: var(--spacing-xl);
 }
 
 .left-column {
+  grid-area: text;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
 }
 
 .section-title {
+  grid-area: title;
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  /* minimum in vw: the longest word has to fit on a 360px screen */
+  font-size: clamp(min(2rem, 6vw), 3.5vw, 2.75rem);
   color: var(--text-primary);
   line-height: 1.15;
   letter-spacing: -0.5px;
@@ -72,13 +82,17 @@ const { t } = useI18n()
 }
 
 .right-column {
+  grid-area: window;
   width: 100%;
 }
 
 @media (max-width: 960px) {
   .description-section {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-xl);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'title'
+      'text'
+      'window';
   }
 }
 </style>

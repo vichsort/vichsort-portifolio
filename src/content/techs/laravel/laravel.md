@@ -1,0 +1,5 @@
+---
+name: Laravel
+techs:
+  - "[[php]]"
+---

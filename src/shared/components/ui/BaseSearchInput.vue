@@ -1,44 +1,50 @@
 <script setup>
-import { computed } from 'vue'
-import { Search, X } from 'lucide-vue-next'
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { Search, X } from 'lucide-vue-next';
 
 const props = defineProps({
   modelValue: {
     type: String,
-    default: ''
+    default: '',
   },
+  // Without a placeholder, uses the search label in the active language
   placeholder: {
     type: String,
-    default: 'Buscar...'
+    default: '',
   },
   clearable: {
     type: Boolean,
-    default: true
+    default: true,
   },
   disabled: {
     type: Boolean,
-    default: false
-  }
-})
+    default: false,
+  },
+});
 
-const emit = defineEmits(['update:modelValue', 'clear'])
+const emit = defineEmits(['update:modelValue', 'clear']);
 
-const hasValue = computed(() => Boolean(props.modelValue && props.modelValue.trim().length > 0))
+const { t } = useI18n();
+
+const hasValue = computed(() =>
+  Boolean(props.modelValue && props.modelValue.trim().length > 0),
+);
 
 const handleInput = (event) => {
-  emit('update:modelValue', event.target.value)
-}
+  emit('update:modelValue', event.target.value);
+};
 
 const clearInput = () => {
-  emit('update:modelValue', '')
-  emit('clear')
-}
+  emit('update:modelValue', '');
+  emit('clear');
+};
 
 const handleKeydown = (event) => {
   if (event.key === 'Escape' && hasValue.value) {
-    clearInput()
+    clearInput();
   }
-}
+};
 </script>
 
 <template>
@@ -50,22 +56,22 @@ const handleKeydown = (event) => {
 
     <input
       :value="modelValue"
-      @input="handleInput"
-      @keydown="handleKeydown"
-      :placeholder="placeholder"
+      :placeholder="placeholder || t('common.search_label')"
       :disabled="disabled"
       type="text"
       class="input-field"
-      aria-label="Campo de busca"
+      :aria-label="t('common.search_label')"
+      @input="handleInput"
+      @keydown="handleKeydown"
     />
 
     <button
       v-if="clearable && hasValue"
-      @click="clearInput"
       type="button"
       class="clear-btn"
-      aria-label="Limpar busca"
-      title="Limpar"
+      :aria-label="t('common.clear_search')"
+      :title="t('common.clear_search')"
+      @click="clearInput"
     >
       <X :size="14" />
     </button>
@@ -77,12 +83,18 @@ const handleKeydown = (event) => {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.6rem 1rem;
+  height: var(--control-height);
+  padding: 0 1rem;
+  box-sizing: border-box;
   border-radius: var(--radius-full);
   background-color: var(--bg-surface-2);
   border: 1px solid var(--border-subtle);
   transition: all var(--transition-fast);
   width: 100%;
+}
+
+.base-search-input:hover {
+  border-color: var(--primary-border);
 }
 
 .base-search-input:focus-within {
@@ -98,7 +110,7 @@ const handleKeydown = (event) => {
 }
 
 .base-search-input:focus-within .search-icon {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .input-field {

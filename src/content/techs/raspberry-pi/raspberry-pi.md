@@ -1,5 +1,7 @@
 ---
-name: Raspberry PI
+name: Raspberry Pi
 aliases:
   - Raspberry Pi
+techs:
+  - "[[linux]]"
 ---

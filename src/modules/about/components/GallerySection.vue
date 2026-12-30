@@ -1,31 +1,21 @@
 <script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { allPhotos } from '@/core/content/photos';
 import {
   Camera,
-  Calendar,
-  MapPin,
   Sparkles,
   ArrowUpRight,
-  Image as ImageIcon
-} from 'lucide-vue-next'
+  Image as ImageIcon,
+} from 'lucide-vue-next';
 
-const { t, tm, rt } = useI18n()
+const { t, locale } = useI18n();
 
-const rawItems = computed(() => tm('about_page.s6_gallery.items') || [])
+// The three most recent photos; the newest one takes the large tile
+const photos = computed(() => allPhotos(locale.value).slice(0, 3));
 
-const galleryItems = computed(() => {
-  return rawItems.value.map((item) => ({
-    id: rt(item.id),
-    title: rt(item.title),
-    category: rt(item.category),
-    date: rt(item.date),
-    location: rt(item.location),
-    caption: rt(item.caption),
-    image: rt(item.image),
-    format: rt(item.format) || 'square'
-  }))
-})
+const meta = (photo) =>
+  [photo.date, photo.location].filter(Boolean).join(' - ');
 </script>
 
 <template>
@@ -37,7 +27,9 @@ const galleryItems = computed(() => {
           <span>{{ t('about_page.s6_gallery.photo_badge') }}</span>
         </span>
         <h2 class="section-title">{{ t('about_page.s6_gallery.title') }}</h2>
-        <p class="section-subtitle">{{ t('about_page.s6_gallery.subtitle') }}</p>
+        <p class="section-subtitle">
+          {{ t('about_page.s6_gallery.subtitle') }}
+        </p>
       </div>
 
       <router-link to="/gallery" class="view-gallery-btn">
@@ -47,55 +39,30 @@ const galleryItems = computed(() => {
       </router-link>
     </header>
 
-    <!-- Bento Grid (Opção 1: 3 Colunas x 2 Linhas) -->
-    <div class="bento-grid">
-      <div
-        v-for="item in galleryItems"
-        :key="item.id"
-        class="bento-card surface-card"
-        :class="`format-${item.format}`"
+    <div class="mosaic">
+      <router-link
+        v-for="photo in photos"
+        :key="photo.id"
+        :to="`/gallery/${photo.id}`"
+        class="tile"
       >
-        <!-- Container de Imagem / Placeholder -->
-        <div class="image-wrapper">
-          <img
-            v-if="item.image"
-            :src="item.image"
-            :alt="item.title"
-            loading="lazy"
-            class="bento-img"
-            @error="(e) => e.target.style.display = 'none'"
-          />
-
-          <!-- Fallback Visual Elegante quando não há imagem carregada -->
-          <div class="placeholder-pattern" aria-hidden="true">
-            <ImageIcon :size="36" class="placeholder-icon" />
-            <span class="placeholder-label">{{ item.category }}</span>
-          </div>
-
-          <div class="gradient-overlay" aria-hidden="true"></div>
+        <img
+          v-if="photo.image"
+          :src="photo.image"
+          :alt="photo.title"
+          loading="lazy"
+          class="tile-img"
+        />
+        <div v-else class="tile-placeholder" aria-hidden="true">
+          <ImageIcon :size="36" />
         </div>
 
-        <!-- Conteúdo Textual Sobreposto -->
-        <div class="card-content">
-          <div class="card-meta">
-            <span class="category-pill">{{ item.category }}</span>
-            <span class="date-pill" v-if="item.date">
-              <Calendar :size="11" />
-              <span>{{ item.date }}</span>
-            </span>
-          </div>
-
-          <div class="text-block">
-            <h3 class="item-title">{{ item.title }}</h3>
-            <p class="item-caption">{{ item.caption }}</p>
-          </div>
-
-          <div class="location-row" v-if="item.location">
-            <MapPin :size="12" class="loc-icon" />
-            <span>{{ item.location }}</span>
-          </div>
+        <div class="tile-text">
+          <h3 class="tile-title">{{ photo.title }}</h3>
+          <p v-if="photo.caption" class="tile-caption">{{ photo.caption }}</p>
+          <p v-if="meta(photo)" class="tile-meta">{{ meta(photo) }}</p>
         </div>
-      </div>
+      </router-link>
     </div>
   </section>
 </template>
@@ -130,7 +97,7 @@ const galleryItems = computed(() => {
   gap: 0.35rem;
   font-family: var(--font-heading);
   font-size: var(--text-xs);
-  color: var(--primary);
+  color: var(--primary-text);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   width: fit-content;
@@ -168,219 +135,137 @@ const galleryItems = computed(() => {
 .view-gallery-btn:hover {
   background-color: var(--primary);
   border-color: var(--primary);
-  color: #ffffff;
+  color: var(--text-on-primary);
   transform: translateY(-2px);
   box-shadow: var(--shadow-glow);
 }
 
-/* Bento Grid */
-.bento-grid {
+/* Two photos stacked on the left, the newest one large on the right. The rows are uneven
+   on purpose, so the seam on the left does not cut the section in half */
+.mosaic {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: 240px;
-  gap: var(--spacing-md);
+  grid-template-columns: 2fr 3fr;
+  /* rem and auto: the rows follow the font size from the settings and grow if the text needs it */
+  grid-template-rows: minmax(15rem, auto) minmax(19rem, auto);
+  gap: var(--spacing-sm);
 }
 
-.bento-card {
+.tile {
   position: relative;
+  display: flex;
+  align-items: flex-end;
   overflow: hidden;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
-  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-2);
+  color: var(--on-photo-text);
+  text-decoration: none;
+  transition: box-shadow var(--transition-base);
 }
 
-.bento-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--primary-border);
+.tile:first-child {
+  grid-column: 2;
+  grid-row: 1 / -1;
+}
+
+.tile:hover {
   box-shadow: var(--shadow-card-hover);
 }
 
-/* Variações de Tamanho do Bento Box */
-.format-portrait {
-  grid-column: span 1;
-  grid-row: span 2;
+.tile:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }
 
-.format-landscape {
-  grid-column: span 2;
-  grid-row: span 1;
-}
-
-.format-square {
-  grid-column: span 1;
-  grid-row: span 1;
-}
-
-/* Imagem & Overlay */
-.image-wrapper {
+.tile-img,
+.tile-placeholder {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  background-color: var(--bg-surface-2);
 }
 
-.bento-img {
-  width: 100%;
-  height: 100%;
+.tile-img {
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform var(--transition-smooth);
 }
 
-.bento-card:hover .bento-img {
-  transform: scale(1.05);
+.tile:hover .tile-img {
+  transform: scale(1.03);
 }
 
-.placeholder-pattern {
-  position: absolute;
-  inset: 0;
+.tile-placeholder {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
   color: var(--text-muted);
-  opacity: 0.35;
-  background: radial-gradient(circle at center, var(--primary-subtle), transparent 70%);
 }
 
-.placeholder-icon {
-  color: var(--primary);
-}
-
-.placeholder-label {
-  font-family: var(--font-heading);
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.gradient-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(8, 7, 17, 0.95) 0%, rgba(8, 7, 17, 0.45) 50%, rgba(8, 7, 17, 0.1) 100%);
-  pointer-events: none;
-}
-
-/* Conteúdo Textual */
-.card-content {
+/* The gradient belongs to the text, not to the tile: the rest of the photo stays clean */
+.tile-text {
   position: relative;
-  z-index: 2;
-  height: 100%;
-  padding: var(--spacing-lg);
+  width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  pointer-events: none;
-}
-
-.card-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.category-pill {
-  font-size: var(--text-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--primary);
-  background-color: var(--bg-surface-elevated);
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--primary-border);
-  backdrop-filter: blur(8px);
-}
-
-.date-pill {
-  display: inline-flex;
-  align-items: center;
   gap: 0.25rem;
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  background-color: rgba(8, 7, 17, 0.7);
-  padding: 0.2rem 0.5rem;
-  border-radius: var(--radius-full);
-  backdrop-filter: blur(4px);
+  padding: var(--spacing-xl) var(--spacing-md) var(--spacing-md);
+  background: var(--on-photo-scrim);
 }
 
-.text-block {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  margin-top: auto;
-}
-
-.item-title {
+.tile-title {
   font-family: var(--font-body);
-  font-weight: 700;
   font-size: var(--text-base);
-  color: #ffffff;
+  font-weight: 700;
   line-height: 1.3;
 }
 
-.format-portrait .item-title {
-  font-size: var(--text-lg);
-}
-
-.item-caption {
-  font-size: var(--text-xs);
-  color: rgba(248, 250, 252, 0.8);
+.tile-caption {
+  display: none;
+  font-size: var(--text-sm);
   line-height: 1.5;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  color: var(--on-photo-text-secondary);
 }
 
-.location-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
+.tile-meta {
   font-size: var(--text-xs);
-  color: rgba(248, 250, 252, 0.6);
-  padding-top: var(--spacing-xs);
+  color: var(--on-photo-text-secondary);
 }
 
-.loc-icon {
-  color: var(--primary);
+/* Only the large tile has room for the caption */
+.tile:first-child .tile-text {
+  padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-lg);
 }
 
-@media (max-width: 900px) {
-  .bento-grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 220px;
-  }
-
-  .format-portrait {
-    grid-column: span 1;
-    grid-row: span 2;
-  }
-
-  .format-landscape {
-    grid-column: span 2;
-    grid-row: span 1;
-  }
+.tile:first-child .tile-title {
+  font-size: var(--text-xl);
 }
 
-@media (max-width: 600px) {
-  .bento-grid {
-    grid-template-columns: 1fr;
-    grid-auto-rows: auto;
+.tile:first-child .tile-caption {
+  display: block;
+}
+
+/* Phone: the large photo on top, the other two side by side below it */
+@media (max-width: 700px) {
+  .mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(18rem, auto) minmax(13rem, auto);
   }
 
-  .format-portrait,
-  .format-landscape,
-  .format-square {
-    grid-column: span 1;
-    grid-row: span 1;
-    min-height: 240px;
+  .tile:first-child {
+    grid-column: 1 / -1;
+    grid-row: 1;
   }
 
-  .card-content {
-    padding: var(--spacing-md);
+  .tile:first-child .tile-text,
+  .tile-text {
+    padding: var(--spacing-xl) var(--spacing-sm) var(--spacing-sm);
+  }
+
+  .tile-title {
+    font-size: var(--text-sm);
+  }
+
+  .tile:first-child .tile-title {
+    font-size: var(--text-lg);
   }
 }
 </style>

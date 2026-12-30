@@ -1,11 +1,10 @@
 {
   "terminal": {
     "title": "Terminal",
-    "welcome": "VSH (Vitor Shell) — v1.0.0",
+    "welcome": "VSH (Vitor Shell) - v1.0.0",
     "help_hint": "Type 'help' to list available commands.",
-    "prompt_user": "vitor",
-    "prompt_host": "vichos",
-    "placeholder": "Type a command...",
+    "prompt_label": "Terminal command line",
+    "banner_label": "Terminal ASCII art",
     "commands": {
       "help": {
         "description": "Lists available commands or details about a command",
@@ -57,7 +56,7 @@
       },
       "projects": {
         "description": "Lists projects or displays project details",
-        "usage": "projects [--stack=x] [--featured] [slug]"
+        "usage": "projects [--featured] [--stack=x] [slug]"
       },
       "skills": {
         "description": "Displays technology stack matrix",
@@ -93,7 +92,43 @@
       },
       "grep": {
         "description": "Searches for text patterns inside files",
-        "usage": "grep <term> [path]"
+        "usage": "grep [-i] <term> [path]"
+      },
+      "links": {
+        "description": "Shows a graph node's links: what it points to and what points to it",
+        "usage": "links <id>"
+      },
+      "theme": {
+        "description": "Shows or switches the site theme (dark, light or toggle)",
+        "usage": "theme [dark{'|'}light{'|'}toggle]"
+      },
+      "lang": {
+        "description": "Lists the languages or switches the site language",
+        "usage": "lang [code]"
+      },
+      "neofetch": {
+        "description": "Shows system info next to the logo",
+        "usage": "neofetch"
+      },
+      "matrix": {
+        "description": "Enter the Matrix (Ctrl+C to exit)",
+        "usage": "matrix"
+      },
+      "rm": {
+        "description": "Removes files (the system is read-only... almost always)",
+        "usage": "rm [-rf] <file>"
+      },
+      "history": {
+        "description": "Lists the commands run in this session (history -c clears it)",
+        "usage": "history [-c]"
+      },
+      "exit": {
+        "description": "Ends the terminal session",
+        "usage": "exit"
+      },
+      "gui": {
+        "description": "Goes back to the graphical interface, keeping the session",
+        "usage": "gui"
       }
     },
     "errors": {
@@ -102,8 +137,154 @@
       "no_such_file": "{cmd}: {path}: No such file or directory",
       "is_a_directory": "{cmd}: {path}: Is a directory",
       "not_a_directory": "{cmd}: {path}: Not a directory",
-      "missing_arg": "{cmd}: missing required argument: {arg}"
+      "missing_arg": "{cmd}: missing required argument: {arg}",
+      "execution_failed": "{cmd}: execution failed: {message}",
+      "syntax_error": "syntax error near '{token}'",
+      "internal": "vsh: internal error: {message}",
+      "read_only": "{cmd}: cannot remove '{path}': Read-only file system"
+    },
+    "args": {
+      "file": "<file>",
+      "term": "<term>",
+      "id": "<id>"
+    },
+    "output": {
+      "help": {
+        "title": "Available commands:",
+        "footer": "Type 'help <command>' for details and syntax.",
+        "manual": "MANUAL",
+        "usage": "USAGE",
+        "description": "DESCRIPTION",
+        "aliases": "ALIASES",
+        "no_aliases": "none"
+      },
+      "about": {
+        "location": "Location",
+        "education": "Education",
+        "about": "ABOUT",
+        "environment": "WORKFLOW & ENVIRONMENT",
+        "philosophy": "ENGINEERING PHILOSOPHY"
+      },
+      "stack": {
+        "title": "CORE STACK & TECHNICAL ENVIRONMENT"
+      },
+      "timeline": {
+        "title": "TIMELINE & PROFESSIONAL JOURNEY"
+      },
+      "certifications": {
+        "title": "CERTIFICATIONS & CREDENTIALS",
+        "issuer": "Issuer",
+        "hours": "Hours",
+        "skills": "Skills",
+        "credential": "Credential"
+      },
+      "researches": {
+        "title": "RESEARCH PAPERS & SCIENTIFIC AWARDS",
+        "topics": "Topics",
+        "institution": "Institution",
+        "authors": "Authors",
+        "award": "Award",
+        "summary": "Summary"
+      },
+      "contact": {
+        "title": "DIRECT CONTACT & PROFESSIONAL NETWORKS",
+        "closing": "Always open to new projects, technical collaborations, and engineering challenges."
+      },
+      "projects": {
+        "not_found": "vsh: projects: project '{slug}' not found.",
+        "project": "PROJECT",
+        "period": "Timeline",
+        "techs": "Tech Stack",
+        "summary": "Summary",
+        "tip": "TIP",
+        "tip_text": "To read the full Markdown case study, run: cat projects/{slug}/README.md",
+        "no_match": "vsh: no projects match the specified filter.",
+        "list_title": "FEATURED ENGINEERING PROJECTS",
+        "command": "Command",
+        "command_text": "projects {slug}  (or: cat projects/{slug}/README.md)",
+        "footer": "Run 'projects <name>' for details, or 'cat projects/<name>/README.md' for the case study."
+      },
+      "resume": {
+        "downloading": "[vsh]: Downloading resume ({lang})...",
+        "unavailable": "[vsh]: resume not available yet. Meanwhile, try: contact"
+      },
+      "links": {
+        "outgoing": "Points to",
+        "incoming": "Referenced by",
+        "none": "no links",
+        "not_found": "vsh: links: '{id}' is not in the graph.",
+        "types": {
+          "tech": "Techs",
+          "topic": "Topics",
+          "role": "Roles",
+          "category": "Categories",
+          "group": "Groups",
+          "project": "Projects",
+          "certification": "Certifications",
+          "research": "Research",
+          "timeline": "Timeline",
+          "collection": "Collections",
+          "photo": "Photos"
+        }
+      },
+      "grep": {
+        "no_match": "vsh: grep: '{term}': no matches found."
+      },
+      "find": {
+        "no_match": "vsh: find: '{term}': no files or directories found."
+      },
+      "cat": {
+        "binary_pdf": "[vsh]: binary PDF file. To download it, run: resume"
+      },
+      "theme": {
+        "current": "Current theme: {theme}. Use: theme dark {'|'} theme light {'|'} theme toggle",
+        "changed": "Theme switched to {theme}.",
+        "invalid": "vsh: theme: '{value}' is not a theme. Use dark, light or toggle."
+      },
+      "lang": {
+        "list": "Languages (* = current). Use: lang <code>",
+        "changed": "Language switched to {lang}.",
+        "invalid": "vsh: lang: '{value}' is not a language. Available: {codes}"
+      },
+      "neofetch": {
+        "uptime": "{n} min | {n} mins",
+        "packages": "{n} (techs) | {n} (techs)"
+      },
+      "matrix": {
+        "reduced": "matrix: animation disabled (reduced motion is on in settings)",
+        "exit_hint": "Ctrl+C or tap to exit"
+      },
+      "rm": {
+        "restored": "System restored from backup. Just kidding: the VFS is read-only, nothing was deleted.",
+        "panic": "kernel panic: unable to mount root",
+        "removed": "removed '{path}'"
+      },
+      "gui": {
+        "already": "gui: you're already in the graphical interface; the terminal lives inside it."
+      }
+    },
+    "language_changed": "[vsh]: language changed to {lang}. What is already on screen stays in the previous language.",
+    "window": {
+      "end_session": "End session",
+      "minimize": "Minimize (back to home)",
+      "fullscreen": "Full screen",
+      "exit_fullscreen": "Exit full screen",
+      "collapse": "Collapse",
+      "expand": "Expand",
+      "open": "Open the terminal"
+    },
+    "section": {
+      "label": "Rather use the command line?",
+      "hint": "A real shell over the site's content: browse with ls and cd, read with cat, follow connections with links. Type help to start; the green button opens the terminal full screen."
+    },
+    "mobile": {
+      "title": "The terminal wants a real keyboard",
+      "text": "Open {url} on a computer to use it. Meanwhile, watch a recorded session.",
+      "share": "Share link",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "back": "Back to the site",
+      "video_label": "Recorded terminal session: neofetch, featured projects, reading an article, graph links and the matrix rain"
     }
   }
 }
-

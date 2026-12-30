@@ -1,5 +1,0 @@
----
-name: Leaflet
-techs:
-  - "[[javascript]]"
----

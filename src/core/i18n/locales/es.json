@@ -1,0 +1,110 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Sobre mí",
+    "projects": "Proyectos",
+    "researches": "Investigaciones",
+    "certifications": "Certificaciones",
+    "contact": "Contacto",
+    "gallery": "Galería",
+    "graph": "Grafo",
+    "terminal": "Terminal",
+    "more": "Más páginas",
+    "back": "Volver a las páginas principales",
+    "main_label": "Navegación principal",
+    "settings": "Configuración y accesibilidad",
+    "open_menu": "Abrir menú de navegación",
+    "close_menu": "Cerrar menú"
+  },
+  "settings": {
+    "close_menu": "Cerrar menú",
+    "appearance": {
+      "label": "Apariencia",
+      "dark": "Modo oscuro",
+      "light": "Modo claro"
+    },
+    "language": "Idioma",
+    "accessibility": {
+      "label": "Accesibilidad",
+      "font_size": "Tamaño de fuente",
+      "animations": "Animaciones",
+      "on": "ACTIVADO",
+      "off": "DESACTIVADO",
+      "font_decrease": "Reducir fuente",
+      "font_increase": "Aumentar fuente"
+    },
+    "terminal": {
+      "label": "Terminal",
+      "open": "Abrir terminal"
+    },
+    "privacy": {
+      "label": "Privacidad",
+      "notice": "Cuento las visitas para saber qué interesa aquí: páginas, clics, comandos de la terminal, de dónde vino la visita, ciudad aproximada, dispositivo, idioma y tema. Sin cookies y sin guardar nombre, e-mail ni IP. Lo borro después de 12 meses.",
+      "count_me": "Contar mi visita",
+      "browser_refused": "Tu navegador pide que no te rastreen (Global Privacy Control), así que no cuento tu visita."
+    },
+    "title": "Configs"
+  },
+  "common": {
+    "explore": "Explorar",
+    "view_more": "Ver más",
+    "loading": "Cargando...",
+    "untranslated": "Sin traducir - en {lang}",
+    "view_label": "Modo de visualización",
+    "view_grid": "Cuadrícula",
+    "view_list": "Lista",
+    "remove_filter": "Quitar filtro",
+    "back": "Volver",
+    "close": "Cerrar",
+    "search_label": "Buscar",
+    "clear_search": "Limpiar búsqueda",
+    "logo_alt": "Logo de NEAT"
+  },
+  "node_menu": {
+    "title": "Acciones",
+    "project": "Ver proyecto | Ver proyectos",
+    "research": "Ver investigación | Ver investigaciones",
+    "certification": "Ver certificado | Ver certificados",
+    "timeline": "Ver en la trayectoria",
+    "photo": "Ver foto | Ver fotos",
+    "tech": "Relacionada | Relacionadas",
+    "see_all": "Ver todos"
+  },
+  "not_found": {
+    "title": "404",
+    "subtitle": "Página no encontrada",
+    "description": "El enlace que intentaste abrir no existe, cambió o fue movido.",
+    "back_home": "Volver al inicio"
+  },
+  "construction": {
+    "title": "En construcción",
+    "subtitle": "El portafolio completo llega pronto."
+  },
+  "footer": {
+    "tagline": "Web, apps, ciencia de datos y nube.",
+    "navigation": "Navegación",
+    "contact": "Contacto",
+    "copy_email": "Copiar e-mail",
+    "copied": "¡Copiado!",
+    "back_to_top": "Volver arriba",
+    "rights": "© {year} {brand} by Vitor.",
+    "terminal": "Terminal",
+    "privacy": "Privacidad"
+  },
+  "languages": {
+    "pt": "portugués",
+    "en": "inglés",
+    "es": "español",
+    "it": "italiano"
+  },
+  "aura": {
+    "help_label": "¿Por qué el fondo está quieto?",
+    "help_text": "Este fondo tiene una versión animada en WebGL, que está desactivada en este navegador. Activa la aceleración por hardware en la configuración del navegador y recarga la página para verla."
+  },
+  "cta": {
+    "title": "¿Construimos algo juntos?",
+    "subtitle": "Ya sea para un nuevo proyecto, consultoría técnica u oportunidad profesional, siempre estoy abierto a una buena conversación.",
+    "projects_btn": "Ver todos los proyectos",
+    "contact_btn": "Ponerse en contacto"
+  }
+}

@@ -1,0 +1,5 @@
+---
+name: SQLAlchemy
+techs:
+  - "[[python]]"
+---

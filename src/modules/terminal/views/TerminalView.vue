@@ -1,113 +1,85 @@
 <script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { ArrowLeft, Terminal as TerminalIcon } from 'lucide-vue-next'
-import TerminalScreen from '../components/screen/TerminalScreen.vue'
-import { useTerminal } from '../composables/useTerminal'
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
+import { useFullscreen, useMediaQuery } from '@vueuse/core';
+import TerminalWindow from '../components/TerminalWindow.vue';
+import TerminalMobileDemo from '../components/TerminalMobileDemo.vue';
+import { useTerminal } from '../composables/useTerminal';
+import { navigateWithTransition } from '@/shared/composables/useViewTransition';
 
-const { t } = useI18n()
+/**
+ * /terminal: only the window, filling the screen (route with meta.bare, no navbar or footer).
+ * Red ends the session and goes back to the terminal section on the home page; yellow
+ * goes back keeping the session; green toggles the browser's full screen.
+ * Theme and language change through the theme and lang commands.
+ * On phones, the demo video and the way back to the site (t13).
+ */
+const { t } = useI18n();
+const router = useRouter();
+const { reset } = useTerminal();
+const { isFullscreen, toggle: toggleFullscreen } = useFullscreen();
+const isMobile = useMediaQuery('(max-width: 768px)');
 
-const {
-  user,
-  host,
-  input,
-  history,
-  displayPath,
-  isExecuting,
-  execute
-} = useTerminal()
+// The window "shrinks" back to its place on the home page
+const backToHome = () =>
+  navigateWithTransition(
+    router,
+    { path: '/', hash: '#terminal' },
+    { waitFor: 'terminal', center: true },
+  );
 
-const welcomeText = computed(() => {
-  return `${t('terminal.welcome')}\n${t('terminal.help_hint')}`
-})
+const endSession = () => {
+  reset();
+  backToHome();
+};
+
+const maximizeLabel = computed(() =>
+  t(
+    isFullscreen.value
+      ? 'terminal.window.exit_fullscreen'
+      : 'terminal.window.fullscreen',
+  ),
+);
 </script>
 
 <template>
-  <main class="terminal-view">
-    <header class="terminal-nav-header">
-      <router-link to="/" class="back-link">
-        <ArrowLeft :size="18" />
-        <span>{{ t('common.back_to_home') }}</span>
-      </router-link>
-
-      <div class="terminal-title-tag">
-        <TerminalIcon :size="16" />
-        <span>{{ t('terminal.title') }}</span>
-      </div>
-    </header>
-
-    <div class="terminal-container surface-card">
-      <TerminalScreen
-        v-model="input"
-        :history="history"
-        :cwd="displayPath"
-        :user="user"
-        :host="host"
-        :disabled="isExecuting"
-        :welcome-message="welcomeText"
-        @submit="execute"
-      />
-    </div>
+  <main
+    id="terminal-page"
+    class="terminal-page"
+    :class="{ 'is-mobile': isMobile }"
+  >
+    <template v-if="isMobile">
+      <!-- The window has its own title; the demo has none (n36) -->
+      <h1 class="sr-only">{{ t('nav.terminal') }}</h1>
+      <TerminalMobileDemo show-back @back="backToHome" />
+    </template>
+    <TerminalWindow
+      v-else
+      :close-label="t('terminal.window.end_session')"
+      :minimize-label="t('terminal.window.minimize')"
+      :maximize-label="maximizeLabel"
+      @close="endSession"
+      @minimize="backToHome"
+      @maximize="toggleFullscreen"
+    />
   </main>
 </template>
 
 <style scoped>
-.terminal-view {
-  min-height: calc(100vh - 5rem);
+.terminal-page {
+  position: fixed;
+  inset: 0;
   display: flex;
-  flex-direction: column;
-  padding: 1.5rem 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
+  padding: clamp(0.5rem, 2vw, 1.5rem);
+  background-color: var(--bg-canvas);
   box-sizing: border-box;
 }
 
-.terminal-nav-header {
-  display: flex;
+.terminal-page.is-mobile {
+  position: static;
+  min-height: 100vh;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-}
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--text-muted);
-  text-decoration: none;
-  font-size: var(--text-sm);
-  transition: color var(--transition-fast);
-}
-
-.back-link:hover {
-  color: var(--text-primary);
-}
-
-.terminal-title-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
-  font-family: var(--font-heading);
-}
-
-.terminal-container {
-  flex: 1;
-  min-height: 550px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  background-color: var(--bg-canvas);
-  box-shadow: var(--shadow-card);
-}
-
-@media (max-width: 768px) {
-  .terminal-view {
-    padding: 1rem;
-  }
+  padding: var(--spacing-lg) var(--spacing-md);
 }
 </style>
-

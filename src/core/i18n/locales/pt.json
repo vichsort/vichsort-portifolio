@@ -5,7 +5,16 @@
     "projects": "Projetos",
     "researches": "Pesquisas",
     "certifications": "Certificações",
-    "contact": "Contato"
+    "contact": "Contato",
+    "gallery": "Galeria",
+    "graph": "Grafo",
+    "terminal": "Terminal",
+    "more": "Mais páginas",
+    "back": "Voltar às páginas principais",
+    "main_label": "Navegação principal",
+    "settings": "Configurações e acessibilidade",
+    "open_menu": "Abrir menu de navegação",
+    "close_menu": "Fechar menu"
   },
   "settings": {
     "close_menu": "Fechar Menu",
@@ -20,20 +29,56 @@
       "font_size": "Tamanho da Fonte",
       "animations": "Animações",
       "on": "LIGADO",
-      "off": "DESLIGADO"
-    }
+      "off": "DESLIGADO",
+      "font_decrease": "Diminuir fonte",
+      "font_increase": "Aumentar fonte"
+    },
+    "terminal": {
+      "label": "Terminal",
+      "open": "Abrir terminal"
+    },
+    "privacy": {
+      "label": "Privacidade",
+      "notice": "Conto as visitas para saber o que interessa aqui: páginas, cliques, comandos do terminal, de onde a visita veio, cidade aproximada, aparelho, idioma e tema. Sem cookies e sem guardar nome, e-mail ou IP. Apago depois de 12 meses.",
+      "count_me": "Contar minha visita",
+      "browser_refused": "Seu navegador pede para não ser rastreado (Global Privacy Control), então não conto a sua visita."
+    },
+    "title": "Configs"
   },
   "common": {
-    "back_to_home": "Voltar ao Início",
     "explore": "Explorar",
     "view_more": "Ver mais",
-    "loading": "Carregando..."
+    "loading": "Carregando...",
+    "untranslated": "Não traduzido - em {lang}",
+    "view_label": "Modo de exibição",
+    "view_grid": "Grade",
+    "view_list": "Lista",
+    "remove_filter": "Remover filtro",
+    "back": "Voltar",
+    "close": "Fechar",
+    "search_label": "Buscar",
+    "clear_search": "Limpar busca",
+    "logo_alt": "Logo NEAT"
+  },
+  "node_menu": {
+    "title": "Ações",
+    "project": "Ver projeto | Ver projetos",
+    "research": "Ver pesquisa | Ver pesquisas",
+    "certification": "Ver certificado | Ver certificados",
+    "timeline": "Ver na trajetória",
+    "photo": "Ver foto | Ver fotos",
+    "tech": "Relacionada | Relacionadas",
+    "see_all": "Ver todos"
   },
   "not_found": {
     "title": "404",
     "subtitle": "Página não encontrada",
     "description": "O link que você tentou acessar não existe, foi alterado ou foi movido.",
     "back_home": "Voltar para o Início"
+  },
+  "construction": {
+    "title": "Em construção",
+    "subtitle": "O portfólio completo chega em breve."
   },
   "footer": {
     "tagline": "Web, apps, ciência de dados e nuvem.",
@@ -42,6 +87,24 @@
     "copy_email": "Copiar e-mail",
     "copied": "Copiado!",
     "back_to_top": "Voltar ao topo",
-    "rights": "© {year} NEAT by Vitor."
+    "rights": "© {year} {brand} by Vitor.",
+    "terminal": "Terminal",
+    "privacy": "Privacidade"
+  },
+  "languages": {
+    "pt": "português",
+    "en": "inglês",
+    "es": "espanhol",
+    "it": "italiano"
+  },
+  "aura": {
+    "help_label": "Por que o fundo está parado?",
+    "help_text": "Este fundo tem uma versão animada em WebGL, que está desligada neste navegador. Ative a aceleração de hardware nas configurações do navegador e recarregue a página para vê-la."
+  },
+  "cta": {
+    "title": "Vamos construir algo juntos?",
+    "subtitle": "Seja para um novo projeto, consultoria técnica ou oportunidade profissional, estou sempre aberto a boas conversas.",
+    "projects_btn": "Ver Todos os Projetos",
+    "contact_btn": "Entrar em Contato"
   }
 }

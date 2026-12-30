@@ -23,7 +23,14 @@ dist-ssr
 *.sln
 *.sw?
 
-terminal.md
 
 # Obsidian (vault em src/content)
 .obsidian/
+
+# Playwright
+test-results/
+playwright-report/
+
+# Wrangler (local D1 and secrets)
+.wrangler/
+.dev.vars*

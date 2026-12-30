@@ -1,3 +1,5 @@
 ---
 name: Flutter
+techs:
+  - "[[dart]]"
 ---

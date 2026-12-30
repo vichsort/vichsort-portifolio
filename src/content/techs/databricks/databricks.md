@@ -1,0 +1,5 @@
+---
+name: Databricks
+techs:
+  - "[[python]]"
+---

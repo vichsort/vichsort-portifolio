@@ -5,7 +5,16 @@
     "projects": "Projects",
     "researches": "Researches",
     "certifications": "Certifications",
-    "contact": "Contact"
+    "contact": "Contact",
+    "gallery": "Gallery",
+    "graph": "Graph",
+    "terminal": "Terminal",
+    "more": "More pages",
+    "back": "Back to main pages",
+    "main_label": "Main navigation",
+    "settings": "Settings and accessibility",
+    "open_menu": "Open navigation menu",
+    "close_menu": "Close menu"
   },
   "settings": {
     "close_menu": "Close Menu",
@@ -20,20 +29,56 @@
       "font_size": "Font Size",
       "animations": "Animations",
       "on": "ON",
-      "off": "OFF"
-    }
+      "off": "OFF",
+      "font_decrease": "Decrease font size",
+      "font_increase": "Increase font size"
+    },
+    "terminal": {
+      "label": "Terminal",
+      "open": "Open terminal"
+    },
+    "privacy": {
+      "label": "Privacy",
+      "notice": "I count visits to learn what people care about here: pages, clicks, terminal commands, where the visit came from, approximate city, device, language and theme. No cookies, and I don't keep names, e-mails or IPs. I delete it after 12 months.",
+      "count_me": "Count my visit",
+      "browser_refused": "Your browser asks not to be tracked (Global Privacy Control), so I don't count your visit."
+    },
+    "title": "Configs"
   },
   "common": {
-    "back_to_home": "Back to Home",
     "explore": "Explore",
     "view_more": "See more",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "untranslated": "Not translated - in {lang}",
+    "view_label": "View mode",
+    "view_grid": "Grid",
+    "view_list": "List",
+    "remove_filter": "Remove filter",
+    "back": "Back",
+    "close": "Close",
+    "search_label": "Search",
+    "clear_search": "Clear search",
+    "logo_alt": "NEAT logo"
+  },
+  "node_menu": {
+    "title": "Actions",
+    "project": "See project | See projects",
+    "research": "See paper | See papers",
+    "certification": "See certificate | See certificates",
+    "timeline": "See on the timeline",
+    "photo": "See photo | See photos",
+    "tech": "Related",
+    "see_all": "See all"
   },
   "not_found": {
     "title": "404",
     "subtitle": "Page Not Found",
     "description": "The link you tried to access does not exist, was changed or has been moved.",
     "back_home": "Back to Home"
+  },
+  "construction": {
+    "title": "Under construction",
+    "subtitle": "The full portfolio is coming soon."
   },
   "footer": {
     "tagline": "Web, apps, data science and cloud.",
@@ -42,6 +87,24 @@
     "copy_email": "Copy e-mail",
     "copied": "Copied!",
     "back_to_top": "Back to top",
-    "rights": "© {year} NEAT by Vitor."
+    "rights": "© {year} {brand} by Vitor.",
+    "terminal": "Terminal",
+    "privacy": "Privacy"
+  },
+  "languages": {
+    "pt": "Portuguese",
+    "en": "English",
+    "es": "Spanish",
+    "it": "Italian"
+  },
+  "aura": {
+    "help_label": "Why is the background still?",
+    "help_text": "This background has an animated WebGL version, which is turned off in this browser. Turn on hardware acceleration in the browser settings and reload the page to see it."
+  },
+  "cta": {
+    "title": "Let's build something together",
+    "subtitle": "Whether for a new project, technical consulting, or engineering roles, I'm always open to meaningful collaborations.",
+    "projects_btn": "View All Projects",
+    "contact_btn": "Get in Touch"
   }
 }

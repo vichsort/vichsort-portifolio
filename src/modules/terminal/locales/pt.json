@@ -1,11 +1,10 @@
 {
   "terminal": {
     "title": "Terminal",
-    "welcome": "VSH (Vitor Shell) — v1.0.0",
+    "welcome": "VSH (Vitor Shell) - v1.0.0",
     "help_hint": "Digite 'help' para listar os comandos disponíveis.",
-    "prompt_user": "vitor",
-    "prompt_host": "vichos",
-    "placeholder": "Digite um comando...",
+    "prompt_label": "Linha de comando do terminal",
+    "banner_label": "Arte ASCII do terminal",
     "commands": {
       "help": {
         "description": "Lista os comandos disponíveis ou detalhes de um comando",
@@ -57,7 +56,7 @@
       },
       "projects": {
         "description": "Lista projetos ou exibe metadados de projeto",
-        "usage": "projects [--stack=x] [--featured] [slug]"
+        "usage": "projects [--featured] [--stack=x] [slug]"
       },
       "skills": {
         "description": "Exibe a matriz de tecnologias agrupadas por stack",
@@ -93,7 +92,43 @@
       },
       "grep": {
         "description": "Realiza busca por padrão de texto dentro dos arquivos",
-        "usage": "grep <termo> [caminho]"
+        "usage": "grep [-i] <termo> [caminho]"
+      },
+      "links": {
+        "description": "Mostra as ligações de um nó do grafo: para onde aponta e quem aponta para ele",
+        "usage": "links <id>"
+      },
+      "theme": {
+        "description": "Mostra ou troca o tema do site (dark, light ou toggle)",
+        "usage": "theme [dark{'|'}light{'|'}toggle]"
+      },
+      "lang": {
+        "description": "Lista os idiomas ou troca o idioma do site",
+        "usage": "lang [código]"
+      },
+      "neofetch": {
+        "description": "Mostra as informações do sistema ao lado do logo",
+        "usage": "neofetch"
+      },
+      "matrix": {
+        "description": "Entra na Matrix (Ctrl+C para sair)",
+        "usage": "matrix"
+      },
+      "rm": {
+        "description": "Remove arquivos (o sistema é só leitura... quase sempre)",
+        "usage": "rm [-rf] <arquivo>"
+      },
+      "history": {
+        "description": "Lista os comandos executados na sessão (history -c limpa)",
+        "usage": "history [-c]"
+      },
+      "exit": {
+        "description": "Encerra a sessão do terminal",
+        "usage": "exit"
+      },
+      "gui": {
+        "description": "Volta para a interface gráfica mantendo a sessão",
+        "usage": "gui"
       }
     },
     "errors": {
@@ -102,8 +137,154 @@
       "no_such_file": "{cmd}: {path}: Arquivo ou diretório inexistente",
       "is_a_directory": "{cmd}: {path}: É um diretório",
       "not_a_directory": "{cmd}: {path}: Não é um diretório",
-      "missing_arg": "{cmd}: argumento obrigatório ausente: {arg}"
+      "missing_arg": "{cmd}: argumento obrigatório ausente: {arg}",
+      "execution_failed": "{cmd}: falha na execução: {message}",
+      "syntax_error": "erro de sintaxe perto de '{token}'",
+      "internal": "vsh: erro interno: {message}",
+      "read_only": "{cmd}: não foi possível remover '{path}': Sistema de arquivos somente leitura"
+    },
+    "args": {
+      "file": "<arquivo>",
+      "term": "<termo>",
+      "id": "<id>"
+    },
+    "output": {
+      "help": {
+        "title": "Comandos disponíveis:",
+        "footer": "Digite 'help <comando>' para detalhes e sintaxe.",
+        "manual": "MANUAL",
+        "usage": "SINTAXE",
+        "description": "DESCRIÇÃO",
+        "aliases": "ALIASES",
+        "no_aliases": "nenhum"
+      },
+      "about": {
+        "location": "Localização",
+        "education": "Formação",
+        "about": "SOBRE",
+        "environment": "AMBIENTE & ESPECIFICAÇÕES",
+        "philosophy": "FILOSOFIA DE ENGENHARIA"
+      },
+      "stack": {
+        "title": "CORE STACK & AMBIENTE TÉCNICO"
+      },
+      "timeline": {
+        "title": "LINHA DO TEMPO & TRAJETÓRIA CONSOLIDADA"
+      },
+      "certifications": {
+        "title": "CERTIFICAÇÕES & CREDENCIAIS TÉCNICAS",
+        "issuer": "Emissor",
+        "hours": "Carga horária",
+        "skills": "Habilidades",
+        "credential": "Credencial"
+      },
+      "researches": {
+        "title": "PESQUISAS ACADÊMICAS & PREMIAÇÕES",
+        "topics": "Tópicos",
+        "institution": "Instituição",
+        "authors": "Autores",
+        "award": "Premiação",
+        "summary": "Resumo"
+      },
+      "contact": {
+        "title": "CANAIS DE CONTATO & REDES PROFISSIONAIS",
+        "closing": "Aberto a novas oportunidades, colaborações técnicas e desafios de engenharia."
+      },
+      "projects": {
+        "not_found": "vsh: projects: projeto '{slug}' não encontrado.",
+        "project": "PROJETO",
+        "period": "Período",
+        "techs": "Tecnologias",
+        "summary": "Resumo",
+        "tip": "DICA",
+        "tip_text": "Para ler o artigo técnico completo em Markdown, execute: cat projects/{slug}/README.md",
+        "no_match": "vsh: nenhum projeto corresponde ao filtro informado.",
+        "list_title": "PROJETOS DE ENGENHARIA EM DESTAQUE",
+        "command": "Comando",
+        "command_text": "projects {slug}  (ou: cat projects/{slug}/README.md)",
+        "footer": "Execute 'projects <nome>' para detalhes, ou 'cat projects/<nome>/README.md' para o artigo."
+      },
+      "resume": {
+        "downloading": "[vsh]: Baixando o currículo ({lang})...",
+        "unavailable": "[vsh]: currículo ainda não disponível. Enquanto isso, veja: contact"
+      },
+      "links": {
+        "outgoing": "Aponta para",
+        "incoming": "Citado por",
+        "none": "nenhuma ligação",
+        "not_found": "vsh: links: '{id}' não existe no grafo.",
+        "types": {
+          "tech": "Techs",
+          "topic": "Tópicos",
+          "role": "Cargos",
+          "category": "Categorias",
+          "group": "Grupos",
+          "project": "Projetos",
+          "certification": "Certificações",
+          "research": "Pesquisas",
+          "timeline": "Linha do tempo",
+          "collection": "Coleções",
+          "photo": "Fotos"
+        }
+      },
+      "grep": {
+        "no_match": "vsh: grep: '{term}': nenhuma correspondência encontrada."
+      },
+      "find": {
+        "no_match": "vsh: find: '{term}': nenhum arquivo ou diretório encontrado."
+      },
+      "cat": {
+        "binary_pdf": "[vsh]: arquivo binário PDF. Para baixar, use o comando: resume"
+      },
+      "theme": {
+        "current": "Tema atual: {theme}. Use: theme dark {'|'} theme light {'|'} theme toggle",
+        "changed": "Tema alterado para {theme}.",
+        "invalid": "vsh: theme: '{value}' não é um tema. Use dark, light ou toggle."
+      },
+      "lang": {
+        "list": "Idiomas (* = atual). Use: lang <código>",
+        "changed": "Idioma alterado para {lang}.",
+        "invalid": "vsh: lang: '{value}' não é um idioma. Disponíveis: {codes}"
+      },
+      "neofetch": {
+        "uptime": "{n} min | {n} mins",
+        "packages": "{n} (techs) | {n} (techs)"
+      },
+      "matrix": {
+        "reduced": "matrix: animação desativada (movimento reduzido está ligado nas configurações)",
+        "exit_hint": "Ctrl+C ou toque para sair"
+      },
+      "rm": {
+        "restored": "Sistema restaurado a partir do backup. Brincadeira: o VFS é só leitura, nada foi apagado.",
+        "panic": "kernel panic: não foi possível montar a raiz",
+        "removed": "removido '{path}'"
+      },
+      "gui": {
+        "already": "gui: você já está na interface gráfica; o terminal está dentro dela."
+      }
+    },
+    "language_changed": "[vsh]: idioma alterado para {lang}. O que já está na tela segue no idioma anterior.",
+    "window": {
+      "end_session": "Encerrar sessão",
+      "minimize": "Minimizar (voltar ao início)",
+      "fullscreen": "Tela cheia",
+      "exit_fullscreen": "Sair da tela cheia",
+      "collapse": "Recolher",
+      "expand": "Expandir",
+      "open": "Abrir o terminal"
+    },
+    "section": {
+      "label": "Prefere a linha de comando?",
+      "hint": "Um shell de verdade sobre o conteúdo do site: navegue com ls e cd, leia com cat, siga as ligações com links. Digite help para começar; o botão verde abre o terminal em tela cheia."
+    },
+    "mobile": {
+      "title": "O terminal pede um teclado de verdade",
+      "text": "Abra {url} no computador para usar. Enquanto isso, veja uma sessão gravada.",
+      "share": "Compartilhar link",
+      "copy": "Copiar link",
+      "copied": "Link copiado",
+      "back": "Voltar ao site",
+      "video_label": "Sessão gravada do terminal: neofetch, projetos em destaque, leitura de um artigo, ligações do grafo e a chuva do matrix"
     }
   }
 }
-

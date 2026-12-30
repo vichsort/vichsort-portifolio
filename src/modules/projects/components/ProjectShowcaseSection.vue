@@ -1,37 +1,38 @@
 <script setup>
-import { ref, onMounted, watch } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useDraggableScroll } from '@/shared/composables/useDraggableScroll'
-import { useProjects } from '../composables/useProjects'
-import ProjectCard from './ProjectCard.vue'
-import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-vue-next'
+import { ref, onMounted, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useDraggableScroll } from '@/shared/composables/useDraggableScroll';
+import { useProjects } from '../composables/useProjects';
+import ProjectCard from './ProjectCard.vue';
+import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-vue-next';
 
-const { t, locale } = useI18n()
-const { loadAllProjects } = useProjects()
-const { containerRef, isDragging, startDrag, stopDrag, moveDrag } = useDraggableScroll()
+const { t, locale } = useI18n();
+const { loadFeaturedProjects } = useProjects();
+const { containerRef, isDragging, startDrag, stopDrag, moveDrag } =
+  useDraggableScroll();
 
-const projects = ref([])
+const projects = ref([]);
 
 const fetchProjects = async () => {
-  projects.value = await loadAllProjects(locale.value)
-}
+  projects.value = await loadFeaturedProjects(locale.value);
+};
 
 onMounted(() => {
-  fetchProjects()
-})
+  fetchProjects();
+});
 
 watch(locale, () => {
-  fetchProjects()
-})
+  fetchProjects();
+});
 
-const scrollAmount = 880
+const scrollAmount = 880;
 
 const scrollLeft = () => {
-  containerRef.value?.scrollBy({ left: -scrollAmount, behavior: 'smooth' })
-}
+  containerRef.value?.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+};
 const scrollRight = () => {
-  containerRef.value?.scrollBy({ left: scrollAmount, behavior: 'smooth' })
-}
+  containerRef.value?.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+};
 </script>
 
 <template>
@@ -41,16 +42,16 @@ const scrollRight = () => {
 
       <div class="controls-top">
         <button
-          @click="scrollLeft"
           class="nav-btn"
-          aria-label="Projeto anterior"
+          :aria-label="t('projects_section.prev')"
+          @click="scrollLeft"
         >
           <ChevronLeft :size="20" />
         </button>
         <button
-          @click="scrollRight"
           class="nav-btn"
-          aria-label="Próximo projeto"
+          :aria-label="t('projects_section.next')"
+          @click="scrollRight"
         >
           <ChevronRight :size="20" />
         </button>
@@ -58,9 +59,9 @@ const scrollRight = () => {
     </div>
 
     <div
+      ref="containerRef"
       class="carousel-track"
       :class="{ active: isDragging }"
-      ref="containerRef"
       @mousedown="startDrag"
       @mouseleave="stopDrag"
       @mouseup="stopDrag"
@@ -76,8 +77,16 @@ const scrollRight = () => {
         variant="carousel"
       />
 
-      <router-link to="/projects" class="see-all-card surface-card">
-        <span class="see-all-text">{{ t('projects_section.action_view_all') }}</span>
+      <!-- Only after the projects: alone in the track, this card becomes the snap target and
+           the browser keeps it in view when the others arrive, so the track opened at the end -->
+      <router-link
+        v-if="projects.length"
+        to="/projects"
+        class="see-all-card surface-card interactive"
+      >
+        <span class="see-all-text">{{
+          t('projects_section.action_view_all')
+        }}</span>
         <div class="see-all-icon">
           <ArrowRight :size="24" />
         </div>
@@ -129,7 +138,7 @@ const scrollRight = () => {
 .nav-btn:hover {
   background: var(--primary);
   border-color: var(--primary);
-  color: #ffffff;
+  color: var(--text-on-primary);
   transform: scale(1.05);
 }
 
@@ -137,7 +146,10 @@ const scrollRight = () => {
   display: flex;
   gap: var(--spacing-lg);
   overflow-x: auto;
-  padding: 0 max(var(--spacing-xl), calc((100vw - 1400px) / 2));
+  /* Room for the card's lift and shadow on hover: with overflow-x: auto the
+     y axis clips too. The negative margin gives the space back to the layout. */
+  padding: 1.5rem max(var(--spacing-xl), calc((100vw - 1400px) / 2)) 3rem;
+  margin: -1.5rem 0 -2rem;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
@@ -187,17 +199,20 @@ const scrollRight = () => {
   height: 48px;
   border-radius: var(--radius-full);
   background-color: var(--primary-subtle);
-  color: var(--primary);
+  color: var(--primary-text);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .see-all-card:hover .see-all-icon {
   transform: translateX(4px);
   background-color: var(--primary);
-  color: #ffffff;
+  color: var(--text-on-primary);
 }
 
 @media (max-width: 900px) {
@@ -212,7 +227,7 @@ const scrollRight = () => {
   }
 
   .carousel-track {
-    padding: 0 var(--spacing-md);
+    padding: 1.5rem var(--spacing-md) 3rem;
   }
 }
 </style>

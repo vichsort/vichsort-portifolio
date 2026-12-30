@@ -1,41 +1,53 @@
 <script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useDraggableScroll } from '@/shared/composables/useDraggableScroll'
-import TestimonialCard from './TestimonialCard.vue'
-import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
+import { computed, ref, useId } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useDraggableScroll } from '@/shared/composables/useDraggableScroll';
+import BaseDialog from '@/shared/components/ui/BaseDialog.vue';
+import TestimonialCard from './TestimonialCard.vue';
+import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
-const { t, tm } = useI18n()
-const { containerRef, isDragging, startDrag, stopDrag, moveDrag } = useDraggableScroll()
+const { t, tm } = useI18n();
+const { containerRef, isDragging, startDrag, stopDrag, moveDrag } =
+  useDraggableScroll();
 
-const testimonials = computed(() => tm('testimonials_section.list'))
-const scrollAmount = 400
+// The track takes focus, so the keyboard scrolls it too (n33)
+const titleId = useId();
+
+const testimonials = computed(() => tm('testimonials_section.list'));
+const scrollAmount = 400;
+
+// The position, not the item: the open testimonial follows a change of language
+const dialogNameId = useId();
+const openIndex = ref(null);
+const current = computed(() => testimonials.value[openIndex.value] ?? null);
 
 const scrollLeft = () => {
-  containerRef.value?.scrollBy({ left: -scrollAmount, behavior: 'smooth' })
-}
+  containerRef.value?.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+};
 const scrollRight = () => {
-  containerRef.value?.scrollBy({ left: scrollAmount, behavior: 'smooth' })
-}
+  containerRef.value?.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+};
 </script>
 
 <template>
   <section class="testimonials-container">
     <div class="header-wrapper">
-      <h2 class="section-title">{{ t('testimonials_section.title') }}</h2>
+      <h2 :id="titleId" class="section-title">
+        {{ t('testimonials_section.title') }}
+      </h2>
 
       <div class="controls-top">
         <button
-          @click="scrollLeft"
           class="nav-btn"
-          aria-label="Depoimento anterior"
+          :aria-label="t('testimonials_section.prev')"
+          @click="scrollLeft"
         >
           <ChevronLeft :size="20" />
         </button>
         <button
-          @click="scrollRight"
           class="nav-btn"
-          aria-label="Próximo depoimento"
+          :aria-label="t('testimonials_section.next')"
+          @click="scrollRight"
         >
           <ChevronRight :size="20" />
         </button>
@@ -43,9 +55,12 @@ const scrollRight = () => {
     </div>
 
     <div
+      ref="containerRef"
       class="carousel-track"
       :class="{ active: isDragging }"
-      ref="containerRef"
+      tabindex="0"
+      role="region"
+      :aria-labelledby="titleId"
       @mousedown="startDrag"
       @mouseleave="stopDrag"
       @mouseup="stopDrag"
@@ -55,11 +70,26 @@ const scrollRight = () => {
       @touchend="stopDrag"
     >
       <TestimonialCard
-        v-for="item in testimonials"
+        v-for="(item, index) in testimonials"
         :key="item.id"
         :testimonial="item"
+        @expand="openIndex = index"
       />
     </div>
+
+    <BaseDialog
+      :open="Boolean(current)"
+      :labelledby="dialogNameId"
+      flush
+      @close="openIndex = null"
+    >
+      <TestimonialCard
+        v-if="current"
+        :testimonial="current"
+        :name-id="dialogNameId"
+        expanded
+      />
+    </BaseDialog>
   </section>
 </template>
 
@@ -107,7 +137,7 @@ const scrollRight = () => {
 .nav-btn:hover {
   background: var(--primary);
   border-color: var(--primary);
-  color: #ffffff;
+  color: var(--text-on-primary);
   transform: scale(1.05);
 }
 
@@ -115,7 +145,10 @@ const scrollRight = () => {
   display: flex;
   gap: var(--spacing-lg);
   overflow-x: auto;
-  padding: 0 var(--spacing-xl) 1rem var(--spacing-xl);
+  /* Room for the card's lift and shadow on hover: with overflow-x: auto the
+     y axis clips too. The negative margin gives the space back to the layout. */
+  padding: 1.5rem var(--spacing-xl) 3rem var(--spacing-xl);
+  margin: -1.5rem 0 -2rem;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
@@ -143,7 +176,7 @@ const scrollRight = () => {
   }
 
   .carousel-track {
-    padding: 0 var(--spacing-md) 1rem var(--spacing-md);
+    padding: 1.5rem var(--spacing-md) 3rem var(--spacing-md);
   }
 }
 </style>

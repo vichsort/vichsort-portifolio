@@ -5,7 +5,7 @@ link: "[[plante]]"              # opcional: projeto, pesquisa ou certificação 
 techs:                          # opcional: techs ligadas
   - "[[python]]"
 topics:                         # opcional: tópicos ligados
-  - "[[gis]]"
+  - "[[open-data]]"
 roles:                          # opcional: cargos do hero em que isto aparece
   - "[[web-development]]"
 ---

@@ -1,44 +1,61 @@
 <script setup>
-import { watch } from 'vue'
-import { useScrollLock, onKeyStroke } from '@vueuse/core'
-import { useSettings } from '@/shared/composables/useSettings'
-import { useTheme } from '@/shared/composables/useTheme'
-import { useI18n } from 'vue-i18n'
-import { X, Sun, Moon, Minus, Plus } from 'lucide-vue-next'
+import { nextTick, useTemplateRef, watch } from 'vue';
+import { useScrollLock, onKeyStroke } from '@vueuse/core';
+import { useSettings } from '@/shared/composables/useSettings';
+import { useTheme } from '@/shared/composables/useTheme';
+import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
+import { X, Sun, Moon, Minus, Plus, SquareTerminal } from 'lucide-vue-next';
+import { hasPrivacyControl } from '@/core/analytics';
+import { LANGUAGES } from '@/core/i18n/languages';
 
 const {
   isSidebarOpen,
+  sidebarGroup,
   closeSidebar,
   currentLang,
   setLanguage,
   areAnimationsEnabled,
   toggleAnimations,
   changeFontSize,
-  fontSizeLevel
-} = useSettings()
+  fontSizeLevel,
+  isAnalyticsOn,
+  toggleAnalytics,
+} = useSettings();
 
-const { theme, toggleTheme } = useTheme()
+const { theme, toggleTheme } = useTheme();
 
-// Lock background scroll when drawer is open
-const isLocked = useScrollLock(typeof document !== 'undefined' ? document.body : null)
-watch(isSidebarOpen, (open) => {
-  isLocked.value = open
-})
+// With the sidebar open, the page behind does not scroll
+const isLocked = useScrollLock(
+  typeof document !== 'undefined' ? document.body : null,
+);
+const privacyNotice = useTemplateRef('privacyNotice');
+watch(isSidebarOpen, async (open) => {
+  isLocked.value = open;
+  // From the footer link: straight to the notice, at the end of the list
+  if (!open || sidebarGroup.value !== 'privacy') return;
+  await nextTick();
+  privacyNotice.value?.focus();
+});
 
-// Close with ESC key
+// The browser's request not to be tracked wins over the switch
+const privacyControl = hasPrivacyControl();
+
 onKeyStroke('Escape', (e) => {
   if (isSidebarOpen.value) {
-    e.preventDefault()
-    closeSidebar()
+    e.preventDefault();
+    closeSidebar();
   }
-})
+});
 
-const languages = [
-  { code: 'pt', label: 'Português', flag: '🇧🇷' },
-  { code: 'en', label: 'English', flag: '🇺🇸' }
-]
+const { t } = useI18n();
+const year = new Date().getFullYear();
+const router = useRouter();
 
-const { t } = useI18n()
+const openTerminal = () => {
+  closeSidebar();
+  router.push('/terminal');
+};
 </script>
 
 <template>
@@ -51,50 +68,54 @@ const { t } = useI18n()
       >
         <aside class="sidebar-panel">
           <header class="sidebar-header">
-            <h3 class="sidebar-title">Configs</h3>
+            <h3 class="sidebar-title">{{ t('settings.title') }}</h3>
 
             <button
-              @click="closeSidebar"
               class="close-btn"
               :aria-label="t('settings.close_menu')"
+              @click="closeSidebar"
             >
               <X :size="22" />
             </button>
           </header>
 
           <div class="sidebar-content">
-            <!-- Appearance / Theme -->
             <div class="setting-group">
-              <label class="group-label">{{ t('settings.appearance.label') }}</label>
+              <label class="group-label">{{
+                t('settings.appearance.label')
+              }}</label>
               <button
-                @click="toggleTheme"
                 class="theme-toggle-btn"
                 :class="theme"
+                @click="toggleTheme"
               >
                 <div class="theme-icon">
                   <Sun v-if="theme === 'light'" :size="18" />
                   <Moon v-else :size="18" />
                 </div>
                 <span>
-                  {{ theme === 'dark' ? t('settings.appearance.dark') : t('settings.appearance.light') }}
+                  {{
+                    theme === 'dark'
+                      ? t('settings.appearance.dark')
+                      : t('settings.appearance.light')
+                  }}
                 </span>
               </button>
             </div>
 
             <hr class="divider" />
 
-            <!-- Language -->
             <div class="setting-group">
               <label class="group-label">{{ t('settings.language') }}</label>
               <div class="lang-grid">
                 <button
-                  v-for="lang in languages"
+                  v-for="lang in LANGUAGES"
                   :key="lang.code"
-                  @click="setLanguage(lang.code)"
                   class="lang-btn"
                   :class="{ active: currentLang === lang.code }"
+                  @click="setLanguage(lang.code)"
                 >
-                  <span class="flag">{{ lang.flag }}</span>
+                  <span class="lang-code">{{ lang.code }}</span>
                   <span class="lang-name">{{ lang.label }}</span>
                 </button>
               </div>
@@ -102,17 +123,20 @@ const { t } = useI18n()
 
             <hr class="divider" />
 
-            <!-- Accessibility -->
             <div class="setting-group">
-              <label class="group-label">{{ t('settings.accessibility.label') }}</label>
+              <label class="group-label">{{
+                t('settings.accessibility.label')
+              }}</label>
 
               <div class="control-row">
-                <span class="control-label">{{ t('settings.accessibility.font_size') }}</span>
+                <span class="control-label">{{
+                  t('settings.accessibility.font_size')
+                }}</span>
                 <div class="stepper">
                   <button
-                    @click="changeFontSize('down')"
                     :disabled="fontSizeLevel <= -1"
-                    aria-label="Diminuir fonte"
+                    :aria-label="t('settings.accessibility.font_decrease')"
+                    @click="changeFontSize('down')"
                   >
                     <Minus :size="14" />
                   </button>
@@ -120,9 +144,9 @@ const { t } = useI18n()
                     {{ fontSizeLevel > 0 ? '+' : '' }}{{ fontSizeLevel }}
                   </span>
                   <button
-                    @click="changeFontSize('up')"
                     :disabled="fontSizeLevel >= 3"
-                    aria-label="Aumentar fonte"
+                    :aria-label="t('settings.accessibility.font_increase')"
+                    @click="changeFontSize('up')"
                   >
                     <Plus :size="14" />
                   </button>
@@ -130,20 +154,90 @@ const { t } = useI18n()
               </div>
 
               <div class="control-row">
-                <span class="control-label">{{ t('settings.accessibility.animations') }}</span>
+                <span class="control-label">{{
+                  t('settings.accessibility.animations')
+                }}</span>
                 <button
-                  @click="toggleAnimations"
                   class="toggle-btn"
                   :class="{ active: areAnimationsEnabled }"
+                  :aria-pressed="areAnimationsEnabled"
+                  @click="toggleAnimations"
                 >
-                  {{ areAnimationsEnabled ? t('settings.accessibility.on') : t('settings.accessibility.off') }}
+                  {{
+                    areAnimationsEnabled
+                      ? t('settings.accessibility.on')
+                      : t('settings.accessibility.off')
+                  }}
                 </button>
               </div>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="setting-group">
+              <label class="group-label">{{
+                t('settings.terminal.label')
+              }}</label>
+              <button
+                type="button"
+                class="theme-toggle-btn"
+                @click="openTerminal"
+              >
+                <div class="theme-icon">
+                  <SquareTerminal :size="18" />
+                </div>
+                <span>{{ t('settings.terminal.open') }}</span>
+              </button>
+            </div>
+
+            <hr class="divider" />
+
+            <div
+              ref="privacyNotice"
+              class="setting-group privacy-group"
+              role="group"
+              aria-labelledby="privacy-label"
+              tabindex="-1"
+            >
+              <span id="privacy-label" class="group-label">{{
+                t('settings.privacy.label')
+              }}</span>
+              <p id="privacy-notice" class="setting-note">
+                {{ t('settings.privacy.notice') }}
+              </p>
+              <div class="control-row">
+                <span id="privacy-switch-label" class="control-label">{{
+                  t('settings.privacy.count_me')
+                }}</span>
+                <button
+                  type="button"
+                  role="switch"
+                  class="toggle-btn"
+                  :class="{ active: isAnalyticsOn }"
+                  :aria-checked="isAnalyticsOn"
+                  aria-labelledby="privacy-switch-label"
+                  aria-describedby="privacy-notice"
+                  :disabled="privacyControl"
+                  @click="toggleAnalytics"
+                >
+                  {{
+                    isAnalyticsOn
+                      ? t('settings.accessibility.on')
+                      : t('settings.accessibility.off')
+                  }}
+                </button>
+              </div>
+              <p v-if="privacyControl" class="setting-note">
+                {{ t('settings.privacy.browser_refused') }}
+              </p>
             </div>
           </div>
 
           <footer class="sidebar-footer">
-            <p class="copyright">© 2026 <a>NEAT</a> by Vitor.</p>
+            <i18n-t keypath="footer.rights" tag="p" class="copyright">
+              <template #year>{{ year }}</template>
+              <template #brand><a>NEAT</a></template>
+            </i18n-t>
           </footer>
         </aside>
       </div>
@@ -155,7 +249,7 @@ const { t } = useI18n()
 .sidebar-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.65);
+  background-color: var(--backdrop);
   z-index: 9999;
   display: flex;
   justify-content: flex-end;
@@ -169,7 +263,7 @@ const { t } = useI18n()
   border-left: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
-  box-shadow: -10px 0 35px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--shadow-sidebar);
   padding: var(--spacing-md);
   position: relative;
   overflow: hidden;
@@ -202,7 +296,7 @@ const { t } = useI18n()
 }
 
 .close-btn:hover {
-  color: var(--primary);
+  color: var(--primary-text);
   background-color: var(--primary-subtle);
   transform: rotate(90deg);
 }
@@ -256,7 +350,7 @@ const { t } = useI18n()
 }
 
 .theme-icon {
-  color: var(--primary);
+  color: var(--primary-text);
   display: flex;
   align-items: center;
 }
@@ -287,12 +381,14 @@ const { t } = useI18n()
 
 .lang-btn.active {
   background-color: var(--primary);
-  color: #ffffff;
+  color: var(--text-on-primary);
   border-color: var(--primary);
 }
 
-.flag {
-  font-size: 1.25rem;
+.lang-code {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  text-transform: uppercase;
 }
 
 .lang-name {
@@ -332,7 +428,7 @@ const { t } = useI18n()
 
 .stepper button:hover:not(:disabled) {
   background-color: var(--primary-subtle);
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .stepper button:disabled {
@@ -360,10 +456,30 @@ const { t } = useI18n()
   transition: all var(--transition-fast);
 }
 
+.setting-note {
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Focused by the footer link, only to be read: the ring is for controls */
+.privacy-group:focus {
+  outline: none;
+}
+
+.privacy-group {
+  scroll-margin-bottom: var(--spacing-lg);
+}
+
+.toggle-btn:disabled {
+  cursor: not-allowed;
+}
+
 .toggle-btn.active {
   background-color: var(--primary);
   border-color: var(--primary);
-  color: #ffffff;
+  color: var(--text-on-primary);
 }
 
 .sidebar-footer {
@@ -379,7 +495,7 @@ const { t } = useI18n()
 
 .copyright a {
   font-weight: bold;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* Transitions */

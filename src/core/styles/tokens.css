@@ -1,24 +1,29 @@
-/* ==========================================================================
-   DESIGN TOKENS - LIGHT & DARK THEMES
-   ========================================================================== */
+/* Design tokens (table and rules in docs/design.md). First what does not change with the theme */
 :root {
-  /* Font Families */
+  /* Fonts */
   --font-heading: 'Arcade Gamer', monospace, sans-serif;
-  --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  --font-body:
+    'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
 
   /* Typography Scale (16px base) */
-  --text-xs: 0.75rem;    /* 12px */
-  --text-sm: 0.875rem;   /* 14px */
-  --text-base: 1rem;     /* 16px */
-  --text-lg: 1.125rem;   /* 18px */
-  --text-xl: 1.25rem;    /* 20px */
-  --text-2xl: 1.5rem;    /* 24px */
-  --text-3xl: 2rem;      /* 32px */
-  --text-4xl: 2.75rem;   /* 44px */
-  --text-5xl: 3.75rem;   /* 60px */
+  --text-2xs: 0.6875rem; /* 11px */
+  --text-xs: 0.75rem; /* 12px */
+  --text-menu: 0.8125rem; /* 13px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.25rem; /* 20px */
+  --text-2xl: 1.5rem; /* 24px */
+  --text-3xl: 2rem; /* 32px */
+  --text-4xl: 2.75rem; /* 44px */
+  --text-5xl: 3.75rem; /* 60px */
+  --text-page-title: clamp(2.5rem, 6vw, 4.5rem); /* title of inner pages */
 
-  /* Spacing Scale */
+  /* Spacing */
   --spacing-xs: 0.5rem;
   --spacing-sm: 0.75rem;
   --spacing-md: 1rem;
@@ -26,25 +31,97 @@
   --spacing-xl: 4rem;
   --spacing-2xl: 6rem;
 
-  /* Border Radii */
+  /* Width of page content (listings, overview, graph): all share the same edge */
+  --page-width: 1100px;
+
+  /* Top padding of inner pages: clears the fixed navbar with room to breathe */
+  --page-top: 8rem;
+  --page-top-compact: 6.5rem; /* <= 768px */
+
+  /* Radii */
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 24px;
-  --radius-xl: 32px;
   --radius-full: 9999px;
 
   /* Transitions */
   --transition-fast: 0.15s ease;
   --transition-base: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Height of form controls (search, selects), so they line up side by side */
+  --control-height: 2.625rem; /* 42px */
+
+  /* Layers: context menus above the navbar (1000), below the settings sidebar;
+     the loading screen above everything, the sidebar included (9999) */
+  --z-menu: 1100;
+  --z-loading: 10000;
+
+  /* Text on primary-colored backgrounds (same in both themes) */
+  --text-on-primary: #ffffff;
+
+  /* NEAT logo colors (loading screen), the same in both themes, as in index.html */
+  --logo-purple: #5d1de7;
+  --logo-blue: #3a31d8;
+
+  /* Window buttons (MacWindowFrame): the macOS colors, which the visitor recognizes */
+  --mac-close: #ff5f56;
+  --mac-minimize: #ffbd2e;
+  --mac-maximize: #27c93f;
+
+  /* On a photo (gallery cards on the overview page): the photo is the same in both themes,
+     so is the text and the gradient that keeps it readable */
+  --on-photo-text: #ffffff;
+  --on-photo-text-secondary: rgba(248, 250, 252, 0.8);
+  --on-photo-scrim: linear-gradient(
+    to top,
+    rgba(8, 7, 17, 0.9) 0%,
+    rgba(8, 7, 17, 0.7) 55%,
+    rgba(8, 7, 17, 0) 100%
+  );
+
+  /* Aura (AuraSurface): a dark island in both themes, so its ramp and its text
+     do not change with the theme. Thermal ramp, cold to hot */
+  --aura-bg: #080711;
+  --aura-cold: #22105c;
+  --aura-mid: var(--logo-blue);
+  --aura-warm: #c51bff;
+  --aura-hot: #00e5ff;
+  --aura-text: #f8fafc;
+  --aura-text-secondary: rgba(248, 250, 252, 0.8);
+  --aura-text-muted: rgba(248, 250, 252, 0.62);
+  --aura-highlight: #a29dff;
+  --aura-danger: #ff9b9b;
+  --aura-line: rgba(255, 255, 255, 0.14);
+  --aura-border: rgba(94, 86, 240, 0.28);
+  --aura-title-shadow:
+    -2px 0 rgba(0, 229, 255, 0.5), 2px 0 rgba(197, 27, 255, 0.55),
+    0 0 24px rgba(8, 7, 17, 0.9);
+
+  /* Progress indicators (timeline): the gradient of the About section track,
+     from the theme's brand and neon tokens (darker neons in the light theme) */
+  --progress-fill: linear-gradient(
+    to bottom,
+    var(--primary),
+    var(--neon-magenta),
+    var(--neon-cyan)
+  );
+  --progress-glow: 0 0 12px
+    color-mix(in srgb, var(--neon-magenta) 60%, transparent);
+
+  /* Translucent black: dims what sits behind an open panel and makes the shadows
+     that work in both themes */
+  --backdrop: rgba(0, 0, 0, 0.65);
+  --shadow-tooltip: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+  --shadow-sidebar: -10px 0 35px rgba(0, 0, 0, 0.4);
+  --shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+  --shadow-text-on-neon: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
-/* --------------------------------------------------------------------------
-   DARK THEME (Default / Signature Experience)
-   -------------------------------------------------------------------------- */
-:root[data-theme="dark"],
+/* Dark theme: the default */
+:root[data-theme='dark'],
 :root:not([data-theme]) {
-  /* Brand Core Colors */
+  /* Brand */
   --primary: #3a31d8;
   --primary-hover: #4f46e5;
   --primary-glow: rgba(58, 49, 216, 0.4);
@@ -56,8 +133,13 @@
   --accent-glow: rgba(93, 29, 231, 0.35);
   --accent-subtle: rgba(93, 29, 231, 0.15);
 
-  /* Layered Surfaces */
-  --background: #080711;
+  /* Brand as text color (n31): --primary and --accent sit at ~2.2:1 on the dark
+     surfaces, so text uses these lighter tints. Fills, borders and glows keep
+     the brand tones */
+  --primary-text: #958ff2;
+  --accent-text: #ad86f7;
+
+  /* Surfaces, back to front */
   --bg-canvas: #080711;
   --bg-surface-1: #110f22;
   --bg-surface-2: #191632;
@@ -65,31 +147,31 @@
   --bg-glass: rgba(17, 15, 34, 0.7);
 
   /* Legacy Secondary mapping */
-  --secondary: #110f22;
 
   /* Text & Contrast Hierarchy */
   --text: #f8fafc;
   --text-primary: #f8fafc;
   --text-secondary: rgba(248, 250, 252, 0.75);
-  --text-muted: rgba(248, 250, 252, 0.45);
-  --icon-color: #f8fafc;
+  --text-muted: rgba(248, 250, 252, 0.55);
 
   /* Borders & Dividers */
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-medium: rgba(255, 255, 255, 0.15);
-  --border-strong: rgba(255, 255, 255, 0.25);
   --border-accent: rgba(93, 29, 231, 0.4);
 
   /* Shadows */
   --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
-  --shadow-card-hover: 0 20px 40px -15px rgba(58, 49, 216, 0.25), 0 0 25px rgba(93, 29, 231, 0.15);
+  --shadow-card-hover:
+    0 20px 40px -15px rgba(58, 49, 216, 0.25), 0 0 25px rgba(93, 29, 231, 0.15);
   --shadow-glow: 0 0 30px rgba(58, 49, 216, 0.35);
 
-  /* Hero (synthwave noturno) */
+  /* Hero (night synthwave) */
   --hero-bg-top: #1a0838;
   --hero-bg-bottom: #080711;
-  --hero-glow: 6; /* raio do brilho dos glifos no canvas, em px (0 desliga) */
-  --hero-title-shadow: -2px 0 rgba(58, 49, 216, 0.55), 2px 0 rgba(93, 29, 231, 0.45), 0 0 18px rgba(93, 29, 231, 0.35);
+  --hero-glow: 6; /* glow radius of the canvas glyphs, in px (0 turns it off) */
+  --hero-title-shadow:
+    -2px 0 rgba(58, 49, 216, 0.55), 2px 0 rgba(93, 29, 231, 0.45),
+    0 0 18px rgba(93, 29, 231, 0.35);
   --hero-scanline: rgba(0, 0, 0, 0.22);
 
   --neon-pink: #ff2e97;
@@ -97,13 +179,29 @@
   --neon-yellow: #ffd23f;
   --neon-orange: #ff7a1a;
   --neon-magenta: #c51bff;
+
+  /* Context menu (macOS in the site's colors) */
+  --menu-bg: rgba(25, 22, 50, 0.78);
+  --menu-border: rgba(255, 255, 255, 0.12);
+  --menu-separator: rgba(255, 255, 255, 0.1);
+  --menu-active: rgba(255, 255, 255, 0.08);
+  --menu-title: #a29dff;
+  --menu-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 14px 36px -8px rgba(0, 0, 0, 0.65);
+
+  /* States */
+  --danger: #f87171;
+
+  /* Charts (a4): single-hue brand and a validated categorical palette (3 node types) */
+  --viz-accent: #7a72f0;
+  --viz-project: #3987e5;
+  --viz-tech: #d95926;
+  --viz-research: #199e70;
 }
 
-/* --------------------------------------------------------------------------
-   LIGHT THEME
-   -------------------------------------------------------------------------- */
-:root[data-theme="light"] {
-  /* Brand Core Colors */
+/* Light theme */
+:root[data-theme='light'] {
+  /* Brand */
   --primary: #2f27ce;
   --primary-hover: #261fa8;
   --primary-glow: rgba(47, 39, 206, 0.25);
@@ -115,8 +213,11 @@
   --accent-glow: rgba(88, 24, 226, 0.2);
   --accent-subtle: rgba(88, 24, 226, 0.08);
 
-  /* Layered Surfaces */
-  --background: #f8f9fe;
+  /* Brand as text color (n31): on light surfaces the brand tones already pass */
+  --primary-text: var(--primary);
+  --accent-text: var(--accent);
+
+  /* Surfaces, back to front */
   --bg-canvas: #f8f9fe;
   --bg-surface-1: #ffffff;
   --bg-surface-2: #f0f2fa;
@@ -124,36 +225,54 @@
   --bg-glass: rgba(255, 255, 255, 0.8);
 
   /* Legacy Secondary mapping */
-  --secondary: #eef0fc;
 
   /* Text & Contrast Hierarchy */
   --text: #0f172a;
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-muted: #94a3b8;
-  --icon-color: #0f172a;
+  --text-muted: #5b6779;
 
   /* Borders & Dividers */
   --border-subtle: rgba(15, 23, 42, 0.08);
   --border-medium: rgba(15, 23, 42, 0.15);
-  --border-strong: rgba(15, 23, 42, 0.25);
   --border-accent: rgba(88, 24, 226, 0.3);
 
   /* Shadows */
-  --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-  --shadow-card-hover: 0 20px 35px -10px rgba(47, 39, 206, 0.15), 0 0 15px rgba(88, 24, 226, 0.08);
+  --shadow-card:
+    0 10px 25px -5px rgba(15, 23, 42, 0.06),
+    0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover:
+    0 20px 35px -10px rgba(47, 39, 206, 0.15), 0 0 15px rgba(88, 24, 226, 0.08);
   --shadow-glow: 0 0 25px rgba(47, 39, 206, 0.2);
 
-  /* Hero (synthwave amanhecer) */
+  /* Hero (dawn synthwave) */
   --hero-bg-top: #ece3ff;
   --hero-bg-bottom: #f8f9fe;
   --hero-glow: 0;
-  --hero-title-shadow: -1.5px 0 rgba(47, 39, 206, 0.25), 1.5px 0 rgba(88, 24, 226, 0.25);
+  --hero-title-shadow:
+    -1.5px 0 rgba(47, 39, 206, 0.25), 1.5px 0 rgba(88, 24, 226, 0.25);
   --hero-scanline: rgba(88, 24, 226, 0.04);
 
   --neon-pink: #d1006b;
-  --neon-cyan: #0086a3;
+  --neon-cyan: #007590;
   --neon-yellow: #b97700;
   --neon-orange: #d9480f;
   --neon-magenta: #8a12d6;
+
+  /* Context menu (macOS in the site's colors) */
+  --menu-bg: rgba(255, 255, 255, 0.82);
+  --menu-border: rgba(15, 23, 42, 0.1);
+  --menu-separator: rgba(15, 23, 42, 0.08);
+  --menu-active: rgba(15, 23, 42, 0.06);
+  --menu-title: #2f27ce;
+  --menu-shadow:
+    0 0 0 0.5px rgba(15, 23, 42, 0.08), 0 12px 32px -8px rgba(15, 23, 42, 0.25);
+
+  /* States */
+  --danger: #dc2626;
+
+  --viz-accent: #2f27ce;
+  --viz-project: #2a78d6;
+  --viz-tech: #eb6834;
+  --viz-research: #1baf7a;
 }

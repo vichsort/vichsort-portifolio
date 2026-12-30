@@ -1,0 +1,290 @@
+{
+  "terminal": {
+    "title": "Terminal",
+    "welcome": "VSH (Vitor Shell) - v1.0.0",
+    "help_hint": "Digita 'help' per elencare i comandi disponibili.",
+    "prompt_label": "Riga di comando del terminale",
+    "banner_label": "Arte ASCII del terminale",
+    "commands": {
+      "help": {
+        "description": "Elenca i comandi disponibili o i dettagli di un comando",
+        "usage": "help [comando]"
+      },
+      "ls": {
+        "description": "Elenca file e directory del percorso corrente",
+        "usage": "ls [-la] [percorso]"
+      },
+      "cd": {
+        "description": "Naviga tra le directory del VFS",
+        "usage": "cd [percorso]"
+      },
+      "cat": {
+        "description": "Mostra il contenuto di un file",
+        "usage": "cat <file>"
+      },
+      "pwd": {
+        "description": "Stampa la directory di lavoro corrente",
+        "usage": "pwd"
+      },
+      "clear": {
+        "description": "Pulisce la cronologia dei comandi dallo schermo",
+        "usage": "clear"
+      },
+      "whoami": {
+        "description": "Mostra le informazioni dell'utente connesso",
+        "usage": "whoami"
+      },
+      "echo": {
+        "description": "Stampa testo sull'output standard",
+        "usage": "echo <testo>"
+      },
+      "date": {
+        "description": "Mostra data e ora correnti del sistema",
+        "usage": "date"
+      },
+      "header": {
+        "description": "Mostra il banner stilizzato del portfolio con sfumatura di colore",
+        "usage": "header"
+      },
+      "tree": {
+        "description": "Disegna l'albero gerarchico del VFS",
+        "usage": "tree [percorso]"
+      },
+      "about": {
+        "description": "Mostra il profilo biografico e la formazione",
+        "usage": "about"
+      },
+      "projects": {
+        "description": "Elenca i progetti o mostra i metadati di un progetto",
+        "usage": "projects [--featured] [--stack=x] [slug]"
+      },
+      "skills": {
+        "description": "Mostra la matrice delle tecnologie raggruppate per stack",
+        "usage": "skills"
+      },
+      "certifications": {
+        "description": "Elenca le certificazioni e le credenziali registrate",
+        "usage": "certifications"
+      },
+      "researches": {
+        "description": "Elenca gli articoli scientifici e le ricerche accademiche",
+        "usage": "researches"
+      },
+      "cowsay": {
+        "description": "Genera la mucca parlante di Unix con un messaggio personalizzato",
+        "usage": "cowsay [messaggio]"
+      },
+      "sudo": {
+        "description": "Prova a eseguire un comando come superutente",
+        "usage": "sudo <comando>"
+      },
+      "resume": {
+        "description": "Avvia il download del curriculum in PDF",
+        "usage": "resume"
+      },
+      "contact": {
+        "description": "Mostra i link ai social e l'e-mail",
+        "usage": "contact"
+      },
+      "find": {
+        "description": "Cerca file o directory per nome",
+        "usage": "find <termine> [percorso]"
+      },
+      "grep": {
+        "description": "Cerca un pattern di testo all'interno dei file",
+        "usage": "grep [-i] <termine> [percorso]"
+      },
+      "links": {
+        "description": "Mostra i collegamenti di un nodo del grafo: dove punta e chi punta a lui",
+        "usage": "links <id>"
+      },
+      "theme": {
+        "description": "Mostra o cambia il tema del sito (dark, light o toggle)",
+        "usage": "theme [dark{'|'}light{'|'}toggle]"
+      },
+      "lang": {
+        "description": "Elenca le lingue o cambia la lingua del sito",
+        "usage": "lang [codice]"
+      },
+      "neofetch": {
+        "description": "Mostra le informazioni di sistema accanto al logo",
+        "usage": "neofetch"
+      },
+      "matrix": {
+        "description": "Entra in Matrix (Ctrl+C per uscire)",
+        "usage": "matrix"
+      },
+      "rm": {
+        "description": "Rimuove file (il sistema è in sola lettura... quasi sempre)",
+        "usage": "rm [-rf] <file>"
+      },
+      "history": {
+        "description": "Elenca i comandi eseguiti nella sessione (history -c la svuota)",
+        "usage": "history [-c]"
+      },
+      "exit": {
+        "description": "Chiude la sessione del terminale",
+        "usage": "exit"
+      },
+      "gui": {
+        "description": "Torna all'interfaccia grafica mantenendo la sessione",
+        "usage": "gui"
+      }
+    },
+    "errors": {
+      "command_not_found": "comando non trovato: {cmd}",
+      "did_you_mean": "Forse intendevi: {suggestion}?",
+      "no_such_file": "{cmd}: {path}: File o directory inesistente",
+      "is_a_directory": "{cmd}: {path}: È una directory",
+      "not_a_directory": "{cmd}: {path}: Non è una directory",
+      "missing_arg": "{cmd}: argomento obbligatorio mancante: {arg}",
+      "execution_failed": "{cmd}: esecuzione non riuscita: {message}",
+      "syntax_error": "errore di sintassi vicino a '{token}'",
+      "internal": "vsh: errore interno: {message}",
+      "read_only": "{cmd}: impossibile rimuovere '{path}': File system di sola lettura"
+    },
+    "args": {
+      "file": "<file>",
+      "term": "<termine>",
+      "id": "<id>"
+    },
+    "output": {
+      "help": {
+        "title": "Comandi disponibili:",
+        "footer": "Digita 'help <comando>' per dettagli e sintassi.",
+        "manual": "MANUALE",
+        "usage": "SINTASSI",
+        "description": "DESCRIZIONE",
+        "aliases": "ALIAS",
+        "no_aliases": "nessuno"
+      },
+      "about": {
+        "location": "Luogo",
+        "education": "Formazione",
+        "about": "CHI SONO",
+        "environment": "AMBIENTE & SPECIFICHE",
+        "philosophy": "FILOSOFIA DI INGEGNERIA"
+      },
+      "stack": {
+        "title": "CORE STACK & AMBIENTE TECNICO"
+      },
+      "timeline": {
+        "title": "LINEA DEL TEMPO & PERCORSO COMPLETO"
+      },
+      "certifications": {
+        "title": "CERTIFICAZIONI & CREDENZIALI TECNICHE",
+        "issuer": "Ente",
+        "hours": "Ore",
+        "skills": "Competenze",
+        "credential": "Credenziale"
+      },
+      "researches": {
+        "title": "RICERCHE ACCADEMICHE & PREMI",
+        "topics": "Argomenti",
+        "institution": "Istituzione",
+        "authors": "Autori",
+        "award": "Premio",
+        "summary": "Sintesi"
+      },
+      "contact": {
+        "title": "CANALI DI CONTATTO & RETI PROFESSIONALI",
+        "closing": "Sempre aperto a nuove opportunità, collaborazioni tecniche e sfide di ingegneria."
+      },
+      "projects": {
+        "not_found": "vsh: projects: progetto '{slug}' non trovato.",
+        "project": "PROGETTO",
+        "period": "Periodo",
+        "techs": "Tecnologie",
+        "summary": "Sintesi",
+        "tip": "SUGGERIMENTO",
+        "tip_text": "Per leggere l'articolo tecnico completo in Markdown, esegui: cat projects/{slug}/README.md",
+        "no_match": "vsh: nessun progetto corrisponde al filtro indicato.",
+        "list_title": "PROGETTI DI INGEGNERIA IN EVIDENZA",
+        "command": "Comando",
+        "command_text": "projects {slug}  (oppure: cat projects/{slug}/README.md)",
+        "footer": "Esegui 'projects <nome>' per i dettagli, oppure 'cat projects/<nome>/README.md' per l'articolo."
+      },
+      "resume": {
+        "downloading": "[vsh]: Download del curriculum ({lang})...",
+        "unavailable": "[vsh]: curriculum non ancora disponibile. Nel frattempo, prova: contact"
+      },
+      "links": {
+        "outgoing": "Punta a",
+        "incoming": "Citato da",
+        "none": "nessun collegamento",
+        "not_found": "vsh: links: '{id}' non esiste nel grafo.",
+        "types": {
+          "tech": "Tech",
+          "topic": "Argomenti",
+          "role": "Ruoli",
+          "category": "Categorie",
+          "group": "Gruppi",
+          "project": "Progetti",
+          "certification": "Certificazioni",
+          "research": "Ricerche",
+          "timeline": "Linea del tempo",
+          "collection": "Collezioni",
+          "photo": "Foto"
+        }
+      },
+      "grep": {
+        "no_match": "vsh: grep: '{term}': nessuna corrispondenza trovata."
+      },
+      "find": {
+        "no_match": "vsh: find: '{term}': nessun file o directory trovato."
+      },
+      "cat": {
+        "binary_pdf": "[vsh]: file binario PDF. Per scaricarlo, usa il comando: resume"
+      },
+      "theme": {
+        "current": "Tema attuale: {theme}. Usa: theme dark {'|'} theme light {'|'} theme toggle",
+        "changed": "Tema cambiato in {theme}.",
+        "invalid": "vsh: theme: '{value}' non è un tema. Usa dark, light o toggle."
+      },
+      "lang": {
+        "list": "Lingue (* = attuale). Usa: lang <codice>",
+        "changed": "Lingua cambiata in {lang}.",
+        "invalid": "vsh: lang: '{value}' non è una lingua. Disponibili: {codes}"
+      },
+      "neofetch": {
+        "uptime": "{n} min | {n} min",
+        "packages": "{n} (techs) | {n} (techs)"
+      },
+      "matrix": {
+        "reduced": "matrix: animazione disattivata (il movimento ridotto è attivo nelle impostazioni)",
+        "exit_hint": "Ctrl+C o tocca per uscire"
+      },
+      "rm": {
+        "restored": "Sistema ripristinato dal backup. Scherzo: il VFS è in sola lettura, non è stato cancellato nulla.",
+        "panic": "kernel panic: impossibile montare la radice",
+        "removed": "rimosso '{path}'"
+      },
+      "gui": {
+        "already": "gui: sei già nell'interfaccia grafica; il terminale è al suo interno."
+      }
+    },
+    "language_changed": "[vsh]: lingua cambiata in {lang}. Ciò che è già sullo schermo resta nella lingua precedente.",
+    "window": {
+      "end_session": "Termina sessione",
+      "minimize": "Riduci (torna all'inizio)",
+      "fullscreen": "Schermo intero",
+      "exit_fullscreen": "Esci da schermo intero",
+      "collapse": "Comprimi",
+      "expand": "Espandi",
+      "open": "Apri il terminale"
+    },
+    "section": {
+      "label": "Preferisci la riga di comando?",
+      "hint": "Una vera shell sui contenuti del sito: naviga con ls e cd, leggi con cat, segui i collegamenti con links. Digita help per iniziare; il pulsante verde apre il terminale a schermo intero."
+    },
+    "mobile": {
+      "title": "Il terminale vuole una vera tastiera",
+      "text": "Apri {url} su un computer per usarlo. Nel frattempo, guarda una sessione registrata.",
+      "share": "Condividi link",
+      "copy": "Copia link",
+      "copied": "Link copiato",
+      "back": "Torna al sito",
+      "video_label": "Sessione registrata del terminale: neofetch, progetti in evidenza, lettura di un articolo, collegamenti del grafo e la pioggia di matrix"
+    }
+  }
+}

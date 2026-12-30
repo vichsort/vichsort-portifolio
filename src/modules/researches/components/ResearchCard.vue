@@ -1,75 +1,106 @@
 <script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { BookOpen, Award, Calendar, ExternalLink, Building2, Users } from 'lucide-vue-next'
+import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import {
+  BookOpen,
+  Award,
+  Calendar,
+  ExternalLink,
+  Building2,
+  Users,
+} from 'lucide-vue-next';
 
 const props = defineProps({
   research: {
     type: Object,
-    required: true
-  }
-})
+    required: true,
+  },
+  // In the grid (two columns): less spacing and a shortened abstract
+  compact: {
+    type: Boolean,
+    default: false,
+  },
+});
 
-const emit = defineEmits(['selectTag', 'selectCategory'])
+const emit = defineEmits(['selectTag', 'selectCategory']);
 
-const { t } = useI18n()
+const { t } = useI18n();
 
-const resolve = (val) => (val === undefined || val === null ? '' : String(val).trim())
+const resolve = (val) =>
+  val === undefined || val === null ? '' : String(val).trim();
 
-const title = computed(() => resolve(props.research.title))
-const category = computed(() => resolve(props.research.category))
-const award = computed(() => resolve(props.research.award))
-const year = computed(() => resolve(props.research.year || props.research.date))
-const description = computed(() => resolve(props.research.description))
-const institution = computed(() => resolve(props.research.institution))
-const authors = computed(() => resolve(props.research.authors))
-const paperUrl = computed(() => resolve(props.research.paper_url))
+const title = computed(() => resolve(props.research.title));
+const category = computed(() => resolve(props.research.category));
+const award = computed(() => resolve(props.research.award));
+const year = computed(() =>
+  resolve(props.research.year || props.research.date),
+);
+const description = computed(() => resolve(props.research.description));
+const institution = computed(() => resolve(props.research.institution));
+const authors = computed(() => resolve(props.research.authors));
+const paperUrl = computed(() => resolve(props.research.paper_url));
 const tags = computed(() => {
-  const raw = props.research.tags
+  const raw = props.research.tags;
   if (Array.isArray(raw)) {
-    return raw.map((t) => resolve(t)).filter(Boolean)
+    return raw.map((t) => resolve(t)).filter(Boolean);
   }
   if (typeof raw === 'string' && raw.trim().length > 0) {
-    return raw.split(',').map((t) => t.trim()).filter(Boolean)
+    return raw
+      .split(',')
+      .map((t) => t.trim())
+      .filter(Boolean);
   }
-  return []
-})
+  return [];
+});
 </script>
 
 <template>
-  <article class="research-card surface-card">
+  <article
+    class="research-card surface-card interactive"
+    :class="{ 'is-compact': compact }"
+  >
     <div class="card-header">
       <div class="meta-row">
         <button
           type="button"
           class="badge category-badge"
-          @click="emit('selectCategory', category)"
           :title="category"
+          @click="emit('selectCategory', category)"
         >
           <BookOpen :size="12" />
           <span>{{ category }}</span>
         </button>
 
-        <span class="badge badge-accent" v-if="award">
+        <span v-if="award" class="badge badge-accent">
           <Award :size="12" />
           <span>{{ award }}</span>
         </span>
       </div>
 
-      <span class="year-badge" v-if="year">
+      <span v-if="year" class="year-badge">
         <Calendar :size="13" />
         <span>{{ year }}</span>
       </span>
     </div>
 
     <h2 class="research-title">{{ title }}</h2>
+    <UntranslatedNote :lang="research.fallback" />
 
-    <div class="institutional-meta" v-if="institution || authors">
-      <span class="meta-item" v-if="institution" :title="t('researches_page.institution_label')">
+    <div v-if="institution || authors" class="institutional-meta">
+      <span
+        v-if="institution"
+        class="meta-item"
+        :title="t('researches_page.institution_label')"
+      >
         <Building2 :size="13" class="meta-icon" />
         <span>{{ institution }}</span>
       </span>
-      <span class="meta-item" v-if="authors" :title="t('researches_page.authors_label')">
+      <span
+        v-if="authors"
+        class="meta-item"
+        :title="t('researches_page.authors_label')"
+      >
         <Users :size="13" class="meta-icon" />
         <span>{{ authors }}</span>
       </span>
@@ -78,7 +109,7 @@ const tags = computed(() => {
     <p class="research-desc">{{ description }}</p>
 
     <div class="card-footer">
-      <div class="tags-container" v-if="tags.length > 0">
+      <div v-if="tags.length > 0" class="tags-container">
         <button
           v-for="tag in tags"
           :key="tag"
@@ -106,12 +137,15 @@ const tags = computed(() => {
 
 <style scoped>
 .research-card {
-  padding: var(--spacing-xl);
+  padding: var(--spacing-lg);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
   border-radius: var(--radius-lg);
-  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .research-card:hover {
@@ -138,14 +172,16 @@ const tags = computed(() => {
 .category-badge {
   background: var(--primary-subtle);
   border: 1px solid var(--primary-border);
-  color: var(--primary);
+  color: var(--primary-text);
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .category-badge:hover {
   background-color: var(--primary);
-  color: #ffffff;
+  color: var(--text-on-primary);
 }
 
 .year-badge {
@@ -181,7 +217,7 @@ const tags = computed(() => {
 }
 
 .meta-icon {
-  color: var(--primary);
+  color: var(--primary-text);
   flex-shrink: 0;
 }
 
@@ -221,7 +257,7 @@ const tags = computed(() => {
 }
 
 .tag-pill:hover {
-  color: #ffffff;
+  color: var(--text-on-primary);
   background-color: var(--primary);
   border-color: var(--primary);
 }
@@ -232,7 +268,7 @@ const tags = computed(() => {
   gap: 0.4rem;
   font-size: var(--text-xs);
   font-weight: 700;
-  color: var(--primary);
+  color: var(--primary-text);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-left: auto;
@@ -241,6 +277,24 @@ const tags = computed(() => {
 
 .paper-link:hover {
   opacity: 0.8;
+}
+
+/* Grid: leaner card, abstract up to four lines */
+.is-compact {
+  gap: var(--spacing-sm);
+}
+
+.is-compact .research-title {
+  font-size: var(--text-lg);
+}
+
+.is-compact .research-desc {
+  font-size: var(--text-sm);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 @media (max-width: 768px) {

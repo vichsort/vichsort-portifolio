@@ -1,0 +1,5 @@
+---
+name: pytest
+techs:
+  - "[[python]]"
+---

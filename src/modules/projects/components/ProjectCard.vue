@@ -1,53 +1,61 @@
 <script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { renderMarkdown } from '@/core/utils/markdown'
-import { formatDateRange } from '../composables/useProjects'
-import { Github, ExternalLink, ArrowRight, Calendar } from 'lucide-vue-next'
+import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue';
+import NeatLogo from '@/shared/components/ui/NeatLogo.vue';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { getSocial } from '@/core/config/profile';
+import { formatDateRange } from '../composables/useProjects';
+import { Github, ExternalLink, ArrowRight, Calendar } from 'lucide-vue-next';
 
 const props = defineProps({
   project: { type: Object, required: true },
-  variant: { type: String, default: 'grid' } // 'grid' | 'carousel'
-})
+  variant: { type: String, default: 'grid' }, // 'grid' | 'list' (listing) | 'carousel' (home)
+});
 
-const { t } = useI18n()
+const { t } = useI18n();
+const githubLabel = getSocial('github').label;
 
-const projectId = computed(() => String(props.project?.id || '').trim())
-const projectName = computed(() => String(props.project?.title || props.project?.name || '').trim())
-const projectDate = computed(() => formatDateRange(props.project?.date))
-const projectCategory = computed(() => String(props.project?.category || '').trim())
+const projectId = computed(() => String(props.project?.id || '').trim());
+const projectName = computed(() =>
+  String(props.project?.title || props.project?.name || '').trim(),
+);
+const projectDate = computed(() => formatDateRange(props.project?.date));
+const projectCategory = computed(() =>
+  String(props.project?.category || '').trim(),
+);
 
 const projectTechs = computed(() => {
-  const raw = props.project?.techs || props.project?.tags
-  if (!raw) return []
-  if (Array.isArray(raw)) return raw.map((t) => String(t).trim()).filter(Boolean)
-  return String(raw).split(',').map((t) => t.trim()).filter(Boolean)
-})
+  const raw = props.project?.techs || props.project?.tags;
+  if (!raw) return [];
+  if (Array.isArray(raw))
+    return raw.map((t) => String(t).trim()).filter(Boolean);
+  return String(raw)
+    .split(',')
+    .map((t) => t.trim())
+    .filter(Boolean);
+});
 
 const projectImage = computed(() => {
-  const img = props.project?.image
-  return img && String(img).trim().length > 0 ? String(img).trim() : null
-})
+  const img = props.project?.image;
+  return img && String(img).trim().length > 0 ? String(img).trim() : null;
+});
 
 const githubLink = computed(() => {
-  const link = props.project?.github || props.project?.link_github
-  return link && String(link).trim().length > 0 ? String(link).trim() : null
-})
+  const link = props.project?.github || props.project?.link_github;
+  return link && String(link).trim().length > 0 ? String(link).trim() : null;
+});
 
 const liveLink = computed(() => {
-  const link = props.project?.live || props.project?.link_live
-  return link && String(link).trim().length > 0 ? String(link).trim() : null
-})
+  const link = props.project?.live || props.project?.link_live;
+  return link && String(link).trim().length > 0 ? String(link).trim() : null;
+});
 
-const renderedDescription = computed(() => {
-  const desc = props.project?.summary || props.project?.short_description || ''
-  return renderMarkdown(desc)
-})
+const renderedDescription = computed(() => props.project?.summaryHtml || '');
 </script>
 
 <template>
   <article
-    class="project-card surface-card"
+    class="project-card surface-card interactive"
     :class="[`variant-${variant}`]"
   >
     <div class="card-image-wrapper">
@@ -58,8 +66,9 @@ const renderedDescription = computed(() => {
         loading="lazy"
         class="card-img"
       />
+      <!-- No cover.jpg: the site background with the logo, in the theme colors (s11) -->
       <div v-else class="placeholder-bg">
-        <span class="placeholder-text">{{ projectName }}</span>
+        <NeatLogo size="12px" />
       </div>
       <div class="image-overlay"></div>
 
@@ -76,21 +85,29 @@ const renderedDescription = computed(() => {
             <span v-if="projectCategory" class="badge badge-accent">
               {{ projectCategory }}
             </span>
-            <span
-              v-for="tech in projectTechs"
-              :key="tech"
-              class="badge"
-            >
+            <span v-for="tech in projectTechs" :key="tech" class="badge">
               {{ tech }}
             </span>
           </div>
-          <span v-if="variant === 'carousel' && projectDate" class="project-date">{{ projectDate }}</span>
+          <span v-if="variant !== 'grid' && projectDate" class="project-date">{{
+            projectDate
+          }}</span>
         </div>
 
-        <h3 class="project-name">{{ projectName }}</h3>
+        <!-- Under the listing's h1 or the home section's h2 (n36) -->
+        <component
+          :is="variant === 'carousel' ? 'h3' : 'h2'"
+          class="project-name"
+        >
+          {{ projectName }}
+        </component>
+        <UntranslatedNote :lang="project.fallback" />
       </header>
 
-      <div class="project-content markdown-body" v-html="renderedDescription"></div>
+      <div
+        class="project-content markdown-body"
+        v-html="renderedDescription"
+      ></div>
 
       <footer class="card-footer">
         <div class="external-links">
@@ -100,8 +117,8 @@ const renderedDescription = computed(() => {
             target="_blank"
             rel="noopener noreferrer"
             class="icon-btn"
-            aria-label="Repositório no GitHub"
-            title="GitHub"
+            :aria-label="t('projects_section.card.github')"
+            :title="githubLabel"
           >
             <Github :size="18" />
           </a>
@@ -111,8 +128,8 @@ const renderedDescription = computed(() => {
             target="_blank"
             rel="noopener noreferrer"
             class="icon-btn"
-            aria-label="Demonstração Online"
-            title="Live Demo"
+            :aria-label="t('projects_section.card.live')"
+            :title="t('projects_section.card.live')"
           >
             <ExternalLink :size="18" />
           </a>
@@ -128,13 +145,13 @@ const renderedDescription = computed(() => {
 </template>
 
 <style scoped>
-/* Base Project Card */
 .project-card {
   overflow: hidden;
   border-radius: var(--radius-lg);
-  transition: transform var(--transition-base),
-              border-color var(--transition-base),
-              box-shadow var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
 }
 
 .project-card:hover {
@@ -142,7 +159,7 @@ const renderedDescription = computed(() => {
   box-shadow: var(--shadow-card-hover);
 }
 
-/* Image Wrapper */
+/* Image */
 .card-image-wrapper {
   position: relative;
   background-color: var(--bg-surface-2);
@@ -167,16 +184,7 @@ const renderedDescription = computed(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--bg-surface-2), var(--accent-subtle));
-}
-
-.placeholder-text {
-  font-family: var(--font-body);
-  font-weight: 800;
-  font-size: var(--text-lg);
-  color: var(--primary);
-  opacity: 0.75;
-  letter-spacing: 0.5px;
+  background: var(--bg-canvas);
 }
 
 .image-overlay {
@@ -189,7 +197,7 @@ const renderedDescription = computed(() => {
   position: absolute;
   top: 12px;
   right: 12px;
-  background: rgba(8, 7, 17, 0.75);
+  background: var(--bg-surface-elevated);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border-subtle);
@@ -203,7 +211,7 @@ const renderedDescription = computed(() => {
   z-index: 2;
 }
 
-/* Card Body */
+/* Body */
 .card-body {
   padding: var(--spacing-lg);
   display: flex;
@@ -246,7 +254,7 @@ const renderedDescription = computed(() => {
 }
 
 .project-card:hover .project-name {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .project-content {
@@ -266,11 +274,11 @@ const renderedDescription = computed(() => {
 }
 
 .project-content :deep(em) {
-  color: var(--primary);
+  color: var(--primary-text);
   font-style: normal;
 }
 
-/* Card Footer */
+/* Footer */
 .card-footer {
   display: flex;
   justify-content: space-between;
@@ -297,7 +305,7 @@ const renderedDescription = computed(() => {
 }
 
 .icon-btn:hover {
-  color: var(--primary);
+  color: var(--primary-text);
   background-color: var(--primary-subtle);
   transform: translateY(-2px);
 }
@@ -325,16 +333,14 @@ const renderedDescription = computed(() => {
 .view-more-btn:hover {
   background-color: var(--primary);
   border-color: var(--primary);
-  color: #ffffff;
+  color: var(--text-on-primary);
 }
 
 .view-more-btn:hover .btn-arrow {
   transform: translateX(3px);
 }
 
-/* ==========================================================================
-   VARIANT: GRID (Used in ProjectsListView)
-   ========================================================================== */
+/* grid variant: the project listing */
 .variant-grid {
   display: flex;
   flex-direction: column;
@@ -352,12 +358,70 @@ const renderedDescription = computed(() => {
 }
 
 .variant-grid .image-overlay {
-  background: linear-gradient(to bottom, transparent 65%, var(--bg-surface-1) 100%);
+  background: linear-gradient(
+    to bottom,
+    transparent 65%,
+    var(--bg-surface-1) 100%
+  );
 }
 
-/* ==========================================================================
-   VARIANT: CAROUSEL (Used in HomeView Showcase)
-   ========================================================================== */
+/* list variant: the listing in list mode, one row with a thumbnail on the left */
+.variant-list {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
+.variant-list:hover {
+  transform: translateY(-2px);
+}
+
+.variant-list .card-image-wrapper {
+  width: 240px;
+  flex-shrink: 0;
+}
+
+.variant-list .placeholder-bg {
+  min-height: 100%;
+  padding: var(--spacing-md);
+  text-align: center;
+}
+
+.variant-list .image-overlay {
+  background: linear-gradient(
+    to right,
+    transparent 70%,
+    var(--bg-surface-1) 100%
+  );
+}
+
+.variant-list .card-body {
+  padding: var(--spacing-md) var(--spacing-lg);
+  gap: var(--spacing-sm);
+}
+
+.variant-list .project-content {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+@media (max-width: 640px) {
+  .variant-list .card-image-wrapper {
+    width: 96px;
+  }
+
+  .variant-list .card-body {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  /* On a narrow screen the row shows only the category, without the tech list */
+  .variant-list .tags-container .badge:not(.badge-accent),
+  .variant-list .project-content {
+    display: none;
+  }
+}
+
+/* carousel variant: the home showcase */
 .variant-carousel {
   width: 860px;
   max-width: 88vw;
@@ -374,7 +438,11 @@ const renderedDescription = computed(() => {
 }
 
 .variant-carousel .image-overlay {
-  background: linear-gradient(to right, transparent 60%, var(--bg-surface-1) 100%);
+  background: linear-gradient(
+    to right,
+    transparent 60%,
+    var(--bg-surface-1) 100%
+  );
 }
 
 .variant-carousel .card-body {
@@ -403,7 +471,11 @@ const renderedDescription = computed(() => {
   }
 
   .variant-carousel .image-overlay {
-    background: linear-gradient(to bottom, transparent 60%, var(--bg-surface-1) 100%);
+    background: linear-gradient(
+      to bottom,
+      transparent 60%,
+      var(--bg-surface-1) 100%
+    );
   }
 
   .variant-carousel .card-body {
@@ -416,4 +488,3 @@ const renderedDescription = computed(() => {
   }
 }
 </style>
-

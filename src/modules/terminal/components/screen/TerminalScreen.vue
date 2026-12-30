@@ -1,85 +1,91 @@
 <script setup>
-import { ref, watch, nextTick, onMounted } from 'vue'
-import TerminalHistory from './TerminalHistory.vue'
-import TerminalPrompt from './TerminalPrompt.vue'
-import OutputBanner from '../outputs/OutputBanner.vue'
-import { getRandomHeader } from '../../core/banner/headers.js'
+import { ref, watch, nextTick } from 'vue';
+import TerminalHistory from './TerminalHistory.vue';
+import TerminalPrompt from './TerminalPrompt.vue';
+import OutputBanner from '../outputs/OutputBanner.vue';
 
 const props = defineProps({
   history: {
     type: Array,
-    default: () => []
+    default: () => [],
   },
   cwd: {
     type: String,
-    default: '~'
+    required: true,
   },
   user: {
     type: String,
-    default: 'vitor'
+    required: true,
   },
   host: {
     type: String,
-    default: 'vichos'
+    required: true,
   },
   modelValue: {
     type: String,
-    default: ''
+    default: '',
   },
   disabled: {
     type: Boolean,
-    default: false
+    default: false,
   },
   welcomeMessage: {
     type: String,
-    default: ''
-  }
-})
+    default: '',
+  },
+  // ASCII banner on top (drawn by the session)
+  banner: {
+    type: String,
+    default: '',
+  },
+  // Focuses the prompt on mount; off in the home window, so the page does not scroll to it
+  autofocus: {
+    type: Boolean,
+    default: true,
+  },
+});
 
-const emit = defineEmits(['submit', 'update:modelValue', 'keydown'])
+const emit = defineEmits([
+  'submit',
+  'update:modelValue',
+  'history-prev',
+  'history-next',
+  'complete',
+  'interrupt',
+  'clear-screen',
+]);
 
-const screenRef = ref(null)
-const promptRef = ref(null)
-const headerBanner = ref('')
-
-onMounted(() => {
-  const random = getRandomHeader()
-  if (random) {
-    headerBanner.value = random.content
-  }
-})
+const screenRef = ref(null);
+const promptRef = ref(null);
 
 const scrollToBottom = () => {
   nextTick(() => {
     if (screenRef.value) {
-      screenRef.value.scrollTop = screenRef.value.scrollHeight
+      screenRef.value.scrollTop = screenRef.value.scrollHeight;
     }
-  })
-}
+  });
+};
 
-const handleScreenClick = (event) => {
-  // If user is selecting text, do not force focus back to input
-  const selection = window.getSelection()
+const handleScreenClick = () => {
+  // Clicking to select text must not return focus to the prompt
+  const selection = window.getSelection();
   if (selection && selection.toString().length > 0) {
-    return
+    return;
   }
-  // Focus prompt
-  if (promptRef.value) {
-    promptRef.value.focus()
-  }
-}
+  promptRef.value?.focus();
+};
 
 watch(
   () => props.history.length,
   () => {
-    scrollToBottom()
-  }
-)
+    scrollToBottom();
+  },
+);
 
 defineExpose({
   focus: () => promptRef.value?.focus(),
-  scrollToBottom
-})
+  scrollToBottom,
+});
 </script>
 
 <template>
@@ -90,7 +96,7 @@ defineExpose({
     @click="handleScreenClick"
   >
     <div class="terminal-welcome">
-      <OutputBanner v-if="headerBanner" :content="headerBanner" />
+      <OutputBanner v-if="banner" :content="banner" />
       <pre v-if="welcomeMessage" class="welcome-text">{{ welcomeMessage }}</pre>
     </div>
 
@@ -103,9 +109,14 @@ defineExpose({
       :host="host"
       :model-value="modelValue"
       :disabled="disabled"
+      :autofocus="autofocus"
       @update:model-value="(val) => emit('update:modelValue', val)"
-      @keydown="(e) => emit('keydown', e)"
       @submit="(cmd) => emit('submit', cmd)"
+      @history-prev="emit('history-prev')"
+      @history-next="emit('history-next')"
+      @complete="emit('complete')"
+      @interrupt="emit('interrupt')"
+      @clear-screen="emit('clear-screen')"
     />
   </div>
 </template>
@@ -132,11 +143,10 @@ defineExpose({
 
 .welcome-text {
   margin: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  font-family: var(--font-mono);
   font-size: var(--text-sm);
   color: var(--text-muted);
   white-space: pre-wrap;
   line-height: 1.6;
 }
 </style>
-

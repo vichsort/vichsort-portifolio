@@ -1,92 +1,131 @@
 <script setup>
-import { computed, ref } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useClipboard } from '@vueuse/core'
-import { ArrowUp, Check, Copy, Github, Linkedin, Mail, Send } from 'lucide-vue-next'
-import { EMAIL, NAV_ITEMS, SOCIALS } from '@/core/config/profile'
-import { useTheme } from '@/shared/composables/useTheme'
-import { useAsciiField } from '@/shared/composables/useAsciiField'
-import { NEON_TOKENS } from '@/shared/ascii/neonTokens'
-import { createFloorLayer } from '@/shared/ascii/layers/floorLayer'
-import { createCometsLayer, createStarsLayer } from '@/shared/ascii/layers/satellitesLayer'
+import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useClipboard } from '@vueuse/core';
+import {
+  ArrowUp,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Github,
+  Linkedin,
+  Mail,
+  SquareTerminal,
+} from 'lucide-vue-next';
+import { EMAIL, SOCIALS } from '@/core/config/profile';
+import { NAV_ITEMS } from '@/core/config/pages';
+import NeatWordmark from '@/shared/components/ui/NeatWordmark.vue';
+import { useSettings } from '@/shared/composables/useSettings';
+import { useTheme } from '@/shared/composables/useTheme';
+import { useAsciiField } from '@/shared/composables/useAsciiField';
+import { NEON_TOKENS } from '@/shared/ascii/neonTokens';
+import { createFloorLayer } from '@/shared/ascii/layers/floorLayer';
+import {
+  createCometsLayer,
+  createStarsLayer,
+} from '@/shared/ascii/layers/satellitesLayer';
 
-// Altura reservada para a estrada; o piso do canvas usa exatamente esse espaço
-const ROAD_HEIGHT = 140
-// Tempo para o cometa do "voltar ao topo" aparecer antes da página começar a rolar
-const LAUNCH_LEAD_MS = 350
+// Height reserved for the road; the canvas floor uses exactly this space
+const ROAD_HEIGHT = 140;
+// Time for the "back to top" comet to show before the page starts scrolling
+const LAUNCH_LEAD_MS = 350;
 
-const SOCIAL_ICONS = { github: Github, linkedin: Linkedin, telegram: Send }
+const SOCIAL_ICONS = { github: Github, linkedin: Linkedin };
 
-const { t } = useI18n()
-const { theme } = useTheme()
-const { copy, copied } = useClipboard({ source: EMAIL, copiedDuring: 2000 })
-const year = new Date().getFullYear()
+const { t } = useI18n();
+const { theme } = useTheme();
+const { openPrivacy } = useSettings();
+const { copy, copied } = useClipboard({ source: EMAIL, copiedDuring: 2000 });
+const year = new Date().getFullYear();
 
 const logoSrc = computed(() => {
   return theme.value === 'light'
     ? '/images/neat-logo-light.png'
-    : '/images/neat-logo-dark.png'
-})
+    : '/images/neat-logo-dark.png';
+});
 
-let comets = null
-const sceneCanvas = ref(null)
+let comets = null;
+const sceneCanvas = ref(null);
 const { motion } = useAsciiField(sceneCanvas, {
   tokens: NEON_TOKENS,
   createLayers: () => {
-    comets = createCometsLayer({ max: 3, chance: 0.05, skyRatio: 0.55 })
+    comets = createCometsLayer({ max: 3, chance: 0.05, skyRatio: 0.55 });
     return [
       createFloorLayer({ depthPx: ROAD_HEIGHT }),
       createStarsLayer({ density: 1 / 320 }),
-      comets
-    ]
-  }
-})
+      comets,
+    ];
+  },
+});
 
-const backToTopButton = ref(null)
+const backToTopButton = ref(null);
 
 function backToTop() {
   if (!motion.value) {
-    window.scrollTo({ top: 0, behavior: 'auto' })
-    return
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    return;
   }
 
-  // Dispara um cometa subindo a partir do botão e só então rola a página
-  const scene = sceneCanvas.value?.parentElement
-  const button = backToTopButton.value
+  // Fires a comet rising from the button, and only then scrolls the page
+  const scene = sceneCanvas.value?.parentElement;
+  const button = backToTopButton.value;
   if (scene && button) {
-    const sceneRect = scene.getBoundingClientRect()
-    const buttonRect = button.getBoundingClientRect()
-    comets?.launch(buttonRect.left + buttonRect.width / 2 - sceneRect.left, buttonRect.top - sceneRect.top)
+    const sceneRect = scene.getBoundingClientRect();
+    const buttonRect = button.getBoundingClientRect();
+    comets?.launch(
+      buttonRect.left + buttonRect.width / 2 - sceneRect.left,
+      buttonRect.top - sceneRect.top,
+    );
   }
-  setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), LAUNCH_LEAD_MS)
+  setTimeout(
+    () => window.scrollTo({ top: 0, behavior: 'smooth' }),
+    LAUNCH_LEAD_MS,
+  );
 }
 </script>
 
 <template>
   <footer class="site-footer">
     <div class="footer-scene">
-      <canvas ref="sceneCanvas" class="footer-field" aria-hidden="true"></canvas>
+      <canvas
+        ref="sceneCanvas"
+        class="footer-field"
+        aria-hidden="true"
+      ></canvas>
 
       <div class="footer-columns">
         <section class="footer-brand">
-          <img :src="logoSrc" alt="Logo NEAT" class="footer-logo" data-ascii-safe />
+          <img
+            :src="logoSrc"
+            :alt="t('common.logo_alt')"
+            class="footer-logo"
+            data-ascii-safe
+          />
           <router-link to="/" class="footer-name" data-ascii-safe>
-            VITOR<span class="highlight">.</span>
+            <NeatWordmark />
           </router-link>
-          <p class="footer-tagline" data-ascii-safe>{{ t('footer.tagline') }}</p>
+          <p class="footer-tagline" data-ascii-safe>
+            {{ t('footer.tagline') }}
+          </p>
         </section>
 
         <nav class="footer-col" :aria-label="t('footer.navigation')">
-          <h2 class="footer-heading" data-ascii-safe>{{ t('footer.navigation') }}</h2>
+          <h2 class="footer-heading" data-ascii-safe>
+            {{ t('footer.navigation') }}
+          </h2>
           <ul class="footer-list">
             <li v-for="item in NAV_ITEMS" :key="item.path" data-ascii-safe>
-              <router-link :to="item.path" class="footer-link">{{ t(item.labelKey) }}</router-link>
+              <router-link :to="item.path" class="footer-link">{{
+                t(item.labelKey)
+              }}</router-link>
             </li>
           </ul>
         </nav>
 
         <section class="footer-col">
-          <h2 class="footer-heading" data-ascii-safe>{{ t('footer.contact') }}</h2>
+          <h2 class="footer-heading" data-ascii-safe>
+            {{ t('footer.contact') }}
+          </h2>
           <ul class="footer-list">
             <li class="footer-email" data-ascii-safe>
               <a :href="`mailto:${EMAIL}`" class="footer-link">
@@ -96,7 +135,9 @@ function backToTop() {
               <button
                 type="button"
                 class="copy-btn"
-                :aria-label="copied ? t('footer.copied') : t('footer.copy_email')"
+                :aria-label="
+                  copied ? t('footer.copied') : t('footer.copy_email')
+                "
                 :title="copied ? t('footer.copied') : t('footer.copy_email')"
                 @click="copy()"
               >
@@ -104,22 +145,57 @@ function backToTop() {
               </button>
             </li>
             <li v-for="social in SOCIALS" :key="social.id" data-ascii-safe>
-              <a :href="social.url" target="_blank" rel="noopener noreferrer" class="footer-link">
+              <a
+                :href="social.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-link"
+              >
                 <component :is="SOCIAL_ICONS[social.id]" :size="15" />
                 <span>{{ social.label }}</span>
-                <span class="external-mark" aria-hidden="true">↗</span>
+                <ArrowUpRight
+                  class="external-mark"
+                  :size="12"
+                  aria-hidden="true"
+                />
               </a>
+            </li>
+            <!-- n25: the terminal is another way to see the site, not a contact channel, so it stands apart -->
+            <li class="footer-item-apart" data-ascii-safe>
+              <router-link
+                to="/terminal"
+                class="footer-link footer-link-terminal"
+              >
+                <SquareTerminal :size="15" />
+                <span>{{ t('footer.terminal') }}</span>
+              </router-link>
             </li>
           </ul>
         </section>
       </div>
 
-      <div class="footer-road" :style="{ height: `${ROAD_HEIGHT}px` }" aria-hidden="true"></div>
+      <div
+        class="footer-road"
+        :style="{ height: `${ROAD_HEIGHT}px` }"
+        aria-hidden="true"
+      ></div>
     </div>
 
     <div class="footer-bar">
-      <p class="footer-copy">{{ t('footer.rights', { year }) }}</p>
-      <button ref="backToTopButton" type="button" class="back-to-top" @click="backToTop">
+      <div class="footer-legal">
+        <p class="footer-copy">
+          {{ t('footer.rights', { year, brand: 'NEAT' }) }}
+        </p>
+        <button type="button" class="footer-privacy" @click="openPrivacy">
+          {{ t('footer.privacy') }}
+        </button>
+      </div>
+      <button
+        ref="backToTopButton"
+        type="button"
+        class="back-to-top"
+        @click="backToTop"
+      >
         <span>{{ t('footer.back_to_top') }}</span>
         <ArrowUp :size="15" />
       </button>
@@ -128,10 +204,14 @@ function backToTop() {
 </template>
 
 <style scoped>
-/* Degradê inverso ao do hero: a página começa e termina no roxo */
+/* Gradient reversed from the hero's: the page starts and ends in purple */
 .site-footer {
   position: relative;
-  background: linear-gradient(180deg, var(--bg-canvas) 0%, var(--hero-bg-top) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--bg-canvas) 0%,
+    var(--hero-bg-top) 100%
+  );
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -140,7 +220,7 @@ function backToTop() {
   overflow: hidden;
 }
 
-/* Scanlines de CRT, como no hero: acima do canvas, abaixo do conteúdo */
+/* CRT scanlines, as in the hero: above the canvas, below the content */
 .footer-scene::after {
   content: '';
   position: absolute;
@@ -189,19 +269,13 @@ function backToTop() {
 }
 
 .footer-name {
-  font-family: var(--font-heading);
+  display: inline-flex;
   font-size: var(--text-2xl);
-  letter-spacing: 0.5px;
-  color: var(--text-primary);
   transition: opacity var(--transition-fast);
 }
 
 .footer-name:hover {
   opacity: 0.85;
-}
-
-.highlight {
-  color: var(--primary);
 }
 
 .footer-tagline {
@@ -236,12 +310,22 @@ function backToTop() {
   transition: color var(--transition-fast);
 }
 
+.footer-item-apart {
+  align-self: stretch;
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-md);
+  border-top: 1px dashed var(--border-medium);
+}
+
+.footer-link-terminal {
+  font-family: var(--font-mono);
+}
+
 .footer-link:hover {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .external-mark {
-  font-size: var(--text-xs);
   opacity: 0.6;
 }
 
@@ -258,11 +342,13 @@ function backToTop() {
   padding: 0.3rem;
   border-radius: var(--radius-sm);
   color: var(--text-muted);
-  transition: color var(--transition-fast), background-color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .copy-btn:hover {
-  color: var(--primary);
+  color: var(--primary-text);
   background-color: var(--primary-subtle);
 }
 
@@ -282,6 +368,27 @@ function backToTop() {
   color: var(--text-muted);
 }
 
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--spacing-md);
+}
+
+/* The padding keeps the target at 24px or more (WCAG 2.5.8) */
+.footer-privacy {
+  padding: 0.35rem 0;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: color var(--transition-fast);
+}
+
+.footer-privacy:hover {
+  color: var(--primary-text);
+}
+
 .back-to-top {
   display: inline-flex;
   align-items: center;
@@ -292,11 +399,14 @@ function backToTop() {
   font-size: var(--text-xs);
   font-weight: 600;
   color: var(--text-secondary);
-  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .back-to-top:hover {
-  color: #ffffff;
+  color: var(--text-on-primary);
   border-color: var(--primary);
   background-color: var(--primary);
 }

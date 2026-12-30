@@ -1,32 +1,42 @@
 <script setup>
-import { computed } from 'vue'
-import { renderMarkdown } from '@/core/utils/markdown'
-import { FileText } from 'lucide-vue-next'
+import { computed } from 'vue';
 
+/**
+ * Markdown in the terminal (cat *.md), in the style of glow: rendered and readable,
+ * but looking like a terminal. No card; uppercase headings with rules, bullets in
+ * lists, code blocks with a side bar.
+ *
+ * External links open in a new tab (marked with an arrow); internal ones navigate the site.
+ */
 const props = defineProps({
-  content: {
+  // Already rendered by useTerminal (renderMarkdownOutputs)
+  html: {
     type: String,
-    default: ''
+    default: '',
   },
   filename: {
     type: String,
-    default: ''
-  }
-})
+    default: '',
+  },
+});
 
-const renderedHtml = computed(() => {
-  if (!props.content) return ''
-  return renderMarkdown(props.content)
-})
+const EXTERNAL_LINK = /<a href="(https?:\/\/[^"]+)"/g;
+
+const renderedHtml = computed(() =>
+  props.html.replace(
+    EXTERNAL_LINK,
+    '<a href="$1" target="_blank" rel="noopener noreferrer"',
+  ),
+);
 </script>
 
 <template>
   <div class="output-markdown">
-    <div v-if="filename" class="markdown-header">
-      <FileText :size="14" class="header-icon" />
-      <span class="header-filename">{{ filename }}</span>
-      <span class="header-badge">MARKDOWN</span>
-    </div>
+    <p v-if="filename" class="file-rule">
+      <span class="rule" aria-hidden="true">---</span>
+      <span class="filename">{{ filename }}</span>
+      <span class="rule rule-fill" aria-hidden="true" />
+    </p>
 
     <div class="markdown-body" v-html="renderedHtml"></div>
   </div>
@@ -34,63 +44,48 @@ const renderedHtml = computed(() => {
 
 <style scoped>
 .output-markdown {
-  margin: 0.5rem 0;
-  border-radius: var(--radius-md, 6px);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  background: var(--bg-surface-raised, rgba(15, 23, 42, 0.4));
-  overflow: hidden;
+  margin: 0.25rem 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
 }
 
-.markdown-header {
+.file-rule {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.35rem 0.75rem;
-  background: var(--bg-surface-sunken, rgba(0, 0, 0, 0.25));
-  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: var(--text-xs, 0.75rem);
-  color: var(--text-tertiary, #94a3b8);
+  margin: 0 0 0.75rem;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
 }
 
-.header-icon {
-  color: var(--primary, #38bdf8);
-}
-
-.header-filename {
+.filename {
+  color: var(--text-secondary);
   font-weight: 600;
-  color: var(--text-primary, #f8fafc);
 }
 
-.header-badge {
-  margin-left: auto;
-  font-size: 0.65rem;
-  padding: 0.1rem 0.4rem;
-  border-radius: 4px;
-  background: var(--primary-subtle, rgba(56, 189, 248, 0.15));
-  color: var(--primary, #38bdf8);
-  letter-spacing: 0.05em;
-  font-weight: 700;
+.rule-fill {
+  flex: 1;
+  border-top: 1px solid var(--border-medium);
 }
 
 .markdown-body {
-  padding: 1rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: var(--text-sm, 0.875rem);
+  max-width: 88ch;
+  padding-left: 0.5rem;
   line-height: 1.7;
-  color: var(--text-secondary, #cbd5e1);
+  color: var(--text-secondary);
   word-break: break-word;
 }
 
+/* Headings: uppercase in the neons, with a rule below (double line on h1, single on h2) */
 .markdown-body :deep(h1),
 .markdown-body :deep(h2),
 .markdown-body :deep(h3),
 .markdown-body :deep(h4) {
-  color: var(--text-primary, #f8fafc);
+  font-size: var(--text-sm);
   font-weight: 700;
-  margin-top: 1rem;
-  margin-bottom: 0.5rem;
-  line-height: 1.3;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  margin: 1.5rem 0 0.6rem;
 }
 
 .markdown-body :deep(h1:first-child),
@@ -100,91 +95,139 @@ const renderedHtml = computed(() => {
 }
 
 .markdown-body :deep(h1) {
-  font-size: 1.25rem;
-  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  padding-bottom: 0.25rem;
+  text-transform: uppercase;
+  color: var(--neon-magenta);
+  padding-bottom: 0.3rem;
+  border-bottom: 3px double var(--neon-magenta);
 }
 
 .markdown-body :deep(h2) {
-  font-size: 1.1rem;
-  color: var(--primary, #38bdf8);
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border-medium);
 }
 
-.markdown-body :deep(h3) {
-  font-size: 0.95rem;
-  color: var(--text-primary, #f8fafc);
+.markdown-body :deep(h3),
+.markdown-body :deep(h4) {
+  color: var(--neon-pink);
+}
+
+.markdown-body :deep(h3)::before,
+.markdown-body :deep(h4)::before {
+  content: '#';
+  margin-right: 0.35rem;
 }
 
 .markdown-body :deep(p) {
-  margin-bottom: 0.75rem;
+  margin: 0 0 0.75rem;
 }
 
-.markdown-body :deep(ul),
-.markdown-body :deep(ol) {
-  margin: 0.5rem 0 0.75rem 1.5rem;
+/* Lists: a neon bullet instead of the browser marker */
+.markdown-body :deep(ul) {
+  list-style: none;
+  margin: 0 0 0.75rem;
   padding: 0;
 }
 
-.markdown-body :deep(li) {
+.markdown-body :deep(ul > li) {
+  position: relative;
+  padding-left: 1.4rem;
   margin-bottom: 0.25rem;
 }
 
+.markdown-body :deep(ul > li)::before {
+  content: '-';
+  position: absolute;
+  left: 0.4rem;
+  color: var(--neon-yellow);
+}
+
+.markdown-body :deep(ol) {
+  margin: 0 0 0.75rem 1.6rem;
+  padding: 0;
+}
+
+.markdown-body :deep(ol > li)::marker {
+  color: var(--neon-yellow);
+}
+
 .markdown-body :deep(strong) {
-  color: var(--text-primary, #f8fafc);
-  font-weight: 600;
+  color: var(--text-primary);
+  font-weight: 700;
 }
 
 .markdown-body :deep(em) {
-  color: var(--primary-light, #7dd3fc);
+  color: var(--neon-magenta);
   font-style: italic;
 }
 
 .markdown-body :deep(code) {
-  padding: 0.15rem 0.35rem;
+  padding: 0.05rem 0.3rem;
   border-radius: 4px;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #f43f5e;
-  font-size: 0.85em;
+  background: var(--bg-surface-2);
+  color: var(--neon-pink);
+  /* em, not a token: inline code follows the surrounding text (paragraph or heading) */
+  font-size: 0.92em;
 }
 
+/* Code block: side bar, like glow */
 .markdown-body :deep(pre) {
   margin: 0.75rem 0;
-  padding: 0.75rem;
-  border-radius: 6px;
-  background: rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.6rem 0.9rem;
+  border-left: 2px solid var(--neon-magenta);
+  background: var(--bg-surface-1);
   overflow-x: auto;
 }
 
 .markdown-body :deep(pre code) {
   padding: 0;
   background: transparent;
-  border: none;
-  color: #e2e8f0;
+  color: var(--text-primary);
 }
 
 .markdown-body :deep(a) {
-  color: var(--primary, #38bdf8);
+  color: var(--neon-cyan);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .markdown-body :deep(a:hover) {
-  color: var(--primary-hover, #0284c7);
+  color: var(--neon-magenta);
 }
 
 .markdown-body :deep(blockquote) {
   margin: 0.75rem 0;
-  padding-left: 0.75rem;
-  border-left: 3px solid var(--primary, #38bdf8);
-  color: var(--text-tertiary, #94a3b8);
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--border-medium);
+  color: var(--text-muted);
+  font-style: italic;
 }
 
 .markdown-body :deep(hr) {
-  margin: 1rem 0;
+  margin: 1.25rem 0;
   border: 0;
-  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border-top: 1px dashed var(--border-medium);
+}
+
+.markdown-body :deep(img) {
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+}
+
+.markdown-body :deep(table) {
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+}
+
+.markdown-body :deep(th),
+.markdown-body :deep(td) {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+}
+
+.markdown-body :deep(th) {
+  color: var(--neon-cyan);
 }
 </style>
-

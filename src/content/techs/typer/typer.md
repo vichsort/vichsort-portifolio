@@ -1,0 +1,5 @@
+---
+name: Typer
+techs:
+  - "[[python]]"
+---

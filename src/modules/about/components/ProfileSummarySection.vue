@@ -1,22 +1,28 @@
 <script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { MapPin, GraduationCap, ArrowUpRight, Mail, Cake } from 'lucide-vue-next'
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import {
+  MapPin,
+  GraduationCap,
+  ArrowUpRight,
+  Mail,
+  Cake,
+} from 'lucide-vue-next';
 
-const { t } = useI18n()
+const { t } = useI18n();
 
-// Data de nascimento: 25/05/2008 (Mês 4 no JS Date pois é 0-indexed)
-const birthDate = new Date(2008, 4, 25)
+// Birth date: 25/05/2008 (month 4, since JS Date months are 0-indexed)
+const birthDate = new Date(2008, 4, 25);
 
 const age = computed(() => {
-  const today = new Date()
-  let years = today.getFullYear() - birthDate.getFullYear()
-  const m = today.getMonth() - birthDate.getMonth()
+  const today = new Date();
+  let years = today.getFullYear() - birthDate.getFullYear();
+  const m = today.getMonth() - birthDate.getMonth();
   if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
-    years--
+    years--;
   }
-  return years
-})
+  return years;
+});
 </script>
 
 <template>
@@ -30,7 +36,7 @@ const age = computed(() => {
       <div class="quick-links">
         <router-link to="/contact" class="cta-pill">
           <Mail :size="14" />
-          <span>{{ t('about_page.cta.contact_btn') }}</span>
+          <span>{{ t('cta.contact_btn') }}</span>
           <ArrowUpRight :size="14" />
         </router-link>
       </div>
@@ -68,7 +74,11 @@ const age = computed(() => {
   border-radius: var(--radius-lg);
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at top right, var(--primary-subtle), var(--bg-surface-1) 75%);
+  background: radial-gradient(
+    circle at top right,
+    var(--primary-subtle),
+    var(--bg-surface-1) 75%
+  );
 }
 
 .profile-header {
@@ -98,7 +108,7 @@ const age = computed(() => {
   font-family: var(--font-body);
   font-size: var(--text-base);
   font-weight: 600;
-  color: var(--primary);
+  color: var(--primary-text);
   letter-spacing: 0.2px;
 }
 
@@ -115,7 +125,7 @@ const age = computed(() => {
   padding: 0.6rem 1.25rem;
   border-radius: var(--radius-full);
   background-color: var(--primary);
-  color: #ffffff;
+  color: var(--text-on-primary);
   font-size: var(--text-xs);
   font-weight: 700;
   text-transform: uppercase;
@@ -148,7 +158,7 @@ const age = computed(() => {
 }
 
 .meta-icon {
-  color: var(--primary);
+  color: var(--primary-text);
   flex-shrink: 0;
 }
 

@@ -1,41 +1,41 @@
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue';
 
 export function useSmartScroll() {
-  const isVisible = ref(true)
-  const isAtTop = ref(true)
-  let lastScrollY = 0
-  let ticking = false
+  const isVisible = ref(true);
+  const isAtTop = ref(true);
+  let lastScrollY = 0;
+  let ticking = false;
 
   const updateScrollState = () => {
-    const currentScrollY = window.scrollY || window.pageYOffset || 0
-    isAtTop.value = currentScrollY < 50
+    const currentScrollY = window.scrollY || window.pageYOffset || 0;
+    isAtTop.value = currentScrollY < 50;
 
     if (currentScrollY > lastScrollY && currentScrollY > 50) {
-      isVisible.value = false
+      isVisible.value = false;
     } else {
-      isVisible.value = true
+      isVisible.value = true;
     }
 
-    lastScrollY = currentScrollY
-    ticking = false
-  }
+    lastScrollY = currentScrollY;
+    ticking = false;
+  };
 
   const handleScroll = () => {
     if (!ticking) {
-      window.requestAnimationFrame(updateScrollState)
-      ticking = true
+      window.requestAnimationFrame(updateScrollState);
+      ticking = true;
     }
-  }
+  };
 
   onMounted(() => {
-    lastScrollY = window.scrollY || window.pageYOffset || 0
-    isAtTop.value = lastScrollY < 50
-    window.addEventListener('scroll', handleScroll, { passive: true })
-  })
+    lastScrollY = window.scrollY || window.pageYOffset || 0;
+    isAtTop.value = lastScrollY < 50;
+    window.addEventListener('scroll', handleScroll, { passive: true });
+  });
 
   onUnmounted(() => {
-    window.removeEventListener('scroll', handleScroll)
-  })
+    window.removeEventListener('scroll', handleScroll);
+  });
 
-  return { isVisible, isAtTop }
+  return { isVisible, isAtTop };
 }

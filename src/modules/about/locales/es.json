@@ -1,0 +1,65 @@
+{
+  "about_page": {
+    "window": {
+      "collapse": "Contraer ventana",
+      "expand": "Expandir ventana",
+      "maximize": "Pantalla completa",
+      "restore": "Salir de pantalla completa"
+    },
+    "title": "Sobre mí",
+    "subtitle": "Trayectoria, mentalidad técnica y evolución en la ingeniería de software.",
+    "s1_profile": {
+      "name": "Vitor Mignoni",
+      "role": "Desarrollador de software - Full-stack y Datos",
+      "location": "Concórdia, SC - Brasil",
+      "education": "Técnico en Informática para Internet - IFC",
+      "years_old": "años",
+      "bio_short": "Desarrollador full-stack y científico de datos. Construyo sistemas completos, desde la arquitectura de la API hasta el análisis de los datos, y me gusta usar la tecnología para resolver problemas reales."
+    },
+    "s2_stack": {
+      "title": "Core Stack & Entorno",
+      "subtitle": "Las principales tecnologías y herramientas que uso a diario para construir productos confiables."
+    },
+    "s3_readme": {
+      "left_title": "Para salir un poco de lo convencional...",
+      "left_p1": "Para mí, construir software nunca fue solo escribir líneas de código o apilar bibliotecas de moda. Se trata de entender el problema a fondo, modelar el dominio con precisión y entregar algo que funcione con ligereza desde la pantalla del usuario hasta la infraestructura.",
+      "left_p2": "Me gustan los sistemas predecibles, que no esconden la complejidad bajo capas mágicas y que respetan el rendimiento del dispositivo de quien los usa.",
+      "window_title": "profile.md",
+      "readme_header": "Hola, soy Vitor",
+      "readme_intro": "Programador en Arpa Sistemas, técnico en Informática para Internet por el IFC. Gané el 1.er Hackathon Agro del IFC y la 1.ª Feria de Ciencias del Consórcio Itá, y llevo esas ganas de resolver problemas reales a proyectos propios y trabajos freelance.",
+      "quick_specs_title": "Especificaciones & Entorno",
+      "spec_os": "Sistema: Linux Mint (Cinnamon / Debian)",
+      "spec_editor": "Editor: VS Code & CLI Tools",
+      "spec_focus": "Enfoque: Arquitectura modular & Web Systems",
+      "readme_pillars_title": "Lo que me guía",
+      "readme_pillar_1": "Enfrentar y construir a partir de un problema real primero: AgroInsights, Prisma, CICC y Energin nacieron de desafíos concretos, de productores, emprendedores y una central.",
+      "readme_pillar_2": "Aprovechando al máximo el IoT, del sensor a la pantalla: sistemas completos, con hardware leyendo los datos, una API en el medio y un panel que cualquiera entiende.",
+      "readme_pillar_3": "Mentalidad de reaprovechamiento: Next Signage funciona en pantallas que iban a la basura, y CICC convierte trayectos en árboles por plantar.",
+      "readme_pillar_4": "Trabajando con información accesible: FAIF reúne datos abiertos del gobierno en un solo lugar, y enseñar programación en SuperGeeks siguió la misma idea.",
+      "readme_now_title": "Lo que estoy explorando ahora",
+      "readme_now_text": "Procesamiento de datos con Apache Spark en Databricks, arquitectura serverless en AWS y, en el trabajo, Angular, Laravel y Supabase."
+    },
+    "s4_timeline": {
+      "label": "Trayectoria",
+      "title": "Línea de tiempo",
+      "subtitle": "Proyectos destacados, investigaciones e hitos, desde el primer proyecto hasta hoy."
+    },
+    "s5_timeline": {
+      "sort_oldest": "Más antiguos primero",
+      "sort_newest": "Más recientes primero",
+      "all_events": "Todos los hitos",
+      "category_work": "Empresa & Trabajo",
+      "category_project": "Proyecto propio",
+      "category_research": "Investigación & Academia",
+      "category_education": "Formación & Base",
+      "view_project": "Ver proyecto",
+      "view_research": "Ver investigación"
+    },
+    "s6_gallery": {
+      "title": "Registros & En campo",
+      "subtitle": "Presentaciones técnicas, pruebas en campo y detrás de escena del recorrido.",
+      "view_full_gallery": "Ver galería completa",
+      "photo_badge": "Foto"
+    }
+  }
+}

@@ -1,55 +1,58 @@
 <script setup>
-import { ref, onMounted, watch } from 'vue'
-import { useRoute } from 'vue-router'
-import { useI18n } from 'vue-i18n'
-import { useProjects } from '../composables/useProjects'
-import ProjectPagination from '../components/ProjectPagination.vue'
-import { ArrowLeft, ExternalLink, Github, Calendar } from 'lucide-vue-next'
+import { vContentLinks } from '@/shared/directives/contentLinks';
+import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue';
+import { ref, onMounted, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import { useI18n } from 'vue-i18n';
+import { useProjects } from '../composables/useProjects';
+import ProjectPagination from '../components/ProjectPagination.vue';
+import NodeMenu from '@/shared/components/node/NodeMenu.vue';
+import { ArrowLeft, ExternalLink, Github, Calendar } from 'lucide-vue-next';
 
 const props = defineProps({
-  slug: { type: String, default: '' }
-})
+  slug: { type: String, default: '' },
+});
 
-const route = useRoute()
-const { t, locale } = useI18n()
-const { loadProject, getAdjacentProjects, formatDateRange, isLoading, error } = useProjects()
+const route = useRoute();
+const { t, locale } = useI18n();
+const { loadProject, getAdjacentProjects, formatDateRange, isLoading } =
+  useProjects();
 
-const project = ref(null)
-const prevProject = ref(null)
-const nextProject = ref(null)
-const projectId = ref(props.slug || route.params.slug)
+const project = ref(null);
+const prevProject = ref(null);
+const nextProject = ref(null);
+const projectId = ref(props.slug || route.params.slug);
 
 const fetchProjectData = async () => {
-  if (!projectId.value) return
+  if (!projectId.value) return;
 
   const [data, adjacent] = await Promise.all([
     loadProject(projectId.value, locale.value),
-    getAdjacentProjects(projectId.value, locale.value)
-  ])
+    getAdjacentProjects(projectId.value, locale.value),
+  ]);
 
-  project.value = data
-  prevProject.value = adjacent.prev
-  nextProject.value = adjacent.next
-}
+  project.value = data;
+  prevProject.value = adjacent.prev;
+  nextProject.value = adjacent.next;
+};
 
 onMounted(() => {
-  fetchProjectData()
-})
+  fetchProjectData();
+});
 
 watch(locale, () => {
-  fetchProjectData()
-})
+  fetchProjectData();
+});
 
 watch(
   () => route.params.slug,
   (newSlug) => {
     if (newSlug) {
-      projectId.value = newSlug
-      fetchProjectData()
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      projectId.value = newSlug;
+      fetchProjectData();
     }
-  }
-)
+  },
+);
 </script>
 
 <template>
@@ -77,18 +80,30 @@ watch(
           </div>
 
           <h1 class="project-title">{{ project.title }}</h1>
+          <UntranslatedNote :lang="project.fallback" />
           <p v-if="project.summary" class="project-summary">
             {{ project.summary }}
           </p>
 
-          <div v-if="project.techs && project.techs.length > 0" class="tags-row">
-            <span
-              v-for="tech in project.techs"
-              :key="tech"
-              class="badge"
+          <div
+            v-if="project.techs && project.techs.length > 0"
+            class="tags-row"
+          >
+            <!-- s7: each tech opens the node menu (where else it shows up), minus this project;
+                 with nothing to show, only the badge stays -->
+            <NodeMenu
+              v-for="(tech, index) in project.techs"
+              :id="project.techIds[index]"
+              :key="project.techIds[index]"
+              :exclude="[project.id]"
+              class="tech-trigger"
             >
-              {{ tech }}
-            </span>
+              <template #default="{ open }">
+                <span class="badge" :class="{ 'is-open': open }">{{
+                  tech
+                }}</span>
+              </template>
+            </NodeMenu>
           </div>
 
           <div class="action-buttons">
@@ -117,16 +132,15 @@ watch(
         </header>
 
         <div v-if="project.image" class="cover-image-wrapper surface-card">
-          <img
-            :src="project.image"
-            :alt="project.title"
-            class="cover-img"
-          />
+          <img :src="project.image" :alt="project.title" class="cover-img" />
         </div>
 
-        <section class="markdown-content surface-card" v-html="project.html"></section>
+        <section
+          v-content-links
+          class="markdown-content surface-card"
+          v-html="project.html"
+        ></section>
 
-        <!-- Next / Previous Navigation Component -->
         <ProjectPagination
           :prev-project="prevProject"
           :next-project="nextProject"
@@ -147,11 +161,12 @@ watch(
 <style scoped>
 .project-detail-page {
   min-height: 100vh;
-  padding: 6rem var(--spacing-xl) var(--spacing-2xl) var(--spacing-xl);
+  padding: var(--page-top) var(--spacing-xl) var(--spacing-2xl)
+    var(--spacing-xl);
 }
 
 .page-container {
-  max-width: 900px;
+  max-width: var(--page-width);
   margin: 0 auto;
 }
 
@@ -166,7 +181,7 @@ watch(
 }
 
 .back-link:hover {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .detail-header {
@@ -211,6 +226,26 @@ watch(
   margin-bottom: var(--spacing-lg);
 }
 
+/* Tech badge with a menu: the trigger is a <button> (NodeMenu) around the badge */
+.tech-trigger {
+  border-radius: var(--radius-full);
+}
+
+.tech-trigger .badge {
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.tech-trigger:hover .badge,
+.tech-trigger .badge.is-open {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-on-primary);
+}
+
 .action-buttons {
   display: flex;
   gap: 1rem;
@@ -233,7 +268,7 @@ watch(
 
 .btn-primary {
   background-color: var(--primary);
-  color: #ffffff;
+  color: var(--text-on-primary);
   box-shadow: var(--shadow-glow);
 }
 
@@ -272,6 +307,16 @@ watch(
   line-height: 1.8;
   color: var(--text-secondary);
   margin-bottom: var(--spacing-2xl);
+}
+
+/* The card padding already gives the room: the first heading does not add its margin */
+.markdown-content > :deep(:first-child) {
+  margin-top: 0;
+}
+
+/* Reading width: text at ~75 characters per line; images and code use the whole card */
+.markdown-content > :deep(:where(p, ul, ol, blockquote, h2, h3, h4)) {
+  max-width: 75ch;
 }
 
 .markdown-content :deep(h2) {
@@ -346,7 +391,7 @@ watch(
 }
 
 .pagination-card:hover .pagination-title {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .loading-state,
@@ -358,7 +403,8 @@ watch(
 
 @media (max-width: 768px) {
   .project-detail-page {
-    padding: 5rem var(--spacing-md) var(--spacing-xl) var(--spacing-md);
+    padding: var(--page-top-compact) var(--spacing-md) var(--spacing-xl)
+      var(--spacing-md);
   }
 
   .markdown-content {

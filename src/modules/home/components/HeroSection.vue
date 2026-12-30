@@ -1,58 +1,62 @@
 <script setup>
-import { computed, onBeforeUnmount, ref } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useContent } from '@/core/content/useContent'
-import { useIntersectionObserver } from '@vueuse/core'
-import { useAsciiField } from '@/shared/composables/useAsciiField'
-import { useHeroPresence } from '@/shared/composables/useHeroPresence'
-import { NEON_TOKENS } from '@/shared/ascii/neonTokens'
-import { createHeroLayers } from '../hero/heroField'
-import HeroAsciiTitle from './hero/HeroAsciiTitle.vue'
-import vitorArt from '../ascii/vitor.txt?raw'
+import { computed, onBeforeUnmount, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useContent } from '@/core/content/useContent';
+import { useIntersectionObserver } from '@vueuse/core';
+import { useAsciiField } from '@/shared/composables/useAsciiField';
+import { useHeroPresence } from '@/shared/composables/useHeroPresence';
+import { NEON_TOKENS } from '@/shared/ascii/neonTokens';
+import { createHeroLayers } from '../hero/heroField';
+import HeroAsciiTitle from './hero/HeroAsciiTitle.vue';
+import NodeMenu from '@/shared/components/node/NodeMenu.vue';
+import NeatWordmark from '@/shared/components/ui/NeatWordmark.vue';
+import vitorArt from '../ascii/vitor.txt?raw';
 
-// Ponto final do "VITOR." no estilo 4max
-const TITLE_DOT = 'db\nYP'
+// The period of "VITOR." in the 4max style
+const TITLE_DOT = 'db\nYP';
 
-const { t } = useI18n()
-const { collection, label } = useContent()
+const { t } = useI18n();
+const { collection, label } = useContent();
 
-// Cargos na ordem da coleção; a pontuação é da apresentação, não do conteúdo
+// Roles in collection order; the punctuation belongs to the presentation, not the content
+// (and stays outside the role menu trigger)
 const roles = computed(() => {
-  const items = collection('hero-roles').flatMap((g) => g.items)
+  const items = collection('hero-roles').flatMap((g) => g.items);
   return items.map((role, i) => ({
     id: role.id,
-    text: label(role.id) + (i === items.length - 1 ? '.' : ',')
-  }))
-})
+    name: label(role.id),
+    punctuation: i === items.length - 1 ? '.' : ',',
+  }));
+});
 
 const props = defineProps({
   currentTheme: {
     type: String,
-    default: 'dark'
-  }
-})
+    default: 'dark',
+  },
+});
 
 const logoSrc = computed(() => {
   return props.currentTheme === 'dark'
     ? '/images/neat-logo-dark.png'
-    : '/images/neat-logo-light.png'
-})
+    : '/images/neat-logo-light.png';
+});
 
-const fieldCanvas = ref(null)
+const fieldCanvas = ref(null);
 const { active, motion } = useAsciiField(fieldCanvas, {
   tokens: NEON_TOKENS,
-  createLayers: createHeroLayers
-})
+  createLayers: createHeroLayers,
+});
 
-// Avisa a navbar enquanto o hero estiver atrás dela (faixa dos 5% do topo da tela)
-const heroSection = ref(null)
-const { setHeroActive } = useHeroPresence()
+// Tells the navbar while the hero is behind it (the top 5% band of the screen)
+const heroSection = ref(null);
+const { setHeroActive } = useHeroPresence();
 useIntersectionObserver(
   heroSection,
   ([entry]) => setHeroActive(entry?.isIntersecting ?? false),
-  { rootMargin: '0px 0px -95% 0px' }
-)
-onBeforeUnmount(() => setHeroActive(false))
+  { rootMargin: '0px 0px -95% 0px' },
+);
+onBeforeUnmount(() => setHeroActive(false));
 </script>
 
 <template>
@@ -60,20 +64,27 @@ onBeforeUnmount(() => setHeroActive(false))
     <canvas ref="fieldCanvas" class="hero-field" aria-hidden="true"></canvas>
 
     <div class="hero-branding" data-ascii-safe>
-      <img :src="logoSrc" alt="Logo NEAT" class="brand-logo" />
+      <img :src="logoSrc" :alt="t('common.logo_alt')" class="brand-logo" />
     </div>
 
     <div class="hero-content">
       <p class="intro-text" data-ascii-safe>{{ t('hero.introduction') }}</p>
 
       <h1 class="main-title" data-ascii-safe>
-        <span class="sr-only">VITOR.</span>
-        <HeroAsciiTitle :art="vitorArt" :accent="TITLE_DOT" :active="active" :motion="motion" />
+        <NeatWordmark class="sr-only" />
+        <HeroAsciiTitle
+          :art="vitorArt"
+          :accent="TITLE_DOT"
+          :active="active"
+          :motion="motion"
+        />
       </h1>
 
       <div class="roles-container" data-ascii-safe>
         <p v-for="role in roles" :key="role.id" class="role-line">
-          {{ role.text }}
+          <NodeMenu :id="role.id" class="role-trigger">{{
+            role.name
+          }}</NodeMenu>{{ role.punctuation }}
         </p>
       </div>
     </div>
@@ -90,12 +101,21 @@ onBeforeUnmount(() => setHeroActive(false))
   justify-content: space-between;
   padding: var(--spacing-xl);
   overflow: hidden;
-  background: radial-gradient(circle at 10% 20%, var(--primary-subtle) 0%, transparent 40%),
-              radial-gradient(circle at 90% 80%, var(--accent-subtle) 0%, transparent 50%),
-              linear-gradient(180deg, var(--hero-bg-top) 0%, var(--hero-bg-bottom) 100%);
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      var(--primary-subtle) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      var(--accent-subtle) 0%,
+      transparent 50%
+    ),
+    linear-gradient(180deg, var(--hero-bg-top) 0%, var(--hero-bg-bottom) 100%);
 }
 
-/* Scanlines de CRT: acima do canvas, abaixo do conteúdo */
+/* CRT scanlines: above the canvas, below the content */
 .hero-container::after {
   content: '';
   position: absolute;
@@ -156,18 +176,6 @@ onBeforeUnmount(() => setHeroActive(false))
   line-height: 1;
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .roles-container {
   margin-top: var(--spacing-md);
   font-family: var(--font-body);
@@ -179,6 +187,23 @@ onBeforeUnmount(() => setHeroActive(false))
 
 .role-line {
   margin-bottom: 0.2rem;
+}
+
+/* Clickable role (n5): subtle underline that lights up on hover and while the menu is open */
+.role-line :deep(.role-trigger) {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition:
+    color var(--transition-fast),
+    text-decoration-color var(--transition-fast);
+}
+
+.role-line :deep(.role-trigger:hover),
+.role-line :deep(.role-trigger[aria-expanded='true']) {
+  color: var(--text-primary);
+  text-decoration-color: var(--primary);
 }
 
 @media (max-width: 768px) {

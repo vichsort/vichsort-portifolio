@@ -1,7 +1,4 @@
-/* ==========================================================================
-   SHARED UI UTILITIES & PATTERNS
-   ========================================================================== */
-/* Glassmorphism Panel */
+/* Glass panel: translucent, blurred background */
 .glass-panel {
   background-color: var(--bg-glass);
   backdrop-filter: blur(12px);
@@ -9,19 +6,21 @@
   border: 1px solid var(--border-subtle);
 }
 
-/* Interactive Card Surface */
+/* Card surface: static by default; .interactive (a clickable card or collection
+   item) gets the lifting hover. A content container does not move. */
 .surface-card {
   background-color: var(--bg-surface-1);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
-  transition: transform var(--transition-base), 
-              box-shadow var(--transition-base), 
-              border-color var(--transition-base),
-              background-color var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base),
+    background-color var(--transition-base);
 }
 
-.surface-card:hover {
+.surface-card.interactive:hover {
   transform: translateY(-4px);
   border-color: var(--primary-border);
   box-shadow: var(--shadow-card-hover);
@@ -39,33 +38,155 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
   background: var(--primary-subtle);
-  color: var(--primary);
+  color: var(--primary-text);
   border: 1px solid var(--primary-border);
 }
 
 .badge-accent {
   background: var(--accent-subtle);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--border-accent);
 }
 
-/* Accessible Motion Management */
-@media (prefers-reduced-motion: reduce) {
-  html:not(.force-motion) *,
-  html:not(.force-motion) *::before,
-  html:not(.force-motion) *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-body.reduce-motion *,
-body.reduce-motion *::before,
-body.reduce-motion *::after {
+/* No motion (html.motion-off, from useSettings): animations and transitions almost instant.
+   The system decides only on the first visit; after that the animations switch wins (n28) */
+.motion-off *,
+.motion-off *::before,
+.motion-off *::after {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
+}
+
+/* Links inside text rendered from Markdown (node bodies: projects, photos) */
+.markdown-content a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--primary-border);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition:
+    color var(--transition-fast),
+    text-decoration-color var(--transition-fast);
+}
+
+.markdown-content a:hover {
+  color: var(--primary-text);
+  text-decoration-color: currentColor;
+}
+
+/* Card highlighted when reached by anchor (/certifications#id): see src/router/scrollToHash.ts */
+/* The class stays ~1.6s; the exit transition is the card's own */
+.is-flash {
+  box-shadow:
+    0 0 0 2px var(--primary),
+    0 0 24px var(--primary-border) !important;
+}
+
+/* Wikilink to a node without a page (tech, topic, role): opens the node menu instead of
+   navigating. Dotted so it is not mistaken for a link to another page */
+.markdown-content .node-ref {
+  appearance: none;
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  border-radius: 3px;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+/* Hover or open menu: the dotted line turns solid over a soft background */
+.markdown-content .node-ref:hover,
+.markdown-content .node-ref[aria-expanded='true'] {
+  text-decoration-style: solid;
+  background-color: var(--primary-subtle);
+}
+
+.markdown-content .node-ref:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Text for screen readers only (labels of icon buttons, titles drawn in ASCII art) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Grid/list switch in listings (n24, useListingView): during the transition each card has
+   its own name; the box slides and resizes, and the old and new content fade inside it at
+   their real size (without stretching the snapshot from one layout to the other) */
+:root.listing-morph .listing-item {
+  view-transition-name: var(--listing-vt);
+}
+
+:root.listing-morph::view-transition-group(*) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  overflow: clip;
+  border-radius: var(--radius-lg);
+}
+
+:root.listing-morph::view-transition-old(*),
+:root.listing-morph::view-transition-new(*) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+}
+
+/* Sequential fade, not a crossfade: the old content is gone before the new one shows,
+   so the texts of both layouts never overlap */
+:root.listing-morph::view-transition-old(*) {
+  animation: listing-fade-out 0.15s ease-out both;
+}
+
+:root.listing-morph::view-transition-new(*) {
+  animation: listing-fade-in 0.25s ease-in 0.15s both;
+}
+
+@keyframes listing-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes listing-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The surrounding page (header, filters) does not flash */
+:root.listing-morph::view-transition-old(root),
+:root.listing-morph::view-transition-new(root) {
+  animation: none;
+}
+
+/* Title of inner pages: on a phone, never wider than the screen (v-fit-title, n19).
+   On desktop the usual --text-page-title applies */
+.page-title {
+  --text-page-title-fit: min(
+    var(--text-page-title),
+    calc((100vw - 2 * var(--spacing-md)) / var(--title-chars, 1))
+  );
 }

@@ -1,6 +1,7 @@
 <script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
+import UntranslatedNote from '@/shared/components/ui/UntranslatedNote.vue';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import {
   Briefcase,
   FolderGit2,
@@ -8,21 +9,22 @@ import {
   GraduationCap,
   Calendar,
   Building2,
-  ArrowUpRight
-} from 'lucide-vue-next'
+  ArrowUpRight,
+  Trophy,
+} from 'lucide-vue-next';
 
 const props = defineProps({
   event: {
     type: Object,
-    required: true
+    required: true,
   },
   compact: {
     type: Boolean,
-    default: false
-  }
-})
+    default: false,
+  },
+});
 
-const { t } = useI18n()
+const { t } = useI18n();
 
 const categoryConfig = computed(() => {
   switch (props.event.type) {
@@ -30,48 +32,48 @@ const categoryConfig = computed(() => {
       return {
         icon: Briefcase,
         labelKey: 'about_page.s5_timeline.category_work',
-        badgeClass: 'badge-work'
-      }
+        badgeClass: 'badge-work',
+      };
     case 'project':
       return {
         icon: FolderGit2,
         labelKey: 'about_page.s5_timeline.category_project',
-        badgeClass: 'badge-project'
-      }
+        badgeClass: 'badge-project',
+      };
     case 'research':
       return {
         icon: BookOpen,
         labelKey: 'about_page.s5_timeline.category_research',
-        badgeClass: 'badge-research'
-      }
+        badgeClass: 'badge-research',
+      };
     case 'education':
     default:
       return {
         icon: GraduationCap,
         labelKey: 'about_page.s5_timeline.category_education',
-        badgeClass: 'badge-education'
-      }
+        badgeClass: 'badge-education',
+      };
   }
-})
+});
 
 const hasLink = computed(() => {
-  return props.event.link_url && String(props.event.link_url).trim().length > 0
-})
+  return props.event.link_url && String(props.event.link_url).trim().length > 0;
+});
 
 const linkLabel = computed(() => {
   if (props.event.link_type === 'project') {
-    return t('about_page.s5_timeline.view_project')
+    return t('about_page.s5_timeline.view_project');
   }
   if (props.event.link_type === 'research') {
-    return t('about_page.s5_timeline.view_research')
+    return t('about_page.s5_timeline.view_research');
   }
-  return t('about_page.s5_timeline.view_project')
-})
+  return t('about_page.s5_timeline.view_project');
+});
 </script>
 
 <template>
   <article
-    class="timeline-card surface-card"
+    class="timeline-card surface-card interactive"
     :class="{ 'is-compact': compact }"
   >
     <div class="card-top">
@@ -82,7 +84,13 @@ const linkLabel = computed(() => {
         </span>
       </div>
 
-      <span class="date-badge">
+      <span v-if="event.award" class="award-badge">
+        <Trophy :size="12" aria-hidden="true" />
+        <span>{{ event.award }}</span>
+      </span>
+
+      <!-- In compact mode (timeline grouped by year) the date would repeat the group's year -->
+      <span v-if="!compact" class="date-badge">
         <Calendar :size="12" />
         <span>{{ event.year || event.date }}</span>
       </span>
@@ -90,7 +98,8 @@ const linkLabel = computed(() => {
 
     <div class="title-block">
       <h3 class="event-title">{{ event.title }}</h3>
-      <div class="org-row" v-if="event.organization">
+      <UntranslatedNote :lang="event.fallback" />
+      <div v-if="event.organization" class="org-row">
         <Building2 :size="13" class="org-icon" />
         <span>{{ event.organization }}</span>
       </div>
@@ -99,21 +108,13 @@ const linkLabel = computed(() => {
     <p class="event-desc">{{ event.description }}</p>
 
     <div class="card-bottom">
-      <div class="tags-row" v-if="event.tags && event.tags.length > 0">
-        <span
-          v-for="tag in event.tags"
-          :key="tag"
-          class="tag-item"
-        >
+      <div v-if="event.tags && event.tags.length > 0" class="tags-row">
+        <span v-for="tag in event.tags" :key="tag" class="tag-item">
           {{ tag }}
         </span>
       </div>
 
-      <router-link
-        v-if="hasLink"
-        :to="event.link_url"
-        class="event-link"
-      >
+      <router-link v-if="hasLink" :to="event.link_url" class="event-link">
         <span>{{ linkLabel }}</span>
         <ArrowUpRight :size="14" />
       </router-link>
@@ -128,7 +129,10 @@ const linkLabel = computed(() => {
   flex-direction: column;
   gap: var(--spacing-md);
   border-radius: var(--radius-lg);
-  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .timeline-card:hover {
@@ -144,7 +148,7 @@ const linkLabel = computed(() => {
 
 .card-top {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--spacing-xs);
@@ -171,19 +175,19 @@ const linkLabel = computed(() => {
 .badge-work {
   background-color: var(--primary-subtle);
   border: 1px solid var(--primary-border);
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .badge-project {
   background-color: var(--accent-subtle);
-  border: 1px solid var(--accent-border);
-  color: var(--accent);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-text);
 }
 
 .badge-research {
   background-color: var(--primary-subtle);
   border: 1px solid var(--primary-border);
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .badge-education {
@@ -192,7 +196,21 @@ const linkLabel = computed(() => {
   color: var(--text-secondary);
 }
 
+.award-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-subtle);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-text);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
 .date-badge {
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -229,7 +247,7 @@ const linkLabel = computed(() => {
 }
 
 .org-icon {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .event-desc {
@@ -269,7 +287,7 @@ const linkLabel = computed(() => {
   gap: 0.35rem;
   font-size: var(--text-xs);
   font-weight: 700;
-  color: var(--primary);
+  color: var(--primary-text);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   text-decoration: none;

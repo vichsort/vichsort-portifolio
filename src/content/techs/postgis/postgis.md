@@ -1,5 +1,0 @@
----
-name: PostGIS
-techs:
-  - "[[postgresql]]"
----

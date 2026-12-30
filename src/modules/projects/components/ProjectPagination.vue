@@ -1,50 +1,60 @@
 <script setup>
-import { useI18n } from 'vue-i18n'
-import { ArrowLeft, ArrowRight } from 'lucide-vue-next'
+import { useI18n } from 'vue-i18n';
+import { ArrowLeft, ArrowRight } from 'lucide-vue-next';
 
 defineProps({
   prevProject: {
     type: Object,
-    default: null
+    default: null,
   },
   nextProject: {
     type: Object,
-    default: null
-  }
-})
+    default: null,
+  },
+});
 
-const { t } = useI18n()
+const { t } = useI18n();
 </script>
 
 <template>
-  <nav v-if="prevProject || nextProject" class="project-pagination" aria-label="Navegação entre projetos">
-    <!-- Slot Esquerdo (Anterior) -->
+  <nav
+    v-if="prevProject || nextProject"
+    class="project-pagination"
+    :aria-label="t('project_detail.pagination_label')"
+  >
     <div class="pagination-slot left-slot">
       <router-link
         v-if="prevProject"
         :to="`/projects/${prevProject.id}`"
-        class="pagination-btn prev-btn surface-card"
+        class="pagination-btn prev-btn surface-card interactive"
       >
         <div class="icon-circle">
           <ArrowLeft :size="18" />
         </div>
         <div class="btn-content">
-          <span class="direction-label">{{ t('project_detail.prev_project') }}</span>
-          <span class="project-name-label" :title="prevProject.title">{{ prevProject.title }}</span>
+          <span class="direction-label">{{
+            t('project_detail.prev_project')
+          }}</span>
+          <span class="project-name-label" :title="prevProject.title">{{
+            prevProject.title
+          }}</span>
         </div>
       </router-link>
     </div>
 
-    <!-- Slot Direito (Próximo) -->
     <div class="pagination-slot right-slot">
       <router-link
         v-if="nextProject"
         :to="`/projects/${nextProject.id}`"
-        class="pagination-btn next-btn surface-card"
+        class="pagination-btn next-btn surface-card interactive"
       >
         <div class="btn-content text-right">
-          <span class="direction-label">{{ t('project_detail.next_project') }}</span>
-          <span class="project-name-label" :title="nextProject.title">{{ nextProject.title }}</span>
+          <span class="direction-label">{{
+            t('project_detail.next_project')
+          }}</span>
+          <span class="project-name-label" :title="nextProject.title">{{
+            nextProject.title
+          }}</span>
         </div>
         <div class="icon-circle">
           <ArrowRight :size="18" />
@@ -109,7 +119,7 @@ const { t } = useI18n()
 
 .pagination-btn:hover .icon-circle {
   background-color: var(--primary);
-  color: #ffffff;
+  color: var(--text-on-primary);
 }
 
 .btn-content {

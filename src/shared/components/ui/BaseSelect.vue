@@ -1,123 +1,139 @@
 <script setup>
-import { ref, computed } from 'vue'
-import { onClickOutside, onKeyStroke } from '@vueuse/core'
-import { ChevronDown, Check } from 'lucide-vue-next'
+import { ref, computed } from 'vue';
+import { onClickOutside, onKeyStroke } from '@vueuse/core';
+import { ChevronDown, Check } from 'lucide-vue-next';
 
 const props = defineProps({
   modelValue: {
     type: [String, Number],
-    default: ''
+    default: '',
   },
   options: {
     type: Array,
-    default: () => []
+    default: () => [],
   },
   placeholder: {
     type: String,
-    default: 'Selecione...'
+    default: 'Selecione...',
   },
   label: {
     type: String,
-    default: ''
+    default: '',
   },
   allLabel: {
     type: String,
-    default: 'Todos'
+    default: 'Todos',
   },
   showAllOption: {
     type: Boolean,
-    default: true
+    default: true,
   },
   disabled: {
     type: Boolean,
-    default: false
-  }
-})
+    default: false,
+  },
+});
 
-const emit = defineEmits(['update:modelValue', 'change'])
+const emit = defineEmits(['update:modelValue', 'change']);
 
-const isOpen = ref(false)
-const selectRef = ref(null)
+const isOpen = ref(false);
+const selectRef = ref(null);
 
 onClickOutside(selectRef, () => {
-  isOpen.value = false
-})
+  isOpen.value = false;
+});
 
 onKeyStroke('Escape', () => {
   if (isOpen.value) {
-    isOpen.value = false
+    isOpen.value = false;
   }
-})
+});
 
 const normalizedOptions = computed(() => {
   return props.options.map((opt) => {
     if (typeof opt === 'object' && opt !== null) {
       return {
         value: opt.value !== undefined ? opt.value : opt.label,
-        label: opt.label || String(opt.value)
-      }
+        label: opt.label || String(opt.value),
+      };
     }
     return {
       value: opt,
-      label: String(opt)
-    }
-  })
-})
+      label: String(opt),
+    };
+  });
+});
 
 const selectedOption = computed(() => {
-  if (!props.modelValue || props.modelValue === 'ALL' || props.modelValue === '') {
-    return null
+  if (
+    !props.modelValue ||
+    props.modelValue === 'ALL' ||
+    props.modelValue === ''
+  ) {
+    return null;
   }
-  return normalizedOptions.value.find((opt) => String(opt.value).toLowerCase() === String(props.modelValue).toLowerCase())
-})
+  return normalizedOptions.value.find(
+    (opt) =>
+      String(opt.value).toLowerCase() ===
+      String(props.modelValue).toLowerCase(),
+  );
+});
 
 const displayLabel = computed(() => {
   if (selectedOption.value) {
-    return selectedOption.value.label
+    return selectedOption.value.label;
   }
-  return props.showAllOption ? props.allLabel : props.placeholder
-})
+  return props.showAllOption ? props.allLabel : props.placeholder;
+});
 
 const isSelected = (value) => {
   if (!props.modelValue || props.modelValue === 'ALL') {
-    return value === '' || value === 'ALL'
+    return value === '' || value === 'ALL';
   }
-  return String(props.modelValue).toLowerCase() === String(value).toLowerCase()
-}
+  return String(props.modelValue).toLowerCase() === String(value).toLowerCase();
+};
 
 const toggleDropdown = () => {
   if (!props.disabled) {
-    isOpen.value = !isOpen.value
+    isOpen.value = !isOpen.value;
   }
-}
+};
 
 const selectOption = (value) => {
-  emit('update:modelValue', value)
-  emit('change', value)
-  isOpen.value = false
-}
+  emit('update:modelValue', value);
+  emit('change', value);
+  isOpen.value = false;
+};
 </script>
 
 <template>
   <div
-    class="base-select-wrapper"
     ref="selectRef"
-    :class="{ 'is-open': isOpen, 'is-disabled': disabled, 'has-selection': selectedOption !== null }"
+    class="base-select-wrapper"
+    :class="{
+      'is-open': isOpen,
+      'is-disabled': disabled,
+      'has-selection': selectedOption !== null,
+    }"
   >
     <label v-if="label" class="select-label">{{ label }}</label>
 
     <button
       type="button"
-      @click="toggleDropdown"
       class="select-trigger surface-card"
       :aria-expanded="isOpen"
       aria-haspopup="listbox"
+      @click="toggleDropdown"
     >
       <span class="trigger-text" :class="{ 'is-placeholder': !selectedOption }">
         {{ displayLabel }}
       </span>
 
-      <ChevronDown :size="16" class="chevron-icon" :class="{ 'rotate': isOpen }" />
+      <ChevronDown
+        :size="16"
+        class="chevron-icon"
+        :class="{ rotate: isOpen }"
+      />
     </button>
 
     <transition name="dropdown-fade">
@@ -125,11 +141,11 @@ const selectOption = (value) => {
         <ul class="options-list">
           <li
             v-if="showAllOption"
-            @click="selectOption('ALL')"
             class="option-item"
             :class="{ active: isSelected('ALL') }"
             role="option"
             :aria-selected="isSelected('ALL')"
+            @click="selectOption('ALL')"
           >
             <span class="option-text">{{ allLabel }}</span>
             <Check v-if="isSelected('ALL')" :size="15" class="check-icon" />
@@ -138,11 +154,11 @@ const selectOption = (value) => {
           <li
             v-for="opt in normalizedOptions"
             :key="opt.value"
-            @click="selectOption(opt.value)"
             class="option-item"
             :class="{ active: isSelected(opt.value) }"
             role="option"
             :aria-selected="isSelected(opt.value)"
+            @click="selectOption(opt.value)"
           >
             <span class="option-text">{{ opt.label }}</span>
             <Check v-if="isSelected(opt.value)" :size="15" class="check-icon" />
@@ -176,7 +192,9 @@ const selectOption = (value) => {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.6rem 1rem;
+  height: var(--control-height);
+  padding: 0 1rem;
+  box-sizing: border-box;
   border-radius: var(--radius-full);
   background-color: var(--bg-surface-2);
   border: 1px solid var(--border-subtle);
@@ -200,7 +218,7 @@ const selectOption = (value) => {
 }
 
 .has-selection .select-trigger {
-  color: var(--primary);
+  color: var(--primary-text);
   font-weight: 600;
 }
 
@@ -217,15 +235,17 @@ const selectOption = (value) => {
 .chevron-icon {
   color: var(--text-muted);
   flex-shrink: 0;
-  transition: transform var(--transition-base), color var(--transition-fast);
+  transition:
+    transform var(--transition-base),
+    color var(--transition-fast);
 }
 
 .chevron-icon.rotate {
   transform: rotate(180deg);
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
-/* Dropdown Panel */
+/* Panel */
 .dropdown-panel {
   position: absolute;
   top: calc(100% + 6px);
@@ -266,7 +286,7 @@ const selectOption = (value) => {
 }
 
 .option-item.active {
-  color: #ffffff;
+  color: var(--text-on-primary);
   background-color: var(--primary);
   font-weight: 600;
 }
@@ -279,7 +299,9 @@ const selectOption = (value) => {
 /* Transitions */
 .dropdown-fade-enter-active,
 .dropdown-fade-leave-active {
-  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .dropdown-fade-enter-from,

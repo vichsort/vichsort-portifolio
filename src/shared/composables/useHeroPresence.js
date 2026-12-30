@@ -1,19 +1,19 @@
-import { readonly, ref } from 'vue'
+import { readonly, ref } from 'vue';
 
-// Estado global: true enquanto o hero da home está atrás da navbar
-const isHeroActive = ref(false)
+// Global state: true while the home hero is behind the navbar
+const isHeroActive = ref(false);
 
 /**
- * Compartilha entre componentes se a navbar está sobre a seção hero.
- * O hero informa (setHeroActive); a navbar reage (isHeroActive).
+ * Shares across components whether the navbar is over the hero section.
+ * The hero reports (setHeroActive); the navbar reacts (isHeroActive).
  */
 export function useHeroPresence() {
-  const setHeroActive = value => {
-    isHeroActive.value = value
-  }
+  const setHeroActive = (value) => {
+    isHeroActive.value = value;
+  };
 
   return {
     isHeroActive: readonly(isHeroActive),
-    setHeroActive
-  }
+    setHeroActive,
+  };
 }
